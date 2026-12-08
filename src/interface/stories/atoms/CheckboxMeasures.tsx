@@ -36,14 +36,18 @@ function target(ctx: Ctx): Mark[] | null {
 
 const ROWS: TableRow[] = [
   { measure: "Caixa", tokens: ["icone-medio"], value: (t) => `${t("icone-medio")} × ${t("icone-medio")}`, usage: "Decorativa (aria-hidden); o estado real vive no input." },
-  { measure: "Borda da caixa", tokens: [], value: () => "2px", usage: "Valor fixo no CSS; cor borda-campo (borda-erro no erro)." },
+  { measure: "Borda da caixa", tokens: ["borda-espessura"], value: (t) => `2 × ${t("borda-espessura")}`, usage: "Cor borda-campo (borda-erro no erro)." },
   { measure: "Raio dos cantos", tokens: ["raio-xp"], value: (t) => t("raio-xp"), usage: "Caixa desmarcada e marcada." },
-  { measure: "Espaço entre caixa e rótulo", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Também é o recuo do texto de apoio, somado à largura da caixa." },
-  { measure: "Altura da linha (alvo de toque)", tokens: [], value: () => "44px", usage: "Valor fixo no CSS; a linha inteira, caixa e rótulo, é clicável." },
-  { measure: "Largura mínima sem rótulo visível", tokens: [], value: () => "44px", usage: "Valor fixo no CSS (hideLabel); caixa centralizada." },
+  { measure: "Espaço entre caixa e rótulo", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "O subtexto alinha na mesma coluna do rótulo." },
+  { measure: "Respiro interno da linha", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Nos quatro lados; zero com hideLabel." },
+  { measure: "Raio da linha", tokens: ["raio-pp"], value: (t) => t("raio-pp"), usage: "Fundo de hover, pressionado e foco." },
+  { measure: "Altura mínima da linha (alvo de toque)", tokens: ["botao-altura"], value: (t) => t("botao-altura"), usage: "Caixa, rótulo e subtexto são clicáveis." },
+  { measure: "Largura sem rótulo visível", tokens: ["botao-altura"], value: (t) => t("botao-altura"), usage: "hideLabel; caixa centralizada." },
+  { measure: "Botão de ajuda", tokens: ["icone-extra-grande"], value: (t) => `${t("icone-extra-grande")} × ${t("icone-extra-grande")}`, usage: "Só com helpText." },
   { measure: "Ícone de marcado e indeterminado", tokens: ["icone-pequeno"], value: (t) => `${t("icone-pequeno")} × ${t("icone-pequeno")}`, usage: "Check ou traço dentro da caixa." },
-  { measure: "Anel de foco: espessura", tokens: ["foco-espessura"], value: (t) => t("foco-espessura"), usage: "Halo ao redor da caixa, cor borda-foco." },
+  { measure: "Anel de foco: espessura", tokens: ["foco-espessura"], value: (t) => t("foco-espessura"), usage: "Anel sólido em volta da linha, cor borda-foco." },
   { measure: "Rótulo: tipografia", tokens: ["texto-m"], value: (t) => typeValue(t, "texto-m"), usage: "Fonte, tamanho / entrelinha / peso." },
+  { measure: "Rótulo marcado", tokens: ["texto-m-forte"], value: (t) => typeValue(t, "texto-m-forte"), usage: "Negrito, cor acao-link-texto." },
 ];
 
 export function CheckboxMeasures() {
