@@ -1,13 +1,59 @@
+/* A linha é a superfície que reage (hover, pressionado, foco); o <label> dentro dela é a
+   área clicável. O botão de ajuda é irmão do <label>, para não marcar a opção por engano. */
 .row {
-  position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--espaco-pp);
-  min-height: 44px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: var(--raio-pp);
+}
+
+.row:not(.disabled):hover {
+  background: var(--fundo-secundario);
+}
+
+.row:not(.disabled):active {
+  background: var(--acao-sutil-sobreposta);
+}
+
+.row.selected:not(.disabled):hover {
+  background: var(--acao-primaria-transparente);
+}
+
+/* pressionado = duas camadas do mesmo token transparente, um degrau acima do hover */
+.row.selected:not(.disabled):active {
+  background:
+    linear-gradient(var(--acao-primaria-transparente), var(--acao-primaria-transparente)),
+    var(--acao-primaria-transparente);
+}
+
+/* mesmo anel de foco do Button, em volta da linha toda */
+.row:has(.input:focus-visible) {
+  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline-offset: var(--foco-deslocamento);
+}
+
+/* erro vence o foco (regra já registrada no contrato) */
+.row.invalid:has(.input:focus-visible) {
+  outline-color: var(--borda-erro);
+}
+
+.target {
+  /* contém o <input> escondido: sem isto, focar o controle rola a página até ele */
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: var(--espaco-pp);
+  box-sizing: border-box;
+  min-height: var(--botao-altura);
+  min-width: 0;
+  padding: var(--espaco-pp);
   cursor: pointer;
 }
 
-.disabled {
+.disabled .target {
   cursor: not-allowed;
 }
 
@@ -26,14 +72,13 @@
 }
 
 .circle {
-  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: var(--icone-medio);
   height: var(--icone-medio);
   box-sizing: border-box;
-  border: 2px solid var(--borda-campo);
+  border: calc(var(--borda-espessura) * 2) solid var(--borda-campo);
   border-radius: var(--raio-circular);
   background: var(--fundo-campo);
 }
@@ -42,25 +87,15 @@
   border-color: var(--acao-primaria);
 }
 
-.error.unmarked {
-  border-color: var(--borda-erro);
-}
-
 .dot {
-  width: 10px;
-  height: 10px;
+  width: calc(var(--icone-medio) / 2);
+  height: calc(var(--icone-medio) / 2);
   border-radius: var(--raio-circular);
   background: var(--acao-primaria);
 }
 
-.input:focus-visible ~ .circle {
-  border-color: var(--borda-foco);
-  box-shadow: 0 0 0 var(--foco-espessura) color-mix(in srgb, var(--borda-foco) 30%, transparent);
-}
-
-.input:focus-visible ~ .error {
+.invalid .circle:not(.marked) {
   border-color: var(--borda-erro);
-  box-shadow: 0 0 0 var(--foco-espessura) color-mix(in srgb, var(--borda-erro) 30%, transparent);
 }
 
 .disabled .circle {
@@ -73,6 +108,7 @@
 }
 
 .labelText {
+  display: inline-grid;
   font-family: var(--texto-m-family);
   font-size: var(--texto-m-size);
   font-weight: var(--texto-m-weight);
@@ -80,6 +116,48 @@
   color: var(--texto-primario);
 }
 
+.labelText::after {
+  content: attr(data-text);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: var(--texto-m-forte-weight);
+}
+
+.selected .labelText {
+  font-weight: var(--texto-m-forte-weight);
+  color: var(--acao-link-texto);
+}
+
 .disabled .labelText {
   color: var(--texto-inativo);
+}
+
+/* o texto de apoio alinha com o rótulo: segunda coluna da grade */
+.helper {
+  grid-column: 2;
+}
+
+.help {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icone-extra-grande);
+  height: var(--icone-extra-grande);
+  margin-right: var(--espaco-xp);
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio-circular);
+  background: transparent;
+  cursor: pointer;
+}
+
+.help:hover {
+  background: var(--acao-primaria-transparente);
+}
+
+.help:focus-visible {
+  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline-offset: var(--foco-deslocamento);
 }
