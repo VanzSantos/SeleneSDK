@@ -3,6 +3,7 @@ import {
   autoUpdate,
   flip,
   FloatingArrow,
+  FloatingPortal,
   arrow,
   offset,
   shift,
@@ -79,16 +80,18 @@ export function Tooltip({
     <>
       {trigger}
       {open && (
-        <div
-          ref={refs.setFloating}
-          id={tooltipId}
-          className={styles.tooltip}
-          style={floatingStyles}
-          {...getFloatingProps()}
-        >
-          {text}
-          <FloatingArrow ref={arrowRef} context={context} className={styles.arrow} />
-        </div>
+        <FloatingPortal>
+          <div
+            ref={refs.setFloating}
+            id={tooltipId}
+            className={styles.tooltip}
+            style={floatingStyles}
+            {...getFloatingProps()}
+          >
+            {text}
+            <FloatingArrow ref={arrowRef} context={context} className={styles.arrow} />
+          </div>
+        </FloatingPortal>
       )}
     </>
   );

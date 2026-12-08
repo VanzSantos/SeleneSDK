@@ -43,7 +43,8 @@
     "Motor de posicionamento: @floating-ui/react — resolve auto-ajuste (flip), manter na viewport (shift) e a seta (arrow), funciona em web e não antecipa a decisão em aberto de base de componentes.",
     "role='tooltip' adicionado (padrão WAI-ARIA) mesmo sem estar explícito no contrato original.",
     "children clonado via cloneElement (não getElementById, que não existe em React Native) — funciona nas duas plataformas.",
-    "AJUSTADO a pedido do usuário — fundo-invertido (usado como bg do balão) foi neutralizado no token (era azul-ardósia). Como fundo-invertido não muda de valor entre temas por design, no modo escuro ele fica próximo do tom da própria página — adicionado box-shadow (structural.sombra-p) só pra manter o tooltip lendo como algo flutuando por cima, já que a diferença de cor sozinha deixou de bastar pra separação visual nesse tema."
+    "AJUSTADO a pedido do usuário — fundo-invertido (usado como bg do balão) foi neutralizado no token (era azul-ardósia). Como fundo-invertido não muda de valor entre temas por design, no modo escuro ele fica próximo do tom da própria página — adicionado box-shadow (structural.sombra-p) só pra manter o tooltip lendo como algo flutuando por cima, já que a diferença de cor sozinha deixou de bastar pra separação visual nesse tema.",
+    "AJUSTADO — o balão passa a ser renderizado num portal (FloatingPortal, como Popover, Select e ComboBox já fazem). Motivo: o Tooltip precisa funcionar com gatilhos dentro de um <svg> (barras e pontos dos gráficos), onde um <div> irmão do gatilho não é desenhado, e também deixa de ser cortado por contêineres com overflow. Sem mudança de props, estilo ou tokens; o gatilho continua recebendo aria-describedby e o foco/hover como antes."
   ],
   "references": { "tokensFile": "tokens/tokens.json — Cores Semânticas (fundo-invertido, texto-invertido), Estrutural (raio-pp, sombra-p), Tipografia Estilo (texto-p)" }
 }
