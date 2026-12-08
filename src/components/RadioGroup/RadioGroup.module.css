@@ -6,7 +6,8 @@
 }
 
 .legend {
-  padding: 0;
+  /* alinha com os círculos: a linha do Radio tem este mesmo respiro interno */
+  padding: 0 0 0 var(--espaco-pp);
   margin-bottom: var(--espaco-pp);
   font-family: var(--texto-rotulo-campo-family);
   font-size: var(--texto-rotulo-campo-size);
@@ -34,4 +35,5 @@
 
 .helperTextWrapper {
   margin-top: var(--espaco-xp);
+  padding-left: var(--espaco-pp);
 }

@@ -38,13 +38,17 @@ function target(ctx: Ctx): Mark[] | null {
 
 const ROWS: TableRow[] = [
   { measure: "Círculo", tokens: ["icone-medio"], value: (t) => `${t("icone-medio")} × ${t("icone-medio")}`, usage: "Decorativo (aria-hidden); o estado real vive no input." },
-  { measure: "Borda do círculo", tokens: [], value: () => "2px", usage: "Valor fixo no CSS; cor borda-campo (acao-primaria quando marcado)." },
-  { measure: "Ponto de marcado", tokens: [], value: () => "10px × 10px", usage: "Valor fixo no CSS; cor acao-primaria." },
+  { measure: "Borda do círculo", tokens: ["borda-espessura"], value: (t) => `2 × ${t("borda-espessura")}`, usage: "Cor borda-campo (acao-primaria quando marcado)." },
+  { measure: "Ponto de marcado", tokens: ["icone-medio"], value: (t) => `metade de ${t("icone-medio")}`, usage: "Cor acao-primaria." },
   { measure: "Cantos", tokens: ["raio-circular"], value: () => "círculo", usage: "Círculo e ponto totalmente arredondados." },
   { measure: "Espaço entre círculo e rótulo", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Entre a borda do círculo e o texto." },
-  { measure: "Altura da linha (alvo de toque)", tokens: [], value: () => "44px", usage: "Valor fixo no CSS; a linha inteira, círculo e rótulo, é clicável." },
-  { measure: "Anel de foco: espessura", tokens: ["foco-espessura"], value: (t) => t("foco-espessura"), usage: "Halo ao redor do círculo, cor borda-foco (borda-erro no erro)." },
+  { measure: "Respiro interno da linha", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Nos quatro lados." },
+  { measure: "Raio da linha", tokens: ["raio-pp"], value: (t) => t("raio-pp"), usage: "Fundo de hover, pressionado e foco." },
+  { measure: "Altura mínima da linha (alvo de toque)", tokens: ["botao-altura"], value: (t) => t("botao-altura"), usage: "Círculo, rótulo e subtexto são clicáveis." },
+  { measure: "Botão de ajuda", tokens: ["icone-extra-grande"], value: (t) => `${t("icone-extra-grande")} × ${t("icone-extra-grande")}`, usage: "Só com helpText." },
+  { measure: "Anel de foco: espessura", tokens: ["foco-espessura"], value: (t) => t("foco-espessura"), usage: "Anel sólido em volta da linha, cor borda-foco (borda-erro no erro)." },
   { measure: "Rótulo: tipografia", tokens: ["texto-m"], value: (t) => typeValue(t, "texto-m"), usage: "Fonte, tamanho / entrelinha / peso." },
+  { measure: "Rótulo marcado", tokens: ["texto-m-forte"], value: (t) => typeValue(t, "texto-m-forte"), usage: "Negrito, cor acao-link-texto." },
 ];
 
 export function RadioMeasures() {

@@ -5,6 +5,7 @@ import { DemoCard } from "../DemoCard";
 
 export function RadioDemo() {
   const [plano, setPlano] = useState("mensal");
+  const [contato, setContato] = useState("email");
 
   return (
     <div className={styles.cards}>
@@ -18,6 +19,28 @@ export function RadioDemo() {
             value="vitalicio"
             checked={plano === "vitalicio"}
             onChange={setPlano}
+          />
+        </div>
+      </DemoCard>
+
+      <DemoCard title="Subtexto e ajuda" description="Passe o mouse e clique para ver hover e pressionado; use Tab e as setas para ver o foco.">
+        <div className={styles.column} style={{ maxWidth: 360 }}>
+          <Radio
+            label="E-mail"
+            helperText="Resposta em até um dia útil."
+            helpText="Usamos o endereço do seu cadastro."
+            name="contato"
+            value="email"
+            checked={contato === "email"}
+            onChange={setContato}
+          />
+          <Radio
+            label="Telefone"
+            helperText="Ligamos em horário comercial."
+            name="contato"
+            value="telefone"
+            checked={contato === "telefone"}
+            onChange={setContato}
           />
         </div>
       </DemoCard>
