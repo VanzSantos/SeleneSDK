@@ -81,6 +81,8 @@ const TEXT = [
   ["FileUpload: texto no hover/arrastar", "texto-primario", "mix(acao-primaria,12,fundo-superficie)"],
   ["Aba no hover (texto secundário)", "texto-secundario", "fundo-secundario"],
   ["Aba selecionada (texto)", "acao-link-texto", "fundo-superficie"],
+  ["Notificação não lida: descrição e hora", "texto-secundario", "mix(acao-primaria,12,fundo-superficie)"],
+  ["Notificação não lida: título", "texto-primario", "mix(acao-primaria,12,fundo-superficie)"],
   ["Chip secundário, repouso", "acao-link-texto", "mix(acao-primaria,12,fundo-superficie)"],
   ["Chip secundário, hover", "acao-link-texto", "mix(acao-primaria,20,fundo-superficie)"],
   ["Chip secundário, pressionado", "acao-link-texto", "mix(acao-primaria,27,fundo-superficie)"],

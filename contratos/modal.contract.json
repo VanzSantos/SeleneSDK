@@ -3,7 +3,7 @@
   "originalName": "Modal/Diálogo",
   "oneLiner": "Superfície que interrompe o fluxo da página, exigindo atenção ou uma decisão antes de continuar — diferente do Toast (não bloqueia) e do Card (não flutua sobre a página).",
   "category": "overlay",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Uma ação precisa de confirmação explícita antes de prosseguir (ex.: excluir algo), ou um fluxo curto precisa acontecer sem sair da página atual (ex.: editar um item numa lista), sempre bloqueando a interação com o resto da tela até ser resolvido.",
   "whenNotToUse": "Feedback que não precisa de decisão nem bloquear nada (isso é Toast); painel lateral persistente que não precisa cobrir o centro da tela (isso é Drawer, próximo da fila); confirmação tão simples que caberia num Tooltip/inline (modal é pesado demais pra isso).",
   "anatomy": [
@@ -113,7 +113,8 @@
     ],
     "radius": [
       "structural.raio-pp",
-      "structural.raio-xp"
+      "structural.raio-xp",
+      "structural.raio-m"
     ],
     "focusRing": [
       "structural.foco-espessura"
@@ -130,6 +131,9 @@
     "typography": [
       "type-style.texto-m-forte",
       "type-style.texto-p"
+    ],
+    "shadow": [
+      "structural.sombra-m"
     ]
   },
   "a11y": {
@@ -184,7 +188,10 @@
     "Tamanhos (small=400/medium=560/large=720px) sempre com teto de calc(100vw - espaco-g×2) — mesmo padrão responsivo já usado no ContractDialog interno, garante que o Modal nunca estoura a viewport em telas pequenas mesmo no tamanho 'large'.",
     "Sem prop 'initialFocusRef' ou similar pra customizar o elemento que recebe foco ao abrir — o comportamento nativo do showModal() (foca o primeiro elemento focável, ou o próprio <dialog> se não houver nenhum) já é adequado pra maioria dos casos; se um caso real pedir foco customizado, é decisão nova.",
     "Foco retorna pro elemento que abriu o Modal ao fechar — comportamento nativo do close() em navegadores modernos, não precisou de nenhuma lógica adicional pra implementar.",
-    "BUG REAL corrigido em teste no navegador (modo escuro) — .dialog nunca declarava background/color próprios; o <dialog> nativo tem um fundo branco (ou 'Canvas', dependendo do navegador) no user-agent stylesheet por padrão, então o Modal continuava com o card claro mesmo no tema escuro, mesmo com o resto da página já correto. Adicionado `background: var(--fundo-superficie); color: var(--texto-primario)` explícitos em .dialog — os dois já eram tokens corretos, só faltava declará-los (o :root[data-theme] já cuidava do valor certo por tema, o componente só não estava lendo)."
+    "BUG REAL corrigido em teste no navegador (modo escuro) — .dialog nunca declarava background/color próprios; o <dialog> nativo tem um fundo branco (ou 'Canvas', dependendo do navegador) no user-agent stylesheet por padrão, então o Modal continuava com o card claro mesmo no tema escuro, mesmo com o resto da página já correto. Adicionado `background: var(--fundo-superficie); color: var(--texto-primario)` explícitos em .dialog — os dois já eram tokens corretos, só faltava declará-los (o :root[data-theme] já cuidava do valor certo por tema, o componente só não estava lendo).",
+    "ADOTADO (aproximação ao AuroraDS, Modal) — cantos mais arredondados (raio-m, 16px; o Aurora usa 24px) e sombra de elevação (sombra-m); botão de fechar circular. O contorno borda-base continua, para separar o modal do fundo no tema escuro.",
+    "NÃO ADOTADO — ícone circular colorido no topo e botões em pílula (o Aurora monta isso nos modais de decisão): o Selene mantém o conteúdo livre (children) e os botões do Button.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (fundo-superficie, fundo-secundario, fundo-sobreposicao, borda-base, textos), Estrutural (raio-pp, espaco-pp/m/g, icone-pequeno)"
