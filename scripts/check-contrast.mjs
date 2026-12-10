@@ -109,6 +109,7 @@ const SHAPE = [
   ["Spinner / Link / ícones em acao-primaria", "acao-primaria", null],
   ["Spinner destrutivo", "acao-destrutiva", null],
   ["Spinner secundário", "icone-secundario", null],
+  ["QuantitySelector: botão + (forma)", "acao-primaria", null],
   ["Campo: borda (TextField, Textarea)", "borda-campo", null],
   ["Campo: borda e ícone de erro", "borda-erro", null],
   ["Campo: ícone de erro", "icone-erro", null],

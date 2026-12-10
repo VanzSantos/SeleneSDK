@@ -3,7 +3,7 @@
   "originalName": "Incremental",
   "oneLiner": "Valor numérico com botões de incrementar/decrementar (+/-) ao lado, edição por clique, sem digitação livre por padrão.",
   "category": "data-entry",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Quantidade pequena e limitada (ex.: itens de um carrinho, quantidade de convidados) onde os passos são previsíveis e o usuário ajusta clicando, não digitando um número qualquer. Célula de tabela com uma quantidade editável é o caso real que originou este contrato (ver decisions).",
   "whenNotToUse": "Valor pode ser qualquer número grande ou digitado livremente — use um input numérico normal (fora de escopo deste harness ainda); múltiplos passos de tamanhos diferentes não-lineares (ex.: 1, 5, 10, 50) — este contrato só incrementa/decrementa por um step fixo.",
   "anatomy": [
@@ -87,7 +87,8 @@
     ],
     "iconColor": [
       "semantic.icone-secundario",
-      "semantic.icone-inativo"
+      "semantic.icone-inativo",
+      "semantic.acao-primaria-texto"
     ],
     "iconSize": [
       "structural.icone-pequeno"
@@ -151,7 +152,11 @@
     "step é sempre um número fixo (default 1) — não suporta múltiplos passos de tamanhos diferentes; caso real disso é decisão nova.",
     "Value/min/max controlados de fora — mesmo padrão do resto do harness de data-entry (TextField, Select), nenhuma lógica de clamping vive fora do componente: o QuantitySelector decide sozinho quando desabilitar os botões, mas quem decide o valor real é o consumidor via onChange.",
     "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.fundo-superficie pra semantic.fundo-campo (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro fundo-campo é idêntico a fundo-superficie (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (fundo-campo um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "ADOTADO (aproximação ao AuroraDS, Quantidade - contained) — grupo em formato de pílula com botões circulares; o botão de aumentar fica verde cheio (acao-primaria) com ícone em acao-primaria-texto, e o de diminuir segue em cinza. O verde dá 7,1:1 no claro e 3,7:1 no escuro contra a superfície (WCAG 1.4.11).",
+    "NÃO ADOTADO — ícone de lixeira vermelha quando o valor chega a 1 (variante Delete do Aurora): exigiria uma nova ação de remover; fica como proposta.",
+    "MANTIDO — contorno em borda-campo e valor com aria-live; desabilitado em icone-inativo.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-p)"

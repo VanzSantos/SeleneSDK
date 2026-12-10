@@ -29,7 +29,7 @@ Para cada ponto: Aurora faz X, o Selene faz Y, decisão = **adotado / adaptado /
 
 ## 3. Implementar
 1. Componente + CSS Module, contrato (`props`, `states`, `tokensAllowed`, `decisions`), demo (cartões por variação), Medidas e a entry.
-2. `status: "validation"` na entry e no contrato (com a decisão de STATUS). "Pronto" é manual, depois dos testes em interfaces: nunca marcar.
+2. **Todo componente que receber ajuste passa de Rascunho para Validação**, mesmo quando a revisão só confirma que nada precisa mudar (registre `MANTIDO` em `decisions`). Vale para a entry e para o contrato, nunca só um dos dois, e inclui a decisão de STATUS (com a decisão de STATUS). "Pronto" é manual, depois dos testes em interfaces: nunca marcar.
 3. Não commitar `manifest.json` nem regenerar `CHANGELOG.md`.
 
 ## 4. Verificar (e dizer o que não foi)
