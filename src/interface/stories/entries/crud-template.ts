@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 710,
   title: "CrudTemplate",
   group: "Páginas",
-  status: "draft",
+  status: "validation",
   category: "page",
   contractFile: "sem contrato — página, não componente",
   dependencies: ["Datatable", "Badge", "Button", "StackedText", "Modal", "TextField", "Select"],

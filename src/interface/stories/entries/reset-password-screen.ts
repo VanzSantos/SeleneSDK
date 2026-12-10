@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 740,
   title: "ResetPasswordScreen",
   group: "Páginas",
-  status: "draft",
+  status: "validation",
   category: "page",
   contractFile: "sem contrato — página, não componente",
   dependencies: ["TextField", "Button", "Alert", "PasswordStrengthMeter"],

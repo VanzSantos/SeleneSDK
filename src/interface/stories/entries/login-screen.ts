@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 720,
   title: "LoginScreen",
   group: "Páginas",
-  status: "draft",
+  status: "validation",
   category: "page",
   contractFile: "sem contrato — página, não componente",
   dependencies: ["TextField", "Button", "Alert", "Icon"],

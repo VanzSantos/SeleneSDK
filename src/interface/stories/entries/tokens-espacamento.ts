@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 840,
   title: "Espaçamento e raios",
   group: "Tokens",
-  status: "draft",
+  status: "validation",
   tokenPage: "espacamento",
   description: "Escala de espaçamento, raios de borda, tamanhos de ícone e pontos de quebra.",
   code: "",

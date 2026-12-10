@@ -58,6 +58,7 @@
 .tableSection {
   background: var(--fundo-superficie);
   border: 1px solid var(--borda-base);
-  border-radius: var(--raio-pp);
+  /* acompanha o raio do Card (raio-m) */
+  border-radius: var(--raio-m);
   padding: var(--espaco-m);
 }
