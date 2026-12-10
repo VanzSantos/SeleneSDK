@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 380,
   title: "SelectableCard",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "data-entry",
   contractFile: "contratos/selectable-card.contract.json",
   dependencies: ["Badge"],

@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 300,
   title: "FileUpload",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "data-entry",
   contractFile: "contratos/file-upload.contract.json",
   dependencies: ["Chip", "Icon", "FieldLabel", "HelperText", "Button"],
