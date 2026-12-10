@@ -13,6 +13,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* divisor sob o cabeçalho, como no AuroraDS */
+  padding-bottom: var(--espaco-pp);
+  border-bottom: 1px solid var(--borda-base);
 }
 
 .navButton {
@@ -70,7 +73,7 @@
   color: var(--texto-secundario);
   font-family: var(--texto-micro-family);
   font-size: var(--texto-micro-size);
-  font-weight: var(--texto-micro-weight);
+  font-weight: 700;
 }
 
 .daysGrid {
@@ -95,8 +98,9 @@
   font-weight: var(--texto-p-weight);
 }
 
-.day:hover:not(:disabled) {
-  background: var(--fundo-secundario);
+.day:hover:not(:disabled):not(.daySelected) {
+  /* hover em verde claro, como no AuroraDS; o texto segue em texto-primario */
+  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
 }
 
 .day:focus-visible {
