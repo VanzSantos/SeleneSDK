@@ -45,11 +45,12 @@
       "enum": [
         "inline",
         "stacked",
-        "vertical"
+        "vertical",
+        "minimal"
       ],
       "default": "stacked",
       "required": false,
-      "description": "'stacked' (padrão) = conector ligando os marcadores, texto ABAIXO de cada marcador, itens dividem a largura disponível igualmente. 'inline' = texto AO LADO do marcador, SEM conector entre etapas, itens do tamanho do próprio conteúdo. Ver decisions. 'vertical' = coluna: marcador à esquerda, texto à direita, conector descendo do marcador (ideal para laterais/formulários longos)."
+      "description": "'stacked' (padrão) = conector ligando os marcadores, texto ABAIXO de cada marcador, itens dividem a largura disponível igualmente. 'inline' = texto AO LADO do marcador, SEM conector entre etapas, itens do tamanho do próprio conteúdo. Ver decisions. 'vertical' = coluna: marcador à esquerda, texto à direita, conector descendo do marcador (ideal para laterais/formulários longos). 'minimal' = vertical sem número/ícone: bolinha de 10px + linha de 1px, texto ao lado (referência: changelog do GitHub). Ícone e número dos items são ignorados nessa variante."
     }
   ],
   "variants": [
@@ -158,7 +159,8 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): o botão do passo clicável tinha aria-label '{label}, concluída/etapa atual', que descartava o número e a descrição visíveis (WCAG 2.5.3 Label in Name). aria-label removido; o estado virou texto só pra leitor de tela (.srOnly) dentro do botão, então o nome acessível = texto visível + estado. Wizard herda a correção.",
     "MANTIDO — revisado contra o AuroraDS (Steppers): marcador concluído em verde cheio, atual com anel e conector linear já equivalem. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "REVISÃO VISUAL (referência Material UI + Untitled UI/AtoB): marcadores preenchidos — pendente cinza (fundo-secundario), atual verde com halo de 4px, concluída verde com check — em vez de anel com borda. Conector passa a ocupar todo o espaço entre as bordas dos marcadores (antes um traço curto solto). Rótulo da etapa pendente em texto-secundario/500, atual em 700 e concluída em texto-primario. Nova variant='vertical'. Contraste: número do marcador pendente medido em check:contrast; atual/concluída usam acao-primaria-texto sobre acao-primaria."
+    "REVISÃO VISUAL (referência Material UI + Untitled UI/AtoB): marcadores preenchidos — pendente cinza (fundo-secundario), atual verde com halo de 4px, concluída verde com check — em vez de anel com borda. Conector passa a ocupar todo o espaço entre as bordas dos marcadores (antes um traço curto solto). Rótulo da etapa pendente em texto-secundario/500, atual em 700 e concluída em texto-primario. Nova variant='vertical'. Contraste: número do marcador pendente medido em check:contrast; atual/concluída usam acao-primaria-texto sobre acao-primaria.",
+    "variant='minimal' (pedido do usuário, ref. changelog do GitHub): mesma estrutura da vertical, mas o marcador é uma bolinha de 10px sem número/ícone e o conector tem 1px. Estados: pendente = icone-secundario, concluída = acao-primaria, atual = acao-primaria com halo. O estado continua anunciado por leitor de tela (', concluída'/', etapa atual'). Pares de contraste (forma ≥3:1) no check:contrast."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária), Estrutural (raio-circular, foco-espessura, espaco-xp/pp/p, icone-pequeno), Tipografia Estilo (texto-p, texto-micro, texto-rotulo-botao)"

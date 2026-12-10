@@ -80,11 +80,12 @@
       "enum": [
         "inline",
         "stacked",
-        "vertical"
+        "vertical",
+        "minimal"
       ],
       "default": "stacked",
       "required": false,
-      "description": "Aparência das etapas, repassada ao Stepper. 'vertical' coloca as etapas numa coluna de 240px à esquerda e o conteúdo + botões à direita."
+      "description": "Aparência das etapas, repassada ao Stepper. 'vertical' coloca as etapas numa coluna de 240px à esquerda e o conteúdo + botões à direita. 'minimal' também vai para a coluna lateral."
     }
   ],
   "variants": [],

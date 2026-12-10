@@ -7,7 +7,7 @@ export interface StepperItem {
   icon?: IconName;
 }
 
-export type StepperVariant = "inline" | "stacked" | "vertical";
+export type StepperVariant = "inline" | "stacked" | "vertical" | "minimal";
 
 export interface StepperProps {
   items: StepperItem[];
@@ -33,8 +33,8 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
     return "pending";
   }
 
-  const listClass = variant === "stacked" ? styles.listStacked : variant === "vertical" ? styles.listVertical : styles.listInline;
-  const itemClass = variant === "stacked" ? styles.itemStacked : variant === "vertical" ? styles.itemVertical : styles.itemInline;
+  const listClass = variant === "stacked" ? styles.listStacked : variant === "vertical" || variant === "minimal" ? styles.listVertical : styles.listInline;
+  const itemClass = variant === "stacked" ? styles.itemStacked : variant === "vertical" ? styles.itemVertical : variant === "minimal" ? styles.itemMinimal : styles.itemInline;
 
   return (
     <nav aria-label={accessibleLabel} className={styles.nav}>
@@ -42,7 +42,7 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
         {items.map((item, index) => {
           const status = statusOf(index);
           const clickable = Boolean(onStepClick) && status !== "pending";
-          const indicator = item.icon ? (
+          const indicator = variant === "minimal" ? null : item.icon ? (
             <Icon
               name={item.icon}
               size="small"
@@ -59,7 +59,7 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
 
           const content = (
             <>
-              <span className={`${styles.marker} ${styles[status]}`}>{indicator}</span>
+              <span className={`${styles.marker} ${styles[status]} ${variant === "minimal" ? styles.markerMinimal : ""}`}>{indicator}</span>
               <span className={styles.texts}>
                 <span className={styles.label}>{item.label}</span>
                 {item.description && <span className={styles.description}>{item.description}</span>}
@@ -79,8 +79,8 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
               {variant === "stacked" && index > 0 && (
                 <span className={`${styles.connector} ${index <= currentStep ? styles.connectorDone : ""}`} aria-hidden="true" />
               )}
-              {variant === "vertical" && !isLast && (
-                <span className={`${styles.connectorVertical} ${index < currentStep ? styles.connectorDone : ""}`} aria-hidden="true" />
+              {(variant === "vertical" || variant === "minimal") && !isLast && (
+                <span className={`${styles.connectorVertical} ${variant === "minimal" ? styles.connectorMinimal : ""} ${index < currentStep ? styles.connectorDone : ""}`} aria-hidden="true" />
               )}
               {clickable ? (
                 <button

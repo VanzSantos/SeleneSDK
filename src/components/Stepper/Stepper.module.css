@@ -185,3 +185,45 @@ button.step:hover .label {
   white-space: nowrap;
   border: 0;
 }
+
+/* minimal: vertical sem número/ícone — bolinha pequena + linha fina (referência: changelog do GitHub). */
+.itemMinimal {
+  width: 100%;
+  padding-bottom: var(--espaco-m);
+}
+
+.itemMinimal:last-child {
+  padding-bottom: 0;
+}
+
+.itemMinimal .step {
+  gap: var(--espaco-p);
+}
+
+.markerMinimal {
+  width: 10px;
+  height: 10px;
+  margin: 7px 11px 0;
+  background: var(--icone-secundario);
+  box-shadow: none;
+}
+
+.markerMinimal.completed {
+  background: var(--acao-primaria);
+}
+
+.markerMinimal.current {
+  background: var(--acao-primaria);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acao-primaria) 20%, transparent);
+}
+
+.itemMinimal .texts {
+  padding-top: 0;
+}
+
+.connectorMinimal {
+  left: 15px;
+  top: 22px;
+  bottom: 0;
+  width: 1px;
+}

@@ -93,7 +93,7 @@ export function Wizard({
     </>
   );
 
-  if (stepperVariant === "vertical") {
+  if (stepperVariant === "vertical" || stepperVariant === "minimal") {
     return (
       <div className={`${styles.wizard} ${styles.wizardVertical}`}>
         <aside className={styles.side}>{stepper}</aside>
