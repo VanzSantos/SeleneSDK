@@ -3,7 +3,7 @@
   "originalName": "SelecaoComBusca",
   "oneLiner": "Como o Select, mas o próprio campo aceita digitação pra filtrar as opções em tempo real (padrão 'Select2') — pra listas longas onde navegar sem busca é inviável.",
   "category": "data-entry",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Escolher 1 ou mais opções de uma lista LONGA (dezenas ou mais), onde encontrar a opção certa navegando visualmente (como no Select) seria lento demais.",
   "whenNotToUse": "Lista curta (até ~15-20 opções) onde navegar sem busca já é rápido — nesse caso use Select, que é mais simples e barato de manter; texto verdadeiramente livre, sem lista de opções pré-definidas (use TextField).",
   "anatomy": [
@@ -144,7 +144,8 @@
     "iconColor": [
       "semantic.icone-secundario",
       "semantic.icone-inativo",
-      "semantic.acao-primaria"
+      "semantic.acao-primaria",
+      "semantic.icone-erro"
     ],
     "typography": [
       "type-style.texto-m"
@@ -212,7 +213,12 @@
     "Foco real de teclado nunca sai do <input> (navegação 'virtual', mesma técnica do Select, mesmos cuidados de foco já resolvidos lá — onMouseDown+preventDefault nas opções, id real em cada option pra aria-activedescendant funcionar).",
     "Erro + foco: erro vence visualmente — mesma regra já fixada em text-field.contract.json/select.contract.json, aplicada por consistência entre contratos de data-entry.",
     "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.fundo-superficie pra semantic.fundo-campo (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro fundo-campo é idêntico a fundo-superficie (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (fundo-campo um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "ADOTADO (aproximação ao AuroraDS, páginas Input - select e Input - autocomplete) — estado de erro com ícone de aviso (warning-circle, icone-erro) antes da seta, como no Aurora. Resolve também WCAG 1.4.1: o erro não depende só da cor da borda. O ícone é decorativo; a mensagem continua no helperText (aria-describedby).",
+    "ADOTADO — seta em acao-primaria (verde) em repouso e foco, e invertida (caret-up) com a lista aberta, como no Aurora; em erro a seta fica em icone-secundario e desabilitado em icone-inativo. acao-primaria dá 7,1:1 no claro e 3,7:1 no escuro contra a superfície.",
+    "MANTIDO — altura de 44px (alinhada ao Button e ao TextField; o Aurora usa 56px), borda em borda-campo (4,8:1, o Aurora usa um cinza de ~1,5:1 que não passa WCAG 1.4.11), valor em peso normal (o Aurora usa negrito) e lista com borda-base.",
+    "MANTIDO — botão de limpar (x) antes da seta, digitação com filtro e mensagem 'Nenhum resultado encontrado.' já equivalem ao Input - autocomplete do Aurora.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno/medio), Tipografia Estilo (texto-m)"

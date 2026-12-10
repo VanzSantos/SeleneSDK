@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 570,
   title: "ComboBox",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "data-entry",
   contractFile: "contratos/combobox.contract.json",
   dependencies: ["FieldLabel", "HelperText", "Icon", "Tooltip (indireto)"],
