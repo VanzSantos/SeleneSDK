@@ -144,7 +144,9 @@
       "semantic.fundo-apoio-1",
       "semantic.fundo-apoio-2",
       "semantic.fundo-apoio-3",
-      "semantic.fundo-superficie"
+      "semantic.fundo-superficie",
+      "semantic.texto-aviso",
+      "semantic.borda-erro"
     ],
     "text": [
       "semantic.texto-invertido",
@@ -258,6 +260,7 @@
     "AJUSTADO (AB#168092) — aproximação ao AuroraDS (Badge, página Toogles/Badge: número, ícone e bolinha, com anel branco quando ancorado). As 11 variantes, a prop position e a regra label|count continuam. Mudanças: contador de um dígito vira círculo (largura mínima igual à altura, mais de um dígito cresce em pílula); modo anexado ganha anel de 2×borda-espessura em fundo-superficie; nova forma bolinha (dot). A família verde sólido/claro do Aurora não virou variante nova: as 11 do work item cobrem o uso, e uma variante 'primary' fica como proposta para o Vanz.",
     "EXTENSÃO (AB#168092) — mudança de API: prop opcional dot. Nenhum consumidor precisa mudar.",
     "AJUSTADO (AB#168092) — acessibilidade do '+': contador acima de max mostra '99+' aria-hidden e um texto de apoio só para leitor de tela, 'mais de 99'. Antes era lido como '99 mais'.",
+    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — medido o preenchimento contra a superfície e o fundo da página nos dois temas: texto sempre ≥ 4,6:1, mas no claro warning (1,9:1) e accent1 (2,1:1) e no escuro critical (2,1:1) ficavam abaixo de 3:1 e a forma do badge se perdia. Ganham borda do mesmo tom, mais escura no claro (warning → texto-aviso, 5,1:1; accent1 → fundo-sucesso-forte, 5,6:1) e mais clara no escuro (critical → borda-erro, 6,4:1). A borda de 1px já existia (transparente): o tamanho não muda. Os demais passam de 3:1 em ambos os temas (no escuro, info/success/error/accent2/accent3 ficam em 3,5 a 3,7:1).",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
