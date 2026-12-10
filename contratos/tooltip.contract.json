@@ -82,6 +82,9 @@
       "structural.espaco-m",
       "structural.espaco-pp",
       "structural.espaco-xp"
+    ],
+    "border": [
+      "semantic.borda-campo"
     ]
   },
   "a11y": {
@@ -124,6 +127,7 @@
     "ADOTADO — largura flexível: width max-content com máximo de 240px limitado à tela (min(240px, 100vw - 2×espaco-m)), então texto curto não vira uma caixa larga e texto longo quebra ao chegar no máximo. O 240px continua um valor fixo no CSS (não há token de largura de balão).",
     "ADOTADO — entrada com fade de 120ms; desligada com prefers-reduced-motion.",
     "MANTIDO — tipografia texto-p (14px). O balão do Aurora usa um texto menor, mas o SDK tem o perfil sênior (45+) e 12px num balão que aparece por tempo curto seria uma perda de legibilidade sem ganho.",
+    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — conferido no tema escuro: o balão (fundo-invertido, #111) dá 1,1:1 contra o fundo da página e a forma desaparece, sobrando só o texto (que dá 18:1). No escuro ganha contorno de 1px em borda-campo (4,8:1) no balão e na seta. No claro nada muda (balão escuro sobre fundo claro).",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {

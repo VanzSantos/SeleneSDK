@@ -93,7 +93,7 @@ export function Tooltip({
             {...getFloatingProps()}
           >
             {text}
-            <FloatingArrow ref={arrowRef} context={context} className={styles.arrow} />
+            <FloatingArrow ref={arrowRef} context={context} className={styles.arrow} strokeWidth={1} />
           </div>
         </FloatingPortal>
       )}

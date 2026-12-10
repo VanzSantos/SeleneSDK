@@ -21,6 +21,17 @@
 
 .arrow {
   fill: var(--fundo-invertido);
+  stroke: transparent;
+}
+
+/* Tema escuro: o balão (#111) dá ~1,1:1 contra o fundo e a forma some, sobrando só o
+   texto. Contorno de 1px em borda-campo (4,8:1) em volta do balão e da seta (WCAG 1.4.11). */
+:root[data-theme="dark"] .tooltip {
+  box-shadow: var(--sombra-p), 0 0 0 var(--borda-espessura) var(--borda-campo);
+}
+
+:root[data-theme="dark"] .arrow {
+  stroke: var(--borda-campo);
 }
 
 @keyframes tooltip-in {
