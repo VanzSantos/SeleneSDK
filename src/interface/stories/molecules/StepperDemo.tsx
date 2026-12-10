@@ -32,6 +32,10 @@ export function StepperDemo() {
         <Stepper items={etapas} currentStep={1} accessibleLabel="Etapas do cadastro (minimal)" variant="minimal" />
       </DemoCard>
 
+      <DemoCard title={"variant=\"bars\""} description="Segmentos de progresso, sem texto visível. Use quando a etapa já é nomeada em outro lugar da tela.">
+        <Stepper items={etapas} currentStep={1} accessibleLabel="Etapas do cadastro (barras)" variant="bars" />
+      </DemoCard>
+
       <DemoCard title="Interativo" description="OnStepClick — só etapas concluídas/atual são clicáveis.">
         <Stepper
           items={etapas}

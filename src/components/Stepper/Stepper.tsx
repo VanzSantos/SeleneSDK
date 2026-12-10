@@ -7,7 +7,7 @@ export interface StepperItem {
   icon?: IconName;
 }
 
-export type StepperVariant = "inline" | "stacked" | "vertical" | "minimal";
+export type StepperVariant = "inline" | "stacked" | "vertical" | "minimal" | "bars";
 
 export interface StepperProps {
   items: StepperItem[];
@@ -33,8 +33,8 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
     return "pending";
   }
 
-  const listClass = variant === "stacked" ? styles.listStacked : variant === "vertical" || variant === "minimal" ? styles.listVertical : styles.listInline;
-  const itemClass = variant === "stacked" ? styles.itemStacked : variant === "vertical" ? styles.itemVertical : variant === "minimal" ? styles.itemMinimal : styles.itemInline;
+  const listClass = variant === "bars" ? styles.listBars : variant === "stacked" ? styles.listStacked : variant === "vertical" || variant === "minimal" ? styles.listVertical : styles.listInline;
+  const itemClass = variant === "bars" ? styles.itemBars : variant === "stacked" ? styles.itemStacked : variant === "vertical" ? styles.itemVertical : variant === "minimal" ? styles.itemMinimal : styles.itemInline;
 
   return (
     <nav aria-label={accessibleLabel} className={styles.nav}>
@@ -57,7 +57,15 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
             <span>{index + 1}</span>
           );
 
-          const content = (
+          const content = variant === "bars" ? (
+            <>
+              <span className={`${styles.bar} ${styles[`bar_${status}`]}`} />
+              <span className={styles.srOnly}>
+                {item.label}
+                {status === "completed" ? ", concluída" : status === "current" ? ", etapa atual" : ""}
+              </span>
+            </>
+          ) : (
             <>
               <span className={`${styles.marker} ${styles[status]} ${variant === "minimal" ? styles.markerMinimal : ""}`}>{indicator}</span>
               <span className={styles.texts}>
@@ -71,7 +79,7 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
             </>
           );
 
-          const stepClassName = `${styles.step} ${variant === "stacked" ? styles.stepStacked : styles.stepInline}`;
+          const stepClassName = `${styles.step} ${variant === "bars" ? styles.stepBars : variant === "stacked" ? styles.stepStacked : styles.stepInline}`;
           const isLast = index === items.length - 1;
 
           return (

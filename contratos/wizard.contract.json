@@ -81,7 +81,8 @@
         "inline",
         "stacked",
         "vertical",
-        "minimal"
+        "minimal",
+        "bars"
       ],
       "default": "stacked",
       "required": false,

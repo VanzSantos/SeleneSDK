@@ -119,6 +119,7 @@ const SHAPE = [
   ["Spinner secundário", "icone-secundario", null],
   ["QuantitySelector: botão + (forma)", "acao-primaria", null],
   ["Acordeão: seta (forma)", "acao-primaria", null],
+  ["Stepper bars: segmento concluído/atual", "acao-primaria", null],
   ["Stepper minimal: bolinha pendente", "icone-secundario", null],
   ["Stepper minimal: bolinha atual/concluída", "acao-primaria", null],
   ["Gráfico: série 1", "grafico-serie-1", null],

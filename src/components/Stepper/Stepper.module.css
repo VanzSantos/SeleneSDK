@@ -227,3 +227,30 @@ button.step:hover .label {
   bottom: 0;
   width: 1px;
 }
+
+/* bars: só segmentos de progresso (sem marcador nem texto visível). Texto fica só pra leitor de tela. */
+.list.listBars {
+  gap: var(--espaco-pp);
+}
+
+.itemBars {
+  flex: 1;
+}
+
+.stepBars {
+  width: 100%;
+  padding: var(--espaco-pp) 0;
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--raio-circular);
+  background: var(--borda-base);
+}
+
+.bar_completed,
+.bar_current {
+  background: var(--acao-primaria);
+}
