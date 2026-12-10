@@ -5,8 +5,8 @@ import styles from "./Avatar.module.css";
 export type AvatarSize = "small" | "medium" | "large" | "xlarge";
 export type AvatarShape = "circle" | "square";
 export type AvatarStatus = "online" | "away" | "offline";
-/** Cor do avatar sem foto: primary = verde sólido (padrão), secondary = verde claro, neutral = cinza. */
-export type AvatarTone = "primary" | "secondary" | "neutral";
+/** Cor do avatar sem foto: primary = verde sólido (padrão), neutral = cinza. */
+export type AvatarTone = "primary" | "neutral";
 
 const FALLBACK_ICON_SIZE: Record<AvatarSize, IconSize> = {
   small: "small",

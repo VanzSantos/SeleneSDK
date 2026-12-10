@@ -74,12 +74,11 @@
       "type": "enum",
       "enum": [
         "primary",
-        "secondary",
         "neutral"
       ],
       "default": "primary",
       "required": false,
-      "description": "Cor do avatar SEM foto (iniciais ou ícone). primary (padrão) = verde sólido, secondary = verde claro (só sobre fundos que o contrastem), neutral = cinza (o visual anterior). Com foto, não faz diferença."
+      "description": "Cor do avatar SEM foto (iniciais ou ícone). primary (padrão) = verde sólido com letra clara; neutral = cinza. Com foto, não faz diferença."
     }
   ],
   "variants": [
@@ -97,7 +96,6 @@
       "semantic.fundo-superficie"
     ],
     "text": [
-      "semantic.acao-link-texto",
       "semantic.acao-primaria-texto",
       "semantic.texto-primario",
       "semantic.texto-secundario"
@@ -191,6 +189,7 @@
     "AJUSTADO — iniciais em negrito, como no AuroraDS: small em texto-micro-forte (12px), medium em texto-p-forte, large em texto-m-forte e xlarge em texto-g-forte (antes small e medium eram peso normal).",
     "MANTIDO — indicador de status (online/away/offline) com anel da cor da superfície e tamanho proporcional (8/10/14/18px); formato circle/square; foto → iniciais → ícone. O Aurora não tem frame para esses pontos.",
     "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — o verde claro (secondary) tem ~1,2:1 contra cartões e páginas claras (UserCard, por exemplo) e o contorno sumia; um aro de 1px foi tentado e não resolveu (ficou recortado e fraco). Decisão do Vanz: o PADRÃO volta a ser primary, verde escuro sólido com letra clara (acao-primaria sobre acao-primaria-texto, 9,4:1 no claro; 6,5:1 contra o cartão cinza), que identifica o avatar em qualquer fundo. O secondary e o neutral continuam disponíveis, para fundos que os contrastem. Isso substitui a decisão anterior de que o padrão seria secondary.",
+    "REMOVIDO — tom `secondary` (verde claro, que vinha do AuroraDS): dava ~1,2:1 contra cartões e páginas claras e ~1,1:1 no tema escuro, onde o avatar praticamente sumia (visto no catálogo). Um verde claro não chega a 3:1 num fundo escuro sem virar um verde médio, então não há ajuste de cor que o conserte. Decisão do Vanz: ficam só `primary` (padrão, verde sólido) e `neutral` (cinza), que passam nos dois temas. Quem usou `tone=\"secondary\"` (só existiu entre o #20 e este PR) recebe erro de tipo e deve trocar por `primary`.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {

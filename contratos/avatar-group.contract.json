@@ -45,12 +45,11 @@
       "type": "enum",
       "enum": [
         "primary",
-        "secondary",
         "neutral"
       ],
       "default": "primary",
       "required": false,
-      "description": "Tom dos avatares sem foto (repassado a cada Avatar). O '+N' fica em verde claro quando o tom não é neutral e em cinza quando é."
+      "description": "Tom dos avatares sem foto (repassado a cada Avatar). O '+N' acompanha: verde escuro no primary, cinza no neutral."
     },
     {
       "name": "accessibleLabel",
@@ -74,7 +73,6 @@
       "semantic.fundo-superficie"
     ],
     "text": [
-      "semantic.acao-link-texto",
       "semantic.texto-secundario"
     ],
     "radius": [
@@ -135,6 +133,7 @@
     "AJUSTADO (aproximação ao AuroraDS, AB#168095) — o grupo do Aurora é uma pilha de avatares verdes sobrepostos com anel branco. Já era assim no Selene (anel de 2px da superfície, sobreposição de espaco-pp); o que muda é a cor: `tone` é repassado aos avatares, e o PADRÃO é primary (verde sólido), como no Avatar.",
     "ADOTADO — o '+N' deixa de ser cinza fixo: usa o verde claro (mesma fórmula do Avatar secondary) e texto em negrito, e a fonte cresce com o tamanho (small 12px, medium 14px, large 16px, xlarge 18px), em vez de 12px em todos. No grupo neutral continua cinza.",
     "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — o verde claro (secondary) tem ~1,2:1 contra cartões e páginas claras (UserCard, por exemplo) e o contorno sumia; um aro de 1px foi tentado e não resolveu (ficou recortado e fraco). Decisão do Vanz: o PADRÃO volta a ser primary, verde escuro sólido com letra clara (acao-primaria sobre acao-primaria-texto, 9,4:1 no claro; 6,5:1 contra o cartão cinza), que identifica o avatar em qualquer fundo. O secondary e o neutral continuam disponíveis, para fundos que os contrastem. Isso substitui a decisão anterior de que o padrão seria secondary. No grupo, o +N também: verde escuro no primary (acao-primaria-pressionada), verde claro no secondary, cinza no neutral.",
+    "REMOVIDO — tom `secondary` (verde claro, que vinha do AuroraDS): dava ~1,2:1 contra cartões e páginas claras e ~1,1:1 no tema escuro, onde o avatar praticamente sumia (visto no catálogo). Um verde claro não chega a 3:1 num fundo escuro sem virar um verde médio, então não há ajuste de cor que o conserte. Decisão do Vanz: ficam só `primary` (padrão, verde sólido) e `neutral` (cinza), que passam nos dois temas. Quem usou `tone=\"secondary\"` (só existiu entre o #20 e este PR) recebe erro de tipo e deve trocar por `primary`.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
