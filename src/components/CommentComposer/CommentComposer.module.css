@@ -22,16 +22,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  background: none;
+  width: 56px;
+  height: 40px;
+  background: var(--fundo-secundario);
   border: none;
-  border-radius: var(--raio-xp);
+  border-radius: var(--raio-circular);
   cursor: pointer;
+  transition: background-color 0.12s ease;
 }
 
 .utilityButton:hover:not(:disabled) {
-  background: var(--fundo-secundario);
+  background: var(--borda-base);
 }
 
 .utilityButton:focus-visible {

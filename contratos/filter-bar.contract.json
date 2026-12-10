@@ -140,7 +140,8 @@
     "FilterBar nunca sabe filtrar nada sozinha — é só apresentação (busca + slot livre + resumo); a filtragem de verdade nos dados é sempre responsabilidade de quem consome, aplicada por fora, mesmo racional de onExport/sortMode/paginationMode da Datatable delegarem a operação real pro consumidor.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): o campo de busca só tinha placeholder; agora o searchPlaceholder também vira o nome acessível do input (accessibleLabel do TextField).",
     "MANTIDO — a página do AuroraDS não traz quadro isolado equivalente para comparação direta; o componente segue os tokens e já respeita os contrastes. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "APROXIMAÇÃO AO AURORA (Pesquisa parametrizada): MANTIDO como layout. O FilterBar só organiza campo de busca + filtros + chips ativos; o visual do Aurora (select em pílula, botão Pesquisar em pílula, faixa de erro) vem dos átomos que ele compõe (SearchField, Select, Button, Chip), já revisados. Não foi criada moldura de cartão própria para não duplicar o fundo de quem consome (Card/ChartCard). A passagem para Pronto é manual, depois de testar nas interfaces."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ação Link), Estrutural (espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-rotulo-botao)"
