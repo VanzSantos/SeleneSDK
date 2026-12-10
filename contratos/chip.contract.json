@@ -110,7 +110,8 @@
     ],
     "border": [
       "semantic.borda-base",
-      "semantic.borda-campo"
+      "semantic.borda-campo",
+      "semantic.texto-aviso"
     ],
     "text": [
       "semantic.texto-secundario",
@@ -203,6 +204,7 @@
     "AJUSTADO — rótulo em texto-p-forte (negrito) em todos os chips, como no AuroraDS; nos selecionáveis isso evita o salto de largura ao ligar. Padding lateral passa de espaco-pp para espaco-p; com ícone, espaco-pp do lado do ícone; com avatar ou botão de remover, espaco-xp do lado deles (os dois de 24px encostam no arredondamento dentro dos 32px de altura).",
     "AJUSTADO — foco: o anel passa a circundar o chip inteiro (pílula, foco-espessura + foco-deslocamento) quando o rótulo selecionável recebe foco por teclado, no lugar de um anel retangular só em volta do texto, como no AuroraDS. O botão de remover mantém o próprio anel.",
     "NÃO ADOTADO — chips de input e de filtro do AuroraDS (frames 'Chip - V2 - Input' e 'Chip - V2 - Filtro'): o campo de entrada e o filtro com menu são composições (TextField e FilterBar usam Chip), não variações do átomo. O work item cobre o interativo e o informativo.",
+    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — conferido em tela nos dois temas: o chip variant=warning no claro (amarelo borda-aviso) dava 1,9:1 contra a página, a mesma falha do Badge. Ganha borda texto-aviso (5,1:1) no claro; no escuro continua a mesma cor do fundo (11,3:1). Os demais (info, success, error, neutral, selecionado e secundário) passam de 3:1 de forma ou de borda nos dois temas, e o texto passa de 4,5:1.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
