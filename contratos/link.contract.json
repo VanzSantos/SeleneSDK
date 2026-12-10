@@ -3,7 +3,7 @@
   "originalName": "Link",
   "oneLiner": "Âncora semântica (<a href>) para navegação real — diferente do Button variant='link', que é uma ação estilizada como link, não uma URL de verdade.",
   "category": "action",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Navegar de verdade pra uma URL ou rota (interna ou externa) — precisa funcionar com botão direito 'abrir em nova aba', Cmd/Ctrl+clique, pré-visualização de status bar, indexação por crawler e sem JavaScript.",
   "whenNotToUse": "Disparar uma ação que não é navegação (enviar formulário, abrir modal, alternar estado) — isso é Button, mesmo que precise parecer um link (variant='link' do Button existe justamente pra essa fronteira).",
   "anatomy": [
@@ -91,16 +91,23 @@
     "iconColor": [
       "semantic.acao-link-texto",
       "semantic.acao-link-texto-sobreposto",
-      "semantic.texto-inativo"
+      "semantic.texto-inativo (todos via currentColor)"
     ],
     "iconSize": [
       "structural.icone-pequeno"
     ],
     "focusRing": [
+      "structural.foco-deslocamento",
       "structural.foco-espessura"
     ],
     "spacing": [
       "structural.espaco-xp"
+    ],
+    "border": [
+      "structural.borda-espessura"
+    ],
+    "radius": [
+      "structural.raio-xp"
     ]
   },
   "a11y": {
@@ -149,7 +156,13 @@
     "onPress é efeito colateral opcional, nunca o mecanismo de navegação em si (diferente do Button) — a navegação real acontece via href nativo, então Link continua funcionando sem JavaScript.",
     "underline é boolean, não um variant novo (ex.: 'default'/'underline') — só duas combinações existem hoje e ambas usam exatamente os mesmos tokens de cor, só o text-decoration muda. Mesmo padrão já usado no outlined do Button (boolean) em vez de dobrar o enum de variantes.",
     "REVISADO — prop current adicionada: lacuna real encontrada implementando navbar.contract.json (item ativo de uma barra de navegação precisa de aria-current=page + destaque visual, e Link não tinha como expressar isso). current=true reaproveita acao-link-texto-sobreposto (a mesma cor que já era usada no :hover) como cor de REPOUSO — não introduz token novo, só aplica um tom que já existia no contrato pra um estado que também já existia (hover), agora também disponível como estado 'ativo' persistente. Diferente da decisão do último item do Breadcrumb (que vira texto estático, não-clicável): aqui o item current continua sendo um <a href> real e clicável, porque em NavBar clicar no item já ativo é uma ação válida (ex.: recarregar/voltar ao topo da área atual).",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão) (WCAG 2.5.8): min-height de 24px no link. margin-block negativo (min(0px, (1lh − 24px)/2)) devolve a diferença na linha, então um link no meio de um parágrafo não muda o espaçamento entre linhas."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão) (WCAG 2.5.8): min-height de 24px no link. margin-block negativo (min(0px, (1lh − 24px)/2)) devolve a diferença na linha, então um link no meio de um parágrafo não muda o espaçamento entre linhas.",
+    "AJUSTADO (aproximação ao AuroraDS, AB#168094) — REFERÊNCIA: a página de Link do Aurora no Figma está vazia, então as decisões abaixo vêm do Button variant='link' já revisado e das regras de acessibilidade, não de um frame do Aurora.",
+    "ADOTADO — o ícone (esquerda, direita e o de link externo) passa a herdar a cor do texto (currentColor) em vez de ficar no tom base. Antes, no hover o texto escurecia e o ícone ficava para trás; agora acompanham hover, current e desabilitado sem lógica própria. Os tokens de cor do ícone são os mesmos do texto.",
+    "ADOTADO — sublinhado mais cuidado: espessura de 1 borda (borda-espessura) e respiro de espaco-xp abaixo do texto, em vez do traço colado nos descendentes. No hover o traço engrossa para 2 bordas, um segundo sinal além da troca de cor.",
+    "AJUSTADO — foco: o anel usa foco-deslocamento (antes 2px fixo) e raio-xp, como o resto do SDK.",
+    "NÃO ADOTADO — sublinhado sempre visível como padrão: NavBar, SideNav, Breadcrumb e Timeline usam Link sem sublinhado e sublinhar todos mudaria a navegação inteira. `underline` continua opt-in; a demo recomenda `underline` em link dentro de texto corrido, onde a cor sozinha não distingue o link (WCAG 1.4.1).",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Link), Estrutural (foco-espessura, espaco-xp, icone-pequeno)"
