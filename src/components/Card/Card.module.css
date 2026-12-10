@@ -8,7 +8,9 @@
 .card {
   background: var(--fundo-superficie);
   border: 1px solid var(--borda-base);
-  border-radius: var(--raio-pp);
+  /* cantos maiores, como no AuroraDS (que usa 24px); StatCard, ActionCard e
+     TicketCard compõem o Card e herdam este raio */
+  border-radius: var(--raio-m);
   box-sizing: border-box;
   color: var(--texto-primario);
   font-family: var(--texto-p-family);

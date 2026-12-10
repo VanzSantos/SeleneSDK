@@ -3,7 +3,7 @@
   "originalName": "CartaoDeUsuario",
   "oneLiner": "Gatilho de identificação do usuário — Avatar + nome/e-mail (StackedText) + caret — pensado pro rodapé do SideNav, sem popover/menu embutido: só o cartão, o consumidor decide o que abre.",
   "category": "action",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Identificar o usuário logado num ponto fixo da interface que também funciona como gatilho de um menu de conta (ex.: rodapé do SideNav, mesma composição já usada em SideNavDemo/BackofficeTemplate antes de virar componente) — sempre acompanhado de um Popover por fora, com o menu de conta como content.",
   "whenNotToUse": "Exibir o usuário só como informação, sem nenhuma ação/menu (isso é só Avatar+StackedText direto, sem UserCard); avatar sozinho sem nome/e-mail (isso é Avatar puro — ex.: footerCollapsed do SideNav).",
   "anatomy": [
@@ -120,7 +120,9 @@
     "Fundo do cartão é o par de tokens da PÁGINA (fundo-secundario no claro/fundo-superficie no escuro), não do painel/SideNav que o contém (que usa o par OPOSTO) — decisão herdada de rodadas anteriores do SideNav ('a cor de fundo do User Card deve ser igual à cor de fundo da página'), agora fixada dentro do próprio componente em vez de precisar ser reimplementada em CSS module por consumidor (era a mesma regra duplicada em Demo.module.css/.pageArea e BackofficeTemplate.module.css/.userCard).",
     "REVISADO a pedido do usuário — Ícone deixou de ser fixo 'caret-up' e virou configurável via caretDirection ('up' padrão, 'down' novo). Motivo: surgiu um segundo consumidor real com a direção OPOSTA — BackofficeTemplate, no rodapé mobile, precisa do User Card no TOPO do Drawer, com o menu expandindo PRA BAIXO como um collapse inline (não um Popover) — um caret fixo 'pra cima' ficaria semanticamente errado ali. Mesma régua já usada no resto do harness ('cresce sob demanda de um consumidor real, nunca especulativamente') aplicada aqui: a prop só foi criada quando um segundo caso real precisando do oposto apareceu, não antes.",
     "forwardRef — primeiro componente customizado do harness usado como children direto de Popover (até aqui só elementos nativos como <button> eram usados). Popover faz cloneElement injetando ref+onClick no children (ver popover.contract.json) — sem forwardRef, o ref cairia no vazio (componentes de função não aceitam ref por padrão) e o floating-ui não conseguiria medir a posição real do gatilho no DOM.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): o nome acessível era só o accessibleLabel ('Menu da conta de Ana Souza') e não continha o e-mail visível (WCAG 2.5.3). Agora aria-label = nome, secondaryText e accessibleLabel; accessibleLabel passou a descrever só a FINALIDADE ('Menu da conta'), sem repetir o nome."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): o nome acessível era só o accessibleLabel ('Menu da conta de Ana Souza') e não continha o e-mail visível (WCAG 2.5.3). Agora aria-label = nome, secondaryText e accessibleLabel; accessibleLabel passou a descrever só a FINALIDADE ('Menu da conta'), sem repetir o nome.",
+    "MANTIDO — a linha do usuário (raio-p, fundo-secundario) é um item interno e não um cartão independente; o avatar em verde escuro foi tratado antes (contraste). Sem mudança visual.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos), Estrutural (raio-p, foco-espessura, espaco-pp)"

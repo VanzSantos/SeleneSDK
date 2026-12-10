@@ -3,7 +3,7 @@
   "originalName": "CartaoDeIndicador",
   "oneLiner": "Número grande + rótulo + indicador de tendência opcional (sem seta — o sinal +/- já indica direção), dentro de um Card — ex.: 'Receita: R$ 42.300, +12% vs. mês anterior'.",
   "category": "display",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Destacar um número/métrica isolada (KPI) no topo de um dashboard ou painel de resumo, com ou sem comparação de tendência.",
   "whenNotToUse": "Vários números relacionados que fazem mais sentido numa tabela (isso é Datatable); o valor não é uma métrica isolada mas parte de um formulário/dado editável (isso é TextField/outro campo).",
   "anatomy": [
@@ -122,7 +122,8 @@
     ],
     "radius": [
       "structural.raio-pp",
-      "structural.raio-circular"
+      "structural.raio-circular",
+      "structural.raio-m"
     ],
     "spacing": [
       "structural.espaco-xp",
@@ -185,7 +186,9 @@
     "AJUSTADO a pedido do usuário — 3 refinamentos: (1) padding vertical do Card reduzido visualmente (sem trocar o token padding='medium', que continua controlando o horizontal) via um wrapper .content interno com margin-top/bottom negativo de -espaco-pp (-8px) — resultado prático ~16px vertical vs. 24px horizontal, mesmo racional de 'padding vertical menor que o horizontal' já estabelecido no DataField, mas alcançado por margem negativa em vez de padding assimétrico porque aqui o padding vem de fora (do Card reaproveitado, que só aceita um valor único por token); (2) label do topo perdeu o font-weight:700 hardcoded (virou 400/normal) — não tinha justificativa de contraste/hierarquia forte o bastante pra estar em negrito, e brigava visualmente com o valor grande abaixo; (3) helperText trocou de texto-inativo (#9ca3af, tom mais claro, pensado originalmente pra indicar algo 'desabilitado') pra texto-secundario (#4b5563) — mais escuro, melhor contraste, mais legível como texto de apoio normal (não deveria comunicar 'inativo', é só um texto secundário comum).",
     "AJUSTADO a pedido do usuário, inspirado em referências visuais anexadas — 3 mudanças: (1) removida a seta/ícone de direção (caret-up/caret-down/minus) do indicador de tendência — 'o + ou - já indica se aumentou ou diminuiu', a seta virou redundante; (2) trendValue saiu de colado no valor grande (mesma linha do value) e passou a dividir uma linha com helperText, no RODAPÉ do card, à esquerda dele — 'coloque o valor... colorido, na mesma linha do vs..., ficando na esquerda disso'; (3) reestruturação geral inspirada nas referências: rodapé separado do valor por uma linha divisória (borda-base) e uma seta decorativa (arrow-right, sempre neutra, nunca colorida pelo tone) alinhada à direita, fechando a linha — mesmo affordance visual 'ver mais' das referências, sem virar interativo (StatCard continua sem onClick, mesmo racional de Card).",
     "AJUSTADO a pedido do usuário — menos espaço entre o rótulo (topo) e o valor grande. espaco-xp (4px) já era o menor token da escala estrutural do harness — diminuir ainda mais só era possível indo além da escala, não trocando por um token menor (não existe). margin-top do valueRow zerado (0, não um valor de pixel solto — é a ausência de espaçamento extra), deixando só o line-height natural das duas linhas de texto como respiro entre rótulo e valor.",
-    "BUG REAL corrigido a pedido do usuário — o gap entre o rótulo (topo) e o valor grande ficava MAIOR quando icon estava presente do que quando ausente (~9px vs. 0px). Causa: o cabeçalho (label + iconCircle) era um flex row com align-items:center — como o iconCircle (36px) é mais alto que o texto do label (~20px), o label ficava centralizado dentro de uma linha de 36px, sobrando espaço vazio embaixo do próprio texto antes do valor começar; sem ícone, a linha do cabeçalho tinha exatamente a altura do label, sem sobra. Corrigido tirando o iconCircle do fluxo flex (position:absolute, ancorado no canto superior direito do header, que virou position:relative) — a altura do cabeçalho passa a ser SEMPRE só a do texto do label, com ou sem ícone, garantindo o mesmo gap label→valor nos dois casos. .header ganha padding-right (só quando icon está presente, via classe condicional) pra reservar o espaço do círculo e não deixar o texto do label passar por baixo dele."
+    "BUG REAL corrigido a pedido do usuário — o gap entre o rótulo (topo) e o valor grande ficava MAIOR quando icon estava presente do que quando ausente (~9px vs. 0px). Causa: o cabeçalho (label + iconCircle) era um flex row com align-items:center — como o iconCircle (36px) é mais alto que o texto do label (~20px), o label ficava centralizado dentro de uma linha de 36px, sobrando espaço vazio embaixo do próprio texto antes do valor começar; sem ícone, a linha do cabeçalho tinha exatamente a altura do label, sem sobra. Corrigido tirando o iconCircle do fluxo flex (position:absolute, ancorado no canto superior direito do header, que virou position:relative) — a altura do cabeçalho passa a ser SEMPRE só a do texto do label, com ou sem ícone, garantindo o mesmo gap label→valor nos dois casos. .header ganha padding-right (só quando icon está presente, via classe condicional) pra reservar o espaço do círculo e não deixar o texto do label passar por baixo dele.",
+    "ADOTADO — herda os cantos maiores do Card (raio-m); o anel de estado crítico (borda-erro) foi ajustado para o mesmo raio.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos e Ícones de Sinalização), Estrutural (raio-pp, espaco-xp/pp/p, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro, texto-g-forte)"
