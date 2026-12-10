@@ -74,6 +74,11 @@
   background: var(--fundo-secundario);
 }
 
+/* não lida: tom verde claro, como no AuroraDS (o título também fica em negrito) */
+.itemUnread {
+  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
+}
+
 .content {
   display: flex;
   flex-direction: column;
