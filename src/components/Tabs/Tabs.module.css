@@ -1,6 +1,6 @@
 .tablist {
   display: flex;
-  gap: var(--espaco-m);
+  gap: var(--espaco-xp);
   border-bottom: 1px solid var(--borda-base);
 }
 
@@ -12,13 +12,19 @@
   border: none;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
-  padding: var(--espaco-pp) 0;
+  padding: var(--espaco-pp);
+  border-radius: var(--raio-pp) var(--raio-pp) 0 0;
   cursor: pointer;
   color: var(--texto-secundario);
   font-family: var(--texto-rotulo-botao-family);
   font-size: var(--texto-rotulo-botao-size);
   font-weight: var(--texto-rotulo-botao-weight);
   line-height: var(--texto-rotulo-botao-line-height);
+}
+
+/* hover em cinza claro, como no AuroraDS */
+.tab:hover:not(:disabled):not(.selected) {
+  background: var(--fundo-secundario);
 }
 
 .tab:disabled {
@@ -29,6 +35,8 @@
 .tab.selected {
   color: var(--acao-link-texto);
   border-bottom-color: var(--acao-link-texto);
+  /* negrito no selecionado (o Aurora também): o estado não depende só da cor */
+  font-weight: 700;
 }
 
 .tab:focus-visible {

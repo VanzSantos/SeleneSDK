@@ -3,7 +3,7 @@
   "originalName": "Trilha de Navegação",
   "oneLiner": "Trilha hierárquica de navegação (ex.: 'Início / Configurações / Perfil') — o último item é sempre a página atual, nunca um link.",
   "category": "action",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Mostrar onde o usuário está dentro de uma hierarquia de páginas/seções navegável (ex.: categoria > subcategoria > produto), com atalho pra voltar a qualquer nível acima.",
   "whenNotToUse": "Navegação principal do site/produto (isso é NavBar, fora do harness ainda); passos de um fluxo sequencial tipo wizard (a ordem aqui é hierárquica, não sequencial); só 1 nível (sem hierarquia real pra mostrar).",
   "anatomy": [
@@ -111,7 +111,10 @@
     "Sempre mostra EXATAMENTE 2 itens depois das reticências (pai imediato + atual), não 1 — dá contexto de onde a página atual está aninhada sem precisar abrir o popover pra descobrir. Mostrar só a página atual sozinha depois de '...' perderia informação útil que cabe tranquilamente no espaço.",
     "firstItemIcon é uma prop de nome de ícone (IconName), não fixada em 'house' — pedido explícito do usuário ('pode ser uma casinha ou outro que o usuário escolha'). Sem valor default: a maioria das trilhas não precisa de ícone no primeiro item, forçar um ícone fixo (mesmo que 'house') seria decidir por produtos que talvez não usem esse padrão visual.",
     "<ol> em vez de <ul> — a ordem dos itens carrega significado hierárquico real (não é uma lista de opções intercambiáveis), mesma lógica que já rege outras decisões de semântica HTML no harness (ex.: Divider usa role=separator explícito em vez de depender de estilo).",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.5.8 — alvo mínimo de 24×24 px): os links tinham 19–20px de altura; ganharam min-height de 24px."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.5.8 — alvo mínimo de 24×24 px): os links tinham 19–20px de altura; ganharam min-height de 24px.",
+    "ADOTADO (aproximação ao AuroraDS, Breadcrumbs) — link com hover em pílula cinza (fundo-secundario), mantendo o alvo mínimo de 24px.",
+    "NÃO ADOTADO — itens sempre em pílula cinza: o Selene mantém os links como texto e usa a pílula só no hover/foco.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Link, Textos), Estrutural (espaco-xp, icone-pequeno), Tipografia Estilo (texto-p)"
