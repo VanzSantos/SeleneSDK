@@ -3,7 +3,7 @@
   "originalName": "CompositorDeComentario",
   "oneLiner": "Campo de texto multi-linha (reaproveita Textarea) + barra de utilitários opcionais + botão de publicar, desabilitado até haver texto. Pensado pra notas/observações/comentários em painéis operacionais.",
   "category": "data-entry",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Coletar uma nota/observação/comentário curto de um usuário operacional dentro de um painel (ex.: notas de atendimento numa videochamada, observações de auditoria, comentário num ticket) — sempre com um botão de confirmação explícito (nunca salva a cada tecla). Padrão identificado na análise de sistemas legados (analise-sistemas-legados.md, item 1.8).",
   "whenNotToUse": "Campo de texto de formulário comum sem o padrão 'digitar + publicar' (isso é só Textarea/TextField direto); chat em tempo real com envio por Enter (fora de escopo — este componente sempre exige clicar Publicar, nunca submete no Enter); comentário que precisa de formatação rica (negrito, links, listas) — isso é um editor rich-text, fora deste harness nesta v1.",
   "anatomy": [
@@ -172,7 +172,9 @@
     "Botão Publicar é sempre variant='primary' (não exposto como prop) — diferente do ActionCard (que expõe primaryVariant porque os prints legados mostravam cores variadas), aqui o print legado mostrava sempre o mesmo botão sólido de ação principal; não há padrão real pedindo variação de cor pra esse botão específico.",
     "AJUSTADO a pedido do usuário — novo trio de props maxLength/showCharacterCount/limitMode, pra 'adicionar ou remover o contador de caracteres... e também a possibilidade de limitar o campo, com mensagem de alerta quando chegar ao limite (bloqueando a digitação ou permitido digitar e alertando e bloqueando o botão)'. maxLength/showCharacterCount são só repasse direto pro Textarea interno (ver textarea.contract.json, que ganhou essas props na mesma leva de mudanças) — CommentComposer não duplica a lógica do contador, só expõe as mesmas props um nível acima. limitMode é a peça nova específica do CommentComposer (Textarea sozinho não tem noção de 'botão de publicar' pra bloquear): 'block' passa enforceMaxLength=true pro Textarea (bloqueio nativo, replica o comportamento já existente antes deste ajuste); 'warn' passa enforceMaxLength=false (digitação livre) e adiciona a lógica de calcular overLimit = value.length > maxLength, que vira: (1) state='error' + helperText de aviso no Textarea, (2) canSubmit=false até o texto voltar a caber.",
     "limitMode default 'block' (não 'warn') — consistente com o default de enforceMaxLength=true no Textarea (ver textarea.contract.json): bloqueio físico é o comportamento mais 'seguro por padrão' (impossível ultrapassar o limite por acidente), então é o que acontece automaticamente se quem consome só passar maxLength sem pensar no modo; 'warn' é estritamente opt-in, pra quando o caso de uso realmente precisa deixar o usuário ver o próprio texto passar do limite antes de cortar.",
-    "EXTENSÃO — accessibleLabel (default 'Comentário'): auditoria de acessibilidade (2026-11-10, perfil padrão) — o textarea só tinha placeholder como identificação."
+    "EXTENSÃO — accessibleLabel (default 'Comentário'): auditoria de acessibilidade (2026-11-10, perfil padrão) — o textarea só tinha placeholder como identificação.",
+    "MANTIDO — a página do AuroraDS não traz quadro isolado equivalente para comparação direta; o componente segue os tokens e já respeita os contrastes. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ícones), Estrutural (raio-xp, foco-espessura, espaco-xp/pp/p)"

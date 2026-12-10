@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 250,
   title: "Accordion",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "display",
   contractFile: "contratos/accordion.contract.json",
   dependencies: ["Icon"],

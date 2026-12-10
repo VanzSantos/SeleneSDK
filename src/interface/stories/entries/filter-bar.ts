@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 440,
   title: "FilterBar",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "action",
   contractFile: "contratos/filter-bar.contract.json",
   dependencies: ["TextField", "Chip"],
