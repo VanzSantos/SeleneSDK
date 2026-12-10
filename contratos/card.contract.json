@@ -3,7 +3,7 @@
   "originalName": "Cartao",
   "oneLiner": "Superfície que agrupa conteúdo relacionado, visualmente distinta do fundo da página.",
   "category": "display",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Agrupar conteúdo relacionado (ex.: um formulário, um resumo de item) numa superfície com borda/fundo próprios, destacada do restante da página.",
   "whenNotToUse": "Conteúdo não precisa de agrupamento visual (evita aninhar superfícies sem necessidade real); layout inteiro de uma página (isso é Template, fora deste harness); precisa ser clicável/interativo como uma unidade (fora de escopo deste contrato — não é um botão).",
   "anatomy": [
@@ -60,7 +60,8 @@
       "semantic.borda-base"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.raio-pp",
+      "structural.raio-m"
     ],
     "spacing": [
       "structural.espaco-p",
@@ -120,7 +121,10 @@
     "padding vira prop de enum (small/medium/large) em vez de valor fixo, porque controlar densidade é uma necessidade genérica de qualquer card, não uma especulação — mas os valores mapeiam direto pra tokens estruturais existentes (espaco-p/g/gg), nenhum valor cru.",
     "default de padding é 'large' (espaco-gg, 32px) porque é exatamente o valor que o LoginScreen já usava no contêiner ad hoc — troca de div-solta pra <Card> não muda nada visualmente.",
     "Raio fixo em structural.raio-pp (8px), não exposto como prop — mesmo valor usado por Button e TextField; não havia motivo real pra variar.",
-    "Card sempre renderiza um <div> — não tem prop 'as'/polimorfismo. Quando o consumidor precisa de semântica diferente (ex.: LoginScreen precisa de <form> pra onSubmit funcionar), ele envolve o Card com o elemento certo por fora, em vez do Card decidir sua própria tag."
+    "Card sempre renderiza um <div> — não tem prop 'as'/polimorfismo. Quando o consumidor precisa de semântica diferente (ex.: LoginScreen precisa de <form> pra onSubmit funcionar), ele envolve o Card com o elemento certo por fora, em vez do Card decidir sua própria tag.",
+    "ADOTADO (aproximação ao AuroraDS, Cards) — cantos maiores (raio-m, 16px; o Aurora usa 24px). StatCard, ActionCard e TicketCard compõem o Card e herdam o raio; o anel do StatCard crítico acompanha.",
+    "MANTIDO — contorno borda-base, elevação opcional e preenchimentos por tamanho.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (fundo-superficie, borda-base), Estrutural (raio-pp, espaco-p/g/gg, sombra-pp/p/m — sombra ainda não existe como coleção no Figma, ver decisions)"

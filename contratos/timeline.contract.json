@@ -3,7 +3,7 @@
   "originalName": "LinhaDoTempo",
   "oneLiner": "Lista vertical de eventos ordenados cronologicamente, cada um com marcador (ícone/cor por tom), título, descrição opcional e data/hora — ex.: histórico de auditoria, log de atividades.",
   "category": "display",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Mostrar uma sequência de eventos que já aconteceram, em ordem cronológica, cada um com peso visual próprio (não é progresso a caminho de um objetivo — isso é Stepper).",
   "whenNotToUse": "Etapas de um fluxo ainda em andamento com noção de 'atual/concluída/pendente' (isso é Stepper); lista sem relação de ordem/tempo entre os itens (uma lista comum já resolve).",
   "anatomy": [
@@ -131,7 +131,9 @@
     "Caixa de valor reaproveita o par fundo-X (claro) + texto-X (forte) já usado no Badge inverted (contratos/badge.contract.json) — nenhum token novo criado. Sempre no MESMO tone do item (sem prop de tone separada pro value) porque nos 3 sistemas analisados a cor do valor sempre acompanhava a cor do marcador do evento, nunca divergia.",
     "attachments usa o componente Link (não Button variant='link') porque é navegação/download real de um arquivo com href — mesma distinção já documentada no contrato do próprio Link (Button variant='link' é ação estilizada, Link é âncora de verdade). Ícone fixo download-simple à esquerda de cada attachment (não customizável por item) — os 3 prints legados mostravam sempre o mesmo padrão visual de 'baixar/ver anexo', não uma variedade de ícones por tipo de arquivo.",
     "AJUSTADO a pedido do usuário — lista de attachments passou de empilhada (uma por linha, sempre) para flex-wrap: quando há espaço horizontal disponível, os links ficam lado a lado na mesma linha; só quebram pra linha de baixo quando não cabem mais. Evita desperdício de espaço vertical quando um item tem vários anexos com labels curtos.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava texto-inativo, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a texto-secundario (6,87:1 / 8,70:1). texto-inativo fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava texto-inativo, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a texto-secundario (6,87:1 / 8,70:1). texto-inativo fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
+    "MANTIDO — a página Históricos do AuroraDS é grande e não foi possível isolar um quadro equivalente à linha do tempo; o componente segue os tokens do sistema. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos e Ícones de Sinalização), Estrutural (raio-circular, espaco-xp/pp/p, icone-pequeno), Tipografia Estilo (texto-p, texto-micro)"
