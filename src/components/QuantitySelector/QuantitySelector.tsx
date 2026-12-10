@@ -54,12 +54,12 @@ export function QuantitySelector({
       </span>
       <button
         type="button"
-        className={styles.button}
+        className={`${styles.button} ${styles.increment}`}
         onClick={increment}
         disabled={disabled || atMax}
         aria-label={`Aumentar ${accessibleLabel}`}
       >
-        <Icon name="plus" size="small" color={disabled || atMax ? "var(--icone-inativo)" : "var(--icone-secundario)"} />
+        <Icon name="plus" size="small" color={disabled || atMax ? "var(--icone-inativo)" : "var(--acao-primaria-texto)"} />
       </button>
     </div>
   );
