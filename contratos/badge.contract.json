@@ -3,7 +3,7 @@
   "originalName": "Selo",
   "oneLiner": "Rótulo curto ou contador numérico, destacando status, categoria ou quantidade de algo — fundo sólido e texto branco, exceto nas 3 variantes sem cor (neutral/white/dark).",
   "category": "display",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Marcar o status de um item numa lista/tabela (ex.: 'Pendente', 'Ativo'), categorizar algo sem status real (ex.: 'Beta', 'Novo'), mostrar uma contagem pequena (ex.: notificações não lidas), ou aplicar um rótulo neutro/de contexto (variantes neutral/white/dark) sobre superfícies claras, cinzas ou escuras.",
   "whenNotToUse": "Mensagem de página/formulário inteiro com uma ação associada (isso é Alert); elemento clicável/removível (isso seria um Chip, fora deste harness ainda); texto longo (Badge é rótulo curto, não frase).",
   "anatomy": [
@@ -257,7 +257,8 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): no modo escuro o inverted.critical usava acao-destrutiva-pressionada (#8a2c2c) como texto sobre o fundo-erro escuro (1,77:1); no escuro passa a texto-erro. O claro não mudou.",
     "AJUSTADO (AB#168092) — aproximação ao AuroraDS (Badge, página Toogles/Badge: número, ícone e bolinha, com anel branco quando ancorado). As 11 variantes, a prop position e a regra label|count continuam. Mudanças: contador de um dígito vira círculo (largura mínima igual à altura, mais de um dígito cresce em pílula); modo anexado ganha anel de 2×borda-espessura em fundo-superficie; nova forma bolinha (dot). A família verde sólido/claro do Aurora não virou variante nova: as 11 do work item cobrem o uso, e uma variante 'primary' fica como proposta para o Vanz.",
     "EXTENSÃO (AB#168092) — mudança de API: prop opcional dot. Nenhum consumidor precisa mudar.",
-    "AJUSTADO (AB#168092) — acessibilidade do '+': contador acima de max mostra '99+' aria-hidden e um texto de apoio só para leitor de tela, 'mais de 99'. Antes era lido como '99 mais'."
+    "AJUSTADO (AB#168092) — acessibilidade do '+': contador acima de max mostra '99+' aria-hidden e um texto de apoio só para leitor de tela, 'mais de 99'. Antes era lido como '99 mais'.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos/Fundos Sinalização incluindo Apoio-1/2/3, Ações/Destrutiva-pressionada, Fundos e Superfícies), Estrutural (raio-circular, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-micro-forte)"

@@ -3,7 +3,7 @@
   "originalName": "Radio",
   "oneLiner": "Controle de formulário para escolher exatamente 1 entre N opções mutuamente exclusivas.",
   "category": "data-entry",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Usuário precisa escolher exatamente uma opção entre um grupo pequeno e visível de alternativas (2 a ~6). Radios do mesmo grupo compartilham o atributo name — é isso que dá a exclusividade mútua e a navegação por seta do teclado nativamente, sem JS extra.",
   "whenNotToUse": "Mais de uma opção pode estar marcada ao mesmo tempo (use Checkbox); lista longa de opções (considerar Select, a construir); só 2 opções onde uma delas é o estado 'desligado' de uma configuração instantânea (considerar Switch, fora deste harness por enquanto).",
   "anatomy": [
@@ -189,7 +189,8 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
     "AJUSTADO a pedido do usuário — WIT 168090, aproximação ao AuroraDS (RadioButton v2, página Toogles), no mesmo padrão aprovado no Checkbox (WIT 168088): linha reage a hover e pressionado, rótulo marcado em negrito e verde (acao-link-texto), anel de foco sólido do Button em volta da linha. Diferenças propositais do Aurora: borda borda-campo (a de lá fica abaixo de 3:1), subtexto em texto-secundario e foco sólido em vez de tracejado. Seleção exclusiva, callbacks e navegação por setas seguem nativos.",
     "EXTENSÃO — helperText e helpText (props novas e opcionais; mudança de API não prevista no WIT 168090, aprovada por Vanz na definição da direção). REVISADO: o Radio passa a depender de HelperText, mas só para descrever a opção; a mensagem de erro continua sendo do grupo, como na decisão original.",
-    "AJUSTADO — medidas fixas trocadas por tokens: 44px vira botao-altura, borda de 2px vira 2x borda-espessura e o ponto de 10px vira metade de icone-medio. Nenhum token novo."
+    "AJUSTADO — medidas fixas trocadas por tokens: 44px vira botao-altura, borda de 2px vira 2x borda-espessura e o ponto de 10px vira metade de icone-medio. Nenhum token novo.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos, Textos), Estrutural (raio-circular, foco-espessura, espaco-pp, icone-medio), Tipografia Estilo (texto-m)"

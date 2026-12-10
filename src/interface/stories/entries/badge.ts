@@ -7,7 +7,7 @@ const story: StoryMeta = {
   order: 120,
   title: "Badge",
   group: "Átomos",
-  status: "draft",
+  status: "validation",
   category: "display",
   contractFile: "contratos/badge.contract.json",
   dependencies: ["Icon"],

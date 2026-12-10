@@ -3,7 +3,7 @@
   "originalName": "Switch",
   "oneLiner": "Controle de liga/desliga que aplica o efeito na hora, sem precisar de submit.",
   "category": "data-entry",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Alternar uma configuração binária que tem efeito imediato assim que o usuário interage (ex.: 'notificações por e-mail', 'modo escuro') — diferente de um formulário que só aplica no submit.",
   "whenNotToUse": "O valor só é aplicado depois de um submit explícito (use Checkbox); escolher 1 entre N opções mutuamente exclusivas (use Radio); a ação precisa de confirmação/validação antes de valer (Switch neste contrato não tem state=error — ver decisions).",
   "anatomy": [
@@ -191,7 +191,8 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
     "AJUSTADO (AB#168091) — aproximação ao AuroraDS: trilho preenchido sem borda e ícone dentro do thumb (minus desligado, check ligado). Substitui as decisões anteriores sobre trilho com borda, fundo-secundario e thumb fundo-superficie. Aurora usa cinza #828282 no desligado; aqui usa borda-campo (4,8:1 no claro). Sem hover próprio no trilho: quem reage é a linha, como em Checkbox e Radio. Foco sólido em volta da linha, não o tracejado do Aurora.",
     "EXTENSÃO (AB#168091) — mudança de API: props opcionais helperText e helpText, iguais às de Radio. Nenhum consumidor precisa mudar.",
-    "AJUSTADO (AB#168091) — tokens: thumb usa acao-primaria-texto (branco nos dois temas); 2px/4px fixos do trilho viraram espaco-xp; linha usa botao-altura no lugar de 44px. Dimensões do trilho inalteradas (56×28 e 48×24)."
+    "AJUSTADO (AB#168091) — tokens: thumb usa acao-primaria-texto (branco nos dois temas); 2px/4px fixos do trilho viraram espaco-xp; linha usa botao-altura no lugar de 44px. Dimensões do trilho inalteradas (56×28 e 48×24).",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos), Estrutural (raio-circular, foco-espessura, espaco-pp, espaco-xp, icone-medio), Tipografia Estilo (texto-m)"
