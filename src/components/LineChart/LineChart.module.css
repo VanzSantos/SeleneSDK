@@ -1,0 +1,9 @@
+/* Foco por teclado nos pontos: mesmo anel do restante do SDK. */
+.point:focus {
+  outline: none;
+}
+
+.point:focus-visible {
+  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline-offset: var(--foco-deslocamento);
+}

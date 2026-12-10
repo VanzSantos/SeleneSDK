@@ -1,0 +1,146 @@
+{
+  "name": "LineChart",
+  "originalName": "GraficoLinhas",
+  "category": "data",
+  "status": "validation",
+  "oneLiner": "Gráfico de linhas sobre o Nivo, com a mesma paleta de séries do BarChart, pontos com Tooltip do SDK e tabela de dados equivalente.",
+  "whenToUse": "Mostrar evolução de valores ao longo de uma sequência (meses, dias, versões). Até 8 séries; passando disso, agrupar o excedente em 'Outros'.",
+  "whenNotToUse": "Comparar poucas categorias sem ordem (BarChart) ou parte de um todo (PieChart). Um único número (StatCard).",
+  "anatomy": [
+    "figure com o gráfico (Nivo, SVG), a legenda em HTML e o botão 'Ver como tabela'",
+    "Eixos e grade horizontal em texto-secundario e borda-base",
+    "Uma linha de 3px por série, em cor lisa, sem preenchimento de área",
+    "Um ponto por valor (círculo de 5px com borda na cor da superfície), com Tooltip do SDK"
+  ],
+  "dependencies": [
+    "Button",
+    "Skeleton",
+    "Tooltip",
+    "@nivo/line"
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "Record<string, string|number>[]",
+      "required": true,
+      "description": "Uma linha por categoria do eixo X."
+    },
+    {
+      "name": "indexBy",
+      "type": "string",
+      "required": true,
+      "description": "Campo que dá o nome da categoria."
+    },
+    {
+      "name": "keys",
+      "type": "string[]",
+      "required": true,
+      "description": "Campos numéricos que viram séries (máximo 8 sem repetir cor)."
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "string",
+      "required": true,
+      "description": "Descrição curta do gráfico para leitor de tela; também é a legenda da tabela."
+    },
+    {
+      "name": "curve",
+      "type": "'linear' | 'smooth'",
+      "required": false,
+      "description": "Padrão 'linear' (valores exatos). 'smooth' suaviza o traço, sem mover os pontos."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Altura em px; padrão 320."
+    }
+  ],
+  "variants": [
+    "linear",
+    "smooth"
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "table"
+  ],
+  "tokensAllowed": {
+    "series": [
+      "semantic.grafico-serie-1",
+      "semantic.grafico-serie-2",
+      "semantic.grafico-serie-3",
+      "semantic.grafico-serie-4",
+      "semantic.grafico-serie-5",
+      "semantic.grafico-serie-6",
+      "semantic.grafico-serie-7",
+      "semantic.grafico-serie-8"
+    ],
+    "text": [
+      "semantic.texto-secundario",
+      "semantic.texto-primario"
+    ],
+    "border": [
+      "semantic.borda-base"
+    ],
+    "background": [
+      "semantic.fundo-superficie"
+    ],
+    "typography": [
+      "type-style.texto-p"
+    ]
+  },
+  "a11y": {
+    "role": "img no gráfico, com aria-label = accessibleLabel",
+    "requiredAria": [
+      "cada ponto tem aria-label 'categoria, série: valor' e tabIndex 0"
+    ],
+    "keyboard": [
+      "Tab percorre os pontos e abre o Tooltip",
+      "Esc fecha o Tooltip",
+      "'Ver como tabela' troca o gráfico por uma tabela com os mesmos números"
+    ],
+    "contrastMin": "Linhas e pontos usam as cores de série, com ao menos 3:1 contra fundo-superficie e fundo-secundario nos dois temas (WCAG 1.4.11), medido em check:contrast.",
+    "notes": "A cor nunca é a única forma de ler o dado: valor no Tooltip, legenda em texto e a tabela equivalente. Com várias séries, a posição vertical da linha ajuda a distinguir além da cor."
+  },
+  "events": {
+    "status": "somente leitura; sem eventos nesta versão"
+  },
+  "composition": {
+    "canContain": [
+      "Tooltip",
+      "Button",
+      "Skeleton"
+    ],
+    "canBeContainedBy": [
+      "Card",
+      "painéis de dashboard"
+    ],
+    "doNotCombine": [
+      "mais de 8 séries sem agrupar em 'Outros'"
+    ]
+  },
+  "forbidden": [
+    "cores fora de grafico-serie-1..8",
+    "área preenchida sob a linha (a cor lisa cobriria outras séries)",
+    "tooltip do Nivo (usa-se o Tooltip do SDK)",
+    "valores sem accessibleLabel",
+    "curva suave quando o valor exato importa (padrão é linear)"
+  ],
+  "decisions": [
+    "ADOTADO — mesma base do BarChart: Nivo (@nivo/line) carregado sob demanda, paleta grafico-serie-1..8 lida dos tokens e relida ao trocar de tema, e a mesma forma de dados (data + indexBy + keys), então trocar de barras para linhas não muda os dados.",
+    "ADOTADO — moldura compartilhada (shared/ChartFrame): legenda em HTML, tabela equivalente e botão 'Ver como tabela' agora são do ChartFrame e usados por BarChart e LineChart (e pelo PieChart).",
+    "ADOTADO — pontos desenhados pelo SDK, não pelo Nivo, para que cada um tenha Tooltip do SDK, foco por teclado e rótulo 'categoria, série: valor'; o ponto tem borda de 2px na cor da superfície para se separar da linha.",
+    "MANTIDO — curva linear por padrão: o traço reto não inventa valores entre os pontos. 'smooth' (monotoneX) existe como opção e nunca ultrapassa os valores vizinhos.",
+    "NÃO ADOTADO — área preenchida sob a linha: com séries em cor lisa e opacas, a área de uma série esconderia as outras.",
+    "NÃO ADOTADO — animação de entrada: desligada até haver decisão de movimento do SDK.",
+    "CONTRASTE — as cores de série e seus 3:1 contra a superfície já foram medidos e corrigidos no BarChart (as 16 formas estão no check:contrast); o LineChart não introduz cor nova. Linhas de 3px sobre a superfície precisam do mesmo 3:1.",
+    "PENDENTE — conferir o visual contra o quadro de gráficos do AuroraDS e testar no escuro e com 8 séries em tela.",
+    "STATUS — passa de Rascunho para Validação: componente completo, com contrato; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual."
+  ],
+  "references": {
+    "tokensFile": "tokens/tokens.css — grafico-serie-1..8 (pendente de sync com tokens.json), Tipografia Estilo (texto-p)",
+    "library": "https://nivo.rocks/line/"
+  }
+}
