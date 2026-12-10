@@ -23,6 +23,16 @@ export function AvatarDemo() {
         </div>
       </DemoCard>
 
+      <DemoCard title="Tom" description="Sem foto: verde claro (padrão), verde sólido ou cinza. O ícone genérico segue o tom.">
+        <div className={styles.row} style={{ alignItems: "center" }}>
+          <Avatar name="Marina Souza" size="large" />
+          <Avatar name="Marina Souza" size="large" tone="primary" />
+          <Avatar name="Marina Souza" size="large" tone="neutral" />
+          <Avatar accessibleLabel="Usuário anônimo" size="large" />
+          <Avatar accessibleLabel="Usuário anônimo" size="large" tone="primary" />
+        </div>
+      </DemoCard>
+
       <DemoCard title="Formato" description="Circle / square.">
         <div className={styles.row} style={{ alignItems: "center" }}>
           <Avatar name="Bruno Lima" size="large" shape="circle" />
