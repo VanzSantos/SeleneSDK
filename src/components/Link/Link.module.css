@@ -11,18 +11,29 @@
   font: inherit;
   color: var(--acao-link-texto);
   text-decoration: none;
+  /* traço do sublinhado: espessura de 1 borda e um respiro abaixo do texto, em vez
+     do traço colado nos descendentes (g, p, y) */
+  text-decoration-thickness: var(--borda-espessura);
+  text-underline-offset: var(--espaco-xp);
   cursor: pointer;
 }
 
 .link:hover {
   color: var(--acao-link-texto-sobreposto);
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 /* sublinhado sempre visível, não só no hover — mesmo par de cores, só muda
-   quando o traço aparece */
+   quando o traço aparece. Recomendado em link dentro de texto corrido, onde a
+   cor sozinha não distingue o link (WCAG 1.4.1). */
 .underline {
-  text-decoration: underline;
+  text-decoration-line: underline;
+}
+
+/* no hover o traço engrossa (2 bordas), um segundo sinal além da troca de cor */
+.link:hover,
+.underline:hover {
+  text-decoration-thickness: calc(var(--borda-espessura) * 2);
 }
 
 /* current=true — reaproveita a mesma cor do :hover (acao-link-texto-sobreposto)
@@ -35,7 +46,8 @@
 
 .link:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
+  border-radius: var(--raio-xp);
 }
 
 .disabled {

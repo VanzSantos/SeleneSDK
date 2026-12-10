@@ -32,15 +32,10 @@ export function Link({
   // tabulação" que o Button disabled tem, só que pela ausência do próprio
   // atributo que torna a âncora interativa (contratos/link.contract.json).
   const effectiveHref = disabled ? undefined : href;
-  // Cor sempre explícita, nunca currentColor implícito — mesma regra do
-  // Icon/Button. Fica no tom base (não acompanha o :hover do texto, que é
-  // puro CSS) — mesmo comportamento já estabelecido no Button, onde o ícone
-  // também não anima cor no hover, só o texto via CSS color.
-  const iconColor = disabled
-    ? "var(--texto-inativo)"
-    : current
-      ? "var(--acao-link-texto-sobreposto)"
-      : "var(--acao-link-texto)";
+  // O ícone herda a cor do texto (currentColor), então acompanha hover, current e
+  // desabilitado sem lógica própria — antes ficava no tom base e "ficava pra trás"
+  // quando o texto mudava de cor no hover.
+  const iconColor = "currentColor";
 
   return (
     <a
@@ -52,15 +47,15 @@ export function Link({
       aria-current={current ? "page" : undefined}
       onClick={() => !disabled && onPress?.()}
     >
-      {leftIcon && <Icon name={leftIcon} size="small" color={iconColor} />}
+      {leftIcon && <Icon name={leftIcon} size="small" color={iconColor} decorative />}
       <span>{label}</span>
       {external ? (
         <>
-          <Icon name="arrow-square-out" size="small" color={iconColor} />
+          <Icon name="arrow-square-out" size="small" color={iconColor} decorative />
           <span className={styles.visuallyHidden}>(abre em nova aba)</span>
         </>
       ) : (
-        rightIcon && <Icon name={rightIcon} size="small" color={iconColor} />
+        rightIcon && <Icon name={rightIcon} size="small" color={iconColor} decorative />
       )}
     </a>
   );
