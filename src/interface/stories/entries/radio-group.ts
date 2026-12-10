@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 90,
   title: "RadioGroup",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "data-entry",
   contractFile: "contratos/radio-group.contract.json",
   dependencies: ["Radio", "HelperText"],
