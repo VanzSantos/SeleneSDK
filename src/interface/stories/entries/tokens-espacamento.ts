@@ -8,7 +8,7 @@ const story: StoryMeta = {
   group: "Tokens",
   status: "draft",
   tokenPage: "espacamento",
-  description: "Escala de espaçamento, raios de borda e tamanhos de ícone.",
+  description: "Escala de espaçamento, raios de borda, tamanhos de ícone e pontos de quebra.",
   code: "",
   Demo: NoDemo,
 };

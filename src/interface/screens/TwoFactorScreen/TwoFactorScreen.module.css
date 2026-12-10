@@ -61,7 +61,7 @@
   margin: 0 0 var(--espaco-xp);
   color: var(--texto-primario);
   font-family: var(--texto-m-forte-family);
-  font-size: 26px;
+  font-size: var(--titulo-p-size);
   font-weight: 700;
   line-height: 1.3;
   text-align: center;

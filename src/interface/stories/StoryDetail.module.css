@@ -69,7 +69,7 @@
 .title {
   margin: 0;
   font-family: var(--texto-m-family);
-  font-size: 28px;
+  font-size: var(--titulo-m-size);
   font-weight: 600;
   color: var(--texto-primario);
 }
@@ -135,7 +135,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: var(--texto-p-size);
   line-height: 1.6;
   color: var(--texto-primario);
 }

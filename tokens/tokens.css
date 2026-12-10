@@ -1,7 +1,9 @@
 /*
- * Gerado a partir de tokens.json (coleções Cores Semânticas / modo Claro,
- * Estrutural, Tipografia Estilo). Nome da variável = nome do token sem
- * prefixo de camada, conforme token-notation.md.
+ * Gerado a partir de tokens.json (as 5 coleções: Cores Primitivas, Cores
+ * Semânticas / modo Claro, Estrutural, Tipografia Primitiva, Tipografia
+ * Estilo). Nome da variável = nome do token sem prefixo de camada, conforme
+ * token-notation.md. O modo escuro (abaixo) é ajustado à mão por contraste e
+ * NÃO copia o modo Escuro do tokens.json.
  */
 :root {
   /* Ações / Primárias */
@@ -155,6 +157,179 @@
   --icone-apoio-2: #9d350f;
   --icone-apoio-3: #587615;
 
+  /* Ações / Primárias — complemento do Figma */
+  --acao-primaria-texto-invertido: #006631;
+
+  /* Ações / Secundárias — complemento do Figma */
+  --acao-secundaria-sobreposta: #759b15;
+  --acao-secundaria-pressionada: #587615;
+  --acao-secundaria-texto: #00401e;
+  --acao-secundaria-texto-invertido: #759b15;
+  --acao-secundaria-transparente: #95c11f1a;
+
+  /* Ações / Neutras — complemento do Figma */
+  --acao-neutra-texto-invertido: #111827;
+  --acao-neutra-transparente: #1118271a;
+
+  /* Ações / Sutis — complemento do Figma */
+  --acao-sutil-texto-invertido: #4b5563;
+  --acao-sutil-transparente: #f3f4f61a;
+
+  /* Ações / Destrutivas — complemento do Figma */
+  --acao-destrutiva-texto-invertido: #ca3434;
+
+  /* Ações / Apoio — complemento do Figma */
+  /* Valores do Figma (roxo/laranja). Os mesmos nos dois temas, menos o "texto-invertido"
+     (texto colorido sobre a superfície), que clareia no escuro. ATENÇÃO de contraste:
+     acao-apoio-2 (#ef5b07) com texto branco dá 3,26:1, abaixo de AA (4,5:1) — por isso
+     os fundos "forte" de apoio-2 usam o degrau 600. Antes de usar acao-apoio-2 como fundo
+     de botão com texto, avaliar o par. */
+  --acao-apoio-1: #7d50cd;
+  --acao-apoio-1-sobreposta: #643bb3;
+  --acao-apoio-1-pressionada: #4f2694;
+  --acao-apoio-1-texto: #ffffff;
+  --acao-apoio-1-texto-invertido: #643bb3;
+  --acao-apoio-1-transparente: #7d50cd1a;
+  --acao-apoio-2: #ef5b07;
+  --acao-apoio-2-sobreposta: #c64208;
+  --acao-apoio-2-pressionada: #9d350f;
+  --acao-apoio-2-texto: #ffffff;
+  --acao-apoio-2-texto-invertido: #c64208;
+  --acao-apoio-2-transparente: #ef5b071a;
+
+  /* Fundos e Superfícies — complemento do Figma */
+  --fundo-base: #f9fafb;
+  --fundo-destaque: #e5e7eb;
+
+  /* Bordas — complemento do Figma */
+  --borda-forte: #374151;
+
+  /* Ícones — complemento do Figma */
+  --icone-primario: #1f2937;
+  --icone-invertido: #f9fafb;
+
+  /* Cores primitivas / Verde Medsenior — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
+  --verde-medsenior-50: #ecfdf3;
+  --verde-medsenior-100: #d1f4e0;
+  --verde-medsenior-200: #a7e7c5;
+  --verde-medsenior-300: #78d6a6;
+  --verde-medsenior-400: #4cc287;
+  --verde-medsenior-500: #22ab65;
+  --verde-medsenior-600: #0d8f4f;
+  --verde-medsenior-700: #006631;
+  --verde-medsenior-800: #005328;
+  --verde-medsenior-900: #00401e;
+  --verde-medsenior-950: #002612;
+
+  /* Cores primitivas / Kiwi — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
+  --kiwi-50: #fbfdf2;
+  --kiwi-100: #f1facd;
+  --kiwi-200: #e2f4a2;
+  --kiwi-300: #cceb6b;
+  --kiwi-400: #b5dd3e;
+  --kiwi-500: #95c11f;
+  --kiwi-600: #759b15;
+  --kiwi-700: #587615;
+  --kiwi-800: #475e16;
+  --kiwi-900: #3d5017;
+  --kiwi-950: #1f2c07;
+
+  /* Cores primitivas / Cinza — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
+  --cinza-50: #f9fafb;
+  --cinza-100: #f3f4f6;
+  --cinza-200: #e5e7eb;
+  --cinza-300: #d1d5db;
+  --cinza-400: #9ca3af;
+  --cinza-500: #6b7280;
+  --cinza-600: #4b5563;
+  --cinza-700: #374151;
+  --cinza-800: #1f2937;
+  --cinza-900: #111827;
+  --cinza-950: #030712;
+
+  /* Cores primitivas / Verde — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
+  --verde-50: #dff9ea;
+  --verde-100: #c0f2d4;
+  --verde-200: #8ee7b3;
+  --verde-300: #56d28a;
+  --verde-400: #2fbb69;
+  --verde-500: #219653;
+  --verde-600: #1e7744;
+  --verde-700: #1c5f3a;
+  --verde-800: #194e31;
+  --verde-900: #082b19;
+  --verde-950: #020617;
+
+  /* Cores primitivas / Vermelho — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
+  --vermelho-50: #fcf1f1;
+  --vermelho-100: #f9dfdf;
+  --vermelho-200: #f5c3c3;
+  --vermelho-300: #f0a1a1;
+  --vermelho-400: #ed8181;
+  --vermelho-500: #eb5757;
+  --vermelho-600: #ca3434;
+  --vermelho-700: #972424;
+  --vermelho-800: #6b1717;
+  --vermelho-900: #3e0909;
+  --vermelho-950: #2d0505;
+
+  /* Cores primitivas / Azul — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
+  --azul-50: #eff8ff;
+  --azul-100: #dbeefe;
+  --azul-200: #bfe2fe;
+  --azul-300: #92d1fe;
+  --azul-400: #5fb7fb;
+  --azul-500: #3a97f7;
+  --azul-600: #2f80ed;
+  --azul-700: #1c63d9;
+  --azul-800: #1d51b0;
+  --azul-900: #1d468b;
+  --azul-950: #172c54;
+
+  /* Cores primitivas / Amarelo — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
+  --amarelo-50: #fdfbe9;
+  --amarelo-100: #fcf7c5;
+  --amarelo-200: #f9ec8f;
+  --amarelo-300: #f6db4e;
+  --amarelo-400: #f1c61e;
+  --amarelo-500: #ebb612;
+  --amarelo-600: #c2870c;
+  --amarelo-700: #9b610d;
+  --amarelo-800: #804d13;
+  --amarelo-900: #6d3f16;
+  --amarelo-950: #402008;
+
+  /* Cores primitivas / Roxo — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
+  --roxo-50: #f4f0fa;
+  --roxo-100: #e5d9f4;
+  --roxo-200: #d0bbe4;
+  --roxo-300: #b095d8;
+  --roxo-400: #9471d1;
+  --roxo-500: #7d50cd;
+  --roxo-600: #643bb3;
+  --roxo-700: #4f2694;
+  --roxo-800: #3e1c78;
+  --roxo-900: #2a1157;
+  --roxo-950: #1b0a3a;
+
+  /* Cores primitivas / Laranja — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
+  --laranja-50: #ffeed4;
+  --laranja-100: #ffd8a8;
+  --laranja-200: #ffbc71;
+  --laranja-300: #ff8f2d;
+  --laranja-400: #fb7614;
+  --laranja-500: #ef5b07;
+  --laranja-600: #c64208;
+  --laranja-700: #9d350f;
+  --laranja-800: #7e2e10;
+  --laranja-900: #441406;
+  --laranja-950: #2e0e05;
+
+  /* Cores primitivas / Base — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
+  --branco: #ffffff;
+  --preto: #000000;
+  --transparente: #00000000;
+
   /* Estrutural / Sombras — ainda não existe como coleção no Figma (tokens.json não
      tem "Sombras" hoje). Criados agora pra desbloquear Card com elevação, seguindo
      a mesma convenção de nomenclatura xp, pp, p, m, g, gg já usada em raio- e espaco-.
@@ -172,11 +347,16 @@
   --borda-espessura: 1px;
   --foco-deslocamento: 2px;
   --alvo-minimo: 24px;
+  --raio-nenhum: 0px;
   --raio-xp: 4px;
   --raio-pp: 8px;
   --raio-p: 12px;
+  --raio-m: 16px;
+  --raio-g: 24px;
+  --raio-gg: 32px;
   --raio-circular: 9999px;
   --foco-espessura: 3px;
+  --espaco-nenhum: 0px;
   --espaco-xp: 4px;
   --espaco-pp: 8px;
   --espaco-p: 12px;
@@ -185,10 +365,59 @@
   --espaco-gg: 32px;
   --espaco-xg: 48px;
   --espaco-xgg: 64px;
+  --espaco-xxgg: 96px;
   --icone-medio: 20px;
   --icone-pequeno: 16px;
   --icone-grande: 24px;
   --icone-extra-grande: 32px;
+
+  /* Pontos de quebra — largura mínima da tela (usar em @media (min-width: …)) */
+  --tela-p: 0px;
+  --tela-m: 768px;
+  --tela-g: 1024px;
+  --tela-gg: 1440px;
+
+  /* Tipografia Estilo/titulo-xg */
+  --titulo-xg-family: Roboto, sans-serif;
+  --titulo-xg-size: 64px;
+  --titulo-xg-weight: 700;
+  --titulo-xg-line-height: 1.1;
+
+  /* Tipografia Estilo/titulo-gg */
+  --titulo-gg-family: Roboto, sans-serif;
+  --titulo-gg-size: 48px;
+  --titulo-gg-weight: 700;
+  --titulo-gg-line-height: 1.2;
+
+  /* Tipografia Estilo/titulo-g */
+  --titulo-g-family: Roboto, sans-serif;
+  --titulo-g-size: 40px;
+  --titulo-g-weight: 700;
+  --titulo-g-line-height: 1.2;
+
+  /* Tipografia Estilo/titulo-m */
+  --titulo-m-family: Roboto, sans-serif;
+  --titulo-m-size: 32px;
+  --titulo-m-weight: 700;
+  --titulo-m-line-height: 1.2;
+
+  /* Tipografia Estilo/titulo-p */
+  --titulo-p-family: Roboto, sans-serif;
+  --titulo-p-size: 24px;
+  --titulo-p-weight: 700;
+  --titulo-p-line-height: 1.3;
+
+  /* Tipografia Estilo/titulo-pp */
+  --titulo-pp-family: Roboto, sans-serif;
+  --titulo-pp-size: 20px;
+  --titulo-pp-weight: 700;
+  --titulo-pp-line-height: 1.3;
+
+  /* Tipografia Estilo/texto-g */
+  --texto-g-family: Roboto, sans-serif;
+  --texto-g-size: 18px;
+  --texto-g-weight: 400;
+  --texto-g-line-height: 1.5;
 
   /* Tipografia Estilo/texto-m */
   --texto-m-family: Roboto, sans-serif;
@@ -220,6 +449,12 @@
   --texto-p-weight: 400;
   --texto-p-line-height: 1.4;
 
+  /* Tipografia Estilo/texto-p-forte */
+  --texto-p-forte-family: Roboto, sans-serif;
+  --texto-p-forte-size: 14px;
+  --texto-p-forte-weight: 700;
+  --texto-p-forte-line-height: 1.4;
+
   /* Tipografia Estilo/texto-micro */
   --texto-micro-family: Roboto, sans-serif;
   --texto-micro-size: 12px;
@@ -237,6 +472,27 @@
   --texto-g-forte-size: 18px;
   --texto-g-forte-weight: 700;
   --texto-g-forte-line-height: 1.5;
+
+  /* Tipografia Primitiva — escala do Figma; os estilos acima são combinações dela */
+  --familia-base: Roboto, sans-serif;
+  --tamanho-12: 12px;
+  --tamanho-14: 14px;
+  --tamanho-16: 16px;
+  --tamanho-18: 18px;
+  --tamanho-20: 20px;
+  --tamanho-24: 24px;
+  --tamanho-32: 32px;
+  --tamanho-40: 40px;
+  --tamanho-48: 48px;
+  --tamanho-64: 64px;
+  --peso-regular: 400;
+  --peso-medio: 500;
+  --peso-negrito: 700;
+  --entrelinha-110: 1.1;
+  --entrelinha-120: 1.2;
+  --entrelinha-130: 1.3;
+  --entrelinha-140: 1.4;
+  --entrelinha-150: 1.5;
 }
 
 /*
@@ -381,6 +637,40 @@
   --icone-apoio-1: #b79ce8;
   --icone-apoio-2: #f0a373;
   --icone-apoio-3: #b6da5a;
+
+  /* Ações / Primárias — complemento do Figma */
+  --acao-primaria-texto-invertido: #3ecf82;
+
+  /* Ações / Secundárias — complemento do Figma */
+  --acao-secundaria-sobreposta: #b5dd3e;
+  --acao-secundaria-pressionada: #cceb6b;
+  --acao-secundaria-texto-invertido: #b5dd3e;
+
+  /* Ações / Neutras — complemento do Figma */
+  --acao-neutra-texto-invertido: #f3f4f6;
+  --acao-neutra-transparente: #f3f4f61a;
+
+  /* Ações / Sutis — complemento do Figma */
+  --acao-sutil-texto-invertido: #b5b4ad;
+  --acao-sutil-transparente: #3a39371a;
+
+  /* Ações / Destrutivas — complemento do Figma */
+  --acao-destrutiva-texto-invertido: #f28b8b;
+
+  /* Ações / Apoio — complemento do Figma */
+  --acao-apoio-1-texto-invertido: #b79ce8;
+  --acao-apoio-2-texto-invertido: #f0a373;
+
+  /* Fundos e Superfícies — complemento do Figma */
+  --fundo-base: #111111;
+  --fundo-destaque: #3a3937;
+
+  /* Bordas — complemento do Figma */
+  --borda-forte: #c2c1bc;
+
+  /* Ícones — complemento do Figma */
+  --icone-primario: #f3f4f6;
+  --icone-invertido: #111111;
 
   /* Estrutural / Sombras — mais escuras/opacas que o modo claro, senão somem
      contra um fundo que já é escuro */

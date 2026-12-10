@@ -209,7 +209,7 @@ export function TokenVisual({ token, columns = false }: { token: ResolvedToken; 
     };
     return (
       <span className={styles.typeRow}>
-        <span style={sample}>Aa Texto de exemplo</span>
+        <span style={{ ...sample, whiteSpace: "nowrap" }}>{token.name.startsWith("titulo-") ? (parseFloat(token.type.size) >= 48 ? "Aa" : "Aa Título") : "Aa Texto de exemplo"}</span>
         <code className={styles.wrap}>
           {token.type.family.split(",")[0].trim()} · {token.type.size} / {token.type.lineHeight} · peso {token.type.weight}
         </code>

@@ -2,12 +2,12 @@
   margin: var(--espaco-pp) 0 0;
   color: var(--texto-secundario);
   font-family: var(--texto-p-family);
-  font-size: 13px;
+  font-size: var(--texto-p-size);
 }
 
 .source code {
   font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: 12.5px;
+  font-size: var(--texto-micro-size);
 }
 
 .table {
@@ -34,7 +34,7 @@
 
 .head {
   background: var(--fundo-secundario);
-  font-size: 12px;
+  font-size: var(--texto-micro-size);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -52,7 +52,7 @@
 .cellName code,
 .row code {
   font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: 12.5px;
+  font-size: var(--texto-micro-size);
 }
 
 .cellValue {
@@ -79,7 +79,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--espaco-pp);
-  font-size: 12.5px;
+  font-size: var(--texto-micro-size);
 }
 
 .muted {
@@ -97,4 +97,19 @@
   .head {
     display: none;
   }
+}
+
+/* Cor primitiva: um swatch só (o valor é o mesmo nos dois temas). */
+.primGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-pp);
+}
+
+.primSwatch {
+  width: var(--espaco-g);
+  height: var(--espaco-g);
+  box-sizing: border-box;
+  border: var(--borda-espessura) solid var(--borda-base);
+  border-radius: var(--raio-xp);
 }
