@@ -66,14 +66,15 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  background: none;
   border: none;
-  border-radius: var(--raio-xp);
+  border-radius: var(--raio-circular);
+  /* botão circular com fundo translúcido, como no AuroraDS */
+  background: color-mix(in srgb, currentColor 12%, transparent);
   cursor: pointer;
 }
 
 .dismissButton:hover {
-  background: color-mix(in srgb, currentColor 10%, transparent);
+  background: color-mix(in srgb, currentColor 22%, transparent);
 }
 
 .dismissButton:focus-visible {
