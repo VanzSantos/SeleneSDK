@@ -7,7 +7,7 @@ const story: StoryMeta = {
   order: 500,
   title: "TextField",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "data-entry",
   contractFile: "contratos/text-field.contract.json",
   dependencies: ["FieldLabel", "HelperText", "Icon", "Tooltip (indireto)"],

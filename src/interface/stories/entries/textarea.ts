@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 510,
   title: "Textarea",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "data-entry",
   contractFile: "contratos/textarea.contract.json",
   dependencies: ["FieldLabel", "HelperText", "Icon (indireto)", "Tooltip (indireto)"],

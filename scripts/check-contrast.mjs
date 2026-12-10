@@ -109,6 +109,9 @@ const SHAPE = [
   ["Spinner / Link / ícones em acao-primaria", "acao-primaria", null],
   ["Spinner destrutivo", "acao-destrutiva", null],
   ["Spinner secundário", "icone-secundario", null],
+  ["Campo: borda (TextField, Textarea)", "borda-campo", null],
+  ["Campo: borda e ícone de erro", "borda-erro", null],
+  ["Campo: ícone de erro", "icone-erro", null],
   ["Tooltip (balão)", "fundo-invertido", { light: "fundo-invertido", dark: "borda-campo" }],
   ["AvatarGroup +N (padrão)", { light: "acao-primaria-pressionada", dark: "acao-primaria" }, null],
 ];

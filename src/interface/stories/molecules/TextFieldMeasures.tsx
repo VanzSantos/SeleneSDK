@@ -87,7 +87,7 @@ function Case({ caption, rule, measure, ...props }: { caption: string; rule?: st
 }
 
 const ROWS: TableRow[] = [
-  { measure: "Altura do campo (alvo de toque)", tokens: [], value: () => "44px", usage: "Valor fixo no CSS; o campo inteiro recebe o foco ao clicar." },
+  { measure: "Altura do campo (alvo de toque)", tokens: ["botao-altura"], value: () => "44px", usage: "Mesma altura do Button (botao-altura); o campo inteiro recebe o foco ao clicar." },
   { measure: "Padding lateral", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Entre a borda e o ícone, DDI ou texto." },
   { measure: "Espaço entre ícone, DDI, texto e botão", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "O mesmo valor entre todos os elementos de dentro do campo." },
   { measure: "Espaço entre rótulo, campo e texto de apoio", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "Pilha vertical do campo." },
