@@ -87,6 +87,20 @@ export function WizardDemo() {
           />
         </div>
       </DemoCard>
+
+      <DemoCard title={"stepperVariant=\"vertical\""} description="Etapas na lateral, conteúdo e botões à direita.">
+        <div style={{ width: "100%", maxWidth: 720 }}>
+          <Wizard
+            steps={etapas}
+            currentStep={passo}
+            onStepChange={setPasso}
+            onComplete={() => setConcluido(true)}
+            validateStep={validateStep}
+            accessibleLabel="Etapas do cadastro (lateral)"
+            stepperVariant="vertical"
+          />
+        </div>
+      </DemoCard>
     </div>
   );
 }

@@ -44,11 +44,14 @@
       "type": "enum",
       "enum": [
         "inline",
-        "stacked"
+        "stacked",
+        "vertical",
+        "minimal",
+        "bars"
       ],
       "default": "stacked",
       "required": false,
-      "description": "'stacked' (padrão) = conector ligando os marcadores, texto ABAIXO de cada marcador, itens dividem a largura disponível igualmente. 'inline' = texto AO LADO do marcador, SEM conector entre etapas, itens do tamanho do próprio conteúdo. Ver decisions."
+      "description": "'stacked' (padrão) = conector ligando os marcadores, texto ABAIXO de cada marcador, itens dividem a largura disponível igualmente. 'inline' = texto AO LADO do marcador, SEM conector entre etapas, itens do tamanho do próprio conteúdo. Ver decisions. 'vertical' = coluna: marcador à esquerda, texto à direita, conector descendo do marcador (ideal para laterais/formulários longos). 'minimal' = vertical sem número/ícone: bolinha de 10px + linha de 1px, texto ao lado (referência: changelog do GitHub). Ícone e número dos items são ignorados nessa variante. 'bars' = horizontal minimalista: segmentos arredondados de 6px dividindo a largura (concluídas e atual na cor primária, pendentes cinza). Sem texto visível — rótulo e estado só para leitor de tela; use quando o título da etapa já aparece na tela (ex.: cabeçalho mobile)."
     }
   ],
   "variants": [
@@ -156,7 +159,10 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava texto-inativo, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a texto-secundario (6,87:1 / 8,70:1). texto-inativo fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): o botão do passo clicável tinha aria-label '{label}, concluída/etapa atual', que descartava o número e a descrição visíveis (WCAG 2.5.3 Label in Name). aria-label removido; o estado virou texto só pra leitor de tela (.srOnly) dentro do botão, então o nome acessível = texto visível + estado. Wizard herda a correção.",
     "MANTIDO — revisado contra o AuroraDS (Steppers): marcador concluído em verde cheio, atual com anel e conector linear já equivalem. Sem mudança visual.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "REVISÃO VISUAL (referência Material UI + Untitled UI/AtoB): marcadores preenchidos — pendente cinza (fundo-secundario), atual verde com halo de 4px, concluída verde com check — em vez de anel com borda. Conector passa a ocupar todo o espaço entre as bordas dos marcadores (antes um traço curto solto). Rótulo da etapa pendente em texto-secundario/500, atual em 700 e concluída em texto-primario. Nova variant='vertical'. Contraste: número do marcador pendente medido em check:contrast; atual/concluída usam acao-primaria-texto sobre acao-primaria.",
+    "variant='minimal' (pedido do usuário, ref. changelog do GitHub): mesma estrutura da vertical, mas o marcador é uma bolinha de 10px sem número/ícone e o conector tem 1px. Estados: pendente = icone-secundario, concluída = acao-primaria, atual = acao-primaria com halo. O estado continua anunciado por leitor de tela (', concluída'/', etapa atual'). Pares de contraste (forma ≥3:1) no check:contrast.",
+    "variant='bars' (pedido do usuário, ref. segmentos de progresso e 'Stepper: Etapa linear' do Aurora): é variante do Stepper, não outro componente, pois usa os mesmos items/currentStep/onStepClick. Rótulo e estado ficam em texto só para leitor de tela (o nome acessível do botão clicável continua o rótulo da etapa). Como não há texto visível, só adote quando a etapa atual é identificada em outro lugar da tela. Concluídas e atual usam acao-primaria (forma ≥3:1, no check:contrast); pendentes usam borda-base, mesmo padrão do trilho do ProgressBar."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária), Estrutural (raio-circular, foco-espessura, espaco-xp/pp/p, icone-pequeno), Tipografia Estilo (texto-p, texto-micro, texto-rotulo-botao)"

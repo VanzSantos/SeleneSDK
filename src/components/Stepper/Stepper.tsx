@@ -7,7 +7,7 @@ export interface StepperItem {
   icon?: IconName;
 }
 
-export type StepperVariant = "inline" | "stacked";
+export type StepperVariant = "inline" | "stacked" | "vertical" | "minimal" | "bars";
 
 export interface StepperProps {
   items: StepperItem[];
@@ -33,22 +33,21 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
     return "pending";
   }
 
+  const listClass = variant === "bars" ? styles.listBars : variant === "stacked" ? styles.listStacked : variant === "vertical" || variant === "minimal" ? styles.listVertical : styles.listInline;
+  const itemClass = variant === "bars" ? styles.itemBars : variant === "stacked" ? styles.itemStacked : variant === "vertical" ? styles.itemVertical : variant === "minimal" ? styles.itemMinimal : styles.itemInline;
+
   return (
     <nav aria-label={accessibleLabel} className={styles.nav}>
-      <ol className={`${styles.list} ${variant === "stacked" ? styles.listStacked : styles.listInline}`}>
+      <ol className={`${styles.list} ${listClass}`}>
         {items.map((item, index) => {
           const status = statusOf(index);
           const clickable = Boolean(onStepClick) && status !== "pending";
-          const indicator = item.icon ? (
+          const indicator = variant === "minimal" ? null : item.icon ? (
             <Icon
               name={item.icon}
               size="small"
               color={
-                status === "completed"
-                  ? "var(--acao-primaria-texto)"
-                  : status === "current"
-                    ? "var(--acao-primaria)"
-                    : "var(--icone-secundario)"
+                status === "pending" ? "var(--icone-secundario)" : "var(--acao-primaria-texto)"
               }
               decorative
             />
@@ -58,9 +57,17 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
             <span>{index + 1}</span>
           );
 
-          const content = (
+          const content = variant === "bars" ? (
             <>
-              <span className={`${styles.marker} ${styles[status]}`}>{indicator}</span>
+              <span className={`${styles.bar} ${styles[`bar_${status}`]}`} />
+              <span className={styles.srOnly}>
+                {item.label}
+                {status === "completed" ? ", concluída" : status === "current" ? ", etapa atual" : ""}
+              </span>
+            </>
+          ) : (
+            <>
+              <span className={`${styles.marker} ${styles[status]} ${variant === "minimal" ? styles.markerMinimal : ""}`}>{indicator}</span>
               <span className={styles.texts}>
                 <span className={styles.label}>{item.label}</span>
                 {item.description && <span className={styles.description}>{item.description}</span>}
@@ -72,12 +79,16 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
             </>
           );
 
-          const stepClassName = `${styles.step} ${variant === "stacked" ? styles.stepStacked : styles.stepInline}`;
+          const stepClassName = `${styles.step} ${variant === "bars" ? styles.stepBars : variant === "stacked" ? styles.stepStacked : styles.stepInline}`;
+          const isLast = index === items.length - 1;
 
           return (
-            <li key={item.label} className={`${styles.item} ${variant === "stacked" ? styles.itemStacked : styles.itemInline}`}>
+            <li key={item.label} className={`${styles.item} ${itemClass}`}>
               {variant === "stacked" && index > 0 && (
                 <span className={`${styles.connector} ${index <= currentStep ? styles.connectorDone : ""}`} aria-hidden="true" />
+              )}
+              {(variant === "vertical" || variant === "minimal") && !isLast && (
+                <span className={`${styles.connectorVertical} ${variant === "minimal" ? styles.connectorMinimal : ""} ${index < currentStep ? styles.connectorDone : ""}`} aria-hidden="true" />
               )}
               {clickable ? (
                 <button
