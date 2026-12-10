@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 600,
   title: "Wizard",
   group: "Organismos",
-  status: "draft",
+  status: "validation",
   category: "data-entry",
   contractFile: "contratos/wizard.contract.json",
   dependencies: ["Stepper", "Button"],
