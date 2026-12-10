@@ -474,18 +474,19 @@
   --texto-g-forte-line-height: 1.5;
 
   /* Gráficos (protótipo, pendente de sync com tokens.json/Figma): séries categóricas SEMPRE em
-     cor lisa, sem padrão. As 3 primeiras são verdes (verde-medsenior-700, kiwi-500 e
-     verde-medsenior-300); da 4ª em diante entram outros matizes, e a 8ª é cinza ("outros").
+     cor lisa, sem padrão. As 3 primeiras são verdes (verde-medsenior-700, kiwi e verde-menta);
+     no claro cada cor tem ao menos 3:1 contra a superfície (WCAG 1.4.11), então kiwi, menta, laranja e
+     amarelo ficam mais escuros que os tons de marca; da 4ª em diante entram outros matizes, e a 8ª é cinza ("outros").
      Barras vizinhas ficam separadas por uma borda na cor da superfície (branca no claro, escura
      no escuro) e a ordem das séries é escolhida para que cores de baixo contraste não fiquem
      lado a lado (ver chartTokens.ts). */
   --grafico-serie-1: #006631;
-  --grafico-serie-2: #95c11f;
-  --grafico-serie-3: #78d6a6;
+  --grafico-serie-2: #769919;
+  --grafico-serie-3: #2f9c65;
   --grafico-serie-4: #1c63d9;
   --grafico-serie-5: #7d50cd;
-  --grafico-serie-6: #fb7614;
-  --grafico-serie-7: #ebb612;
+  --grafico-serie-6: #e46404;
+  --grafico-serie-7: #ab850d;
   --grafico-serie-8: #6b7280;
 
   /* Tipografia Primitiva — escala do Figma; os estilos acima são combinações dela */
