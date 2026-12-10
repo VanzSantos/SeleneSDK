@@ -3,16 +3,23 @@
   "originalName": "Radio",
   "oneLiner": "Controle de formulário para escolher exatamente 1 entre N opções mutuamente exclusivas.",
   "category": "data-entry",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Usuário precisa escolher exatamente uma opção entre um grupo pequeno e visível de alternativas (2 a ~6). Radios do mesmo grupo compartilham o atributo name — é isso que dá a exclusividade mútua e a navegação por seta do teclado nativamente, sem JS extra.",
   "whenNotToUse": "Mais de uma opção pode estar marcada ao mesmo tempo (use Checkbox); lista longa de opções (considerar Select, a construir); só 2 opções onde uma delas é o estado 'desligado' de uma configuração instantânea (considerar Switch, fora deste harness por enquanto).",
   "anatomy": [
-    "<label> envolvendo a linha inteira (clicar em qualquer parte — círculo ou texto — seleciona, associação nativa via htmlFor/id)",
+    "Linha (superfície que reage a hover, pressionado e foco; raio-pp)",
+    "<label> como área clicável: círculo, rótulo e subtexto (htmlFor/id)",
     "Círculo externo (borda, raio-circular)",
     "Círculo interno preenchido (só quando checked)",
-    "Texto do rótulo"
+    "Texto do rótulo (em negrito e verde quando marcado)",
+    "HelperText como subtexto descritivo da opção (opcional)",
+    "Botão de ajuda com Tooltip, fora do <label> (opcional, helpText)"
   ],
-  "dependencies": [],
+  "dependencies": [
+    "HelperText",
+    "Icon",
+    "Tooltip"
+  ],
   "props": [
     {
       "name": "checked",
@@ -51,6 +58,18 @@
       "description": "error existe pensando num futuro RadioGroup aplicar a mesma aparência a todas as opções do grupo — um Radio isolado raramente decide sozinho que está 'errado'."
     },
     {
+      "name": "helperText",
+      "type": "string",
+      "required": false,
+      "description": "Descrição desta opção, abaixo do rótulo e dentro da área clicável. Não é mensagem de erro: o erro é do grupo (RadioGroup)."
+    },
+    {
+      "name": "helpText",
+      "type": "string",
+      "required": false,
+      "description": "Explicação extra num Tooltip, por um botão de ajuda (ícone info, nome acessível 'Ajuda: <label>') fora do <label>."
+    },
+    {
       "name": "onChange",
       "type": "function",
       "required": false,
@@ -67,7 +86,10 @@
     "background": [
       "semantic.fundo-superficie",
       "semantic.acao-inativa",
-      "semantic.fundo-campo"
+      "semantic.fundo-campo",
+      "semantic.fundo-secundario",
+      "semantic.acao-sutil-sobreposta",
+      "semantic.acao-primaria-transparente"
     ],
     "border": [
       "semantic.borda-base",
@@ -82,30 +104,48 @@
     ],
     "text": [
       "semantic.texto-primario",
-      "semantic.texto-inativo"
+      "semantic.texto-inativo",
+      "semantic.acao-link-texto"
     ],
     "radius": [
-      "structural.raio-circular"
+      "structural.raio-circular",
+      "structural.raio-pp"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.foco-espessura",
+      "structural.foco-deslocamento"
     ],
     "spacing": [
-      "structural.espaco-pp"
+      "structural.espaco-pp",
+      "structural.espaco-xp"
     ],
     "typography": [
-      "type-style.texto-m"
+      "type-style.texto-m",
+      "type-style.texto-m-forte"
+    ],
+    "helpIcon": [
+      "semantic.icone-secundario"
+    ],
+    "size": [
+      "structural.icone-medio",
+      "structural.icone-extra-grande",
+      "structural.botao-altura",
+      "structural.borda-espessura"
     ]
   },
   "a11y": {
     "role": "radio nativo (<input type=\"radio\">) — sem role ARIA explícita, o navegador já expõe checked e a navegação por seta a partir do name compartilhado",
     "requiredAria": [
-      "aria-invalid quando state=error"
+      "aria-invalid quando state=error",
+      "aria-labelledby apontando para o texto do rótulo",
+      "aria-describedby apontando para o subtexto, quando existe",
+      "aria-label 'Ajuda: <label>' no botão de ajuda"
     ],
     "keyboard": [
       "Espaço marca o radio focado",
       "setas do teclado movem a marcação entre radios do mesmo name — comportamento nativo, não reimplementado",
-      "disabled sai da ordem de tabulação"
+      "disabled sai da ordem de tabulação",
+      "Com helpText, o botão de ajuda é parada de Tab; o Tooltip abre no foco e fecha com Esc"
     ],
     "contrastMin": "AAA (7:1) como meta pro público 60+, mesma régua do Checkbox/Button/TextField.",
     "notes": "Alvo de toque mínimo 44×44px (igual Checkbox) — a área clicável real é o <label> inteiro. Foco nunca só cor. Foco + erro: erro vence (mesma regra do TextField/Checkbox, aplicada por consistência)."
@@ -114,7 +154,11 @@
     "status": "não definido no contrato original"
   },
   "composition": {
-    "canContain": [],
+    "canContain": [
+      "HelperText",
+      "Icon",
+      "Tooltip"
+    ],
     "canBeContainedBy": [
       "formulários",
       "grupos de opções (mesmo name)"
@@ -128,7 +172,8 @@
     "Radio sem label visível — mesma regra do Checkbox",
     "reimplementar a exclusividade mútua via JS (onChange desmarcando os outros manualmente) quando um name compartilhado já resolveria nativamente",
     "onChange com assinatura diferente de (value: string) => void",
-    "cor crua fora da whitelist de tokensAllowed"
+    "cor crua fora da whitelist de tokensAllowed",
+    "botão de ajuda ou outro controle dentro do <label>"
   ],
   "decisions": [
     "Sem RadioGroup neste contrato: um Radio isolado não gerencia value selecionado, role=radiogroup ou navegação — isso é responsabilidade de um componente futuro (RadioGroup), candidato natural quando surgir um caso de uso real de 'escolher 1 entre N' options. Construir RadioGroup especulativamente agora, sem esse caso, contrariaria o mesmo princípio que levou o Card a ficar genérico sem slots fixos.",
@@ -141,7 +186,11 @@
     "Borda fixa em 2px — não é token, mesma constante não-tokenizada usada no Checkbox/Spinner.",
     "Erro + foco: erro vence visualmente — mesma regra já fixada em text-field.contract.json/checkbox.contract.json, aplicada aqui por consistência.",
     "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.fundo-superficie pra semantic.fundo-campo (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro fundo-campo é idêntico a fundo-superficie (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (fundo-campo um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "AJUSTADO a pedido do usuário — WIT 168090, aproximação ao AuroraDS (RadioButton v2, página Toogles), no mesmo padrão aprovado no Checkbox (WIT 168088): linha reage a hover e pressionado, rótulo marcado em negrito e verde (acao-link-texto), anel de foco sólido do Button em volta da linha. Diferenças propositais do Aurora: borda borda-campo (a de lá fica abaixo de 3:1), subtexto em texto-secundario e foco sólido em vez de tracejado. Seleção exclusiva, callbacks e navegação por setas seguem nativos.",
+    "EXTENSÃO — helperText e helpText (props novas e opcionais; mudança de API não prevista no WIT 168090, aprovada por Vanz na definição da direção). REVISADO: o Radio passa a depender de HelperText, mas só para descrever a opção; a mensagem de erro continua sendo do grupo, como na decisão original.",
+    "AJUSTADO — medidas fixas trocadas por tokens: 44px vira botao-altura, borda de 2px vira 2x borda-espessura e o ponto de 10px vira metade de icone-medio. Nenhum token novo.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos, Textos), Estrutural (raio-circular, foco-espessura, espaco-pp, icone-medio), Tipografia Estilo (texto-m)"

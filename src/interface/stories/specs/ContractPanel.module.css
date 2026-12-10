@@ -1,6 +1,6 @@
 .fileName {
   font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: var(--texto-p-size);
   color: var(--texto-secundario);
 }
 
@@ -14,7 +14,7 @@
   background: var(--fundo-secundario);
   border-radius: var(--raio-pp);
   font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: var(--texto-p-size);
   line-height: 1.6;
   color: var(--texto-primario);
 }

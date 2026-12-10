@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 700,
   title: "BackofficeTemplate",
   group: "Páginas",
-  status: "draft",
+  status: "validation",
   category: "page",
   contractFile: "sem contrato — página, não componente",
   dependencies: ["SideNav", "Avatar", "UserCard", "Breadcrumb", "NotificationCenter", "Icon", "Popover"],

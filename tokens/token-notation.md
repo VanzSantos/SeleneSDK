@@ -118,3 +118,12 @@ Não cria token nem altera os tokens compartilhados; `icone-grande` permanece di
 O SVG conserva viewBox e proporção; apenas a caixa muda. iconOnly preenchido
 usa `botao-altura` nos dois eixos (44×44) e padding zero. Link iconOnly mantém
 `alvo-minimo` como piso; ícone e borda ficam dentro do alvo mínimo de 24×24, sem corte do foco externo.
+
+## Sincronização com o Figma (tokens.css)
+
+O `tokens.css` traz as 5 coleções do `tokens.json`: cores primitivas, cores semânticas (modo Claro), estrutural, tipografia primitiva e tipografia estilo (inclui os títulos `titulo-xg` a `titulo-pp`, de 64 a 20px).
+
+- **Tema escuro:** é ajustado à mão por contraste e **não** copia o modo Escuro do `tokens.json` (59 tokens divergem). Os tokens novos ganharam dark nesse mesmo critério.
+- **`fundo-invertido`:** continua `#111111` (neutro, igual ao preto do tema escuro); o Figma tem `#111827`. Decisão: estética e contraste.
+- **`acao-apoio-2`:** `#ef5b07` com texto branco dá 3,26:1 (abaixo de AA); avaliar o par antes de usar como fundo de botão.
+- **Primitivas** (`--verde-medsenior-700`, `--tamanho-16`…) são base da escala: os componentes usam só os tokens semânticos, estruturais e de estilo.

@@ -23,6 +23,21 @@ export function AvatarGroupDemo() {
         <AvatarGroup avatars={pessoas.slice(0, 3)} accessibleLabel="Participantes da reunião" />
       </DemoCard>
 
+      <DemoCard title="Tom" description="O tom vai para todos os avatares sem foto; o +N acompanha (verde escuro ou cinza).">
+        <div className={styles.row} style={{ alignItems: "center" }}>
+          <AvatarGroup avatars={pessoas} tone="primary" accessibleLabel="Responsáveis (padrão)" />
+          <AvatarGroup avatars={pessoas} tone="neutral" accessibleLabel="Responsáveis (neutro)" />
+        </div>
+      </DemoCard>
+
+      <DemoCard title="Tamanhos" description="O +N cresce junto com o avatar.">
+        <div className={styles.row} style={{ alignItems: "center" }}>
+          <AvatarGroup avatars={pessoas} max={3} size="small" accessibleLabel="Pequeno" />
+          <AvatarGroup avatars={pessoas} max={3} size="medium" accessibleLabel="Médio" />
+          <AvatarGroup avatars={pessoas} max={3} size="large" accessibleLabel="Grande" />
+        </div>
+      </DemoCard>
+
       <DemoCard title={"size=\"small\", max=3"}>
         <AvatarGroup avatars={pessoas} max={3} size="small" accessibleLabel="Revisores" />
       </DemoCard>

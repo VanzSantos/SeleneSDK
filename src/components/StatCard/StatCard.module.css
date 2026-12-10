@@ -1,5 +1,6 @@
 .criticalWrapper {
-  border-radius: var(--raio-pp);
+  /* acompanha o raio do Card */
+  border-radius: var(--raio-m);
   box-shadow: 0 0 0 1px var(--borda-erro);
 }
 

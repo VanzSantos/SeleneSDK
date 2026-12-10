@@ -3,7 +3,7 @@
   "originalName": "CartaoDeAcao",
   "oneLiner": "Cartão de ação administrativa — ícone simples (colorido ou não) + título + descrição + status opcional + botão(ões) de ação, com utilitários de info/configuração opcionais no canto. Pensado pra grades de ações num painel de supervisão/administração.",
   "category": "display",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Listar ações administrativas/operacionais disponíveis num painel (ex.: 'Cancelar contratos em lote', 'Suspender vendas', 'Verificar assinaturas'), cada uma com contexto suficiente (descrição, status atual) pra o operador decidir se/quando acionar. Padrão identificado na análise de sistemas legados (analise-sistemas-legados.md, item 1.4) — grade 3×3 de ações num 'Painel de supervisão'.",
   "whenNotToUse": "Ação simples sem contexto/descrição (isso é só um Button); card de dado read-only sem ação nenhuma (isso é StatCard ou um Card genérico); item de uma lista longa e repetitiva (isso é uma linha de Datatable, não um cartão individual).",
   "anatomy": [
@@ -14,46 +14,168 @@
     "Status opcional — bolinha colorida (ativo/inativo) + rótulo",
     "Ação(ões) — botão principal (obrigatório) + botão secundário opcional (variant configurável — secondary por padrão, sem modificador de contorno, ver decisions), sempre ancoradas no FIM do card (margin-top: auto — ver decisions)"
   ],
-  "dependencies": ["Card", "Icon", "Button"],
+  "dependencies": [
+    "Card",
+    "Icon",
+    "Button"
+  ],
   "props": [
-    { "name": "icon", "type": "IconName", "required": true, "description": "Ícone principal do cartão, size='large'/weight='bold', dentro de um círculo de fundo translúcido na mesma cor (ver decisions)." },
-    { "name": "iconTone", "type": "enum", "enum": ["default", "destructive", "neutral"], "default": "default", "required": false, "description": "Cor do ícone principal (e do círculo de fundo translúcido ao redor). default = acao-primaria (verde, ação normal/segura), fundo acao-primaria-transparente. destructive = acao-destrutiva (vermelho, ação de risco — ex.: 'Cancelar contratos em lote', 'Suspender vendas'), fundo acao-destrutiva-transparente. neutral = icone-secundario (cinza, sem carga semântica de risco/segurança), fundo fundo-secundario." },
-    { "name": "title", "type": "string", "required": true },
-    { "name": "description", "type": "string", "required": true },
-    { "name": "status", "type": "object", "required": false, "description": "{ label: string, active: boolean }. Quando presente, mostra uma bolinha (verde se active, cinza se não) + o rótulo (ex.: 'Vendas ativas', 'Aprovação suspensa'). Ausente = nenhuma linha de status é renderizada — nem todo ActionCard representa um toggle com estado ligado/desligado." },
-    { "name": "primaryLabel", "type": "string", "required": true, "description": "Texto do botão de ação principal — sempre presente, todo ActionCard tem pelo menos 1 ação." },
-    { "name": "onPrimaryAction", "type": "function", "required": true, "description": "Assinatura () => void." },
-    { "name": "primaryVariant", "type": "ButtonVariant", "default": "primary", "required": false, "description": "Reaproveita o enum já definido em button.contract.json, sem redefinir aqui. Deixa o consumidor escolher 'destructive' pra ações de risco, 'neutral' pra ações administrativas neutras, etc — ActionCard não força uma cor de botão fixa por iconTone (ver decisions)." },
-    { "name": "secondaryLabel", "type": "string", "required": false, "description": "Texto do botão de ação secundário, opcional. Requer onSecondaryAction (ver forbidden)." },
-    { "name": "onSecondaryAction", "type": "function", "required": false },
-    {"name": "secondaryVariant", "type": "ButtonVariant", "default": "secondary", "required": false, "description": "Reaproveita ButtonVariant. Default secondary preserva a hierarquia de ação secundária; a variante continua configurável, sem modificador de contorno."},
-    { "name": "onInfo", "type": "function", "required": false, "description": "Assinatura () => void. Presença ativa o ícone de informação (i) no cabeçalho — ausência = ícone não renderiza. ActionCard não decide o que 'info' abre (tooltip, modal, etc.), só expõe o gatilho." },
-    { "name": "onSettings", "type": "function", "required": false, "description": "Assinatura () => void. Mesmo racional de onInfo, pro ícone de engrenagem (configuração)." }
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": true,
+      "description": "Ícone principal do cartão, size='large'/weight='bold', dentro de um círculo de fundo translúcido na mesma cor (ver decisions)."
+    },
+    {
+      "name": "iconTone",
+      "type": "enum",
+      "enum": [
+        "default",
+        "destructive",
+        "neutral"
+      ],
+      "default": "default",
+      "required": false,
+      "description": "Cor do ícone principal (e do círculo de fundo translúcido ao redor). default = acao-primaria (verde, ação normal/segura), fundo acao-primaria-transparente. destructive = acao-destrutiva (vermelho, ação de risco — ex.: 'Cancelar contratos em lote', 'Suspender vendas'), fundo acao-destrutiva-transparente. neutral = icone-secundario (cinza, sem carga semântica de risco/segurança), fundo fundo-secundario."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "status",
+      "type": "object",
+      "required": false,
+      "description": "{ label: string, active: boolean }. Quando presente, mostra uma bolinha (verde se active, cinza se não) + o rótulo (ex.: 'Vendas ativas', 'Aprovação suspensa'). Ausente = nenhuma linha de status é renderizada — nem todo ActionCard representa um toggle com estado ligado/desligado."
+    },
+    {
+      "name": "primaryLabel",
+      "type": "string",
+      "required": true,
+      "description": "Texto do botão de ação principal — sempre presente, todo ActionCard tem pelo menos 1 ação."
+    },
+    {
+      "name": "onPrimaryAction",
+      "type": "function",
+      "required": true,
+      "description": "Assinatura () => void."
+    },
+    {
+      "name": "primaryVariant",
+      "type": "ButtonVariant",
+      "default": "primary",
+      "required": false,
+      "description": "Reaproveita o enum já definido em button.contract.json, sem redefinir aqui. Deixa o consumidor escolher 'destructive' pra ações de risco, 'neutral' pra ações administrativas neutras, etc — ActionCard não força uma cor de botão fixa por iconTone (ver decisions)."
+    },
+    {
+      "name": "secondaryLabel",
+      "type": "string",
+      "required": false,
+      "description": "Texto do botão de ação secundário, opcional. Requer onSecondaryAction (ver forbidden)."
+    },
+    {
+      "name": "onSecondaryAction",
+      "type": "function",
+      "required": false
+    },
+    {
+      "name": "secondaryVariant",
+      "type": "ButtonVariant",
+      "default": "secondary",
+      "required": false,
+      "description": "Reaproveita ButtonVariant. Default secondary preserva a hierarquia de ação secundária; a variante continua configurável, sem modificador de contorno."
+    },
+    {
+      "name": "onInfo",
+      "type": "function",
+      "required": false,
+      "description": "Assinatura () => void. Presença ativa o ícone de informação (i) no cabeçalho — ausência = ícone não renderiza. ActionCard não decide o que 'info' abre (tooltip, modal, etc.), só expõe o gatilho."
+    },
+    {
+      "name": "onSettings",
+      "type": "function",
+      "required": false,
+      "description": "Assinatura () => void. Mesmo racional de onInfo, pro ícone de engrenagem (configuração)."
+    }
   ],
   "variants": [],
-  "states": ["default", "static"],
+  "states": [
+    "default",
+    "static"
+  ],
   "tokensAllowed": {
-    "background": ["semantic.acao-primaria-transparente", "semantic.acao-destrutiva-transparente", "semantic.icone-inativo", "semantic.fundo-secundario"],
-    "text": ["semantic.texto-primario", "semantic.texto-secundario"],
-    "iconColor": ["semantic.icone-secundario", "semantic.acao-primaria", "semantic.acao-destrutiva"],
-    "iconSize": ["structural.icone-pequeno", "structural.icone-grande"],
-    "focusRing": ["structural.foco-espessura"],
-    "radius": ["structural.raio-xp", "structural.raio-circular"],
-    "spacing": ["structural.espaco-xp", "structural.espaco-p", "structural.espaco-m"],
-    "typography": ["type-style.texto-m-forte", "type-style.texto-p"]
+    "background": [
+      "semantic.acao-primaria-transparente",
+      "semantic.acao-destrutiva-transparente",
+      "semantic.icone-inativo",
+      "semantic.fundo-secundario"
+    ],
+    "text": [
+      "semantic.texto-primario",
+      "semantic.texto-secundario"
+    ],
+    "iconColor": [
+      "semantic.icone-secundario",
+      "semantic.acao-primaria",
+      "semantic.acao-destrutiva"
+    ],
+    "iconSize": [
+      "structural.icone-pequeno",
+      "structural.icone-grande"
+    ],
+    "focusRing": [
+      "structural.foco-espessura"
+    ],
+    "radius": [
+      "structural.raio-xp",
+      "structural.raio-circular"
+    ],
+    "spacing": [
+      "structural.espaco-xp",
+      "structural.espaco-p",
+      "structural.espaco-m"
+    ],
+    "typography": [
+      "type-style.texto-m-forte",
+      "type-style.texto-p"
+    ]
   },
   "a11y": {
     "role": "nenhuma role própria — Card é um <div> genérico (herdado do átomo Card), o conteúdo interno usa elementos nativos com semântica própria (<button> pros utilitários e pras ações, via Button).",
-    "requiredAria": ["aria-label nos botões utilitários de info/configuração ('Mais informações sobre {title}' / 'Configurar {title}'), já que são ícone-only sem texto visível", "botões de ação (Button) herdam toda a a11y já definida em button.contract.json"],
-    "keyboard": ["Tab percorre, na ordem do DOM: utilitários (info → configuração, se presentes) → botão principal → botão secundário (se presente) — mesma ordem visual", "Enter/Espaço ativa qualquer botão, comportamento nativo"],
+    "requiredAria": [
+      "aria-label nos botões utilitários de info/configuração ('Mais informações sobre {title}' / 'Configurar {title}'), já que são ícone-only sem texto visível",
+      "botões de ação (Button) herdam toda a a11y já definida em button.contract.json"
+    ],
+    "keyboard": [
+      "Tab percorre, na ordem do DOM: utilitários (info → configuração, se presentes) → botão principal → botão secundário (se presente) — mesma ordem visual",
+      "Enter/Espaço ativa qualquer botão, comportamento nativo"
+    ],
     "contrastMin": "AAA — texto-primario (título) e texto-secundario (descrição/status) sobre fundo-superficie, mesma régua já validada em outros contratos do harness. Ícone principal usa acao-primaria/acao-destrutiva/icone-secundario (mesmos tokens de ícone já validados em Rating/Timeline) sobre um círculo de fundo translúcido a 10% de opacidade (acao-primaria-transparente/acao-destrutiva-transparente) — a opacidade baixa mantém o contraste ícone-vs-fundo praticamente equivalente a 'ícone sobre fundo-superficie', só com um leve tingimento de cor ao redor.",
     "notes": "A bolinha de status nunca é a única forma de comunicar ativo/inativo — sempre acompanhada do rótulo em texto (mesmo racional de Badge/Alert/Timeline nunca dependerem só de cor)."
   },
-  "events": { "status": "não definido no contrato original" },
+  "events": {
+    "status": "não definido no contrato original"
+  },
   "composition": {
-    "canContain": ["Card", "Icon", "Button"],
-    "canBeContainedBy": ["grades de ações administrativas (grid CSS de N ActionCard)", "painéis de supervisão/dashboard"],
-    "doNotCombine": ["ActionCard dentro de ActionCard", "ActionCard como substituto de StatCard — ActionCard sempre tem uma ação, StatCard nunca tem (é só leitura de indicador)"]
+    "canContain": [
+      "Card",
+      "Icon",
+      "Button"
+    ],
+    "canBeContainedBy": [
+      "grades de ações administrativas (grid CSS de N ActionCard)",
+      "painéis de supervisão/dashboard"
+    ],
+    "doNotCombine": [
+      "ActionCard dentro de ActionCard",
+      "ActionCard como substituto de StatCard — ActionCard sempre tem uma ação, StatCard nunca tem (é só leitura de indicador)"
+    ]
   },
   "forbidden": [
     "secondaryLabel sem onSecondaryAction — erro em tempo de execução, mesmo padrão de dismissible/onDismiss no Alert",
@@ -77,7 +199,11 @@
     "REVISADO — Etapa 5: secondaryOutlined removido; secondaryVariant permanece configurável, com default subtle. Demo Cancelar migrou de neutral contornado para subtle. Callbacks e ação principal preservados; referências anteriores continuam apenas como histórico.",
     "AJUSTADO a pedido do usuário — Fase 2: subtle renomeado para secondary cinza na API, CSS, consumidores e documentação; secondary verde não existe mais no Button. Mesmo visual, estados, nomes acessíveis e comportamento de clique. Variantes finais: primary, secondary, neutral, destructive, link; matriz 5×5×6 = 150 combinações por tema, 300 nos dois temas. Tokens acao-sutil-* mantidos para evitar colisão com acao-secundaria verde ainda consumido por CallControlBar. ActionCard secundário e cancelar/voltar/Sidebar passam a secondary. Histórico anterior preservado; breaking change documentada.",
     "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
-    "ATUALIZAÇÃO DOCUMENTAL — a matriz atual do Button tem 135 combinações por tema (120 preenchidas: quatro variantes, seis formatos e cinco estados; 15 de link: cinco formatos e três estados), 270 no total. Contagens anteriores de 150/300 nas decisões permanecem apenas como histórico. Variantes atuais: primary, secondary cinza, neutral, destructive e link; link não aceita count, pressed ou loading. Sem mudança de comportamento deste componente."
+    "ATUALIZAÇÃO DOCUMENTAL — a matriz atual do Button tem 135 combinações por tema (120 preenchidas: quatro variantes, seis formatos e cinco estados; 15 de link: cinco formatos e três estados), 270 no total. Contagens anteriores de 150/300 nas decisões permanecem apenas como histórico. Variantes atuais: primary, secondary cinza, neutral, destructive e link; link não aceita count, pressed ou loading. Sem mudança de comportamento deste componente.",
+    "ADOTADO — herda os cantos maiores do Card (raio-m). MANTIDO — ações e estados.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
-  "references": { "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primária, Ações/Destrutiva incluindo variantes -transparente, Fundos, Textos, Ícones), Estrutural (raio-xp/circular, foco-espessura, espaco-xp/p/m, icone-pequeno/grande), Tipografia Estilo (texto-m-forte, texto-p)" }
+  "references": {
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primária, Ações/Destrutiva incluindo variantes -transparente, Fundos, Textos, Ícones), Estrutural (raio-xp/circular, foco-espessura, espaco-xp/p/m, icone-pequeno/grande), Tipografia Estilo (texto-m-forte, texto-p)"
+  }
 }

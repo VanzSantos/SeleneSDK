@@ -138,7 +138,7 @@ export function NotificationCenter({
           ) : (
             <ul className={styles.list}>
               {visible.map((item) => (
-                <li key={item.id} className={styles.item}>
+                <li key={item.id} className={`${styles.item} ${item.read ? "" : styles.itemUnread}`}>
                   <Checkbox
                     checked={selected.has(item.id)}
                     onChange={(checked) => toggleSelected(item.id, checked)}

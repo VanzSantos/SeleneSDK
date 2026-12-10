@@ -3,7 +3,7 @@
   "originalName": "AreaTexto",
   "oneLiner": "Campo de texto de formulário multi-linha, com rótulo, mensagem de apoio e estados — mesma família visual do TextField.",
   "category": "data-entry",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Usuário precisa digitar um valor de texto longo, com múltiplas linhas (comentário, descrição, observação).",
   "whenNotToUse": "Texto curto de uma linha (use TextField); escolha entre opções pré-definidas (use Select, a construir); valor booleano (use Checkbox/Radio).",
   "anatomy": [
@@ -162,6 +162,9 @@
     "typography": [
       "type-style.texto-m",
       "type-style.texto-micro"
+    ],
+    "iconColor": [
+      "semantic.icone-erro"
     ]
   },
   "a11y": {
@@ -210,7 +213,10 @@
     "Foco + erro: erro vence visualmente — mesma regra já fixada em text-field.contract.json, aplicada aqui por consistência entre contratos de data-entry, não reaberta.",
     "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.fundo-superficie pra semantic.fundo-campo (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro fundo-campo é idêntico a fundo-superficie (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (fundo-campo um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
-    "EXTENSÃO — accessibleLabel: auditoria de acessibilidade (2026-11-10, perfil padrão) (WCAG 3.3.2/4.1.2) — FilterBar e CommentComposer usavam o campo só com placeholder. Quem não mostra `label` visível agora declara o nome por aqui. Não substitui o rótulo visível: pra formulários, `label` continua sendo o recomendado."
+    "EXTENSÃO — accessibleLabel: auditoria de acessibilidade (2026-11-10, perfil padrão) (WCAG 3.3.2/4.1.2) — FilterBar e CommentComposer usavam o campo só com placeholder. Quem não mostra `label` visível agora declara o nome por aqui. Não substitui o rótulo visível: pra formulários, `label` continua sendo o recomendado.",
+    "ADOTADO (aproximação ao AuroraDS) — estado de erro com ícone de aviso (warning-circle, icone-erro) à direita no topo, alinhado à primeira linha, como no AuroraDS. Além do Aurora, resolve WCAG 1.4.1: o erro deixa de depender só da cor da borda. O ícone é decorativo; a mensagem continua no helperText ligado por aria-describedby. icone-erro dá 8,1:1 no claro e 7,6:1 no escuro contra a superfície.",
+    "MANTIDO — borda, foco, erro, desabilitado e contador seguem o TextField e o AuroraDS (Input - multilinha); só o ícone de erro foi acrescentado.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos incluindo texto-erro), Estrutural (raio-pp, foco-espessura, espaco-xp/pp), Tipografia Estilo (texto-m, texto-micro)"

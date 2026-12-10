@@ -3,7 +3,7 @@
   "originalName": "CampoSelecao",
   "oneLiner": "Campo de formulário para escolher 1 ou mais opções de uma lista, via combobox customizado (não é um <select> nativo).",
   "category": "data-entry",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Escolher entre um conjunto de opções pré-definidas, quando TextField/Textarea não servem (valor livre) e Radio não serve (lista longa ou some do layout quando fechada).",
   "whenNotToUse": "Só 2-6 opções sempre visíveis de uma vez (prefira Radio, sem exigir um clique a mais pra ver as alternativas); valor booleano (Checkbox); texto livre (TextField).",
   "anatomy": [
@@ -143,7 +143,8 @@
     "iconColor": [
       "semantic.icone-secundario",
       "semantic.icone-inativo",
-      "semantic.acao-primaria"
+      "semantic.acao-primaria",
+      "semantic.icone-erro"
     ],
     "typography": [
       "type-style.texto-m"
@@ -216,7 +217,12 @@
     "RESOLVIDO — Enter/Espaço para confirmar a seleção são tratados no onKeyDown do botão-gatilho, não da opção. Bug real encontrado testando: como o foco real nunca sai do botão (navegação virtual), um onKeyDown na <div> da opção nunca dispara — keydown só chega no elemento que de fato está focado no DOM.",
     "RESOLVIDO — foco real de teclado nunca sai do botão-gatilho, mesmo durante navegação (padrão 'virtual' do useListNavigation: aria-activedescendant simula o foco, o DOM focus fica parado). Bug real encontrado ao testar no navegador (não só inspeção de código): clique do mouse numa opção movia o foco do DOM pro <div> dela (mesmo com tabIndex=-1) — quando o popup fechava e a opção sumia do DOM, o foco se perdia e voltava pro topo da página. onMouseDown={e => e.preventDefault()} sozinho não foi suficiente (confirmado testando — algum handler interno ainda focava a opção). Fix definitivo: guardar um ref pro próprio botão-gatilho e chamar .focus() nele explicitamente ao fim de toda seleção (única ou múltipla), independente da causa exata do desvio de foco.",
     "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.fundo-superficie pra semantic.fundo-campo (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro fundo-campo é idêntico a fundo-superficie (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (fundo-campo um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "ADOTADO (aproximação ao AuroraDS, páginas Input - select e Input - autocomplete) — estado de erro com ícone de aviso (warning-circle, icone-erro) antes da seta, como no Aurora. Resolve também WCAG 1.4.1: o erro não depende só da cor da borda. O ícone é decorativo; a mensagem continua no helperText (aria-describedby).",
+    "ADOTADO — seta em acao-primaria (verde) em repouso e foco, e invertida (caret-up) com a lista aberta, como no Aurora; em erro a seta fica em icone-secundario e desabilitado em icone-inativo. acao-primaria dá 7,1:1 no claro e 3,7:1 no escuro contra a superfície.",
+    "MANTIDO — altura de 44px (alinhada ao Button e ao TextField; o Aurora usa 56px), borda em borda-campo (4,8:1, o Aurora usa um cinza de ~1,5:1 que não passa WCAG 1.4.11), valor em peso normal (o Aurora usa negrito) e lista com borda-base.",
+    "NÃO ADOTADO — seleção múltipla com chips dentro do campo (o Aurora mostra um chip por valor): o Selene resume a seleção em texto com reticências, mais estável em colunas estreitas. Fica como proposta, já que o Chip removível existe.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno/medio), Tipografia Estilo (texto-m)"

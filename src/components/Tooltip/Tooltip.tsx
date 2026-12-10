@@ -13,6 +13,7 @@ import {
   useDismiss,
   useRole,
   useInteractions,
+  safePolygon,
   type Placement,
 } from "@floating-ui/react";
 import { useRef } from "react";
@@ -51,7 +52,10 @@ export function Tooltip({
     ],
   });
 
-  const hover = useHover(context, { move: false });
+  // safePolygon: o ponteiro pode ir do gatilho até o balão sem ele fechar (WCAG 1.4.13,
+  // conteúdo sobreposto que aparece no hover precisa continuar visível enquanto o
+  // ponteiro está nele). O pequeno atraso de abertura evita balão piscando ao cruzar a tela.
+  const hover = useHover(context, { move: false, delay: { open: 150, close: 0 }, handleClose: safePolygon() });
   const focus = useFocus(context);
   const dismiss = useDismiss(context);
   const role = useRole(context, { role: "tooltip" });
@@ -89,7 +93,7 @@ export function Tooltip({
             {...getFloatingProps()}
           >
             {text}
-            <FloatingArrow ref={arrowRef} context={context} className={styles.arrow} />
+            <FloatingArrow ref={arrowRef} context={context} className={styles.arrow} strokeWidth={1} />
           </div>
         </FloatingPortal>
       )}

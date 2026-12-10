@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 40,
   title: "Spinner",
   group: "Átomos",
-  status: "draft",
+  status: "validation",
   category: "display",
   contractFile: "contratos/spinner.contract.json",
   dependencies: [],

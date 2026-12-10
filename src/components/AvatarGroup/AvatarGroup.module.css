@@ -32,13 +32,40 @@
   height: var(--espaco-xgg);
 }
 
+/* "+N" no verde escuro (tom primary, padrão) ou cinza (neutral), com a tipografia
+   em negrito proporcional ao tamanho; no grupo neutral continua cinza. */
 .overflow {
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
+  /* padrão (tom primary): verde escuro com letra clara, o mesmo critério de contraste do avatar */
+  background: var(--acao-primaria-pressionada);
+  color: var(--acao-primaria-texto);
+  font-family: var(--texto-micro-forte-family);
+  font-size: var(--texto-micro-forte-size);
+  font-weight: var(--texto-micro-forte-weight);
+}
+
+/* no escuro acao-primaria-pressionada dava 1,9:1 contra o fundo e o +N sumia;
+   com acao-primaria passa de 3:1 (3,7:1), como os avatares do grupo */
+:root[data-theme="dark"] .overflow:not(.overflowNeutral) {
+  background: var(--acao-primaria);
+}
+
+.overflowNeutral {
   background: var(--fundo-secundario);
   color: var(--texto-secundario);
-  font-family: var(--texto-micro-family);
-  font-size: var(--texto-micro-size);
-  font-weight: var(--texto-micro-weight);
+}
+
+.medium.overflow {
+  font-size: var(--texto-p-forte-size);
+}
+
+.large.overflow {
+  font-size: var(--texto-m-forte-size);
+}
+
+.xlarge.overflow {
+  font-size: var(--texto-g-forte-size);
 }

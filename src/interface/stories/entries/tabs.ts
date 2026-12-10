@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 460,
   title: "Tabs",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "action",
   contractFile: "contratos/tabs.contract.json",
   dependencies: ["Badge"],

@@ -7,10 +7,10 @@ const story: StoryMeta = {
   order: 70,
   title: "Checkbox",
   group: "Átomos",
-  status: "draft",
+  status: "validation",
   category: "data-entry",
   contractFile: "contratos/checkbox.contract.json",
-  dependencies: ["Icon", "HelperText"],
+  dependencies: ["Icon", "HelperText", "Tooltip"],
   tokensSummary: ["semantic.acao-primaria", "semantic.borda-*", "structural.raio-xp"],
   description: "Controle booleano — marcado, desmarcado ou indeterminado. Todo o <label> é clicável, não só a caixa.",
   code: `<Checkbox label="Lembrar-me" checked={lembrar} onChange={setLembrar} />

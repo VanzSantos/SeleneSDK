@@ -3,7 +3,7 @@
   "originalName": "CentralDeNotificacoes",
   "oneLiner": "Botão-gatilho (ícone de sino, Badge de contagem de não lidas sobreposto ao ícone) que abre um Drawer na direita com a lista completa de notificações — filtro 'apenas não lidas', marcar como lidas (todas ou só as selecionadas) e exclusão em lote, sempre com confirmação antes de excluir.",
   "category": "overlay",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Ponto central de notificações/mensagens do usuário, tipicamente no header/topbar de um backoffice — quando é preciso mais que um Popover simples porque a lista pode crescer, precisa de filtro (só não lidas) e ações em lote (selecionar + excluir várias de uma vez).",
   "whenNotToUse": "Alerta pontual de uma ação que acabou de acontecer (isso é Toast); lista genérica de itens sem o conceito de lido/não lido (isso é só uma lista comum, ou Datatable se tiver colunas/ordenação).",
   "anatomy": [
@@ -17,23 +17,80 @@
     "Lista vazia (sem notificações, ou filtro 'apenas não lidas' sem nenhum resultado) — EmptyState (ícone 'bell', título/descrição variam conforme o motivo de estar vazia)",
     "ConfirmDialog (componente já existente, reaproveitado) — sempre aparece antes de excluir as selecionadas, confirmVariant='destructive', descrição sempre deixa claro que a ação não pode ser desfeita"
   ],
-  "dependencies": ["Button", "Badge", "Drawer", "Switch", "Checkbox", "EmptyState", "ConfirmDialog"],
+  "dependencies": [
+    "Button",
+    "Badge",
+    "Drawer",
+    "Switch",
+    "Checkbox",
+    "EmptyState",
+    "ConfirmDialog"
+  ],
   "props": [
-    { "name": "notifications", "type": "array", "required": true, "description": "Array de { id: string, title: string, description?: string, timestamp?: string, read: boolean }. Fonte da verdade fica 100% com o consumidor — NotificationCenter nunca muta esse array diretamente, só chama os callbacks abaixo." },
-    { "name": "onMarkAsRead", "type": "function", "required": true, "description": "Assinatura (id: string) => void. Chamado uma vez por item, em loop, quando 'Marcar como lidas' (linha 2, com seleção ativa) é clicado — cobre marcar 1 ou várias selecionadas como lidas (o loop roda dentro de um único handler, React já agrupa as atualizações num só re-render)." },
-    { "name": "onMarkAllAsRead", "type": "function", "required": true, "description": "Assinatura () => void. Chamado ao clicar em 'Marcar todas como lidas' (linha 2, sem seleção ativa, só quando há pelo menos 1 não lida) — marca TODAS as notificações como lidas de uma vez, independente de seleção ou do filtro 'apenas não lidas' estar ativo." },
-    { "name": "onDeleteMany", "type": "function", "required": true, "description": "Assinatura (ids: string[]) => void. Chamado depois da confirmação, pro botão 'Apagar N selecionada(s)' — cobre exclusão de 1 item (selecionar 1 só) ou de vários; 'excluir todas' também é alcançável por essa mesma via, usando 'Selecionar todos' antes." },
-    { "name": "accessibleLabel", "type": "string", "default": "Notificações", "required": false, "description": "aria-label do botão-gatilho E título acessível do Drawer (repassado pros dois — são a mesma funcionalidade, não faz sentido nomes diferentes)." }
+    {
+      "name": "notifications",
+      "type": "array",
+      "required": true,
+      "description": "Array de { id: string, title: string, description?: string, timestamp?: string, read: boolean }. Fonte da verdade fica 100% com o consumidor — NotificationCenter nunca muta esse array diretamente, só chama os callbacks abaixo."
+    },
+    {
+      "name": "onMarkAsRead",
+      "type": "function",
+      "required": true,
+      "description": "Assinatura (id: string) => void. Chamado uma vez por item, em loop, quando 'Marcar como lidas' (linha 2, com seleção ativa) é clicado — cobre marcar 1 ou várias selecionadas como lidas (o loop roda dentro de um único handler, React já agrupa as atualizações num só re-render)."
+    },
+    {
+      "name": "onMarkAllAsRead",
+      "type": "function",
+      "required": true,
+      "description": "Assinatura () => void. Chamado ao clicar em 'Marcar todas como lidas' (linha 2, sem seleção ativa, só quando há pelo menos 1 não lida) — marca TODAS as notificações como lidas de uma vez, independente de seleção ou do filtro 'apenas não lidas' estar ativo."
+    },
+    {
+      "name": "onDeleteMany",
+      "type": "function",
+      "required": true,
+      "description": "Assinatura (ids: string[]) => void. Chamado depois da confirmação, pro botão 'Apagar N selecionada(s)' — cobre exclusão de 1 item (selecionar 1 só) ou de vários; 'excluir todas' também é alcançável por essa mesma via, usando 'Selecionar todos' antes."
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "string",
+      "default": "Notificações",
+      "required": false,
+      "description": "aria-label do botão-gatilho E título acessível do Drawer (repassado pros dois — são a mesma funcionalidade, não faz sentido nomes diferentes)."
+    }
   ],
   "variants": [],
-  "states": ["default", "empty", "filtered-empty", "selection"],
+  "states": [
+    "default",
+    "empty",
+    "filtered-empty",
+    "selection"
+  ],
   "tokensAllowed": {
-    "background": ["semantic.fundo-secundario", "semantic.fundo-superficie"],
-    "text": ["semantic.texto-primario", "semantic.texto-secundario"],
-    "focusRing": ["structural.foco-espessura"],
-    "radius": ["structural.raio-pp"],
-    "spacing": ["structural.espaco-xp", "structural.espaco-pp", "structural.espaco-p", "structural.espaco-m"],
-    "typography": ["type-style.texto-p", "type-style.texto-micro"]
+    "background": [
+      "semantic.fundo-secundario",
+      "semantic.fundo-superficie"
+    ],
+    "text": [
+      "semantic.texto-primario",
+      "semantic.texto-secundario"
+    ],
+    "focusRing": [
+      "structural.foco-espessura"
+    ],
+    "radius": [
+      "structural.raio-pp"
+    ],
+    "spacing": [
+      "structural.espaco-xp",
+      "structural.espaco-pp",
+      "structural.espaco-p",
+      "structural.espaco-m"
+    ],
+    "typography": [
+      "type-style.texto-p",
+      "type-style.texto-micro"
+    ]
   },
   "a11y": {
     "role": "nenhuma role própria além das já definidas em Button (gatilho) e Drawer (painel, role='dialog') — reaproveitados sem alteração. O wrapper que aumenta a área de clique do gatilho é um <span> puramente visual (sem role/tabIndex próprio) — o controle acessível de verdade continua sendo o <button> nativo por dentro.",
@@ -48,11 +105,26 @@
     ],
     "contrastMin": "Mesma régua já validada em Badge (contador), Switch, Checkbox e EmptyState — nenhuma cor nova introduzida por este contrato."
   },
-  "events": { "status": "não definido no contrato original" },
+  "events": {
+    "status": "não definido no contrato original"
+  },
   "composition": {
-    "canContain": ["Button", "Badge", "Drawer", "Switch", "Checkbox", "EmptyState", "ConfirmDialog"],
-    "canBeContainedBy": ["header/topbar de qualquer template de backoffice (ex.: BackofficeTemplate)"],
-    "doNotCombine": ["NotificationCenter dentro de NotificationCenter", "um segundo Drawer/Popover próprio pro mesmo propósito — o Drawer já é o painel completo, não precisa de outro nível de overlay por cima"]
+    "canContain": [
+      "Button",
+      "Badge",
+      "Drawer",
+      "Switch",
+      "Checkbox",
+      "EmptyState",
+      "ConfirmDialog"
+    ],
+    "canBeContainedBy": [
+      "header/topbar de qualquer template de backoffice (ex.: BackofficeTemplate)"
+    ],
+    "doNotCombine": [
+      "NotificationCenter dentro de NotificationCenter",
+      "um segundo Drawer/Popover próprio pro mesmo propósito — o Drawer já é o painel completo, não precisa de outro nível de overlay por cima"
+    ]
   },
   "forbidden": [
     "excluir notificações selecionadas sem passar pelo ConfirmDialog primeiro — pedido explícito do usuário: 'sempre antes de apagar é necessário uma confirmação, lembrando que esta ação não poderá ser desfeita'",
@@ -79,7 +151,12 @@
     "onMarkAsUnread e onDelete (1 id só) saíram do contrato nesta rodada — sem nenhum gatilho de UI que os chamasse mais (per-item actions foram todas removidas), mantê-los como props obrigatórias sem nenhum caminho de uso seria uma API morta/confusa. 'Marcar como lidas' (seleção) reaproveita onMarkAsRead em loop, um call por id — React já agrupa (batch) atualizações de estado disparadas dentro do mesmo handler síncrono, então não há problema de performance/múltiplos re-renders.",
     "'O botão apagar só deve aparecer quando algum item estiver selecionado' — confirmado: `selected.size > 0` é a única condição que renderiza a barra de exclusão, sem nenhum estado alternativo que a mostre fora disso.",
     "Confirmação sempre com confirmVariant='destructive' e a frase-base 'Esta ação não pode ser desfeita' — reaproveita 100% o ConfirmDialog já existente no harness.",
-    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado."
+    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
+    "ADOTADO (aproximação ao AuroraDS, Notificação) — item não lido com tom verde claro (12% de acao-primaria sobre a superfície) além do título em negrito; lidas ficam sem tom. Texto secundário sobre o tom com contraste acima de 4,5:1.",
+    "NÃO ADOTADO — indicador textual 'Não lida' em verde e ícone 'Visualizada' por item: o Selene resume o total de não lidas no Badge e permite filtrar; fica como proposta.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
-  "references": { "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)" }
+  "references": {
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"
+  }
 }

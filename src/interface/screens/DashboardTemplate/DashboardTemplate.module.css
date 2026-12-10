@@ -30,7 +30,7 @@
   margin: 0;
   color: var(--texto-primario);
   font-family: var(--texto-m-family);
-  font-size: 22px;
+  font-size: var(--titulo-p-size);
   font-weight: 700;
 }
 
@@ -58,6 +58,7 @@
 .tableSection {
   background: var(--fundo-superficie);
   border: 1px solid var(--borda-base);
-  border-radius: var(--raio-pp);
+  /* acompanha o raio do Card (raio-m) */
+  border-radius: var(--raio-m);
   padding: var(--espaco-m);
 }

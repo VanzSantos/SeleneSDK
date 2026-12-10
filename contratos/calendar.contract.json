@@ -3,7 +3,7 @@
   "originalName": "Calendario",
   "oneLiner": "Grade de mês com seleção de uma data — navegação simples (mês anterior/próximo) e complexa (pular direto pra outro mês/ano) na mesma interação.",
   "category": "data-entry",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Selecionar uma única data de calendário, seja como campo isolado (ex.: data de um evento) ou como base visual reaproveitada por DatePicker/DateTimePicker (que o abrem dentro de um popover ancorado num campo de texto).",
   "whenNotToUse": "Selecionar um intervalo de datas diretamente (isso é DatePicker com range, que reaproveita este Calendar por dentro, mas decide a lógica de início/fim por fora); selecionar hora (isso é TimePicker); mostrar eventos/compromissos de uma agenda (fora de escopo deste harness — Calendar aqui é só um seletor de data, não uma agenda visual).",
   "anatomy": [
@@ -157,7 +157,10 @@
     "Locale fixo em pt-BR (nomes de mês e dia da semana hardcoded), sem prop de internacionalização — o harness inteiro já é pt-BR (mesmo racional de Alert/Toast/Datatable não terem prop de idioma).",
     "Dias de mês adjacente usam opacity: 0.5 (valor cru, não é um token de cor) sobre a mesma cor semantic.texto-inativo, em vez de um token de opacidade dedicado — mesma classe de exceção documentada em border-width de Checkbox/Radio/Switch e no padding 0 do Datatable condensed: resolve uma necessidade visual real (esmaecer sem inventar uma nova cor) sem token formal ainda existente pra 'opacidade' no harness.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto que usava acao-primaria como COR (estado ativo/hover/atual) ficava com 3,68:1 no modo escuro (#16814a sobre #161616; mínimo 4,5:1). Passou a usar acao-link-texto (#006631 no claro, #3ecf82 no escuro — 7,13:1 e 9,01:1). Bordas e fundos continuam em acao-primaria; só a cor do TEXTO mudou.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava texto-inativo, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a texto-secundario (6,87:1 / 8,70:1). texto-inativo fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava texto-inativo, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a texto-secundario (6,87:1 / 8,70:1). texto-inativo fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
+    "ADOTADO (aproximação ao AuroraDS, Calendário) — dias da semana em negrito, divisor sob o cabeçalho (borda-base) e hover do dia em verde claro (12% de acao-primaria sobre a superfície; o texto segue em texto-primario).",
+    "MANTIDO — dia selecionado em círculo verde escuro com texto claro (acao-primaria / acao-primaria-texto) e dias adjacentes e desabilitados em tons de texto, como no Aurora. NÃO ADOTADO — cabeçalho com o dia em destaque grande no topo: o Selene mantém a navegação por mês/ano no topo, mais compacta.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-circular/pp, foco-espessura, espaco-xp/pp/p/m, icone-pequeno), Tipografia Estilo (texto-p, texto-micro, texto-rotulo-botao)"

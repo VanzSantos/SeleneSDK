@@ -120,6 +120,11 @@ export function TextField({
           name={name}
           autoComplete={autoComplete}
         />
+        {error && (
+          // sinal de erro que não depende só da cor (WCAG 1.4.1); a mensagem
+          // vem do helperText, então o ícone é decorativo
+          <Icon name="warning-circle" size="medium" color="var(--icone-erro)" />
+        )}
         {isPassword ? (
           <button
             type="button"

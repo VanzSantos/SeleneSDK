@@ -47,6 +47,36 @@ export function ChipDemo() {
         </div>
       </DemoCard>
 
+      <DemoCard title="Com ícone" description="Adorno à esquerda; decorativo.">
+        <div className={styles.row}>
+          <Chip
+            label="Favoritos"
+            icon="star"
+            selected={filtros.ativos}
+            onToggle={(v) => setFiltros((f) => ({ ...f, ativos: v }))}
+          />
+          <Chip
+            label="Arquivados"
+            icon="clock"
+            selected={filtros.arquivados}
+            onToggle={(v) => setFiltros((f) => ({ ...f, arquivados: v }))}
+          />
+          <Chip label="Rascunho" icon="pencil-simple" />
+        </div>
+      </DemoCard>
+
+      <DemoCard title="Com avatar" description="Pessoa como filtro ou tag.">
+        <div className={styles.row}>
+          <Chip
+            label="Marina"
+            avatar={{ name: "Marina Souza" }}
+            selected={filtros.pendentes}
+            onToggle={(v) => setFiltros((f) => ({ ...f, pendentes: v }))}
+          />
+          <Chip label="Carlos" avatar={{ name: "Carlos Lima" }} removable onRemove={() => {}} />
+        </div>
+      </DemoCard>
+
       <DemoCard title="Variantes de cor" description="Estático.">
         <div className={styles.row}>
           <Chip label="Neutral" variant="neutral" />

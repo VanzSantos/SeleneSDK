@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 690,
   title: "KanbanTemplate",
   group: "Templates",
-  status: "draft",
+  status: "validation",
   category: "page",
   contractFile: "sem contrato — template, não componente",
   dependencies: ["KanbanBoard", "Button", "Popover", "Select", "Badge", "Chip", "Icon"],

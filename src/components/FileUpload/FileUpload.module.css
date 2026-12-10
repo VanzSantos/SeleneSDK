@@ -65,6 +65,8 @@
 
 .dropzone:hover:not(:disabled) {
   border-color: var(--acao-primaria);
+  /* tom verde claro, como no AuroraDS; o texto segue em texto-primario */
+  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
 }
 
 .dropzone:focus-visible {
@@ -74,7 +76,7 @@
 
 .dropzone.dragOver {
   border-color: var(--acao-primaria);
-  background: var(--fundo-secundario);
+  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
 }
 
 .dropzone.error {

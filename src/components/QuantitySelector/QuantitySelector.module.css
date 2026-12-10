@@ -2,8 +2,9 @@
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--borda-campo);
-  border-radius: var(--raio-pp);
-  overflow: hidden;
+  padding: var(--espaco-xp);
+  gap: var(--espaco-xp);
+  border-radius: var(--raio-circular);
   background: var(--fundo-campo);
 }
 
@@ -15,8 +16,14 @@
   height: 28px;
   padding: 0;
   border: none;
+  border-radius: var(--raio-circular);
   background: var(--fundo-secundario);
   cursor: pointer;
+}
+
+/* aumentar: botão verde cheio, como no AuroraDS */
+.increment:not(:disabled) {
+  background: var(--acao-primaria);
 }
 
 .button:disabled {
@@ -25,7 +32,7 @@
 
 .button:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 .value {

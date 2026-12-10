@@ -1,6 +1,8 @@
 .shell {
   display: flex;
   height: 100vh;
+  height: 100dvh;
+  position: relative;
   overflow: hidden;
   /* O SideNav precisa ser sempre a superfície mais CLARA das duas (ele vs. a
      página, ver SideNav.module.css): no claro o menu é fundo-superficie, então
@@ -17,6 +19,11 @@
   flex: 1;
   min-width: 0;
   overflow-y: auto;
+  /* Contêiner de posicionamento da área rolável: elementos position:absolute sem
+     ancestral posicionado (ex.: texto só-leitor-de-tela) usavam a página inteira
+     como referência, escapavam do overflow e deixavam o documento rolável —
+     qualquer foco/scrollIntoView rolava o shell todo pra cima e sobrava branco. */
+  position: relative;
 }
 
 /* Página isolada aberta via "?standalone=<id>" (StoryDetail, Templates/Páginas)

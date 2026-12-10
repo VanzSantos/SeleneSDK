@@ -12,7 +12,7 @@
 .title {
   margin: 0;
   font-family: var(--texto-m-family);
-  font-size: 28px;
+  font-size: var(--titulo-m-size);
   font-weight: 600;
   color: var(--texto-primario);
 }
@@ -57,7 +57,7 @@
 
 .name {
   font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: 12px;
+  font-size: var(--texto-micro-size);
   color: var(--texto-secundario);
   text-align: center;
 }

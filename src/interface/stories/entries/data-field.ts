@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 160,
   title: "DataField",
   group: "Átomos",
-  status: "draft",
+  status: "validation",
   category: "display",
   contractFile: "contratos/data-field.contract.json",
   dependencies: ["Icon"],

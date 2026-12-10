@@ -231,10 +231,14 @@ export function Select(props: SelectProps) {
         >
           {triggerLabel}
         </span>
+        {error && (
+          // erro sem depender só da cor da borda (WCAG 1.4.1); decorativo, a mensagem vem do helperText
+          <Icon name="warning-circle" size="small" color="var(--icone-erro)" />
+        )}
         <Icon
-          name="caret-down"
+          name={open ? "caret-up" : "caret-down"}
           size="small"
-          color={disabled ? "var(--icone-inativo)" : "var(--icone-secundario)"}
+          color={disabled ? "var(--icone-inativo)" : error ? "var(--icone-secundario)" : "var(--acao-primaria)"}
         />
       </button>
 

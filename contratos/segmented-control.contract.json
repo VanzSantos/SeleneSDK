@@ -3,7 +3,7 @@
   "originalName": "GrupoDeSegmentos",
   "oneLiner": "Grupo de botões de seleção única, lado a lado, pra alternar filtro/visualização — não é navegação (isso é Tabs), é uma escolha exclusiva entre opções sempre visíveis.",
   "category": "action",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Alternar entre um pequeno número de visualizações/filtros do MESMO conteúdo, todos com o mesmo peso visual e sempre visíveis lado a lado (ex.: 'Lista' / 'Grade', 'Dia' / 'Semana' / 'Mês', 'Todos' / 'Ativos' / 'Inativos').",
   "whenNotToUse": "Navegar entre seções de conteúdo diferentes, cada uma com seu próprio painel (isso é Tabs); menos de 2 opções (não faz sentido alternar entre 1 coisa só); mais de ~5 opções (fica apertado visualmente — nesse caso considere Select ou RadioGroup).",
   "anatomy": [
@@ -136,7 +136,9 @@
     "Ativação automática por seta (mesmo padrão de Tabs) — decisão do agente, não perguntada ao usuário, pelo mesmo motivo já documentado em tabs.contract.json: é o padrão mais comum e o custo de troca é baixo (não há painel caro sendo carregado).",
     "items é array de dados (value/label/icon/disabled), não children JSX livre — mesmo padrão de Tabs/Select, fonte única sem slot arbitrário.",
     "Sem contador (count) como o Tabs tem — não foi pedido pra este componente; SegmentedControl tende a ter labels mais curtos (ex.: 'Dia'/'Semana'/'Mês') onde um número ao lado quebraria a leitura compacta que o padrão visual pressupõe. Se aparecer pedido real, decisão nova.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "MANTIDO — revisado contra o AuroraDS (Tab - contained): grupo de opções com selecionado em destaque já equivalente; as variantes em pílula do Aurora ficam como proposta. Sem mudança visual.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-rotulo-botao)"

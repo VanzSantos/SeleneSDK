@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 350,
   title: "Timeline",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "display",
   contractFile: "contratos/timeline.contract.json",
   dependencies: ["Icon", "Link"],

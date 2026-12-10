@@ -25,6 +25,13 @@
 /* alvo mínimo de 24px de altura pros links (WCAG 2.5.8) */
 .item a {
   min-height: 24px;
+  border-radius: var(--raio-circular);
+  padding: 0 var(--espaco-xp);
+}
+
+/* hover em pílula cinza, como no AuroraDS */
+.item a:hover {
+  background: var(--fundo-secundario);
 }
 
 .current {

@@ -3,20 +3,23 @@
   "originalName": "CaixaSelecao",
   "oneLiner": "Controle de formulário booleano — marcado, desmarcado ou indeterminado.",
   "category": "data-entry",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Usuário precisa marcar/desmarcar uma opção independente (ex.: aceitar termos, 'lembrar-me'), ou uma de uma lista onde mais de uma pode estar marcada ao mesmo tempo.",
   "whenNotToUse": "Escolher exatamente 1 entre N opções mutuamente exclusivas (use Radio); valor precisa de mais de 2 estados reais além do indeterminado; alternar uma configuração que aplica na hora, sem precisar de submit (considerar Switch, fora deste harness por enquanto).",
   "anatomy": [
-    "<label> envolvendo a linha inteira (clicar em qualquer parte — caixa ou texto — alterna o estado, associação nativa via htmlFor/id)",
+    "Linha (superfície que reage a hover, pressionado e foco; raio-pp)",
+    "<label> como área clicável: caixa, rótulo e texto de apoio (htmlFor/id)",
     "Caixa quadrada (fundo, borda, raio)",
-    "Ícone de check (state checked) ou traço (indeterminate), só a caixa muda — nunca os dois ao mesmo tempo",
-    "Texto do rótulo",
+    "Ícone de check (checked) ou traço (indeterminate), nunca os dois",
+    "Texto do rótulo (em negrito e verde quando marcado)",
     "Indicador de obrigatório — asterisco (opcional, decorativo)",
-    "HelperText (embaixo, opcional)"
+    "HelperText como subtexto, alinhado ao rótulo (opcional)",
+    "Botão de ajuda com Tooltip, fora do <label> (opcional, helpText)"
   ],
   "dependencies": [
     "Icon",
-    "HelperText"
+    "HelperText",
+    "Tooltip"
   ],
   "props": [
     {
@@ -69,6 +72,12 @@
       "required": false
     },
     {
+      "name": "helpText",
+      "type": "string",
+      "required": false,
+      "description": "Explicação extra, mostrada num Tooltip por um botão de ajuda (ícone info, nome acessível 'Ajuda: <label>'). Fica fora do <label> para não marcar a caixa. Ignorado com hideLabel."
+    },
+    {
       "name": "onChange",
       "type": "function",
       "required": false,
@@ -91,7 +100,10 @@
       "semantic.fundo-superficie",
       "semantic.acao-primaria",
       "semantic.acao-inativa",
-      "semantic.fundo-campo"
+      "semantic.fundo-campo",
+      "semantic.fundo-secundario",
+      "semantic.acao-sutil-sobreposta",
+      "semantic.acao-primaria-transparente"
     ],
     "border": [
       "semantic.borda-base",
@@ -102,27 +114,40 @@
     ],
     "checkColor": [
       "semantic.acao-primaria-texto",
-      "semantic.icone-inativo"
+      "semantic.icone-inativo",
+      "semantic.icone-secundario"
     ],
     "text": [
       "semantic.texto-primario",
       "semantic.texto-inativo",
-      "semantic.texto-obrigatorio"
+      "semantic.texto-obrigatorio",
+      "semantic.acao-link-texto"
     ],
     "radius": [
-      "structural.raio-xp"
+      "structural.raio-xp",
+      "structural.raio-pp",
+      "structural.raio-circular"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.foco-espessura",
+      "structural.foco-deslocamento"
     ],
     "spacing": [
-      "structural.espaco-pp"
+      "structural.espaco-pp",
+      "structural.espaco-xp"
     ],
     "iconSize": [
-      "structural.icone-pequeno"
+      "structural.icone-pequeno",
+      "structural.icone-medio",
+      "structural.icone-extra-grande"
     ],
     "typography": [
-      "type-style.texto-m"
+      "type-style.texto-m",
+      "type-style.texto-m-forte"
+    ],
+    "size": [
+      "structural.botao-altura",
+      "structural.borda-espessura"
     ]
   },
   "a11y": {
@@ -130,12 +155,15 @@
     "requiredAria": [
       "aria-required quando required=true",
       "aria-invalid quando state=error",
-      "aria-describedby apontando pro id derivado do HelperText, quando helperText existe"
+      "aria-describedby apontando pro id derivado do HelperText, quando helperText existe",
+      "aria-labelledby apontando para o texto do rótulo (o subtexto fica só em aria-describedby)",
+      "aria-label 'Ajuda: <label>' no botão de ajuda"
     ],
     "keyboard": [
       "Espaço alterna o estado",
       "Tab move o foco",
-      "disabled sai da ordem de tabulação"
+      "disabled sai da ordem de tabulação",
+      "Com helpText, o botão de ajuda é a parada seguinte do Tab; o Tooltip abre no foco e fecha com Esc"
     ],
     "contrastMin": "AAA (7:1) como meta pro público 60+, mesma régua do Button/TextField.",
     "notes": "Alvo de toque mínimo 44×44px (igual Button/TextField) mesmo com a caixa visual menor (20px) — a área clicável real é o <label> inteiro, não só a caixa. Foco nunca só cor — anel visível combinando cor + espessura. Foco + erro: erro vence (mesma regra já registrada em text-field.contract.json, aplicada aqui por consistência, não reaberta)."
@@ -146,7 +174,8 @@
   "composition": {
     "canContain": [
       "Icon",
-      "HelperText"
+      "HelperText",
+      "Tooltip"
     ],
     "canBeContainedBy": [
       "formulários",
@@ -159,9 +188,9 @@
     "comunicar obrigatoriedade só pelo asterisco, sem required/aria-required no input",
     "comunicar erro só pela cor da borda, sem HelperText (intent=error) explicando o problema",
     "reimplementar o ícone de check/traço fora do átomo Icon (SVG inline, etc.)",
-    "colocar o gatilho de qualquer ícone extra fora do fluxo checkbox+label+helperText sem atualizar este contrato primeiro",
     "onChange com assinatura diferente de (checked: boolean) => void",
-    "setar indeterminate como atributo HTML (não existe) em vez de propriedade DOM via ref"
+    "setar indeterminate como atributo HTML (não existe) em vez de propriedade DOM via ref",
+    "colocar o botão de ajuda (ou outro controle) dentro do <label>"
   ],
   "decisions": [
     "REVISADO — hideLabel adicionado depois que datatable.contract.json precisou de um checkbox sem texto visível ao lado (coluna de seleção de linha/'selecionar todos', célula estreita). A primeira versão deste contrato resolvia isso proibindo Checkbox sem label visível, o que levou o Datatable a usar um <input> nativo por fora do átomo — quebrando a regra maior do harness de nunca ter interatividade fora de um componente. hideLabel resolve as duas coisas: o rótulo continua no DOM (nome acessível real, não um aria-label solto que fica dessincronizado do texto visível), só troca de visível pra clip/1px (mesma técnica sr-only que este componente já usa no próprio <input>, ver .input em Checkbox.module.css) quando true. Datatable agora usa <Checkbox hideLabel label=\"Selecionar linha X\" .../> em vez de reimplementar a caixa.",
@@ -177,7 +206,11 @@
     "Erro + foco: erro vence visualmente, mesma regra já fixada em text-field.contract.json — aplicada aqui por consistência entre os contratos de data-entry, não é uma nova decisão reaberta.",
     "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.fundo-superficie pra semantic.fundo-campo (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro fundo-campo é idêntico a fundo-superficie (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (fundo-campo um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
-    "CORRIGIDO — medição na seção Medidas (2026-11-17): com hideLabel=true a área clicável (o <label>) tinha 20×44px, porque o texto oculto sai do fluxo e a linha encolhia para a largura da caixa; isso ficava abaixo dos 24px de largura do alvo mínimo (WCAG 2.5.8) e do 44×44 que este contrato já declarava. Passou a ter min-width 44px com a caixa centralizada (.bare no CSS), então o alvo é 44×44px também sem rótulo visível. Sem token novo (o 44px é o mesmo valor fixo do alvo de toque da linha). Efeito: a coluna de seleção da Datatable fica 24px mais larga; sem mudança de API."
+    "CORRIGIDO — medição na seção Medidas (2026-11-17): com hideLabel=true a área clicável (o <label>) tinha 20×44px, porque o texto oculto sai do fluxo e a linha encolhia para a largura da caixa; isso ficava abaixo dos 24px de largura do alvo mínimo (WCAG 2.5.8) e do 44×44 que este contrato já declarava. Passou a ter min-width 44px com a caixa centralizada (.bare no CSS), então o alvo é 44×44px também sem rótulo visível. Sem token novo (o 44px é o mesmo valor fixo do alvo de toque da linha). Efeito: a coluna de seleção da Datatable fica 24px mais larga; sem mudança de API.",
+    "AJUSTADO a pedido do usuário — WIT 168088, aproximação ao AuroraDS (Checkbox v2, página Toogles), sem copiar. O que veio de lá: a linha inteira reage a hover e pressionado (cinza quando desmarcado, verde transparente quando marcado), rótulo marcado em negrito e verde (acao-link-texto, legível nos dois temas), subtexto dentro da área clicável (usa a prop helperText já existente) e botão de ajuda opcional. O que ficou diferente do Aurora, de propósito: a borda da caixa continua borda-campo (a do Aurora, #bdbdbd, tem cerca de 1,9:1 no branco, abaixo de 3:1); o subtexto continua texto-secundario (o #828282 do Aurora fica em cerca de 3,9:1); o foco é o anel sólido do Button, não o tracejado. A largura do rótulo em negrito é reservada desde antes de marcar, para o layout não mexer.",
+    "EXTENSÃO — helpText (prop nova, opcional, mudança de API não prevista no WIT 168088 e aprovada por Vanz na definição da direção): botão de ajuda com Tooltip, 32x32px, irmão do <label>. Substitui a proibição anterior de gatilho extra pela proibição de colocá-lo dentro do <label>. Comportamento, callbacks e demais props não mudam.",
+    "AJUSTADO — medidas fixas trocadas por tokens: 44px vira botao-altura e a borda de 2px vira 2x borda-espessura (revê a decisão anterior de borda fixa). Nenhum token novo; propor no PR um nome próprio para a altura de controles (botao-altura é reaproveitado fora do Button).",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos, Textos), Estrutural (raio-xp, foco-espessura, espaco-pp, icone-pequeno/medio), Tipografia Estilo (texto-m)"

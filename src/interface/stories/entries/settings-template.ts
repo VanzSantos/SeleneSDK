@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 670,
   title: "SettingsTemplate",
   group: "Templates",
-  status: "draft",
+  status: "validation",
   category: "page",
   contractFile: "sem contrato — template, não componente",
   dependencies: ["Card", "Tabs", "TextField", "Button", "Switch", "Avatar", "FileUpload", "PasswordStrengthMeter", "Alert"],

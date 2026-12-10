@@ -6,9 +6,9 @@ const story: StoryMeta = {
   order: 820,
   title: "Cores",
   group: "Tokens",
-  status: "draft",
+  status: "validation",
   tokenPage: "cores",
-  description: "Cores semânticas, nomeadas por função e não por tom. Cada token tem valor no tema claro e no escuro, e a lista dos componentes que o declaram.",
+  description: "Cores semânticas, nomeadas por função e não por tom, com valor no tema claro e no escuro e a lista dos componentes que o declaram. No fim, a escala de cores primitivas do Figma, que só serve de base.",
   code: "",
   Demo: NoDemo,
 };

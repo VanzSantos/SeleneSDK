@@ -1,11 +1,11 @@
 .toc {
   font-family: var(--texto-p-family);
-  font-size: 15px;
+  font-size: var(--texto-p-size);
 }
 
 .title {
   margin: 0 0 var(--espaco-pp);
-  font-size: 12px;
+  font-size: var(--texto-micro-size);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;

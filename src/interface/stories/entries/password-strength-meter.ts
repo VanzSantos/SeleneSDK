@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 210,
   title: "PasswordStrengthMeter",
   group: "Átomos",
-  status: "draft",
+  status: "validation",
   category: "display",
   contractFile: "contratos/password-strength-meter.contract.json",
   dependencies: [],

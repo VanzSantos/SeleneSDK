@@ -3,7 +3,7 @@
   "originalName": "Avatar",
   "oneLiner": "Representação visual de uma pessoa — foto, iniciais ou ícone genérico, nessa ordem de prioridade.",
   "category": "display",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Identificar visualmente uma pessoa (autor de um comentário, membro de uma lista, usuário logado no header) com foto quando disponível, caindo pra iniciais e depois pra um ícone genérico quando não há foto/nome.",
   "whenNotToUse": "Representar uma organização/marca com um logo (Avatar é sobre pessoas — iniciais derivadas de nome de pessoa, não de marca); grupo de vários avatares empilhados (composição de múltiplos Avatar por quem consome, não uma prop deste contrato).",
   "anatomy": [
@@ -68,6 +68,17 @@
       ],
       "required": false,
       "description": "Indicador de presença opcional, pontinho no canto inferior direito. Ausente (padrão) = sem indicador. Puramente decorativo pra leitor de tela (aria-hidden) — se o status precisa ser lido, é responsabilidade de quem consome expor isso em texto em outro lugar (ver decisions)."
+    },
+    {
+      "name": "tone",
+      "type": "enum",
+      "enum": [
+        "primary",
+        "neutral"
+      ],
+      "default": "primary",
+      "required": false,
+      "description": "Cor do avatar SEM foto (iniciais ou ícone). primary (padrão) = verde sólido com letra clara; neutral = cinza. Com foto, não faz diferença."
     }
   ],
   "variants": [
@@ -79,12 +90,15 @@
   ],
   "tokensAllowed": {
     "background": [
+      "semantic.acao-primaria",
+      "semantic.borda-inativo",
       "semantic.fundo-secundario",
-      "semantic.borda-inativo"
+      "semantic.fundo-superficie"
     ],
     "text": [
-      "semantic.texto-secundario",
-      "semantic.texto-primario"
+      "semantic.acao-primaria-texto",
+      "semantic.texto-primario",
+      "semantic.texto-secundario"
     ],
     "border": [
       "semantic.fundo-superficie"
@@ -110,8 +124,8 @@
       "structural.icone-grande"
     ],
     "typography": [
-      "type-style.texto-p",
-      "type-style.texto-m",
+      "type-style.texto-micro-forte",
+      "type-style.texto-p-forte",
       "type-style.texto-m-forte",
       "type-style.texto-g-forte"
     ]
@@ -169,7 +183,14 @@
     "Indicador de presença é aria-hidden (puramente visual) — cor sozinha não comunica estado pra quem não vê; se um fluxo real precisar que presença seja lida, é responsabilidade de quem consome adicionar texto em outro elemento, não deste contrato inventar uma frase tipo 'online' embutida (evita também problema de tradução/i18n dentro do componente).",
     "AJUSTADO a pedido do usuário (modo escuro) — 'a cor de fundo do avatar com texto e com ícone está muito próxima da cor de fundo, deixe ela um pouquinho mais clara'. fundo-secundario ficou quase idêntico à página depois da rodada de escurecimento geral dos fundos (fundo-secundario é o mais claro dos 3 níveis, mas ainda próximo de fundo-superficie).",
     "REVISADO a pedido do usuário — o primeiro fix trocou fundo-secundario por borda-inativo GLOBALMENTE (os dois temas), mas borda-inativo tem valores bem diferentes por tema: no escuro (#5c5b54) ficou correto, no claro (#9ca3af, bem mais saturado que o fundo-secundario original #f3f4f6) ficou escuro demais — 'apenas no modo claro, o fundo do círculo do avatar com letras e ícone está muito escuro'. Corrigido restringindo a troca só ao modo escuro, via seletor [data-theme=\"dark\"] .fallback no CSS — modo claro voltou pra fundo-secundario (correto desde sempre), modo escuro continua com borda-inativo (correto).",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10): o texto declarava cor só por herança (3,68:1 no escuro no valor do Rating; iniciais do Avatar com 3,28:1 sobre o fundo do modo escuro); agora usa texto-primario explicitamente."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10): o texto declarava cor só por herança (3,68:1 no escuro no valor do Rating; iniciais do Avatar com 3,28:1 sobre o fundo do modo escuro); agora usa texto-primario explicitamente.",
+    "AJUSTADO (aproximação ao AuroraDS, AB#168095) — TOM: o AuroraDS tem avatar sem foto em duas hierarquias, primário (verde sólido #006631, letra e ícone brancos) e secundário (verde claro #c0f2d4, letra verde). Adotado como a prop `tone`: primary, secondary e neutral. O PADRÃO é primary (verde sólido, ver decisão de contraste); o cinza de antes fica disponível como neutral. Isso muda a aparência de todo avatar sem foto que não passa `tone` (UserCard, Datatable e demais consumidores).",
+    "ADOTADO — o verde claro do secondary deriva de acao-primaria misturado com fundo-superficie (12%) e a letra usa acao-link-texto (5,9:1 no claro, 8,1:1 no escuro), então acompanha os dois temas sem token novo. O primary usa acao-primaria e acao-primaria-texto (9,4:1). O ícone genérico agora herda a cor do tom (currentColor).",
+    "AJUSTADO — iniciais em negrito, como no AuroraDS: small em texto-micro-forte (12px), medium em texto-p-forte, large em texto-m-forte e xlarge em texto-g-forte (antes small e medium eram peso normal).",
+    "MANTIDO — indicador de status (online/away/offline) com anel da cor da superfície e tamanho proporcional (8/10/14/18px); formato circle/square; foto → iniciais → ícone. O Aurora não tem frame para esses pontos.",
+    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — o verde claro (secondary) tem ~1,2:1 contra cartões e páginas claras (UserCard, por exemplo) e o contorno sumia; um aro de 1px foi tentado e não resolveu (ficou recortado e fraco). Decisão do Vanz: o PADRÃO volta a ser primary, verde escuro sólido com letra clara (acao-primaria sobre acao-primaria-texto, 9,4:1 no claro; 6,5:1 contra o cartão cinza), que identifica o avatar em qualquer fundo. O secondary e o neutral continuam disponíveis, para fundos que os contrastem. Isso substitui a decisão anterior de que o padrão seria secondary.",
+    "REMOVIDO — tom `secondary` (verde claro, que vinha do AuroraDS): dava ~1,2:1 contra cartões e páginas claras e ~1,1:1 no tema escuro, onde o avatar praticamente sumia (visto no catálogo). Um verde claro não chega a 3:1 num fundo escuro sem virar um verde médio, então não há ajuste de cor que o conserte. Decisão do Vanz: ficam só `primary` (padrão, verde sólido) e `neutral` (cinza), que passam nos dois temas. Quem usou `tone=\"secondary\"` (só existiu entre o #20 e este PR) recebe erro de tipo e deve trocar por `primary`.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos e Superfícies, Textos, Bordas/Sinalização), Estrutural (raio-circular, raio-p, icone-grande, icone-extra-grande, espaco-xg, espaco-xgg), Tipografia Estilo (texto-p, texto-m, texto-m-forte)"

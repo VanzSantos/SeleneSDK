@@ -4,13 +4,34 @@
   gap: var(--espaco-xp);
   min-height: 32px;
   box-sizing: border-box;
-  padding: 0 var(--espaco-pp);
-  border: 1px solid transparent;
+  padding: 0 var(--espaco-p);
+  border: var(--borda-espessura) solid transparent;
   border-radius: var(--raio-circular);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--texto-p-weight);
-  line-height: var(--texto-p-line-height);
+  font-family: var(--texto-p-forte-family);
+  font-size: var(--texto-p-forte-size);
+  font-weight: var(--texto-p-forte-weight);
+  line-height: var(--texto-p-forte-line-height);
+  transition: background-color 0.15s ease;
+}
+
+/* Adorno à esquerda: o ícone fica mais perto da borda; o avatar (24px) encosta
+   no arredondamento, com espaço-xp de cada lado dentro dos 32px de altura. */
+.withIcon {
+  padding-inline-start: var(--espaco-pp);
+}
+
+.withAvatar {
+  padding-inline-start: var(--espaco-xp);
+}
+
+/* O botão de remover (24px) já traz a sua área; o espaço à direita é só o resto. */
+.withRemove {
+  padding-inline-end: var(--espaco-xp);
+}
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
 }
 
 .label {
@@ -30,10 +51,14 @@ button.label {
   min-height: 24px;
 }
 
-.label:focus-visible {
+/* O foco do rótulo selecionável circunda o chip todo (pílula), não só o texto. */
+.chip:has(button.label:focus-visible) {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
-  border-radius: var(--raio-xp);
+  outline-offset: var(--foco-deslocamento);
+}
+
+button.label:focus-visible {
+  outline: none;
 }
 
 .removeButton {
@@ -81,10 +106,16 @@ button.label:disabled {
   color: var(--texto-invertido);
 }
 
+/* amarelo: dá 1,9:1 contra a página clara (WCAG 1.4.11), então no claro ganha borda mais
+   escura do mesmo tom (texto-aviso, 5,1:1); no escuro já dá 11:1 e a borda fica da cor do fundo. */
 .warning {
   background: var(--borda-aviso);
-  border-color: var(--borda-aviso);
+  border-color: var(--texto-aviso);
   color: var(--texto-escuro-fixo);
+}
+
+:root[data-theme="dark"] .warning {
+  border-color: var(--borda-aviso);
 }
 
 .error {
@@ -93,10 +124,41 @@ button.label:disabled {
   color: var(--texto-invertido);
 }
 
+/* Selecionado = primário (verde sólido). Hover e pressionado usam os mesmos
+   tokens do Button primary. */
 .selected {
   background: var(--acao-primaria);
   border-color: var(--acao-primaria);
   color: var(--acao-primaria-texto);
+}
+
+.selected.interactive:hover {
+  background: var(--acao-primaria-sobreposta);
+  border-color: var(--acao-primaria-sobreposta);
+}
+
+.selected.interactive:active {
+  background: var(--acao-primaria-pressionada);
+  border-color: var(--acao-primaria-pressionada);
+}
+
+/* Secundário (selecionável, ainda desligado): verde claro derivado de acao-primaria
+   sobre a superfície (12% → 20% → 27%), então acompanha os dois temas. Texto na cor
+   de link (verde); 4,6:1 no pior caso (pressionado, claro) e ≥ 7:1 no escuro. */
+.secondary {
+  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
+  /* borda cheia: o verde claro sozinho dá ~1,2:1 (claro) e ~1,1:1 (escuro) contra a
+     página; com acao-primaria o limite do chip passa de 3:1 nos dois temas (WCAG 1.4.11). */
+  border-color: var(--acao-primaria);
+  color: var(--acao-link-texto);
+}
+
+.secondary.interactive:hover {
+  background: color-mix(in srgb, var(--acao-primaria) 20%, var(--fundo-superficie));
+}
+
+.secondary.interactive:active {
+  background: color-mix(in srgb, var(--acao-primaria) 27%, var(--fundo-superficie));
 }
 
 .disabled {
@@ -104,4 +166,24 @@ button.label:disabled {
   border-color: var(--acao-inativa);
   color: var(--acao-inativa-texto);
   cursor: not-allowed;
+}
+
+/* Avatar de iniciais invertido em relação ao chip, como no AuroraDS: no chip
+   selecionado (verde sólido) ele é claro com letra verde; no secundário (verde
+   claro) ele é verde sólido com letra branca. O fallback do Avatar é o único
+   elemento com role="img" aqui dentro. */
+.selected .avatar [role="img"] {
+  background: var(--acao-primaria-texto);
+  color: var(--acao-primaria);
+}
+
+.secondary .avatar [role="img"] {
+  background: var(--acao-primaria);
+  color: var(--acao-primaria-texto);
+}
+
+/* No chip neutro o avatar sobe pra superfície, senão some no mesmo cinza. */
+.neutral .avatar [role="img"] {
+  background: var(--fundo-superficie);
+  color: var(--texto-secundario);
 }

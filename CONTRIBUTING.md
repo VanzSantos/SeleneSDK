@@ -74,6 +74,10 @@ num conflito de contrato ou de token, pergunte antes de escolher um lado.
 
 ## Seu trabalho é salvo sozinho (autosync)
 
+### Contraste
+
+`npm run check:contrast` mede, nos dois temas, o contraste dos pares de tokens que os componentes usam: texto sobre o preenchimento (4,5:1) e forma do componente contra os fundos onde aparece (3:1). Roda no CI e falha o PR se algum par cair. Ao revisar um componente, acrescente os pares novos em `scripts/check-contrast.mjs`. O script mede o que o CSS declara; o resultado final contra o fundo do consumidor (cartões, painéis) ainda se confere em tela.
+
 Rodar `npm run dev` liga o `scripts/autosync.mjs`: ~20 s depois da última alteração em
 `contratos/`, `tokens/` ou `src/`, ele **commita e dá push** na sua branch. Assim o
 trabalho fica registrado mesmo incompleto, sem você lembrar de `git add`/`commit`/`push`.
@@ -142,6 +146,21 @@ frase de contexto no corpo do PR ajuda igual.
    Opcional: `previewAsCards: true` com a demo feita de `<DemoCard title="…">` (um cartão por
    grupo, com o código gerado dos próprios componentes, ou `code=` quando precisar de outro).
    Nesse caso a seção "Código" do topo não aparece, porque cada cartão já traz o seu.
+
+### Status do componente
+
+O campo `status` da entrada (`entries/<id>.ts`) e do contrato conta em que ponto o componente está:
+
+| Status | Tag | Sidenav (à esquerda do nome) | Quando |
+|---|---|---|---|
+| `draft` — Rascunho | cinza claro | nome mais claro + bolinha cinza vazada | Definições gerais. Pode ficar assim por muito tempo. |
+| `validation` — Validação | branca | nome mais claro + bolinha cinza cheia | Revisão feita; falta testar nas interfaces. Deve durar pouco. |
+| `stable` — Pronto | nenhuma | nome normal, sem marca | Estado esperado de todo componente. |
+| `deprecated` — Obsoleto | cinza escuro, letra clara | nome mais claro + X | Descontinuado; sai do SDK quando nenhuma tela usar. |
+
+As marcas são só forma, em cinza (mesma cor do chevron das categorias), pra não depender de cor. O espaço da marca é reservado em todos os itens, então os nomes ficam alinhados.
+
+A passagem para Pronto é manual, depois dos testes nas interfaces, e leva uma entrada em `decisions`.
 
 ### Um protótipo
 

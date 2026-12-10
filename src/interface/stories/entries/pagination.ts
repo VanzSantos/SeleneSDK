@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 310,
   title: "Pagination",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "action",
   contractFile: "contratos/pagination.contract.json",
   dependencies: ["Button", "Icon"],

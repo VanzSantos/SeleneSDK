@@ -49,6 +49,14 @@ export function BadgeDemo() {
         </div>
       </DemoCard>
 
+      <DemoCard title="Bolinha" description="dot: sem texto visível; label vira o nome acessível.">
+        <div className={styles.row}>
+          <Badge variant="error" label="Há novidades" dot />
+          <Badge variant="success" label="Online" dot />
+          <Badge variant="info" label="Novo" dot />
+        </div>
+      </DemoCard>
+
       <DemoCard title="Modo anexado" description="Position, os 4 cantos do pai.">
         <div className={styles.row}>
           {(["top-right", "top-left", "bottom-right", "bottom-left"] as const).map((position) => (

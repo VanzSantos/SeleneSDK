@@ -31,6 +31,11 @@ export function ProgressBarDemo() {
         <ProgressBar value={25} variant="critical" accessibleLabel="Atrasado" showValue />
       </DemoCard>
 
+      <DemoCard title="Indeterminado" description="Progresso desconhecido: um segmento corre pela trilha. Sem porcentagem.">
+        <ProgressBar indeterminate accessibleLabel="Carregando" />
+        <ProgressBar indeterminate variant="neutral" accessibleLabel="Carregando (neutro)" />
+      </DemoCard>
+
       <DemoCard title="Dinâmico" description="Animado.">
         <ProgressBar value={progresso} accessibleLabel="Enviando arquivo" showValue />
       </DemoCard>

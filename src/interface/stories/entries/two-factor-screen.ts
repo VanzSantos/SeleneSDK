@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 760,
   title: "TwoFactorScreen",
   group: "Páginas",
-  status: "draft",
+  status: "validation",
   category: "page",
   contractFile: "sem contrato — página, não componente",
   dependencies: ["Otp", "Button", "Alert"],

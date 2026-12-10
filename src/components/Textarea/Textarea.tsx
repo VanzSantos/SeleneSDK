@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { FieldLabel } from "../FieldLabel/FieldLabel";
 import { HelperText } from "../HelperText/HelperText";
+import { Icon } from "../Icon/Icon";
 import styles from "./Textarea.module.css";
 
 export type TextareaState = "default" | "focus" | "error" | "disabled" | "readOnly";
@@ -79,6 +80,11 @@ export function Textarea({
           aria-describedby={helperText ? `${fieldId}-message` : undefined}
           name={name}
         />
+        {error && (
+          <span className={styles.errorIcon}>
+            <Icon name="warning-circle" size="medium" color="var(--icone-erro)" />
+          </span>
+        )}
       </div>
       {(helperText || (showCharacterCount && maxLength !== undefined)) && (
         <div className={styles.footer}>

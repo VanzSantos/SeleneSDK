@@ -1,0 +1,174 @@
+#!/usr/bin/env node
+// Confere o contraste (WCAG 2.x) dos pares de tokens que os componentes usam, nos
+// dois temas, lendo tokens/tokens.css. Não abre navegador: mede o que o CSS declara.
+//
+//   npm run check:contrast            falha (exit 1) se algum par ficar abaixo do mínimo
+//   npm run check:contrast -- --all   também lista os pares que passam
+//
+// Duas famílias de checagem:
+//   text   texto sobre o preenchimento do componente           mínimo 4,5:1 (WCAG 1.4.3)
+//   shape  forma do componente (preenchimento OU borda) contra  mínimo 3:1   (WCAG 1.4.11)
+//          os fundos onde ele aparece (superfície e fundo secundário)
+// Componentes desabilitados são isentos pela WCAG e não entram aqui.
+//
+// Regra do projeto: o contraste ENTRE componentes (forma contra o fundo) vale tanto
+// quanto o do texto. Ao revisar um componente, acrescente o par novo em PAIRS.
+//
+// Valores aceitos em fg/bg/fill/border:
+//   "acao-primaria"                       token semântico (resolvido no tema atual)
+//   "mix(acao-primaria,12,fundo-superficie)"   12% do 1º sobre o 2º (como color-mix do CSS)
+//   "#111111"                             hex literal
+// `border` pode ser um objeto { light, dark } quando o tema muda a borda.
+
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const css = readFileSync(join(root, "tokens/tokens.css"), "utf8");
+
+// ---------- tokens por tema ----------
+const darkStart = css.indexOf(':root[data-theme="dark"]');
+const readVars = (text) => {
+  const vars = {};
+  for (const m of text.matchAll(/--([\w-]+)\s*:\s*(#[0-9a-fA-F]{6})(?:[0-9a-fA-F]{2})?\s*;/g)) vars[m[1]] = m[2].toLowerCase();
+  return vars;
+};
+const light = readVars(css.slice(0, darkStart));
+const THEMES = { light, dark: { ...light, ...readVars(css.slice(darkStart)) } };
+
+// ---------- cor e contraste ----------
+const toRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const toHex = (rgb) => "#" + rgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+const lin = (c) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+const lum = (hex) => {
+  const [r, g, b] = toRgb(hex);
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+};
+const ratio = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
+
+function resolve(spec, theme) {
+  if (spec.startsWith("#")) return spec.toLowerCase();
+  const mix = spec.match(/^mix\(([\w-]+),(\d+),([\w-]+)\)$/);
+  if (mix) {
+    const [, top, pct, under] = mix;
+    const a = toRgb(resolve(top, theme));
+    const b = toRgb(resolve(under, theme));
+    const p = Number(pct) / 100;
+    return toHex(a.map((v, i) => v * p + b[i] * (1 - p)));
+  }
+  const v = THEMES[theme][spec];
+  if (!v) throw new Error(`token "${spec}" não encontrado em tokens.css (tema ${theme})`);
+  return v;
+}
+
+// ---------- pares ----------
+const GROUNDS = ["fundo-superficie", "fundo-secundario"]; // onde os componentes aparecem
+
+/** text: [componente, fg, bg] — mínimo 4,5 */
+const TEXT = [
+  ["Texto primário na superfície", "texto-primario", "fundo-superficie"],
+  ["Texto secundário na superfície", "texto-secundario", "fundo-superficie"],
+  ["Texto secundário no fundo secundário", "texto-secundario", "fundo-secundario"],
+  ["Link", "acao-link-texto", "fundo-superficie"],
+  ["Button/Switch/Avatar/Chip selecionado (texto no verde)", "acao-primaria-texto", "acao-primaria"],
+  ["Calendário: dia no hover", "texto-primario", "mix(acao-primaria,12,fundo-superficie)"],
+  ["Calendário: dia de hoje no hover", "acao-link-texto", "mix(acao-primaria,12,fundo-superficie)"],
+  ["FileUpload: texto secundário no hover/arrastar", "texto-secundario", "mix(acao-primaria,12,fundo-superficie)"],
+  ["FileUpload: texto no hover/arrastar", "texto-primario", "mix(acao-primaria,12,fundo-superficie)"],
+  ["Aba no hover (texto secundário)", "texto-secundario", "fundo-secundario"],
+  ["Aba selecionada (texto)", "acao-link-texto", "fundo-superficie"],
+  ["Notificação não lida: descrição e hora", "texto-secundario", "mix(acao-primaria,12,fundo-superficie)"],
+  ["Notificação não lida: título", "texto-primario", "mix(acao-primaria,12,fundo-superficie)"],
+  ["Chip secundário, repouso", "acao-link-texto", "mix(acao-primaria,12,fundo-superficie)"],
+  ["Chip secundário, hover", "acao-link-texto", "mix(acao-primaria,20,fundo-superficie)"],
+  ["Chip secundário, pressionado", "acao-link-texto", "mix(acao-primaria,27,fundo-superficie)"],
+  ["Chip/Badge info", "texto-invertido", "fundo-info-forte"],
+  ["Chip/Badge success", "texto-invertido", "fundo-sucesso-forte"],
+  ["Chip/Badge warning", "texto-escuro-fixo", "borda-aviso"],
+  ["Chip/Badge error", "texto-invertido", "fundo-erro-forte"],
+  ["Badge critical", "texto-invertido", "acao-destrutiva-pressionada"],
+  ["Badge accent1", "texto-escuro-fixo", "borda-apoio-3"],
+  ["Badge accent2", "texto-invertido", "fundo-apoio-1-forte"],
+  ["Badge accent3", "texto-invertido", "fundo-apoio-2-forte"],
+  ["Tooltip", "texto-invertido", "fundo-invertido"],
+  ["AvatarGroup +N (padrão)", "acao-primaria-texto", "acao-primaria-pressionada"],
+];
+
+/** shape: [componente, fill, border|{light,dark}|null, grounds?] — fill OU border ≥ 3 */
+const SHAPE = [
+  ["Avatar primary / Chip selecionado", "acao-primaria", null],
+  ["Avatar neutral", "fundo-secundario", "icone-secundario"],
+  ["Chip neutro (borda do controle)", "fundo-secundario", "borda-campo"],
+  ["Chip secundário (borda)", "mix(acao-primaria,12,fundo-superficie)", "acao-primaria"],
+  ["Chip/Badge info", "fundo-info-forte", null],
+  ["Chip/Badge success", "fundo-sucesso-forte", null],
+  ["Chip/Badge error", "fundo-erro-forte", null],
+  ["Chip/Badge warning", "borda-aviso", { light: "texto-aviso", dark: "borda-aviso" }],
+  ["Badge critical", "acao-destrutiva-pressionada", { light: "acao-destrutiva-pressionada", dark: "borda-erro" }],
+  ["Badge accent1", "borda-apoio-3", { light: "fundo-sucesso-forte", dark: "borda-apoio-3" }],
+  ["Badge accent2", "fundo-apoio-1-forte", null],
+  ["Badge accent3", "fundo-apoio-2-forte", null],
+  ["Switch desligado (trilha)", "borda-campo", null],
+  ["Switch ligado (trilha)", "acao-primaria", null],
+  ["Spinner / Link / ícones em acao-primaria", "acao-primaria", null],
+  ["Spinner destrutivo", "acao-destrutiva", null],
+  ["Spinner secundário", "icone-secundario", null],
+  ["QuantitySelector: botão + (forma)", "acao-primaria", null],
+  ["Acordeão: seta (forma)", "acao-primaria", null],
+  ["Campo: borda (TextField, Textarea)", "borda-campo", null],
+  ["Campo: borda e ícone de erro", "borda-erro", null],
+  ["Campo: ícone de erro", "icone-erro", null],
+  ["Tooltip (balão)", "fundo-invertido", { light: "fundo-invertido", dark: "borda-campo" }],
+  ["AvatarGroup +N (padrão)", { light: "acao-primaria-pressionada", dark: "acao-primaria" }, null],
+];
+
+/** shape contra a TRILHA, não contra a página: [componente, fill, trilha] — mínimo 3 */
+const TRACK = [
+  ["ProgressBar primary", "acao-primaria", "fundo-secundario"],
+  ["ProgressBar success", "borda-sucesso", "fundo-secundario"],
+  ["ProgressBar error", "borda-erro", "fundo-secundario"],
+  ["ProgressBar warning", "icone-aviso", "fundo-secundario"],
+  ["ProgressBar critical", "acao-destrutiva", "fundo-secundario"],
+  ["ProgressBar neutral", "icone-secundario", "fundo-secundario"],
+];
+
+// ---------- execução ----------
+const showAll = process.argv.includes("--all");
+const failures = [];
+const lines = [];
+const pick = (v, theme) => (v && typeof v === "object" ? v[theme] : v);
+
+function record(kind, label, theme, against, value, min) {
+  const ok = value >= min;
+  const row = `${ok ? "ok  " : "FALHA"} ${kind.padEnd(5)} ${theme.padEnd(5)} ${value.toFixed(2).padStart(5)}:1 (mín ${min})  ${label}${against ? "  × " + against : ""}`;
+  if (!ok) failures.push(row);
+  if (!ok || showAll) lines.push(row);
+}
+
+for (const theme of Object.keys(THEMES)) {
+  for (const [label, fg, bg] of TEXT) record("texto", label, theme, null, ratio(resolve(fg, theme), resolve(bg, theme)), 4.5);
+
+  for (const [label, fillSpec, borderSpec] of SHAPE) {
+    const fill = resolve(pick(fillSpec, theme), theme);
+    const border = borderSpec ? resolve(pick(borderSpec, theme), theme) : null;
+    for (const ground of GROUNDS) {
+      const g = resolve(ground, theme);
+      const best = Math.max(ratio(fill, g), border ? ratio(border, g) : 0);
+      record("forma", label, theme, ground, best, 3);
+    }
+  }
+
+  for (const [label, fill, track] of TRACK) record("trilha", label, theme, track, ratio(resolve(fill, theme), resolve(track, theme)), 3);
+}
+
+if (lines.length) console.log(lines.join("\n"));
+const total = Object.keys(THEMES).length * (TEXT.length + SHAPE.length * GROUNDS.length + TRACK.length);
+console.log(`\n${total - failures.length}/${total} pares passam (WCAG 1.4.3 e 1.4.11).`);
+if (failures.length) {
+  console.error(`${failures.length} abaixo do mínimo.`);
+  process.exit(1);
+}

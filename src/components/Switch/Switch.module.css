@@ -1,28 +1,62 @@
+/* A linha é a superfície que reage (hover, pressionado, foco); o <label> dentro dela é a
+   área clicável. O botão de ajuda é irmão do <label>, para não alternar o controle por engano. */
 .row {
-  position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--espaco-pp);
-  min-height: 44px;
-  /* border-box é essencial aqui: sem isso, o padding vertical de .bare soma
-     POR CIMA dos 44px (content-box), virando 60px em vez de 44px — bug real
-     encontrado numa Datatable com Switch "nu" na coluna de ações, onde a
-     linha não encolhia nem em densidade condensed. Com border-box, o padding
-     de .bare passa a contar DENTRO do orçamento de 44px, como o comentário
-     de .bare sempre pretendeu. */
+  width: fit-content;
+  max-width: 100%;
+  border-radius: var(--raio-pp);
+}
+
+.row:not(.disabled):hover {
+  background: var(--fundo-secundario);
+}
+
+.row:not(.disabled):active {
+  background: var(--acao-sutil-sobreposta);
+}
+
+.row.selected:not(.disabled):hover {
+  background: var(--acao-primaria-transparente);
+}
+
+/* pressionado = duas camadas do mesmo token transparente, um degrau acima do hover */
+.row.selected:not(.disabled):active {
+  background:
+    linear-gradient(var(--acao-primaria-transparente), var(--acao-primaria-transparente)),
+    var(--acao-primaria-transparente);
+}
+
+/* mesmo anel de foco do Button, em volta da linha toda */
+.row:has(.input:focus-visible) {
+  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline-offset: var(--foco-deslocamento);
+}
+
+.target {
+  /* contém o <input> escondido: sem isto, focar o controle rola a página até ele */
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: var(--espaco-pp);
   box-sizing: border-box;
+  min-height: var(--botao-altura);
+  min-width: 0;
+  padding: var(--espaco-pp);
   cursor: pointer;
 }
 
-.disabled {
-  cursor: not-allowed;
+/* sem rótulo visível: só o trilho, mantendo a altura de toque */
+.bare .target {
+  grid-template-columns: auto;
+  justify-content: center;
+  padding: 0 var(--espaco-xp);
 }
 
-/* uso "nu" (sem label visível) — o trilho sozinho tem só 28px de altura,
-   então o padding aqui garante os 44x44px de alvo de toque mesmo sem
-   texto ao lado (contratos/switch.contract.json, a11y.notes) */
-.bare {
-  padding: var(--espaco-pp) 0;
+.disabled .target {
+  cursor: not-allowed;
 }
 
 /* visualmente escondido, mas focável e lido por leitor de tela — o trilho
@@ -46,53 +80,66 @@
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
+  box-sizing: border-box;
   width: var(--track-width);
   height: var(--track-height);
-  box-sizing: border-box;
-  padding: 2px;
-  border: 2px solid var(--borda-campo);
+  padding: var(--espaco-xp);
   border-radius: var(--raio-circular);
-  background: var(--fundo-secundario);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  /* trilho desligado preenchido: 3:1 contra a superfície (WCAG 1.4.11) */
+  background: var(--borda-campo);
+  transition: background-color 0.15s ease;
 }
 
-/* size="small" — pra contextos densos (ex.: coluna de ações de Datatable),
-   ver switch.contract.json decisions. Alvo de toque de 44px continua vindo
-   do .row/.bare, não do trilho em si. */
 .small .track {
   --thumb-size: var(--icone-pequeno);
 }
 
 .checked {
   background: var(--acao-primaria);
-  border-color: var(--acao-primaria);
 }
 
 .thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: var(--thumb-size);
   height: var(--thumb-size);
   border-radius: var(--raio-circular);
-  background: var(--fundo-superficie);
+  /* branco nos dois temas */
+  background: var(--acao-primaria-texto);
+  color: var(--borda-campo);
   transition: transform 0.15s ease;
 }
 
-.checked .thumb {
-  transform: translateX(
-    calc(var(--track-width) - 4px - 4px - var(--thumb-size))
-  );
+/* o glifo respeita o tamanho do botão deslizante */
+.thumb svg {
+  width: calc(var(--thumb-size) - var(--espaco-xp));
+  height: calc(var(--thumb-size) - var(--espaco-xp));
 }
 
-.input:focus-visible ~ .track {
-  border-color: var(--borda-foco);
-  box-shadow: 0 0 0 var(--foco-espessura) color-mix(in srgb, var(--borda-foco) 30%, transparent);
+.checked .thumb {
+  color: var(--acao-primaria);
+  transform: translateX(calc(var(--track-width) - (var(--espaco-xp) * 2) - var(--thumb-size)));
 }
 
 .disabled .track {
   background: var(--acao-inativa);
-  border-color: var(--borda-inativo);
+}
+
+.disabled .thumb {
+  background: var(--icone-inativo);
+  color: var(--acao-inativa);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .thumb {
+    transition: none;
+  }
 }
 
 .labelText {
+  display: inline-grid;
   font-family: var(--texto-m-family);
   font-size: var(--texto-m-size);
   font-weight: var(--texto-m-weight);
@@ -100,6 +147,48 @@
   color: var(--texto-primario);
 }
 
+.labelText::after {
+  content: attr(data-text);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: var(--texto-m-forte-weight);
+}
+
+.selected .labelText {
+  font-weight: var(--texto-m-forte-weight);
+  color: var(--acao-link-texto);
+}
+
 .disabled .labelText {
   color: var(--texto-inativo);
+}
+
+/* o texto de apoio alinha com o rótulo: segunda coluna da grade */
+.helper {
+  grid-column: 2;
+}
+
+.help {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icone-extra-grande);
+  height: var(--icone-extra-grande);
+  margin-right: var(--espaco-xp);
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio-circular);
+  background: transparent;
+  cursor: pointer;
+}
+
+.help:hover {
+  background: var(--acao-primaria-transparente);
+}
+
+.help:focus-visible {
+  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline-offset: var(--foco-deslocamento);
 }

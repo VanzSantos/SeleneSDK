@@ -1,4 +1,5 @@
 .badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13,6 +14,36 @@
   font-size: var(--texto-micro-forte-size);
   font-weight: var(--texto-micro-forte-weight);
   line-height: var(--texto-micro-forte-line-height);
+}
+
+/* contador: círculo no caso de um dígito, cresce em pílula com mais dígitos */
+.count {
+  /* largura mínima = altura (linha + padding + borda) */
+  min-width: calc(
+    (var(--texto-micro-forte-size) * var(--texto-micro-forte-line-height)) + (var(--espaco-xp) * 2) +
+      (var(--borda-espessura) * 2)
+  );
+  padding-inline: var(--espaco-xp);
+}
+
+/* só a bolinha: o texto fica para o leitor de tela */
+.dot {
+  width: calc(var(--icone-pequeno) * 3 / 4);
+  height: calc(var(--icone-pequeno) * 3 / 4);
+  min-width: 0;
+  padding: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Status (fundo sólido = tom que antes era só o texto, tom 700; ver
@@ -152,6 +183,14 @@
   color: var(--texto-primario);
 }
 
+/* modo anexado: anel na cor da superfície separa o Badge do elemento atrás (ex.: Avatar) */
+.topRight,
+.topLeft,
+.bottomRight,
+.bottomLeft {
+  box-shadow: 0 0 0 calc(var(--borda-espessura) * 2) var(--fundo-superficie);
+}
+
 .topRight {
   position: absolute;
   top: 0;
@@ -178,4 +217,26 @@
   bottom: 0;
   left: 0;
   transform: translate(-50%, 50%);
+}
+
+/* Contraste entre componentes (WCAG 1.4.11): o preenchimento precisa de 3:1 contra a
+   superfície e o fundo da página para o badge ser identificado como forma. Os que não
+   chegam ganham borda mais escura (ou, no escuro, mais clara) do mesmo tom:
+   claro: warning 1,9:1 e accent1 2,1:1; escuro: critical 2,1:1. A borda de 1px já existia
+   (transparente), então o tamanho não muda. O texto sempre passou de 4,5:1. */
+.warning {
+  border-color: var(--texto-aviso);
+}
+
+.accent1 {
+  border-color: var(--fundo-sucesso-forte);
+}
+
+:root[data-theme="dark"] .warning,
+:root[data-theme="dark"] .accent1 {
+  border-color: transparent;
+}
+
+:root[data-theme="dark"] .critical {
+  border-color: var(--borda-erro);
 }
