@@ -3,7 +3,7 @@
   "originalName": "TabelaDeDados",
   "oneLiner": "Tabela de dados tabulares — um único componente que cobre a listagem simples (colunas + linhas) e o caso avançado (toolbar com título/densidade/colunas/exportação, ordenação, filtro por coluna, seleção, paginação, edição de linha, habilitar/desabilitar registro, coluna fixa), via recursos opt-in por prop/coluna.",
   "category": "display",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Exibir uma coleção de registros com a mesma forma (mesmas colunas) em linhas, quando o usuário precisa comparar valores entre registros lado a lado. Recursos avançados (sort/filtro/seleção/paginação/edição/habilitar-desabilitar) entram só quando o volume ou a necessidade real de manipular os dados justificar — a versão simples é só usar Datatable sem ativar nenhum deles.",
   "whenNotToUse": "Menos de 2 colunas ou dado que não é tabular por natureza (isso é uma lista, considerar outro padrão de layout); um único registro com muitos campos (isso é um formulário ou Card, não uma tabela); cartões visuais ricos por item (imagem grande, layout livre) — isso é um grid de Card, não Datatable; edição com muitos campos por registro ou validação complexa (um formulário/Modal de edição dedicado serve melhor que transformar a linha inteira em inputs).",
   "anatomy": [
@@ -344,7 +344,8 @@
     ],
     "radius": [
       "structural.raio-pp",
-      "structural.raio-xp"
+      "structural.raio-xp",
+      "structural.raio-m"
     ],
     "spacing": [
       "structural.espaco-xp",
@@ -504,7 +505,10 @@
     "AJUSTADO a pedido do usuário — no exemplo completo do Playground (não uma mudança no componente Datatable em si, já que a coluna de ações é sempre column.render livre), o controle de habilitar/desabilitar via helpers.requestToggleDisabled trocou de Switch pra um Button variant='link' iconOnly com ícone 'eye'/'eye-slash' (visível/oculto), a mesma dupla de ícones já usada nos botões de ativar/desativar em lote (bulkActions). Motivo: os dois controles (linha individual e lote) faziam a mesma ação com linguagens visuais diferentes (Switch vs Icon) — agora usam o mesmo par de ícones, reforçando visualmente que é a mesma operação em escalas diferentes.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.5.8 — alvo mínimo de 24×24 px): o botão de ordenação do cabeçalho tinha 16×16; ganhou min 24×24. Os botões de densidade e colunas herdam o fix do Button link.",
-    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado."
+    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
+    "ADOTADO (aproximação ao AuroraDS, Tabela) — cabeçalho em pílula cinza, com as pontas arredondadas (raio-m) sobre fundo-secundario; linhas, densidades e seleção seguem iguais.",
+    "NÃO ADOTADO — célula de avatar em círculo verde claro e menu de ações em popover: o Selene já tem tipos de célula próprios; fica como proposta.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m/g, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro-forte, texto-g-forte)"

@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 370,
   title: "ProgressList",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "display",
   contractFile: "contratos/progress-list.contract.json",
   dependencies: ["ProgressBar"],
