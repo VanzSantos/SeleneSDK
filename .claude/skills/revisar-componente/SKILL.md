@@ -35,7 +35,7 @@ Para cada ponto: Aurora faz X, o Selene faz Y, decisão = **adotado / adaptado /
 ## 4. Verificar (e dizer o que não foi)
 1. `npx tsc --noEmit -p .` e `npm run build`.
 2. No navegador: página do componente em claro e escuro, estados (hover/pressed/foco quando der), Medidas, e as páginas dos consumidores.
-3. Medir contraste dos pares novos (script ou ferramenta) nos dois temas.
+3. Medir contraste dos pares novos nos dois temas: acrescentar o par em `scripts/check-contrast.mjs` (listas `TEXT`, `SHAPE` e `TRACK`) e rodar `npm run check:contrast`. O script mede os tokens; o contraste real contra o fundo do consumidor ainda se confere em tela.
 4. Console sem erros novos.
 5. No PR, separar **Verificado** de **Não verificado** com honestidade (leitor de tela, estados que não deu para provocar, consumidores só pelo build).
 
