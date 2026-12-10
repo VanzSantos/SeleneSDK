@@ -218,3 +218,25 @@
   left: 0;
   transform: translate(-50%, 50%);
 }
+
+/* Contraste entre componentes (WCAG 1.4.11): o preenchimento precisa de 3:1 contra a
+   superfície e o fundo da página para o badge ser identificado como forma. Os que não
+   chegam ganham borda mais escura (ou, no escuro, mais clara) do mesmo tom:
+   claro: warning 1,9:1 e accent1 2,1:1; escuro: critical 2,1:1. A borda de 1px já existia
+   (transparente), então o tamanho não muda. O texto sempre passou de 4,5:1. */
+.warning {
+  border-color: var(--texto-aviso);
+}
+
+.accent1 {
+  border-color: var(--fundo-sucesso-forte);
+}
+
+:root[data-theme="dark"] .warning,
+:root[data-theme="dark"] .accent1 {
+  border-color: transparent;
+}
+
+:root[data-theme="dark"] .critical {
+  border-color: var(--borda-erro);
+}
