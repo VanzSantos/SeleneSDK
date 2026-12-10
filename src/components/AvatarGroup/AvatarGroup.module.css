@@ -41,6 +41,7 @@
   box-sizing: border-box;
   background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
   color: var(--acao-link-texto);
+  box-shadow: inset 0 0 0 var(--borda-espessura) var(--acao-primaria);
   font-family: var(--texto-micro-forte-family);
   font-size: var(--texto-micro-forte-size);
   font-weight: var(--texto-micro-forte-weight);
@@ -49,6 +50,7 @@
 .overflowNeutral {
   background: var(--fundo-secundario);
   color: var(--texto-secundario);
+  box-shadow: inset 0 0 0 var(--borda-espessura) var(--icone-secundario);
 }
 
 .medium.overflow {

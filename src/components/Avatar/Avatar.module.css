@@ -65,6 +65,10 @@
 .secondary .fallback {
   background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
   color: var(--acao-link-texto);
+  /* aro interno: o verde claro sozinho some sobre cartões e páginas claras (~1,2:1).
+     O aro em acao-primaria (6,5:1 no claro) mantém o contorno identificável em
+     qualquer fundo, sem mudar o tamanho (WCAG 1.4.11). */
+  box-shadow: inset 0 0 0 var(--borda-espessura) var(--acao-primaria);
 }
 
 .neutral .fallback {
@@ -72,6 +76,7 @@
      página e troca pra borda-inativo (ajuste a pedido do usuário, mantido). */
   background: var(--fundo-secundario);
   color: var(--texto-secundario);
+  box-shadow: inset 0 0 0 var(--borda-espessura) var(--icone-secundario);
 }
 
 :root[data-theme="dark"] .neutral .fallback {

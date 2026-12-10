@@ -103,7 +103,9 @@
       "semantic.texto-secundario"
     ],
     "border": [
-      "semantic.fundo-superficie"
+      "semantic.fundo-superficie",
+      "semantic.acao-primaria",
+      "semantic.icone-secundario"
     ],
     "status": [
       "semantic.borda-sucesso",
@@ -190,6 +192,7 @@
     "ADOTADO — o verde claro do secondary deriva de acao-primaria misturado com fundo-superficie (12%) e a letra usa acao-link-texto (5,9:1 no claro, 8,1:1 no escuro), então acompanha os dois temas sem token novo. O primary usa acao-primaria e acao-primaria-texto (9,4:1). O ícone genérico agora herda a cor do tom (currentColor).",
     "AJUSTADO — iniciais em negrito, como no AuroraDS: small em texto-micro-forte (12px), medium em texto-p-forte, large em texto-m-forte e xlarge em texto-g-forte (antes small e medium eram peso normal).",
     "MANTIDO — indicador de status (online/away/offline) com anel da cor da superfície e tamanho proporcional (8/10/14/18px); formato circle/square; foto → iniciais → ícone. O Aurora não tem frame para esses pontos.",
+    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — no UserCard o tom secondary (verde claro, ~1,2:1 contra o cartão cinza) e o neutral (cinza sobre cinza) perdiam o contorno. Agora os dois ganham um aro interno de 1px (box-shadow inset, não muda o tamanho): secondary em acao-primaria (6,5:1 no claro) e neutral em icone-secundario (4,4:1 no claro). O primary já contrastava. Regra: o avatar sem foto precisa ser identificável em qualquer fundo onde aparece.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {

@@ -70,7 +70,9 @@
       "semantic.fundo-secundario"
     ],
     "border": [
-      "semantic.fundo-superficie"
+      "semantic.fundo-superficie",
+      "semantic.acao-primaria",
+      "semantic.icone-secundario"
     ],
     "text": [
       "semantic.acao-link-texto",
@@ -133,6 +135,7 @@
     "Indicador '+N' NUNCA é clicável nesta v1 (ex.: abrir um popover com a lista completa) — não foi pedido; se aparecer um caso real, é decisão nova (provavelmente reaproveitando o átomo Popover, já disponível no harness).",
     "AJUSTADO (aproximação ao AuroraDS, AB#168095) — o grupo do Aurora é uma pilha de avatares verdes sobrepostos com anel branco. Já era assim no Selene (anel de 2px da superfície, sobreposição de espaco-pp); o que muda é a cor: `tone` é repassado aos avatares, e o PADRÃO passa a ser secondary (verde claro), como no Avatar.",
     "ADOTADO — o '+N' deixa de ser cinza fixo: usa o verde claro (mesma fórmula do Avatar secondary) e texto em negrito, e a fonte cresce com o tamanho (small 12px, medium 14px, large 16px, xlarge 18px), em vez de 12px em todos. No grupo neutral continua cinza.",
+    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — o '+N' e os avatares do grupo, no tom secondary (verde claro, ~1,2:1 contra o cartão cinza) e o neutral (cinza sobre cinza) perdiam o contorno. Agora os dois ganham um aro interno de 1px (box-shadow inset, não muda o tamanho): secondary em acao-primaria (6,5:1 no claro) e neutral em icone-secundario (4,4:1 no claro). O primary já contrastava. Regra: o avatar e o +N precisa ser identificável em qualquer fundo onde aparece.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
