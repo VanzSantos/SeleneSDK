@@ -9,7 +9,7 @@ const story: StoryMeta = {
   category: "data",
   contractFile: "contratos/bar-chart.contract.json",
   dependencies: ["Button", "Skeleton", "Tooltip"],
-  description: "Gráfico de barras sobre o Nivo, com cores lidas dos tokens e relidas ao trocar de tema, cores lisas (três verdes primeiro, até oito séries), Tooltip do SDK nas barras com hover e foco por teclado, e tabela de dados equivalente.",
+  description: "Gráfico de barras sobre o Nivo, com cores lidas dos tokens e relidas ao trocar de tema, cores lisas (verde, laranja, roxo e azul primeiro, até oito séries), Tooltip do SDK nas barras com hover e foco por teclado, e tabela de dados equivalente.",
   code: `<BarChart data={vendas} indexBy="mes" keys={["Loja", "Online", "Parceiros"]} accessibleLabel="Vendas por canal" />`,
   previewAsCards: true,
   Demo: BarChartDemo,

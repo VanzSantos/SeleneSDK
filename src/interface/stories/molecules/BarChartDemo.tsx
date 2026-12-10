@@ -25,7 +25,7 @@ export function BarChartDemo() {
           <BarChart data={VENDAS} indexBy="mes" keys={["Loja", "Online", "Parceiros"]} groupMode="stacked" accessibleLabel="Total de vendas por mês, empilhado por canal" />
         </div>
       </DemoCard>
-      <DemoCard title="Oito séries" description="Limite da paleta: depois dos três verdes entram azul, roxo, laranja e amarelo, e a oitava é o cinza de Outros.">
+      <DemoCard title="Oito séries" description="Limite da paleta: verde, laranja, roxo e azul vêm primeiro, depois kiwi, amarelo e menta, e a oitava é o cinza de Outros.">
         <div style={{ width: "100%" }}>
           <BarChart data={MUITAS} indexBy="mes" keys={CANAIS} accessibleLabel="Vendas por canal, com oito canais" height={380} />
         </div>

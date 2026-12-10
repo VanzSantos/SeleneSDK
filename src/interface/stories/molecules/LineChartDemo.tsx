@@ -13,14 +13,14 @@ const VISITAS = [
 export function LineChartDemo() {
   return (
     <div className={styles.cards}>
-      <DemoCard title="Evolução por canal" description="Uma linha por série, com pontos que abrem o Tooltip (hover e Tab). Cores lisas, na mesma ordem do BarChart.">
+      <DemoCard title="Evolução por canal" description="Uma linha por série, com pontos que abrem o Tooltip (hover e Tab). Curva suave por padrão; cores lisas, na mesma ordem do BarChart (verde, laranja, roxo, azul…).">
         <div style={{ width: "100%" }}>
           <LineChart data={VISITAS} indexBy="mes" keys={["Loja", "Online", "Parceiros"]} accessibleLabel="Visitas por canal, de janeiro a maio" />
         </div>
       </DemoCard>
-      <DemoCard title="Curva suave" description="curve=smooth suaviza o traço entre os pontos; os pontos continuam nos valores exatos.">
+      <DemoCard title="Retas" description="curve=linear liga os pontos com retas, para quando o valor exato entre dois pontos importa. O padrão é a curva suave, como no AuroraDS.">
         <div style={{ width: "100%" }}>
-          <LineChart data={VISITAS} indexBy="mes" keys={["Online"]} curve="smooth" accessibleLabel="Visitas online, de janeiro a maio" />
+          <LineChart data={VISITAS} indexBy="mes" keys={["Online"]} curve="linear" accessibleLabel="Visitas online, de janeiro a maio" />
         </div>
       </DemoCard>
     </div>

@@ -36,7 +36,7 @@ function makePoints(surface: string) {
   };
 }
 
-export default function LineChartImpl({ data, indexBy, keys, accessibleLabel, curve = "linear", height = 320 }: LineChartProps) {
+export default function LineChartImpl({ data, indexBy, keys, accessibleLabel, curve = "smooth", height = 320 }: LineChartProps) {
   const { tokens: t, colors } = useSeriesColors(keys.length);
   const series = useMemo<LineSeries[]>(
     () => keys.map((key) => ({ id: key, data: data.map((row) => ({ x: String(row[indexBy]), y: Number(row[key]) })) })),
@@ -57,7 +57,7 @@ export default function LineChartImpl({ data, indexBy, keys, accessibleLabel, cu
         yScale={{ type: "linear", min: 0, max: "auto" }}
         curve={curve === "smooth" ? "monotoneX" : "linear"}
         colors={colors}
-        lineWidth={3}
+        lineWidth={2}
         enablePoints={false}
         enableGridX={false}
         animate={false}
