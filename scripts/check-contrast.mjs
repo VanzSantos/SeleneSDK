@@ -79,6 +79,8 @@ const TEXT = [
   ["Calendário: dia de hoje no hover", "acao-link-texto", "mix(acao-primaria,12,fundo-superficie)"],
   ["FileUpload: texto secundário no hover/arrastar", "texto-secundario", "mix(acao-primaria,12,fundo-superficie)"],
   ["FileUpload: texto no hover/arrastar", "texto-primario", "mix(acao-primaria,12,fundo-superficie)"],
+  ["Notificação não lida: descrição e hora", "texto-secundario", "mix(acao-primaria,12,fundo-superficie)"],
+  ["Notificação não lida: título", "texto-primario", "mix(acao-primaria,12,fundo-superficie)"],
   ["Chip secundário, repouso", "acao-link-texto", "mix(acao-primaria,12,fundo-superficie)"],
   ["Chip secundário, hover", "acao-link-texto", "mix(acao-primaria,20,fundo-superficie)"],
   ["Chip secundário, pressionado", "acao-link-texto", "mix(acao-primaria,27,fundo-superficie)"],

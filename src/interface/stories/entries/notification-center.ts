@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 660,
   title: "NotificationCenter",
   group: "Organismos",
-  status: "draft",
+  status: "validation",
   category: "overlay",
   contractFile: "contratos/notification-center.contract.json",
   dependencies: ["Button", "Badge", "Drawer", "Switch", "Checkbox", "EmptyState", "ConfirmDialog"],
