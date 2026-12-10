@@ -23,6 +23,10 @@
   background: var(--acao-primaria);
 }
 
+/* Cores do preenchimento medidas contra a trilha (fundo-secundario), mínimo 3:1 nos
+   dois temas (WCAG 1.4.11). warning, critical e neutral trocaram de token: borda-aviso
+   dava 1,7:1 no claro, acao-destrutiva-pressionada 1,9:1 no escuro e borda-inativo
+   2,3:1 nos dois. */
 .success {
   background: var(--borda-sucesso);
 }
@@ -32,15 +36,53 @@
 }
 
 .warning {
-  background: var(--borda-aviso);
+  background: var(--icone-aviso);
 }
 
 .critical {
-  background: var(--acao-destrutiva-pressionada);
+  background: var(--acao-destrutiva);
 }
 
 .neutral {
-  background: var(--borda-inativo);
+  background: var(--icone-secundario);
+}
+
+/* Indeterminado: um segmento de 40% corre da esquerda para a direita; no movimento
+   reduzido vira a trilha toda pulsando em opacidade. */
+.indeterminate {
+  width: 40%;
+  transition: none;
+  animation: indeterminate 1.4s ease-in-out infinite;
+}
+
+@keyframes indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes indeterminate-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+
+  .indeterminate {
+    width: 100%;
+    animation: indeterminate-pulse 2s ease-in-out infinite;
+  }
 }
 
 .value {

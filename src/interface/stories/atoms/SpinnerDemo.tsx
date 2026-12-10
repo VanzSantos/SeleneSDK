@@ -18,6 +18,17 @@ export function SpinnerDemo() {
         </div>
       </DemoCard>
 
+      <DemoCard title="Espessura" description="thin (fino) e medium (padrão), os dois estilos do AuroraDS.">
+        <div className={styles.row}>
+          {SIZES.map((size) => (
+            <div key={size} className={styles.item}>
+              <Spinner size={size} thickness="thin" color="var(--acao-primaria)" />
+              <span className={styles.itemLabel}>thin · {size}</span>
+            </div>
+          ))}
+        </div>
+      </DemoCard>
+
       <DemoCard title="Cor sempre explícita" description="Nunca herdada.">
         <div className={styles.row}>
           <div className={styles.item}>
