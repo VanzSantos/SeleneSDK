@@ -9,13 +9,16 @@ function parts(ctx: Ctx) {
   const remove = chip?.querySelector("[class*='removeButton']");
   if (!chip || !label) return null;
   const border = parseFloat(getComputedStyle(chip).borderLeftWidth) || 0;
-  return { chip: ctx.box(chip), label: ctx.box(label), remove: remove ? ctx.box(remove) : null, border };
+  // adorno à esquerda (ícone ou avatar), quando existe: é o primeiro filho que não é o rótulo
+  const lead = chip.firstElementChild !== label ? chip.firstElementChild : null;
+  return { chip: ctx.box(chip), label: ctx.box(label), remove: remove ? ctx.box(remove) : null, lead: lead ? ctx.box(lead) : null, border };
 }
 
 function anatomy(ctx: Ctx): Mark[] | null {
   const p = parts(ctx);
   if (!p) return null;
-  const padLeft = p.label.x - p.chip.x - p.border;
+  const start = p.lead ?? p.label;
+  const padLeft = start.x - p.chip.x - p.border;
   const end = p.remove ? p.remove.x + p.remove.w : p.label.x + p.label.w;
   const padRight = p.chip.x + p.chip.w - end - p.border;
   const bottom = p.chip.y + p.chip.h + 14;
@@ -26,6 +29,15 @@ function anatomy(ctx: Ctx): Mark[] | null {
     { kind: "fill", box: { x: end, y: p.chip.y, w: padRight, h: p.chip.h } },
     { kind: "tag", x: end + padRight / 2, y: bottom, text: String(round(padRight)) },
   ];
+  if (p.lead) {
+    const gap = p.label.x - (p.lead.x + p.lead.w);
+    marks.push(
+      { kind: "outline", box: p.lead },
+      { kind: "tag", x: p.lead.x + p.lead.w / 2, y: p.lead.y - 14, text: `${round(p.lead.w)}×${round(p.lead.h)}` },
+      { kind: "fill", box: { x: p.lead.x + p.lead.w, y: p.chip.y, w: gap, h: p.chip.h } },
+      { kind: "tag", x: p.lead.x + p.lead.w + gap / 2, y: bottom, text: String(round(gap)) },
+    );
+  }
   if (p.remove) {
     const gap = p.remove.x - (p.label.x + p.label.w);
     marks.push(
@@ -51,14 +63,16 @@ function targets(ctx: Ctx): Mark[] | null {
 
 const ROWS: TableRow[] = [
   { measure: "Altura mínima", tokens: [], value: () => "32px", usage: "Valor fixo no CSS; cresce se o texto quebrar ou for ampliado." },
-  { measure: "Padding lateral", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Entre a borda e o conteúdo, nos dois lados." },
+  { measure: "Padding lateral", tokens: ["espaco-p"], value: (t) => t("espaco-p"), usage: "Entre a borda e o conteúdo; no lado do adorno ou do botão de remover o padding é menor (linhas abaixo)." },
+  { measure: "Padding com ícone", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Do lado do ícone. O ícone é medium (20px)." },
+  { measure: "Padding com avatar ou botão de remover", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "Do lado do avatar (24px) e do lado do botão de remover (24px): os dois encostam no arredondamento." },
   { measure: "Espaço entre rótulo e botão de remover", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "Só quando o chip é removível." },
   { measure: "Botão de remover", tokens: [], value: () => "24px × 24px", usage: "Valor fixo no CSS, igual ao alvo mínimo (alvo-minimo) da WCAG 2.5.8." },
   { measure: "Ícone de remover", tokens: ["icone-pequeno"], value: (t) => `${t("icone-pequeno")} × ${t("icone-pequeno")}`, usage: "Decorativo, dentro do botão." },
   { measure: "Raio dos cantos", tokens: ["raio-circular"], value: () => "pílula", usage: "Totalmente arredondado." },
-  { measure: "Borda", tokens: ["borda-espessura"], value: () => "1px", usage: "Mesma cor do fundo, exceto no neutral (borda-campo)." },
-  { measure: "Anel de foco: espessura", tokens: ["foco-espessura"], value: (t) => t("foco-espessura"), usage: "Em volta do rótulo e do botão de remover, cor borda-foco." },
-  { measure: "Rótulo: tipografia", tokens: ["texto-p"], value: (t) => typeValue(t, "texto-p"), usage: "Fonte, tamanho / entrelinha / peso." },
+  { measure: "Borda", tokens: ["borda-espessura"], value: (t) => t("borda-espessura"), usage: "Mesma cor do fundo, exceto no neutral (borda-campo) e no secundário (tom mais forte do verde)." },
+  { measure: "Anel de foco: espessura", tokens: ["foco-espessura"], value: (t) => t("foco-espessura"), usage: "Em volta do chip inteiro (pílula) quando o rótulo selecionável recebe foco, e do botão de remover. Cor borda-foco." },
+  { measure: "Rótulo: tipografia", tokens: ["texto-p-forte"], value: (t) => typeValue(t, "texto-p-forte"), usage: "Fonte, tamanho / entrelinha / peso. Sempre negrito, então ligar e desligar não muda a largura." },
 ];
 
 export function ChipMeasures() {
@@ -69,6 +83,8 @@ export function ChipMeasures() {
           <Specimen caption="Estático" measure={anatomy}><Chip label="Neutral" variant="neutral" /></Specimen>
           <Specimen caption="Removível" measure={anatomy}><Chip label="React" removable onRemove={() => {}} /></Specimen>
           <Specimen caption="Selecionável e removível" measure={anatomy}><Chip label="Ativos" selected onToggle={() => {}} removable onRemove={() => {}} /></Specimen>
+          <Specimen caption="Com ícone" measure={anatomy}><Chip label="Favoritos" icon="star" selected={false} onToggle={() => {}} /></Specimen>
+          <Specimen caption="Com avatar" measure={anatomy}><Chip label="Marina" avatar={{ name: "Marina Souza" }} selected onToggle={() => {}} /></Specimen>
         </Row>
       </Block>
 
