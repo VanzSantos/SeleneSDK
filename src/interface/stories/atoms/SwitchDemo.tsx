@@ -5,6 +5,7 @@ import { DemoCard } from "../DemoCard";
 
 export function SwitchDemo() {
   const [notificacoes, setNotificacoes] = useState(true);
+  const [resumo, setResumo] = useState(false);
   const [modoEscuro, setModoEscuro] = useState(false);
 
   return (
@@ -25,6 +26,18 @@ export function SwitchDemo() {
             checked={notificacoes}
             onChange={setNotificacoes}
             name="notificacoes"
+          />
+        </div>
+      </DemoCard>
+
+      <DemoCard title="Subtexto e ajuda" description="Passe o mouse e clique para ver hover e pressionado; use Tab para ver o foco.">
+        <div className={styles.column} style={{ maxWidth: 320 }}>
+          <Switch
+            label="Resumo semanal"
+            helperText="Enviado toda segunda-feira."
+            helpText="Usamos o e-mail do seu cadastro."
+            checked={resumo}
+            onChange={setResumo}
           />
         </div>
       </DemoCard>

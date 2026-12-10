@@ -43,10 +43,13 @@ const ROWS: TableRow[] = [
   { measure: "Trilho: altura", tokens: ["icone-medio", "espaco-xp"], value: (t) => `${parseFloat(t("icone-medio")) + parseFloat(t("espaco-xp")) * 2}px`, usage: "Botão deslizante mais uma folga de espaco-xp em cada lado." },
   { measure: "Botão deslizante (padrão)", tokens: ["icone-medio"], value: (t) => `${t("icone-medio")} × ${t("icone-medio")}`, usage: "Círculo que se move entre desligado e ligado." },
   { measure: "Botão deslizante (small)", tokens: ["icone-pequeno"], value: (t) => `${t("icone-pequeno")} × ${t("icone-pequeno")}`, usage: "Para contextos densos, como a coluna de ações da Datatable." },
-  { measure: "Borda do trilho", tokens: [], value: () => "2px", usage: "Valor fixo no CSS; cor borda-campo." },
+  { measure: "Folga interna do trilho", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "Entre o trilho preenchido e o botão deslizante." },
   { measure: "Espaço entre trilho e rótulo", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Só quando há rótulo visível." },
-  { measure: "Altura da linha (alvo de toque)", tokens: [], value: () => "44px", usage: "Valor fixo no CSS; sem rótulo o padding vertical completa os 44 px." },
-  { measure: "Anel de foco: espessura", tokens: ["foco-espessura"], value: (t) => t("foco-espessura"), usage: "Halo ao redor do trilho, cor borda-foco." },
+  { measure: "Respiro da linha", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Padding em volta de trilho e rótulo." },
+  { measure: "Raio da linha", tokens: ["raio-pp"], value: (t) => t("raio-pp"), usage: "Hover, pressionado e foco." },
+  { measure: "Altura da linha (alvo de toque)", tokens: ["botao-altura"], value: (t) => t("botao-altura"), usage: "Com ou sem rótulo, nos dois tamanhos." },
+  { measure: "Botão de ajuda", tokens: ["icone-extra-grande"], value: (t) => `${t("icone-extra-grande")} × ${t("icone-extra-grande")}`, usage: "Só quando há helpText." },
+  { measure: "Anel de foco: espessura", tokens: ["foco-espessura"], value: (t) => t("foco-espessura"), usage: "Contorno sólido em volta da linha, cor borda-foco." },
   { measure: "Rótulo: tipografia", tokens: ["texto-m"], value: (t) => typeValue(t, "texto-m"), usage: "Fonte, tamanho / entrelinha / peso." },
 ];
 
@@ -61,10 +64,10 @@ export function SwitchMeasures() {
         </Row>
       </Block>
 
-      <Block id="switch-medidas-toque" title="Áreas de toque" lead="A área tracejada é a região clicável. O trilho tem só 28 px de altura, então a linha completa 44 px com o rótulo ou com padding vertical.">
+      <Block id="switch-medidas-toque" title="Áreas de toque" lead="A área tracejada é a região clicável. O trilho tem só 28 px de altura, então a linha completa 44 px de altura.">
         <Row>
           <Specimen caption="Com rótulo" rule="Altura de 44 px; a largura segue o texto." measure={target}><Switch label="Notificações" checked={false} /></Specimen>
-          <Specimen caption="Sem rótulo visível" rule="Trilho com padding vertical, 44 px de altura." measure={target}><Switch accessibleLabel="Ativar notificações" checked={false} /></Specimen>
+          <Specimen caption="Sem rótulo visível" rule="Trilho centralizado, 44 px de altura." measure={target}><Switch accessibleLabel="Ativar notificações" checked={false} /></Specimen>
         </Row>
       </Block>
 
