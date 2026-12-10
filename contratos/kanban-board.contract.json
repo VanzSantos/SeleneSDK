@@ -3,7 +3,7 @@
   "originalName": "QuadroKanban",
   "oneLiner": "Grade de colunas de mesma altura (ex.: Novos/Em andamento/Concluídos), cada uma com contador no cabeçalho e uma lista vertical de TicketCard arrastável — dentro da coluna e entre colunas.",
   "category": "display",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Visualizar uma fila de trabalho organizada por estágio/status, com um TicketCard por item, opcionalmente reordenável por drag-and-drop — ex.: módulo de Tickets do Credenciamento (analise-sistemas-legados.md, item 1.5). Colunas são definidas por quem consome (não um enum fixo do harness), porque o vocabulário de estágios varia por domínio (Novos/Em andamento/Concluídos num sistema, Aberto/Triagem/Resolvido em outro).",
   "whenNotToUse": "Lista simples sem noção de estágio/coluna (isso é só uma lista de TicketCard, sem KanbanBoard por cima).",
   "anatomy": [
@@ -78,7 +78,8 @@
       "semantic.texto-secundario"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.raio-pp",
+      "structural.raio-m"
     ],
     "spacing": [
       "structural.espaco-xp",
@@ -139,7 +140,10 @@
     "Board tem scroll horizontal nativo (overflow-x: auto) com colunas de largura fixa (280px) — mesmo padrão visual de um Kanban tradicional, sem quebrar colunas em várias linhas.",
     "BUG REAL corrigido em teste no navegador — .board (flex item dentro do wrapper de demo, também flex) não tinha width:100%/min-width:0, então o próprio flex item crescia até a largura do conteúdo (soma das colunas) em vez de respeitar o espaço do pai; o overflow-x:auto declarado nunca engatava (scrollWidth==clientWidth do próprio board) e quem escondia o excesso era o ancestral mais acima, cortando a primeira coluna e centralizando o corte dos dois lados. Mesma classe de bug já documentada no ProgressList (item 3.1 do roadmap) — root de um componente que precisa preencher o container sempre precisa de width:100% explícito quando vive dentro de flex; aqui, adicionalmente, min-width:0 pra permitir que o próprio flex item ENCOLHA abaixo do min-content e ative seu scroll interno, em vez de só crescer.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava texto-inativo, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a texto-secundario (6,87:1 / 8,70:1). texto-inativo fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.1.1): a limitação 'só PointerSensor, sem teclado' foi resolvida. KeyboardSensor com sortableKeyboardCoordinates (já no @dnd-kit/sortable, sem dependência nova) — Espaço/Enter pega, setas movem inclusive entre colunas, Espaço/Enter solta, Esc cancela. Anúncios (pegou, passou sobre, soltou, cancelou) e instruções de uso em pt-BR via DndContext accessibility, citando coluna e posição. A entrada antiga de LIMITAÇÃO CONHECIDA saiu de a11y.keyboard, forbidden e decisions."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.1.1): a limitação 'só PointerSensor, sem teclado' foi resolvida. KeyboardSensor com sortableKeyboardCoordinates (já no @dnd-kit/sortable, sem dependência nova) — Espaço/Enter pega, setas movem inclusive entre colunas, Espaço/Enter solta, Esc cancela. Anúncios (pegou, passou sobre, soltou, cancelou) e instruções de uso em pt-BR via DndContext accessibility, citando coluna e posição. A entrada antiga de LIMITAÇÃO CONHECIDA saiu de a11y.keyboard, forbidden e decisions.",
+    "ADOTADO (aproximação ao AuroraDS, Coluna kanban) — coluna com cantos maiores (raio-m; o Aurora usa 24px). Borda verde no hover do card: não adotado aqui, pois o card é o componente Card, revisado à parte.",
+    "MANTIDO — cabeçalho da coluna, arrastar e soltar e estado vazio.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, espaco-xp/p), Tipografia Estilo (texto-m-forte, texto-p)"

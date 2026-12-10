@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 620,
   title: "NavBar",
   group: "Organismos",
-  status: "draft",
+  status: "validation",
   category: "action",
   contractFile: "contratos/navbar.contract.json",
   dependencies: ["Link", "Icon", "Drawer"],

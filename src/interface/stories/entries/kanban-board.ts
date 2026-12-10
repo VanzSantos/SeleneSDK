@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 650,
   title: "KanbanBoard",
   group: "Organismos",
-  status: "draft",
+  status: "validation",
   category: "display",
   contractFile: "contratos/kanban-board.contract.json",
   dependencies: ["TicketCard", "Badge", "@dnd-kit/core", "@dnd-kit/sortable"],
