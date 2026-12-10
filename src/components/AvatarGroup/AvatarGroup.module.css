@@ -32,7 +32,7 @@
   height: var(--espaco-xgg);
 }
 
-/* "+N" no verde escuro (tom primary, padrão), verde claro (secondary) ou cinza (neutral), com a tipografia
+/* "+N" no verde escuro (tom primary, padrão) ou cinza (neutral), com a tipografia
    em negrito proporcional ao tamanho; no grupo neutral continua cinza. */
 .overflow {
   display: flex;
@@ -45,11 +45,6 @@
   font-family: var(--texto-micro-forte-family);
   font-size: var(--texto-micro-forte-size);
   font-weight: var(--texto-micro-forte-weight);
-}
-
-.overflowLight {
-  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
-  color: var(--acao-link-texto);
 }
 
 .overflowNeutral {

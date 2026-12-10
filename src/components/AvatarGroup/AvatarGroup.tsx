@@ -11,7 +11,7 @@ export interface AvatarGroupProps {
   avatars: AvatarGroupItem[];
   max?: number;
   size?: AvatarSize;
-  /** Tom dos avatares sem foto; o "+N" usa o verde claro quando o tom não é neutral. */
+  /** Tom dos avatares sem foto; o "+N" acompanha (verde escuro ou cinza). */
   tone?: AvatarTone;
   accessibleLabel?: string;
 }
@@ -28,7 +28,7 @@ export function AvatarGroup({ avatars, max = 5, size = "medium", tone = "primary
         </div>
       ))}
       {overflowCount > 0 && (
-        <div className={`${styles.item} ${styles.overflow} ${styles[size]} ${tone === "neutral" ? styles.overflowNeutral : tone === "secondary" ? styles.overflowLight : ""}`} style={{ zIndex: 0 }}>
+        <div className={`${styles.item} ${styles.overflow} ${styles[size]} ${tone === "neutral" ? styles.overflowNeutral : ""}`} style={{ zIndex: 0 }}>
           <span role="img" aria-label={`e mais ${overflowCount} ${overflowCount === 1 ? "pessoa" : "pessoas"}`}>
             <span aria-hidden="true">+{overflowCount}</span>
           </span>
