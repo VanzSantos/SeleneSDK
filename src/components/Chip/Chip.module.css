@@ -141,7 +141,9 @@ button.label:disabled {
    de link (verde); 4,6:1 no pior caso (pressionado, claro) e ≥ 7:1 no escuro. */
 .secondary {
   background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
-  border-color: color-mix(in srgb, var(--acao-primaria) 24%, var(--fundo-superficie));
+  /* borda cheia: o verde claro sozinho dá ~1,2:1 (claro) e ~1,1:1 (escuro) contra a
+     página; com acao-primaria o limite do chip passa de 3:1 nos dois temas (WCAG 1.4.11). */
+  border-color: var(--acao-primaria);
   color: var(--acao-link-texto);
 }
 
