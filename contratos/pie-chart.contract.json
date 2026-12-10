@@ -1,0 +1,134 @@
+{
+  "name": "PieChart",
+  "originalName": "GraficoPizza",
+  "category": "data",
+  "status": "validation",
+  "oneLiner": "Gráfico de pizza ou rosca sobre o Nivo, com a mesma paleta de séries dos outros gráficos, fatias com Tooltip do SDK (valor e participação) e tabela equivalente.",
+  "whenToUse": "Mostrar como um total se divide em poucas partes (até 5 é o ideal; no máximo 8). Use a rosca por padrão; a pizza cheia quando o furo não ajuda.",
+  "whenNotToUse": "Comparar valores entre categorias (BarChart), evolução no tempo (LineChart), mais de 8 partes ou partes que não somam um todo.",
+  "anatomy": [
+    "figure com o gráfico (Nivo, SVG), a legenda em HTML e o botão 'Ver como tabela'",
+    "Fatias em cor lisa, com borda de 2px na cor da superfície entre vizinhas",
+    "Rosca com furo de 60% (variant donut) ou pizza cheia (variant pie)",
+    "Tooltip do SDK em cada fatia com valor e participação"
+  ],
+  "dependencies": [
+    "Button",
+    "Skeleton",
+    "Tooltip",
+    "@nivo/pie"
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "{ label: string; value: number }[]",
+      "required": true,
+      "description": "Uma entrada por fatia. As fatias seguem a ordem dos dados."
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "string",
+      "required": true,
+      "description": "Descrição curta do gráfico para leitor de tela; também é a legenda da tabela."
+    },
+    {
+      "name": "variant",
+      "type": "'donut' | 'pie'",
+      "required": false,
+      "description": "Padrão 'donut'."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Altura em px; padrão 320."
+    }
+  ],
+  "variants": [
+    "donut",
+    "pie"
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "table"
+  ],
+  "tokensAllowed": {
+    "series": [
+      "semantic.grafico-serie-1",
+      "semantic.grafico-serie-2",
+      "semantic.grafico-serie-3",
+      "semantic.grafico-serie-4",
+      "semantic.grafico-serie-5",
+      "semantic.grafico-serie-6",
+      "semantic.grafico-serie-7",
+      "semantic.grafico-serie-8"
+    ],
+    "text": [
+      "semantic.texto-secundario",
+      "semantic.texto-primario"
+    ],
+    "border": [
+      "semantic.borda-base"
+    ],
+    "background": [
+      "semantic.fundo-superficie"
+    ],
+    "typography": [
+      "type-style.texto-p"
+    ]
+  },
+  "a11y": {
+    "role": "img no gráfico, com aria-label = accessibleLabel",
+    "requiredAria": [
+      "cada fatia tem aria-label 'categoria: valor (participação)' e tabIndex 0"
+    ],
+    "keyboard": [
+      "Tab percorre as fatias e abre o Tooltip",
+      "Esc fecha o Tooltip",
+      "'Ver como tabela' troca o gráfico por uma tabela com valor e participação"
+    ],
+    "contrastMin": "Fatias usam as cores de série, com ao menos 3:1 contra fundo-superficie e fundo-secundario nos dois temas (WCAG 1.4.11), medido em check:contrast.",
+    "notes": "A cor nunca é a única forma de ler o dado: legenda em texto, valor e participação no Tooltip e a tabela equivalente. Sem rótulos dentro das fatias (não cabem em fatias pequenas)."
+  },
+  "events": {
+    "status": "somente leitura; sem eventos nesta versão"
+  },
+  "composition": {
+    "canContain": [
+      "Tooltip",
+      "Button",
+      "Skeleton"
+    ],
+    "canBeContainedBy": [
+      "Card",
+      "painéis de dashboard"
+    ],
+    "doNotCombine": [
+      "mais de 8 séries sem agrupar em 'Outros'"
+    ]
+  },
+  "forbidden": [
+    "cores fora de grafico-serie-1..8",
+    "mais de 8 fatias sem agrupar em 'Outros'",
+    "valores negativos",
+    "tooltip do Nivo (usa-se o Tooltip do SDK)",
+    "gráfico sem accessibleLabel"
+  ],
+  "decisions": [
+    "ADOTADO — mesma base dos outros gráficos: Nivo (@nivo/pie) carregado sob demanda, paleta grafico-serie-1..8 lida dos tokens e relida ao trocar de tema, e a moldura compartilhada (ChartFrame) com legenda, tabela equivalente e botão 'Ver como tabela'.",
+    "ADOTADO — rosca como padrão (furo de 60%): a leitura é pela área e pelo Tooltip; a pizza cheia fica como variante.",
+    "ADOTADO — fatias desenhadas pelo SDK para ter Tooltip do SDK, foco por teclado e rótulo 'categoria: valor (participação)'; borda de 2px na cor da superfície entre as fatias.",
+    "ADOTADO — a tabela equivalente traz o valor e a participação em % de cada categoria; a participação é arredondada e a soma pode dar 99% ou 101%.",
+    "NÃO ADOTADO — rótulos dentro ou ao lado das fatias (links do Nivo): em fatias pequenas se sobrepõem. A legenda e o Tooltip carregam o nome e o valor.",
+    "NÃO ADOTADO — animação de entrada: desligada até haver decisão de movimento do SDK.",
+    "CONTRASTE — as cores de série e seus 3:1 contra a superfície já foram medidos e corrigidos no BarChart (as 16 formas estão no check:contrast); o PieChart não introduz cor nova.",
+    "PENDENTE — conferir o visual contra o quadro de gráficos do AuroraDS e testar no escuro e com 8 fatias em tela. Em pizza com cores vizinhas parecidas (os três verdes juntos), a borda e a ordem escolhida ajudam, mas o olhar do Figma é necessário.",
+    "STATUS — passa de Rascunho para Validação: componente completo, com contrato; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual."
+  ],
+  "references": {
+    "tokensFile": "tokens/tokens.css — grafico-serie-1..8 (pendente de sync com tokens.json), Tipografia Estilo (texto-p)",
+    "library": "https://nivo.rocks/pie/"
+  }
+}

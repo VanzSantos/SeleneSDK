@@ -1,0 +1,9 @@
+/* Foco por teclado nas fatias: mesmo anel do restante do SDK. */
+.slice:focus {
+  outline: none;
+}
+
+.slice:focus-visible {
+  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline-offset: var(--foco-deslocamento);
+}
