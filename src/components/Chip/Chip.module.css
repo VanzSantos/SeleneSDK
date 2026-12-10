@@ -106,10 +106,16 @@ button.label:disabled {
   color: var(--texto-invertido);
 }
 
+/* amarelo: dá 1,9:1 contra a página clara (WCAG 1.4.11), então no claro ganha borda mais
+   escura do mesmo tom (texto-aviso, 5,1:1); no escuro já dá 11:1 e a borda fica da cor do fundo. */
 .warning {
   background: var(--borda-aviso);
-  border-color: var(--borda-aviso);
+  border-color: var(--texto-aviso);
   color: var(--texto-escuro-fixo);
+}
+
+:root[data-theme="dark"] .warning {
+  border-color: var(--borda-aviso);
 }
 
 .error {
