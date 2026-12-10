@@ -19,11 +19,18 @@ export interface TimelineItem {
   /** Caixa de valor destacada do evento (ex.: "Registro alta: 02/08/2024"). Usa o mesmo tone do item. */
   value?: string;
   attachments?: TimelineAttachment[];
+  /** Quem realizou o evento (ex.: "@maria"). Aparece como "Realizado por …" na variante "cards". */
+  author?: string;
 }
 
 export interface TimelineProps {
   items: TimelineItem[];
   accessibleLabel?: string;
+  /**
+   * "line" (padrão): marcadores ligados por uma linha vertical.
+   * "cards": um cartão por evento, com marcador grande à esquerda (Aurora › Histórico).
+   */
+  variant?: "line" | "cards";
 }
 
 const TONE_COLOR_VAR: Record<TimelineTone, string> = {
@@ -64,13 +71,15 @@ const TONE_VALUE_TEXT_VAR: Record<TimelineTone, string> = {
   info: "var(--texto-info)",
 };
 
-export function Timeline({ items, accessibleLabel = "Linha do tempo" }: TimelineProps) {
+export function Timeline({ items, accessibleLabel = "Linha do tempo", variant = "line" }: TimelineProps) {
   if (items.length === 0) {
     throw new Error("Timeline: items não pode ser vazio (contratos/timeline.contract.json, forbidden).");
   }
 
+  const isCards = variant === "cards";
+
   return (
-    <ol className={styles.list} aria-label={accessibleLabel}>
+    <ol className={`${styles.list}${isCards ? ` ${styles.cards}` : ""}`} aria-label={accessibleLabel}>
       {items.map((item, index) => {
         const tone = item.tone ?? "neutral";
         const color = TONE_COLOR_VAR[tone];
@@ -79,7 +88,7 @@ export function Timeline({ items, accessibleLabel = "Linha do tempo" }: Timeline
         const isLast = index === items.length - 1;
 
         return (
-          <li key={index} className={styles.item}>
+          <li key={index} className={`${styles.item}${isCards ? ` ${styles.card}` : ""}`}>
             <div className={styles.markerColumn}>
               <span className={styles.marker} style={{ background: color }} aria-hidden="true">
                 {icon ? (
@@ -88,7 +97,7 @@ export function Timeline({ items, accessibleLabel = "Linha do tempo" }: Timeline
                   <span className={styles.dot} />
                 )}
               </span>
-              {!isLast && <span className={styles.connector} aria-hidden="true" />}
+              {!isLast && !isCards && <span className={styles.connector} aria-hidden="true" />}
             </div>
             <div className={styles.content}>
               <div className={styles.headerRow}>
@@ -103,6 +112,9 @@ export function Timeline({ items, accessibleLabel = "Linha do tempo" }: Timeline
                 >
                   {item.value}
                 </span>
+              )}
+              {isCards && item.author && (
+                <span className={styles.author}>Realizado por <strong>{item.author}</strong></span>
               )}
               {item.attachments && item.attachments.length > 0 && (
                 <div className={styles.attachments}>

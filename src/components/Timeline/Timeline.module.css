@@ -97,3 +97,50 @@
   column-gap: var(--espaco-p);
   row-gap: var(--espaco-xp);
 }
+
+/* Variante "cards" (Aurora › Histórico): um cartão por evento, marcador de 48px. */
+.cards {
+  width: 100%;
+  gap: var(--espaco-pp);
+}
+
+.card {
+  padding: var(--espaco-p) var(--espaco-m);
+  background: var(--fundo-superficie);
+  border: 1px solid var(--borda-base);
+  border-radius: var(--raio-m);
+  box-sizing: border-box;
+  align-items: flex-start;
+}
+
+.card .marker {
+  width: 48px;
+  height: 48px;
+}
+
+.card .content {
+  flex: 1;
+  padding-bottom: 0;
+}
+
+.card .headerRow {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+.card .timestamp {
+  flex-shrink: 0;
+  color: var(--texto-primario);
+  font-weight: 700;
+}
+
+.author {
+  color: var(--texto-secundario);
+  font-family: var(--texto-micro-family);
+  font-size: var(--texto-micro-size);
+}
+
+.author strong {
+  font-weight: 400;
+  text-decoration: underline;
+}

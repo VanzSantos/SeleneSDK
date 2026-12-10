@@ -20,7 +20,7 @@
       "name": "items",
       "type": "array",
       "required": true,
-      "description": "Array de { title: string, description?: string, timestamp?: string, icon?: IconName, tone?: 'neutral'|'success'|'warning'|'error'|'info', value?: string, attachments?: { label: string, href: string, external?: boolean }[] }. tone (default 'neutral') define a cor de preenchimento do marcador — ex.: 'error' pra um evento de falha no histórico. icon ausente usa um ícone padrão por tone (success=check, warning=warning-circle, error=x-circle, info=info); tone='neutral' sem icon mostra um pontinho branco decorativo. value (opcional) renderiza uma caixa de valor destacada abaixo da descrição (ex.: 'Registro alta: 02/08/2024'), colorida com o MESMO tone do item — não tem tone próprio, é sempre derivado do tone do evento. attachments (opcional) renderiza uma lista de links reais (componente Link) abaixo do value, um por linha, cada um com ícone de download à esquerda."
+      "description": "Array de { title: string, description?: string, timestamp?: string, icon?: IconName, tone?: 'neutral'|'success'|'warning'|'error'|'info', value?: string, attachments?: { label: string, href: string, external?: boolean }[] }. tone (default 'neutral') define a cor de preenchimento do marcador — ex.: 'error' pra um evento de falha no histórico. icon ausente usa um ícone padrão por tone (success=check, warning=warning-circle, error=x-circle, info=info); tone='neutral' sem icon mostra um pontinho branco decorativo. value (opcional) renderiza uma caixa de valor destacada abaixo da descrição (ex.: 'Registro alta: 02/08/2024'), colorida com o MESMO tone do item — não tem tone próprio, é sempre derivado do tone do evento. attachments (opcional) renderiza uma lista de links reais (componente Link) abaixo do value, um por linha, cada um com ícone de download à esquerda. Cada item aceita também `author` (texto do 'Realizado por', só aparece em variant='cards')."
     },
     {
       "name": "accessibleLabel",
@@ -28,6 +28,13 @@
       "required": false,
       "default": "Linha do tempo",
       "description": "Nome acessível da lista."
+    },
+    {
+      "name": "variant",
+      "type": "'line' | 'cards'",
+      "default": "line",
+      "required": false,
+      "description": "'line' = marcadores ligados por linha vertical (original). 'cards' = um cartão por evento com marcador de 48px, título + horário à direita, descrição e 'Realizado por' (Aurora › Histórico)."
     }
   ],
   "variants": [],
@@ -133,7 +140,8 @@
     "AJUSTADO a pedido do usuário — lista de attachments passou de empilhada (uma por linha, sempre) para flex-wrap: quando há espaço horizontal disponível, os links ficam lado a lado na mesma linha; só quebram pra linha de baixo quando não cabem mais. Evita desperdício de espaço vertical quando um item tem vários anexos com labels curtos.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava texto-inativo, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a texto-secundario (6,87:1 / 8,70:1). texto-inativo fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
     "MANTIDO — a página Históricos do AuroraDS é grande e não foi possível isolar um quadro equivalente à linha do tempo; o componente segue os tokens do sistema. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "APROXIMAÇÃO AO AURORA (Histórico): o Aurora é uma lista de cartões, não uma linha. Criada a variante variant='cards' SEM remover a linha (padrão, compatível com quem já usa). Cartão = fundo-superficie + borda-base + raio-m; marcador de 48px com as mesmas cores por tone; horário em negrito à direita; item.author mostra 'Realizado por @user' sublinhado. Contraste: reusa as cores de tone já medidas; texto sobre fundo-superficie igual ao da variante linha."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos e Ícones de Sinalização), Estrutural (raio-circular, espaco-xp/pp/p, icone-pequeno), Tipografia Estilo (texto-p, texto-micro)"
