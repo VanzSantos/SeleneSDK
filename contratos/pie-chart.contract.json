@@ -124,7 +124,8 @@
     "NÃO ADOTADO — rótulos dentro ou ao lado das fatias (links do Nivo): em fatias pequenas se sobrepõem. A legenda e o Tooltip carregam o nome e o valor.",
     "NÃO ADOTADO — animação de entrada: desligada até haver decisão de movimento do SDK.",
     "CONTRASTE — as cores de série e seus 3:1 contra a superfície já foram medidos e corrigidos no BarChart (as 16 formas estão no check:contrast); o PieChart não introduz cor nova.",
-    "PENDENTE — conferir o visual contra o quadro de gráficos do AuroraDS e testar no escuro e com 8 fatias em tela. Em pizza com cores vizinhas parecidas (os três verdes juntos), a borda e a ordem escolhida ajudam, mas o olhar do Figma é necessário.",
+    "PENDENTE — conferir o visual contra o quadro de gráficos do AuroraDS e testar no escuro e com 8 fatias em tela. As cores vizinhas agora têm matizes distintos (verde, laranja, roxo, azul), como no Aurora.",
+    "ADOTADO (comparação com o AuroraDS, Charts) — paleta reordenada (verde, laranja, roxo, azul…) e legenda com bolinhas. NÃO ADOTADO — furo de 50% e primeira fatia sempre em verde-escuro: o furo fica em 60% e a ordem das cores é a da paleta.",
     "STATUS — passa de Rascunho para Validação: componente completo, com contrato; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual."
   ],
   "references": {

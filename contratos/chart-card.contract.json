@@ -1,0 +1,109 @@
+{
+  "name": "ChartCard",
+  "originalName": "CartaoGrafico",
+  "category": "data",
+  "status": "validation",
+  "oneLiner": "Cartão de gráfico: título em negrito, subtítulo cinza e ação à direita, com o gráfico embaixo.",
+  "whenToUse": "Envolver um BarChart, LineChart ou PieChart que precisa de título, período dos dados ou uma ação (menu, filtro de período).",
+  "whenNotToUse": "Gráfico solto dentro de outro cartão que já tem título (use só o gráfico). Qualquer conteúdo que não seja um gráfico (use Card).",
+  "anatomy": [
+    "Card com padding large",
+    "Cabeçalho: título (negrito, texto-m) e subtítulo (texto-p, texto-secundario) à esquerda; ação à direita",
+    "O gráfico embaixo, ocupando a largura"
+  ],
+  "dependencies": [
+    "Card"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Título do gráfico."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "description": "Linha de apoio em cinza (ex.: período dos dados)."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Ação à direita do cabeçalho (IconButton de menu, Select de período)."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4",
+      "required": false,
+      "description": "Nível do título na página. Padrão 3."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "O gráfico."
+    }
+  ],
+  "variants": [],
+  "states": [
+    "static"
+  ],
+  "tokensAllowed": {
+    "text": [
+      "semantic.texto-primario",
+      "semantic.texto-secundario"
+    ],
+    "spacing": [
+      "structural.espaco-xp",
+      "structural.espaco-m"
+    ],
+    "typography": [
+      "type-style.texto-m",
+      "type-style.texto-p"
+    ]
+  },
+  "a11y": {
+    "role": "título como <h2>–<h4> nativo; o gráfico dentro mantém o seu role='img' e a tabela equivalente",
+    "requiredAria": [],
+    "keyboard": [
+      "a ação à direita é um elemento focável do próprio consumidor"
+    ],
+    "contrastMin": "texto-primario e texto-secundario sobre a superfície do Card, já medidos nos pares de texto do check:contrast.",
+    "notes": "Escolha o nível do título conforme a hierarquia da página; o padrão é h3."
+  },
+  "events": {
+    "status": "sem eventos; a ação é do consumidor"
+  },
+  "composition": {
+    "canContain": [
+      "BarChart",
+      "LineChart",
+      "PieChart",
+      "IconButton",
+      "Select"
+    ],
+    "canBeContainedBy": [
+      "painéis de dashboard",
+      "grids de cartões"
+    ],
+    "doNotCombine": [
+      "ChartCard dentro de ChartCard"
+    ]
+  },
+  "forbidden": [
+    "conteúdo que não seja gráfico",
+    "título vazio",
+    "ação com mais de um controle (agrupe em um só)"
+  ],
+  "decisions": [
+    "ADOTADO (comparação com o AuroraDS, Charts) — o quadro 'Charts Medsênior' envolve cada gráfico num cartão com título em negrito, subtítulo cinza ('Atualizações referentes a…') e ação à direita. O ChartCard repete esse cabeçalho sobre o Card do SDK, então herda cantos (raio-m) e contorno.",
+    "MANTIDO — o gráfico segue sem cartão por padrão: BarChart, LineChart e PieChart continuam usáveis soltos, dentro de outro cartão ou de um painel.",
+    "NÃO ADOTADO — destaque de valor ('Vendas do mês R$ 15.768,00') dentro do cartão de linha do Aurora: já é o StatCard.",
+    "STATUS — passa de Rascunho para Validação: componente completo, com contrato; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual."
+  ],
+  "references": {
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (texto-primario, texto-secundario), Estrutural (espaco-xp, espaco-m), Tipografia Estilo (texto-m, texto-p)"
+  }
+}

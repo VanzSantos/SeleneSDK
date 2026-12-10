@@ -133,12 +133,13 @@
   "decisions": [
     "ADOTADO — Nivo (@nivo/bar) como base, biblioteca já usada na empresa. Carregado sob demanda (lazy), então só pesa quando um gráfico aparece.",
     "ADOTADO — ponte tokens -> Nivo (shared/chartTokens.ts): o Nivo desenha SVG com cores em texto, então os tokens são lidos do :root e relidos quando o data-theme muda.",
-    "ADOTADO — paleta de 8 séries (grafico-serie-1..8), cor lisa. As 3 primeiras são verdes (marca, kiwi, menta). A ordem das séries é escolhida para que vizinhas tenham o maior contraste possível; barras vizinhas ganham borda de 2px na cor da superfície.",
+    "ADOTADO — paleta de 8 séries (grafico-serie-1..8), cor lisa. A ordem segue o quadro 'Charts Medsênior' do AuroraDS: verde da marca, laranja, roxo e azul primeiro (matizes bem distintos), depois kiwi, amarelo e menta, e a 8ª é cinza. A ordem das séries é escolhida para que vizinhas tenham o maior contraste possível; barras vizinhas ganham borda de 2px na cor da superfície.",
     "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — medido contra a superfície no claro: kiwi (2,1:1), menta (1,8:1), laranja (2,7:1) e amarelo (1,9:1) falhavam. Foram escurecidos no tema claro (kiwi #769919, menta #2f9c65, laranja #e46404, amarelo #ab850d); no escuro todos já passavam. Passam também sobre fundo-secundario. As 8 séries entram no check:contrast (192/192).",
     "ADOTADO — Tooltip do SDK em cada barra (hover e foco por teclado), no lugar do tooltip do Nivo; o Tooltip foi levado a portal para não ser cortado pelo SVG.",
     "ADOTADO — tabela de dados equivalente ('Ver como tabela'): leitor de tela e teclado leem os mesmos números.",
     "NÃO ADOTADO — animação de entrada: desligada (animate=false) até haver decisão de movimento do SDK.",
     "PENDENTE — conferir o visual contra o quadro de gráficos do AuroraDS e sincronizar os tokens grafico-serie com tokens.json/Figma (hoje só existem em tokens.css).",
+    "ADOTADO (comparação com o AuroraDS, Charts) — paleta reordenada (verde, laranja, roxo, azul…) e legenda com bolinhas em vez de quadradinhos. As cores e o contraste (3:1 nos dois temas) não mudam: só a ordem.",
     "STATUS — passa de Rascunho para Validação: protótipo completo, com contrato e contraste medido; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual."
   ],
   "references": {
