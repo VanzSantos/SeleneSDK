@@ -30,6 +30,8 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+      # contraste dos pares de tokens dos componentes nos dois temas (WCAG 1.4.3 e 1.4.11)
+      - run: npm run check:contrast
 
       - name: Resumir contratos alterados
         if: github.event_name == 'pull_request'

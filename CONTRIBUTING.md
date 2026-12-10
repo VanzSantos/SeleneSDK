@@ -74,6 +74,10 @@ num conflito de contrato ou de token, pergunte antes de escolher um lado.
 
 ## Seu trabalho é salvo sozinho (autosync)
 
+### Contraste
+
+`npm run check:contrast` mede, nos dois temas, o contraste dos pares de tokens que os componentes usam: texto sobre o preenchimento (4,5:1) e forma do componente contra os fundos onde aparece (3:1). Roda no CI e falha o PR se algum par cair. Ao revisar um componente, acrescente os pares novos em `scripts/check-contrast.mjs`. O script mede o que o CSS declara; o resultado final contra o fundo do consumidor (cartões, painéis) ainda se confere em tela.
+
 Rodar `npm run dev` liga o `scripts/autosync.mjs`: ~20 s depois da última alteração em
 `contratos/`, `tokens/` ou `src/`, ele **commita e dá push** na sua branch. Assim o
 trabalho fica registrado mesmo incompleto, sem você lembrar de `git add`/`commit`/`push`.
