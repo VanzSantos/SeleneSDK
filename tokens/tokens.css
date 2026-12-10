@@ -473,6 +473,22 @@
   --texto-g-forte-weight: 700;
   --texto-g-forte-line-height: 1.5;
 
+  /* Gráficos (protótipo, pendente de sync com tokens.json/Figma): séries categóricas SEMPRE em
+     cor lisa, sem padrão. As 3 primeiras são verdes (verde-medsenior-700, kiwi e verde-menta);
+     no claro cada cor tem ao menos 3:1 contra a superfície (WCAG 1.4.11), então kiwi, menta, laranja e
+     amarelo ficam mais escuros que os tons de marca; da 4ª em diante entram outros matizes, e a 8ª é cinza ("outros").
+     Barras vizinhas ficam separadas por uma borda na cor da superfície (branca no claro, escura
+     no escuro) e a ordem das séries é escolhida para que cores de baixo contraste não fiquem
+     lado a lado (ver chartTokens.ts). */
+  --grafico-serie-1: #006631;
+  --grafico-serie-2: #769919;
+  --grafico-serie-3: #2f9c65;
+  --grafico-serie-4: #1c63d9;
+  --grafico-serie-5: #7d50cd;
+  --grafico-serie-6: #e46404;
+  --grafico-serie-7: #ab850d;
+  --grafico-serie-8: #6b7280;
+
   /* Tipografia Primitiva — escala do Figma; os estilos acima são combinações dela */
   --familia-base: Roboto, sans-serif;
   --tamanho-12: 12px;
@@ -677,4 +693,14 @@
   --sombra-pp: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
   --sombra-p: 0 1px 3px 0 rgba(0, 0, 0, 0.45), 0 1px 2px -1px rgba(0, 0, 0, 0.45);
   --sombra-m: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
+
+  /* Gráficos no escuro: tons que contrastam com a superfície escura, alternando claro e escuro para que séries vizinhas se distingam. */
+  --grafico-serie-1: #0a7a40;
+  --grafico-serie-2: #b5dd3e;
+  --grafico-serie-3: #78d6a6;
+  --grafico-serie-4: #2f80ed;
+  --grafico-serie-5: #b095d8;
+  --grafico-serie-6: #fb7614;
+  --grafico-serie-7: #f6db4e;
+  --grafico-serie-8: #9ca3af;
 }

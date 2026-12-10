@@ -1,0 +1,148 @@
+{
+  "name": "BarChart",
+  "originalName": "GraficoBarras",
+  "category": "data",
+  "status": "validation",
+  "oneLiner": "Gráfico de barras (agrupado ou empilhado) sobre o Nivo, com cores lidas dos tokens, Tooltip do SDK nas barras e tabela de dados equivalente.",
+  "whenToUse": "Comparar valores entre categorias (vendas por mês e canal, pedidos por status). Até 8 séries; passando disso, agrupar o excedente em 'Outros'.",
+  "whenNotToUse": "Evolução contínua no tempo (LineChart) ou parte de um todo (PieChart). Um único número (StatCard). Dados que precisam de leitura exata linha a linha (Datatable).",
+  "anatomy": [
+    "figure com o gráfico (Nivo, SVG), a legenda em HTML e o botão 'Ver como tabela'",
+    "Eixos e grade em texto-secundario e borda-base",
+    "Barras em cor lisa, com borda na cor da superfície entre vizinhas e só os cantos de cima arredondados",
+    "Tooltip do SDK em cada barra (hover e foco por teclado)"
+  ],
+  "dependencies": [
+    "Button",
+    "Skeleton",
+    "Tooltip",
+    "@nivo/bar"
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "Record<string, string|number>[]",
+      "required": true,
+      "description": "Uma linha por categoria do eixo X."
+    },
+    {
+      "name": "indexBy",
+      "type": "string",
+      "required": true,
+      "description": "Campo que dá o nome da categoria."
+    },
+    {
+      "name": "keys",
+      "type": "string[]",
+      "required": true,
+      "description": "Campos numéricos que viram séries (máximo 8 sem repetir cor)."
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "string",
+      "required": true,
+      "description": "Descrição curta do gráfico para leitor de tela; também é a legenda da tabela."
+    },
+    {
+      "name": "groupMode",
+      "type": "'grouped' | 'stacked'",
+      "required": false,
+      "description": "Padrão 'grouped'."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Altura em px; padrão 320."
+    }
+  ],
+  "variants": [
+    "grouped",
+    "stacked"
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "table"
+  ],
+  "tokensAllowed": {
+    "series": [
+      "semantic.grafico-serie-1",
+      "semantic.grafico-serie-2",
+      "semantic.grafico-serie-3",
+      "semantic.grafico-serie-4",
+      "semantic.grafico-serie-5",
+      "semantic.grafico-serie-6",
+      "semantic.grafico-serie-7",
+      "semantic.grafico-serie-8"
+    ],
+    "text": [
+      "semantic.texto-secundario",
+      "semantic.texto-primario"
+    ],
+    "border": [
+      "semantic.borda-base"
+    ],
+    "background": [
+      "semantic.fundo-superficie"
+    ],
+    "radius": [
+      "structural.raio-xp"
+    ],
+    "typography": [
+      "type-style.texto-p"
+    ]
+  },
+  "a11y": {
+    "role": "img no gráfico, com aria-label = accessibleLabel",
+    "requiredAria": [
+      "cada barra tem aria-label 'categoria, série: valor' e tabIndex 0"
+    ],
+    "keyboard": [
+      "Tab percorre as barras e abre o Tooltip",
+      "Esc fecha o Tooltip",
+      "'Ver como tabela' troca o gráfico por uma tabela com os mesmos números"
+    ],
+    "contrastMin": "Cada cor de série tem ao menos 3:1 contra fundo-superficie e fundo-secundario nos dois temas (WCAG 1.4.11), medido em check:contrast.",
+    "notes": "A cor nunca é a única forma de ler o dado: valor no Tooltip, legenda em texto e a tabela equivalente."
+  },
+  "events": {
+    "status": "somente leitura; sem eventos nesta versão"
+  },
+  "composition": {
+    "canContain": [
+      "Tooltip",
+      "Button",
+      "Skeleton"
+    ],
+    "canBeContainedBy": [
+      "Card",
+      "painéis de dashboard"
+    ],
+    "doNotCombine": [
+      "mais de 8 séries sem agrupar em 'Outros'"
+    ]
+  },
+  "forbidden": [
+    "cores fora de grafico-serie-1..8",
+    "padrões ou texturas nas barras (cor sempre lisa)",
+    "tooltip do Nivo (usa-se o Tooltip do SDK)",
+    "valores sem accessibleLabel"
+  ],
+  "decisions": [
+    "ADOTADO — Nivo (@nivo/bar) como base, biblioteca já usada na empresa. Carregado sob demanda (lazy), então só pesa quando um gráfico aparece.",
+    "ADOTADO — ponte tokens -> Nivo (shared/chartTokens.ts): o Nivo desenha SVG com cores em texto, então os tokens são lidos do :root e relidos quando o data-theme muda.",
+    "ADOTADO — paleta de 8 séries (grafico-serie-1..8), cor lisa. As 3 primeiras são verdes (marca, kiwi, menta). A ordem das séries é escolhida para que vizinhas tenham o maior contraste possível; barras vizinhas ganham borda de 2px na cor da superfície.",
+    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — medido contra a superfície no claro: kiwi (2,1:1), menta (1,8:1), laranja (2,7:1) e amarelo (1,9:1) falhavam. Foram escurecidos no tema claro (kiwi #769919, menta #2f9c65, laranja #e46404, amarelo #ab850d); no escuro todos já passavam. Passam também sobre fundo-secundario. As 8 séries entram no check:contrast (192/192).",
+    "ADOTADO — Tooltip do SDK em cada barra (hover e foco por teclado), no lugar do tooltip do Nivo; o Tooltip foi levado a portal para não ser cortado pelo SVG.",
+    "ADOTADO — tabela de dados equivalente ('Ver como tabela'): leitor de tela e teclado leem os mesmos números.",
+    "NÃO ADOTADO — animação de entrada: desligada (animate=false) até haver decisão de movimento do SDK.",
+    "PENDENTE — conferir o visual contra o quadro de gráficos do AuroraDS e sincronizar os tokens grafico-serie com tokens.json/Figma (hoje só existem em tokens.css).",
+    "STATUS — passa de Rascunho para Validação: protótipo completo, com contrato e contraste medido; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual."
+  ],
+  "references": {
+    "tokensFile": "tokens/tokens.css — grafico-serie-1..8 (pendente de sync com tokens.json), Estrutural (raio-xp), Tipografia Estilo (texto-p)",
+    "library": "https://nivo.rocks/bar/"
+  }
+}

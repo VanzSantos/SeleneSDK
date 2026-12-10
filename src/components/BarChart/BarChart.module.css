@@ -1,0 +1,90 @@
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-pp);
+  width: 100%;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: var(--borda-espessura) solid var(--borda-base);
+  border-radius: var(--raio-pp);
+  background: var(--fundo-superficie);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-p-size);
+  color: var(--texto-primario);
+}
+
+.table th,
+.table td {
+  padding: var(--espaco-pp) var(--espaco-p);
+  text-align: left;
+  border-bottom: var(--borda-espessura) solid var(--borda-base);
+}
+
+.table thead th {
+  background: var(--fundo-secundario);
+}
+
+.table tr:last-child th,
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espaco-pp) var(--espaco-g);
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-p-size);
+  color: var(--texto-primario);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-pp);
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border-radius: var(--raio-xp);
+}
+
+/* Foco por teclado nas barras: mesmo anel do restante do SDK. */
+.bar:focus {
+  outline: none;
+}
+
+.bar:focus-visible {
+  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline-offset: var(--foco-deslocamento);
+}
