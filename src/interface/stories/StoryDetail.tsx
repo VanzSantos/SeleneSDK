@@ -10,10 +10,12 @@ import { Link } from "../../components/Link/Link";
 import { SegmentedControl } from "../../components/SegmentedControl/SegmentedControl";
 import styles from "./StoryDetail.module.css";
 
-const STATUS_LABEL: Record<StoryMeta["status"], string> = {
+/** Pronto é o estado esperado de todo componente, então não ganha tag. */
+const STATUS_LABEL: Record<StoryMeta["status"], string | null> = {
   draft: "Rascunho",
-  stable: "Estável",
-  deprecated: "Descontinuado",
+  validation: "Validação",
+  stable: null,
+  deprecated: "Obsoleto",
 };
 
 /** Templates e Páginas têm layout responsivo baseado em @media, que só reage à
@@ -25,8 +27,9 @@ const RESPONSIVE_GROUPS: StoryMeta["group"][] = ["Templates", "Páginas"];
 
 const STATUS_VARIANT: Record<StoryMeta["status"], BadgeVariant> = {
   draft: "neutral",
-  stable: "success",
-  deprecated: "error",
+  validation: "white",
+  stable: "neutral",
+  deprecated: "dark",
 };
 
 type DeviceView = "desktop" | "mobile";
@@ -110,7 +113,7 @@ export function StoryDetail({ story, theme, initialSection }: { story: StoryMeta
         <div id="inicio" className={styles.pageHeader}>
           <header className={styles.header}>
             <h1 className={styles.title}>{story.title}</h1>
-            <Badge variant={STATUS_VARIANT[story.status]} label={STATUS_LABEL[story.status]} />
+            {STATUS_LABEL[story.status] && <Badge variant={STATUS_VARIANT[story.status]} label={STATUS_LABEL[story.status]!} />}
           </header>
           {story.description && <p className={styles.description}>{story.description}</p>}
         </div>

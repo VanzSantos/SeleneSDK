@@ -13,7 +13,7 @@
       "enum": ["action", "display", "overlay", "data-entry"],
       "description": "action=ação, display=exibição, overlay=sobreposição, data-entry=entrada de dados."
     },
-    "status": { "type": "string", "enum": ["draft", "stable", "deprecated"] },
+    "status": { "type": "string", "enum": ["draft", "validation", "stable", "deprecated"], "description": "draft=Rascunho (definições gerais), validation=Validação (pronto, falta testar nas interfaces), stable=Pronto (sem tag), deprecated=Obsoleto." },
     "whenToUse": { "type": "string", "description": "Português. Quando usar este componente." },
     "whenNotToUse": { "type": "string", "description": "Português. Quando NÃO usar / o que usar no lugar." },
     "anatomy": { "type": "array", "items": { "type": "string" }, "description": "Partes visuais do componente, em português." },

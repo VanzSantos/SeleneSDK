@@ -18,6 +18,48 @@ export function hrefForStory(id: string) {
   return `#/${encodeURIComponent(id)}`;
 }
 
+/** Marca de status à esquerda do nome. Rascunho e Validação: nome em cinza mais claro + bolinha
+    colorida. Pronto: nome normal + tracinho na cor do texto. SideNav só recebe `label`, então a
+    marca vem de CSS por href. */
+/* Marca de status na sidenav: só forma, em cinza (mesma cor do chevron das
+   categorias), então não depende de cor pra ser entendida.
+   - draft: bolinha vazada · validation: bolinha cheia
+   - stable: sem marca (estado esperado), mas o espaço é reservado pra os nomes
+     ficarem alinhados · deprecated: X (Close). */
+const STATUS_MARK = {
+  draft: { text: "em rascunho", mark: "ring", dim: true },
+  validation: { text: "em validação", mark: "dot", dim: true },
+  stable: { text: "pronto", mark: "none", dim: false },
+  deprecated: { text: "obsoleto", mark: "x", dim: true, faded: true },
+} as const;
+
+const MARK_COLOR = "var(--icone-secundario)";
+/* X (Close) desenhado por máscara, pra herdar a cor da marca e do hover. */
+const X_MASK = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1L1 7' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E\")";
+const MARK_SIZE = "width:var(--espaco-pp);height:var(--espaco-pp);border-radius:var(--raio-circular);box-sizing:border-box";
+
+function statusMarkCss() {
+  return (Object.keys(STATUS_MARK) as (keyof typeof STATUS_MARK)[])
+    .map((status) => {
+      const links = STORIES.filter((story) => story.status === status).map((story) => `a[href="${hrefForStory(story.id)}"]`);
+      if (links.length === 0) return "";
+      const { text, mark, dim } = STATUS_MARK[status];
+      const faded = "faded" in STATUS_MARK[status];
+      const markColor = faded ? "var(--icone-inativo)" : MARK_COLOR;
+      const paint =
+        mark === "ring" ? `background:transparent;border:var(--borda-espessura) solid ${MARK_COLOR}`
+        : mark === "dot" ? `background:${MARK_COLOR}`
+        : mark === "x" ? `background:${markColor};border-radius:0;-webkit-mask:${X_MASK} center/contain no-repeat;mask:${X_MASK} center/contain no-repeat`
+        : "background:transparent";
+      const onGreen = links.flatMap((link) => [`${link}:hover::before`, `${link}[aria-current="page"]::before`]).join(",");
+      const onGreenPaint = mark === "ring" ? "border-color:var(--texto-invertido)" : mark === "none" ? "" : "background:var(--texto-invertido)";
+      return `${links.join(",")}{gap:var(--espaco-pp);${dim ? `color:var(${faded ? "--texto-placeholder" : "--texto-secundario"});` : ""}}
+${links.map((link) => `${link}::before`).join(",")}{content:"" / "${text}";flex-shrink:0;${MARK_SIZE};${paint}}
+${onGreenPaint ? `${onGreen}{${onGreenPaint}}\n` : ""}`;
+    })
+    .join("\n");
+}
+
 function buildItems(selectedId: string): SideNavItem[] {
   const groups: SideNavItem[] = GROUP_ORDER.map((group) => ({
     key: `grupo-${group}`,
@@ -117,6 +159,8 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
   }
 
   return (
+    <>
+    <style>{statusMarkCss()}</style>
     <SideNav
       items={items}
       openKeys={searching ? items.map((item) => item.key) : openKeys}
@@ -158,5 +202,6 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
         />
       }
     />
+    </>
   );
 }

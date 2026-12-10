@@ -7,7 +7,7 @@ const story: StoryMeta = {
   order: 100,
   title: "Switch",
   group: "Átomos",
-  status: "draft",
+  status: "validation",
   category: "data-entry",
   contractFile: "contratos/switch.contract.json",
   dependencies: ["HelperText", "Icon", "Tooltip"],

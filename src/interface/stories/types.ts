@@ -8,7 +8,8 @@ export interface StoryMeta {
   order?: number;
   title: string;
   group: StoryGroup;
-  status: "draft" | "stable" | "deprecated";
+  /** Fluxo: draft (Rascunho) → validation (Validação) → stable (Pronto, sem tag). deprecated = Obsoleto. */
+  status: "draft" | "validation" | "stable" | "deprecated";
   category?: string;
   contractFile?: string;
   dependencies?: string[];

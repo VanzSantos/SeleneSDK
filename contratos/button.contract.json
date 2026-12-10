@@ -3,7 +3,7 @@
   "originalName": "Botao",
   "oneLiner": "Dispara uma ação do usuário, com hierarquia visual definida pela variante.",
   "category": "action",
-  "status": "draft",
+  "status": "stable",
   "whenToUse": "Usuário precisa executar uma ação (enviar, confirmar, cancelar, navegar por ação).",
   "whenNotToUse": "Destino é navegação por URL/href — use o componente Link (âncora). Button variant='link' continua sendo uma ação nativa, com estilo textual.",
   "anatomy": [
@@ -203,15 +203,56 @@
     ]
   },
   "variantStates": {
-    "primary": ["default", "hover", "pressed", "disabled", "loading"],
-    "secondary": ["default", "hover", "pressed", "disabled", "loading"],
-    "neutral": ["default", "hover", "pressed", "disabled", "loading"],
-    "destructive": ["default", "hover", "pressed", "disabled", "loading"],
-    "link": ["default", "hover", "disabled"]
+    "primary": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled",
+      "loading"
+    ],
+    "secondary": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled",
+      "loading"
+    ],
+    "neutral": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled",
+      "loading"
+    ],
+    "destructive": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled",
+      "loading"
+    ],
+    "link": [
+      "default",
+      "hover",
+      "disabled"
+    ]
   },
   "variantFormats": {
-    "filled": ["text", "leftIcon", "rightIcon", "bothIcons", "count", "iconOnly"],
-    "link": ["text", "leftIcon", "rightIcon", "bothIcons", "iconOnly"]
+    "filled": [
+      "text",
+      "leftIcon",
+      "rightIcon",
+      "bothIcons",
+      "count",
+      "iconOnly"
+    ],
+    "link": [
+      "text",
+      "leftIcon",
+      "rightIcon",
+      "bothIcons",
+      "iconOnly"
+    ]
   },
   "variantTokenMap": {
     "note": "Determinismo extra: tabela de tradução variant→sufixo do token (primary→acao-primaria, secondary→acao-sutil, neutral→acao-neutra e destructive→acao-destrutiva; secondary agora é cinza, enquanto acao-secundaria verde pertence ao CallControlBar). Não assumir que o nome da prop bate direto com o token.",
@@ -315,7 +356,8 @@
     "AJUSTADO a pedido do usuário — link textual mantém sublinhado apenas no rótulo em default, hover e disabled, usando borda-espessura/espaco-xp. Hover real e forçado mudam texto e ícones para acao-link-texto-sobreposto; disabled mantém acao-inativa-texto sem resposta ao hover. iconOnly permanece sem sublinhado. Substitui a decisão visual anterior de sublinhar apenas no hover, reduzindo dependência de cor. Tokens existentes, estados, formatos, foco, alvos, onPress e type preservados.",
     "AJUSTADO a pedido do usuário — descrição da página resumida; guia atual preservado em Decisões: outlined removido, cancelar/voltar/anterior e Sidebar usam secondary, FileUpload field e logins alternativos usam neutral. ActionCard.secondaryOutlined e FileUpload.buttonOutlined removidos; ActionCard usa secondaryVariant=secondary por padrão, e FileUpload preserva buttonVariant=link nos gatilhos link. subtle passa a secondary cinza; o secondary verde foi removido do Button e seus gatilhos auxiliares usam secondary cinza. Link não aceita count, pressed nem loading: migre count para uma variante preenchida como secondary; remova pressed/loading ou use variante preenchida. Regras de count/iconOnly continuam em Props, Acessibilidade e Proibido; dimensões/tokens/visual permanecem nas decisões anteriores. Histórico preservado.",
     "AJUSTADO a pedido do usuário e validado com a liderança — ícones esquerdo/direito e Spinner voltam a size=medium (structural.icone-medio, 20px nos dois temas). Tokens compartilhados inalterados. iconOnly preenchido permanece 44×44 via botao-altura, com margem geométrica de 12px ao redor do ícone; link iconOnly usa alvo-minimo e permanece 24×24, com foco externo. Gap espaco-pp (8px), contador, estados, onPress e type preservados. Substitui a decisão de tamanho 24px; histórico preservado.",
-    "AJUSTADO a pedido do usuário — contador deixa de ser azul (fundo-info-forte, que não contrastava bem com a maioria das cores) e passa a ser o inverso do botão: pílula na cor do texto do botão (branca em primary e destructive) e número na cor do fundo dele; em secondary e disabled a pílula é cinza escuro (cinza claro no tema escuro). No neutral o par também inverte entre os temas. Nenhum token novo foi criado: reaproveita acao-*-texto, acao-*, texto-secundario e fundo-superficie, que já trocam de valor entre temas. Contraste medido no navegador: texto/pílula entre 4,91:1 e 17,74:1 e pílula/fundo entre 4,91:1 e 17,74:1 em default/hover/pressed; disabled 7,56:1 (claro) e 8,70:1 (escuro). Removidos fundo-info-forte e texto-invertido da whitelist. Demo: matriz sem largura máxima (token botao-demo-largura-maxima removido), estados em uma linha quando cabem e quebram só sem espaço."
+    "AJUSTADO a pedido do usuário — contador deixa de ser azul (fundo-info-forte, que não contrastava bem com a maioria das cores) e passa a ser o inverso do botão: pílula na cor do texto do botão (branca em primary e destructive) e número na cor do fundo dele; em secondary e disabled a pílula é cinza escuro (cinza claro no tema escuro). No neutral o par também inverte entre os temas. Nenhum token novo foi criado: reaproveita acao-*-texto, acao-*, texto-secundario e fundo-superficie, que já trocam de valor entre temas. Contraste medido no navegador: texto/pílula entre 4,91:1 e 17,74:1 e pílula/fundo entre 4,91:1 e 17,74:1 em default/hover/pressed; disabled 7,56:1 (claro) e 8,70:1 (escuro). Removidos fundo-info-forte e texto-invertido da whitelist. Demo: matriz sem largura máxima (token botao-demo-largura-maxima removido), estados em uma linha quando cabem e quebram só sem espaço.",
+    "STATUS — Pronto (stable): é a referência da revisão de UI do SDK (aproximação ao AuroraDS) e já foi validado nas interfaces. Sem tag no catálogo."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (grupo Ações, todas as famílias), Estrutural (raio-pp, foco-espessura, espaco-*, icone-medio), Tipografia Estilo (texto-rotulo-botao)"

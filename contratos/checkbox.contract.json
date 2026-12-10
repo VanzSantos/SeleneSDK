@@ -3,7 +3,7 @@
   "originalName": "CaixaSelecao",
   "oneLiner": "Controle de formulário booleano — marcado, desmarcado ou indeterminado.",
   "category": "data-entry",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Usuário precisa marcar/desmarcar uma opção independente (ex.: aceitar termos, 'lembrar-me'), ou uma de uma lista onde mais de uma pode estar marcada ao mesmo tempo.",
   "whenNotToUse": "Escolher exatamente 1 entre N opções mutuamente exclusivas (use Radio); valor precisa de mais de 2 estados reais além do indeterminado; alternar uma configuração que aplica na hora, sem precisar de submit (considerar Switch, fora deste harness por enquanto).",
   "anatomy": [
@@ -209,7 +209,8 @@
     "CORRIGIDO — medição na seção Medidas (2026-11-17): com hideLabel=true a área clicável (o <label>) tinha 20×44px, porque o texto oculto sai do fluxo e a linha encolhia para a largura da caixa; isso ficava abaixo dos 24px de largura do alvo mínimo (WCAG 2.5.8) e do 44×44 que este contrato já declarava. Passou a ter min-width 44px com a caixa centralizada (.bare no CSS), então o alvo é 44×44px também sem rótulo visível. Sem token novo (o 44px é o mesmo valor fixo do alvo de toque da linha). Efeito: a coluna de seleção da Datatable fica 24px mais larga; sem mudança de API.",
     "AJUSTADO a pedido do usuário — WIT 168088, aproximação ao AuroraDS (Checkbox v2, página Toogles), sem copiar. O que veio de lá: a linha inteira reage a hover e pressionado (cinza quando desmarcado, verde transparente quando marcado), rótulo marcado em negrito e verde (acao-link-texto, legível nos dois temas), subtexto dentro da área clicável (usa a prop helperText já existente) e botão de ajuda opcional. O que ficou diferente do Aurora, de propósito: a borda da caixa continua borda-campo (a do Aurora, #bdbdbd, tem cerca de 1,9:1 no branco, abaixo de 3:1); o subtexto continua texto-secundario (o #828282 do Aurora fica em cerca de 3,9:1); o foco é o anel sólido do Button, não o tracejado. A largura do rótulo em negrito é reservada desde antes de marcar, para o layout não mexer.",
     "EXTENSÃO — helpText (prop nova, opcional, mudança de API não prevista no WIT 168088 e aprovada por Vanz na definição da direção): botão de ajuda com Tooltip, 32x32px, irmão do <label>. Substitui a proibição anterior de gatilho extra pela proibição de colocá-lo dentro do <label>. Comportamento, callbacks e demais props não mudam.",
-    "AJUSTADO — medidas fixas trocadas por tokens: 44px vira botao-altura e a borda de 2px vira 2x borda-espessura (revê a decisão anterior de borda fixa). Nenhum token novo; propor no PR um nome próprio para a altura de controles (botao-altura é reaproveitado fora do Button)."
+    "AJUSTADO — medidas fixas trocadas por tokens: 44px vira botao-altura e a borda de 2px vira 2x borda-espessura (revê a decisão anterior de borda fixa). Nenhum token novo; propor no PR um nome próprio para a altura de controles (botao-altura é reaproveitado fora do Button).",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos, Textos), Estrutural (raio-xp, foco-espessura, espaco-pp, icone-pequeno/medio), Tipografia Estilo (texto-m)"

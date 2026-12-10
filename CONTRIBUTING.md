@@ -143,6 +143,21 @@ frase de contexto no corpo do PR ajuda igual.
    grupo, com o código gerado dos próprios componentes, ou `code=` quando precisar de outro).
    Nesse caso a seção "Código" do topo não aparece, porque cada cartão já traz o seu.
 
+### Status do componente
+
+O campo `status` da entrada (`entries/<id>.ts`) e do contrato conta em que ponto o componente está:
+
+| Status | Tag | Sidenav (à esquerda do nome) | Quando |
+|---|---|---|---|
+| `draft` — Rascunho | cinza claro | nome mais claro + bolinha cinza vazada | Definições gerais. Pode ficar assim por muito tempo. |
+| `validation` — Validação | branca | nome mais claro + bolinha cinza cheia | Revisão feita; falta testar nas interfaces. Deve durar pouco. |
+| `stable` — Pronto | nenhuma | nome normal, sem marca | Estado esperado de todo componente. |
+| `deprecated` — Obsoleto | cinza escuro, letra clara | nome mais claro + X | Descontinuado; sai do SDK quando nenhuma tela usar. |
+
+As marcas são só forma, em cinza (mesma cor do chevron das categorias), pra não depender de cor. O espaço da marca é reservado em todos os itens, então os nomes ficam alinhados.
+
+A passagem para Pronto é manual, depois dos testes nas interfaces, e leva uma entrada em `decisions`.
+
 ### Um protótipo
 
 1. Pasta nova em `src/interface/screens/<NomeDoProtótipo>/`.
