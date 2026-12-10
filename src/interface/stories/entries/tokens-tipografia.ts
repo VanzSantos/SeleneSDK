@@ -8,7 +8,7 @@ const story: StoryMeta = {
   group: "Tokens",
   status: "draft",
   tokenPage: "tipografia",
-  description: "Estilos de texto: família, tamanho, peso e entrelinha, e os componentes que usam cada um.",
+  description: "Títulos (20 a 64px), estilos de texto e a escala primitiva de família, tamanho, peso e entrelinha, com os componentes que usam cada estilo.",
   code: "",
   Demo: NoDemo,
 };

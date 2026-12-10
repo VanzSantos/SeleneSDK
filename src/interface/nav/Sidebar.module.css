@@ -6,7 +6,7 @@
   align-items: center;
   gap: var(--espaco-pp);
   font-family: var(--texto-m-family);
-  font-size: 20px;
+  font-size: var(--titulo-pp-size);
   font-weight: 600;
   color: var(--texto-primario);
 }

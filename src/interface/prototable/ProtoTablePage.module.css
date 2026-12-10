@@ -45,7 +45,7 @@
 }
 
 .rowDescription {
-  font-size: 13px;
+  font-size: var(--texto-p-size);
   color: var(--texto-secundario);
   margin: 2px 0 0;
 }
@@ -101,7 +101,7 @@
 
 .commitMeta {
   color: var(--texto-secundario);
-  font-size: 13px;
+  font-size: var(--texto-p-size);
 }
 
 .main:focus {

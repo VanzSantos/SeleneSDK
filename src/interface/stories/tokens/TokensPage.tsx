@@ -11,7 +11,7 @@ import { colorNames, contrastRatio, formatRatio, isColor, tokenGroups, usersOf }
 import layout from "../StoryDetail.module.css";
 import styles from "./TokensPage.module.css";
 
-type Namespace = "semantic" | "structural" | "type-style";
+type Namespace = "semantic" | "structural" | "type-style" | "primitive";
 
 interface RowDef {
   name: string;
@@ -19,6 +19,9 @@ interface RowDef {
   /** mostra o contraste do texto sobre a superfície (só tokens de texto) */
   contrast?: boolean;
 }
+
+/** Escala de cores primitivas: o mesmo valor nos dois temas e não usada direto pelos componentes. */
+const isPrimitiveColor = (row: RowDef) => row.ns === "primitive";
 
 interface SectionDef {
   id: string;
@@ -36,6 +39,7 @@ function slug(text: string): string {
 }
 
 const COLOR_HEADING = /^(Ações|Fundos|Bordas|Textos|Ícones)/;
+const PRIMITIVE_COLOR_HEADING = /^Cores primitivas/;
 
 /** Monta as seções de cada página a partir dos grupos do tokens.css. */
 function sectionsFor(page: NonNullable<StoryMeta["tokenPage"]>): SectionDef[] {
@@ -43,25 +47,43 @@ function sectionsFor(page: NonNullable<StoryMeta["tokenPage"]>): SectionDef[] {
   const structural = groups.find((g) => g.heading === "Estrutural")?.names ?? [];
 
   if (page === "cores") {
-    return groups
+    const semantic = groups
       .filter((g) => COLOR_HEADING.test(g.heading))
       .map((g) => ({
         id: slug(g.heading),
         title: g.heading,
         rows: colorNames(g).map((name) => ({ name, ns: "semantic" as const, contrast: /^Textos/.test(g.heading) })),
-      }))
-      .filter((section) => section.rows.length > 0);
+      }));
+    const primitive = groups
+      .filter((g) => PRIMITIVE_COLOR_HEADING.test(g.heading))
+      .map((g) => ({
+        id: slug(g.heading),
+        title: g.heading,
+        rows: colorNames(g).map((name) => ({ name, ns: "primitive" as const })),
+      }));
+    return [...semantic, ...primitive].filter((section) => section.rows.length > 0);
   }
 
   if (page === "tipografia") {
     const bases: string[] = [];
-    for (const group of groups.filter((g) => g.heading.startsWith("Tipografia"))) {
+    for (const group of groups.filter((g) => g.heading.startsWith("Tipografia") && g.heading !== "Tipografia Primitiva")) {
       for (const name of group.names) {
         const base = name.replace(/-(family|size|weight|line-height)$/, "");
         if (!bases.includes(base)) bases.push(base);
       }
     }
-    return [{ id: "estilos-de-texto", title: "Estilos de texto", rows: bases.map((name) => ({ name, ns: "type-style" as const })) }];
+    const styleRows = (list: string[]) => list.map((name) => ({ name, ns: "type-style" as const }));
+    const primitives = groups.find((g) => g.heading === "Tipografia Primitiva")?.names ?? [];
+    const primitiveRows = (prefix: string) =>
+      primitives.filter((n) => n.startsWith(prefix)).map((name) => ({ name, ns: "primitive" as const }));
+    return [
+      { id: "titulos", title: "Títulos", rows: styleRows(bases.filter((n) => n.startsWith("titulo-"))) },
+      { id: "estilos-de-texto", title: "Estilos de texto", rows: styleRows(bases.filter((n) => !n.startsWith("titulo-"))) },
+      { id: "familia", title: "Família", rows: primitiveRows("familia-") },
+      { id: "tamanhos", title: "Escala de tamanhos", rows: primitiveRows("tamanho-") },
+      { id: "pesos", title: "Pesos", rows: primitiveRows("peso-") },
+      { id: "entrelinhas", title: "Entrelinhas", rows: primitiveRows("entrelinha-") },
+    ];
   }
 
   const rowsOf = (prefix: string, names: string[]) =>
@@ -72,6 +94,7 @@ function sectionsFor(page: NonNullable<StoryMeta["tokenPage"]>): SectionDef[] {
       { id: "espacamento", title: "Espaçamento", rows: rowsOf("espaco-", structural) },
       { id: "raios", title: "Raios de borda", rows: rowsOf("raio-", structural) },
       { id: "tamanhos-de-icone", title: "Tamanhos de ícone", rows: rowsOf("icone-", structural) },
+      { id: "pontos-de-quebra", title: "Pontos de quebra", rows: rowsOf("tela-", structural) },
     ];
   }
 
@@ -151,11 +174,18 @@ function TokenRow({ row }: { row: RowDef }) {
         <code className={styles.muted}>{path}</code>
       </div>
       <div className={styles.cellValue} role="cell">
-        <TokenVisual token={token} />
+        {isPrimitiveColor(row) && token.kind === "color" ? (
+          <span className={styles.primGroup}>
+            <span className={styles.primSwatch} style={{ background: token.light ?? undefined }} />
+            <code>{token.light}</code>
+          </span>
+        ) : (
+          <TokenVisual token={token} />
+        )}
         {row.contrast && <Contrast name={row.name} light={token.light} dark={token.dark} />}
       </div>
       <div className={styles.cellUsers} role="cell">
-        <UsedBy name={row.name} />
+        {row.ns === "primitive" ? <span className={styles.muted}>só base da escala</span> : <UsedBy name={row.name} />}
       </div>
     </div>
   );
@@ -198,8 +228,8 @@ export function TokensPage({ story, initialSection }: { story: StoryMeta; initia
           </header>
           {story.description && <p className={layout.description}>{story.description}</p>}
           <p className={styles.source}>
-            Lido de <code>tokens/tokens.css</code>, a fonte real dos valores. O <code>tokens.json</code> (export do Figma) não é
-            atualizado por esta página e pode estar defasado em relação a ele.
+            Lido de <code>tokens/tokens.css</code>, a fonte real dos valores. Ele traz as 5 coleções do Figma
+            (<code>tokens.json</code>); o tema escuro é ajustado à mão por contraste e não copia o modo Escuro do Figma.
           </p>
         </div>
 

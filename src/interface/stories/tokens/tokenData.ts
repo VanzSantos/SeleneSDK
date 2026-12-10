@@ -9,7 +9,7 @@ export interface TokenGroup {
   names: string[];
 }
 
-const HEADING_START = /^(Ações|Fundos|Bordas|Textos|Ícones|Estrutural|Tipografia)/;
+const HEADING_START = /^(Ações|Fundos|Bordas|Textos|Ícones|Cores primitivas|Estrutural|Tipografia)/;
 
 /** Cabeçalho de grupo a partir de um comentário do tokens.css; null se for só explicação. */
 function headingOf(comment: string): string | null {
