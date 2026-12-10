@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 420,
   title: "CallControlBar",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "action",
   contractFile: "contratos/call-control-bar.contract.json",
   dependencies: ["Icon", "Popover", "Switch"],

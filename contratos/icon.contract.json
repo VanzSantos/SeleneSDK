@@ -3,7 +3,7 @@
   "originalName": "Icone",
   "oneLiner": "Renderiza um ícone da biblioteca do sistema (Phosphor), dimensionado e colorido por tokens.",
   "category": "display",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Sempre que precisar de um ícone — é a única porta de entrada para a biblioteca Phosphor; nenhum outro componente importa Phosphor diretamente.",
   "whenNotToUse": "Não é interativo por si só. Se o ícone precisa reagir a clique/hover, quem cuida disso é o componente que o contém (ex.: Button), não o Icon.",
   "anatomy": [
@@ -144,7 +144,9 @@
     "REVERTIDO — os ícones \"envelope\"/\"envelope-open\" (adicionados na rodada anterior pro NotificationCenter) foram removidos do registro. O usuário ajustou o design do NotificationCenter logo em seguida: \"as mensagens não precisam de ícone de envelope\" — o indicador de lida/não lida passou a ser só o peso da fonte do título (negrito=não lida) mais um link de texto (\"Marcar como lida\"/\"...como não lida\"), sem nenhum ícone. Sem mais nenhum consumidor real, os dois nomes saíram do registro fechado — mantém a regra de \"cresce sob demanda real, nunca especulativamente\" também no sentido inverso: um ícone sem consumidor não fica no registro só por já ter existido.",
     "AJUSTADO a pedido do usuário (2026-09-01) — símbolo da marca trocado de \"leaf\" pra \"sparkle\": os 3 consumidores reais (AppShell.tsx/LogoIcon, LoginScreen.tsx, SideNavDemo.tsx/WorkspaceLogoIcon) foram atualizados juntos. \"leaf\" removido do registro (Sparkle importado no lugar de Leaf em Icon.tsx) por não ter mais nenhum consumidor real — mesmo padrão já usado quando envelope/envelope-open foram removidos.",
     "EXTENSÃO — 'pencil-ruler' adicionado ao registro (2026-11-10), sob demanda do consumidor real: identidade do módulo ProtoTable (régua + lápis, desenho técnico) no menu lateral do SeleneSDK.",
-    "AJUSTADO a pedido do usuário — Fase 1: removida a variante Button secondary verde antes de reutilizar o nome. Gatilhos auxiliares de DatatableDemo e ConfirmDialogDemo migrados para subtle; sem ação principal ambígua. Removidos acao-secundaria-sobreposta/pressionada/texto sem consumo restante e suas entradas em whitelists. acao-secundaria base preservado por CallControlBar; subtle e seus tokens cinza permanecem nesta fase. Histórico, onPress e type preservados."
+    "AJUSTADO a pedido do usuário — Fase 1: removida a variante Button secondary verde antes de reutilizar o nome. Gatilhos auxiliares de DatatableDemo e ConfirmDialogDemo migrados para subtle; sem ação principal ambígua. Removidos acao-secundaria-sobreposta/pressionada/texto sem consumo restante e suas entradas em whitelists. acao-secundaria base preservado por CallControlBar; subtle e seus tokens cinza permanecem nesta fase. Histórico, onPress e type preservados.",
+    "MANTIDO — o AuroraDS usa a biblioteca própria de ícones; o Selene usa Phosphor com tamanhos e cores por token. Trocar a biblioteca é decisão de produto e fica fora desta revisão. Sem mudança visual.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — coleções Cores Semânticas (grupo Ícones) e Estrutural (grupo Ícones)"

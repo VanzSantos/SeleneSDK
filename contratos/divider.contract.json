@@ -3,7 +3,7 @@
   "originalName": "Divisor",
   "oneLiner": "Linha estrutural que separa seções ou itens relacionados, com ou sem um rótulo curto no meio.",
   "category": "display",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Separar visualmente blocos de conteúdo empilhados (horizontal) ou itens lado a lado num mesmo eixo (vertical, ex.: separador entre ações de uma toolbar); opcionalmente com um rótulo curto no meio (ex.: 'ou' entre dois botões de login).",
   "whenNotToUse": "O espaçamento sozinho (margin/gap) já resolve a separação sem precisar de uma linha visível; a 'divisão' na verdade é o limite de um Card (Card já tem borda própria, não aninhar Divider dentro só pra reforçar a borda).",
   "anatomy": [
@@ -12,29 +12,67 @@
   ],
   "dependencies": [],
   "props": [
-    { "name": "orientation", "type": "enum", "enum": ["horizontal", "vertical"], "default": "horizontal", "required": false, "description": "vertical exige que o elemento pai forneça uma altura (ex.: container flex com align-items: stretch) — Divider vertical sozinho, fora de um layout com altura definida, não tem o que esticar (ver decisions)." },
-    { "name": "label", "type": "string", "required": false, "description": "Texto curto centralizado, quebrando a linha em dois segmentos. Só válido com orientation='horizontal' (ver forbidden)." }
+    {
+      "name": "orientation",
+      "type": "enum",
+      "enum": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "required": false,
+      "description": "vertical exige que o elemento pai forneça uma altura (ex.: container flex com align-items: stretch) — Divider vertical sozinho, fora de um layout com altura definida, não tem o que esticar (ver decisions)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Texto curto centralizado, quebrando a linha em dois segmentos. Só válido com orientation='horizontal' (ver forbidden)."
+    }
   ],
   "variants": [],
-  "states": ["static"],
+  "states": [
+    "static"
+  ],
   "tokensAllowed": {
-    "line": ["semantic.borda-base"],
-    "label": ["semantic.texto-secundario"],
-    "spacing": ["structural.espaco-pp"],
-    "typography": ["type-style.texto-p"]
+    "line": [
+      "semantic.borda-base"
+    ],
+    "label": [
+      "semantic.texto-secundario"
+    ],
+    "spacing": [
+      "structural.espaco-pp"
+    ],
+    "typography": [
+      "type-style.texto-p"
+    ]
   },
   "a11y": {
     "role": "separator — <div role=\"separator\" aria-orientation={orientation}>, já que <hr> nativo não comporta o rótulo centralizado como filho",
-    "requiredAria": ["aria-orientation sempre presente (mesmo no padrão horizontal, explícito em vez de depender do default do role)"],
-    "keyboard": ["nenhuma — Divider não é focável, não participa da ordem de tabulação"],
+    "requiredAria": [
+      "aria-orientation sempre presente (mesmo no padrão horizontal, explícito em vez de depender do default do role)"
+    ],
+    "keyboard": [
+      "nenhuma — Divider não é focável, não participa da ordem de tabulação"
+    ],
     "contrastMin": "AAA (7:1) como meta pro texto do label, mesma régua dos demais átomos; a linha em si (decorativa) não precisa atingir contraste de texto.",
     "notes": "Quando label existe, ele é conteúdo real lido por leitor de tela (não aria-hidden) — só as duas linhas do traço são decorativas (aria-hidden). Divider sem label é puramente estrutural; role=separator já comunica a divisão, sem precisar de texto."
   },
-  "events": { "status": "não definido no contrato original — componente só estrutural, não dispara eventos" },
+  "events": {
+    "status": "não definido no contrato original — componente só estrutural, não dispara eventos"
+  },
   "composition": {
     "canContain": [],
-    "canBeContainedBy": ["páginas", "listas", "toolbars", "qualquer container de layout"],
-    "doNotCombine": ["Divider dentro de Card só pra reforçar a borda que o Card já tem — ver whenNotToUse"]
+    "canBeContainedBy": [
+      "páginas",
+      "listas",
+      "toolbars",
+      "qualquer container de layout"
+    ],
+    "doNotCombine": [
+      "Divider dentro de Card só pra reforçar a borda que o Card já tem — ver whenNotToUse"
+    ]
   },
   "forbidden": [
     "label com orientation='vertical' — texto centralizado num traço vertical estreito não tem tratamento visual definido neste contrato; se surgir caso real, é decisão nova",
@@ -51,7 +89,11 @@
     "Tipografia do label usa type-style.texto-p (14px), menor que texto-m (16px usado em Checkbox/Radio/Switch) — um rótulo de divisor é deliberadamente mais discreto que o texto de um controle interativo.",
     "Sem states além de 'static' — Divider é puramente estrutural/visual, sem interação, mesmo padrão já usado em Card.",
     "Vertical exige altura do contexto (container pai com altura definida ou flex align-items:stretch) — Divider não fixa uma altura própria em pixels porque não tem como saber a altura correta do conteúdo que está separando; é responsabilidade de layout do consumidor, não do componente.",
-    "role=separator com aria-orientation explícito nos dois casos (não só quando vertical, que é quando teria efeito real no default do role) — decisão de sempre declarar explicitamente em vez de confiar no valor implícito do navegador, mesma filosofia de 'não deixar implícito o que pode ser explícito' já usada em outros contratos (ex.: aria-invalid explícito em vez de inferido do estilo)."
+    "role=separator com aria-orientation explícito nos dois casos (não só quando vertical, que é quando teria efeito real no default do role) — decisão de sempre declarar explicitamente em vez de confiar no valor implícito do navegador, mesma filosofia de 'não deixar implícito o que pode ser explícito' já usada em outros contratos (ex.: aria-invalid explícito em vez de inferido do estilo).",
+    "MANTIDO — divisória de 1px em borda-base (decorativa, sem exigência de 3:1 por não transmitir informação), horizontal, vertical e com rótulo; o AuroraDS tem a página Divisores apenas como apresentação. Sem mudança visual.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
-  "references": { "tokensFile": "tokens/tokens.json — Cores Semânticas (Bordas/borda-base, Textos/texto-secundario), Estrutural (espaco-pp), Tipografia Estilo (texto-p)" }
+  "references": {
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Bordas/borda-base, Textos/texto-secundario), Estrutural (espaco-pp), Tipografia Estilo (texto-p)"
+  }
 }

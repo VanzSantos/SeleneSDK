@@ -50,7 +50,7 @@ export function Accordion({ items, openKeys, onChange, mode = "multiple" }: Acco
             >
               <span className={styles.label}>{item.label}</span>
               <span className={`${styles.caret} ${isOpen ? styles.caretOpen : ""}`}>
-                <Icon name="caret-down" size="small" color="var(--icone-secundario)" decorative />
+                <Icon name="caret-down" size="small" color="var(--acao-primaria)" decorative />
               </span>
             </button>
             <div

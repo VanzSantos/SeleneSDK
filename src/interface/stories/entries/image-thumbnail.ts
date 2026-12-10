@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 180,
   title: "ImageThumbnail",
   group: "Átomos",
-  status: "draft",
+  status: "validation",
   category: "display",
   contractFile: "contratos/image-thumbnail.contract.json",
   dependencies: ["Modal", "Icon"],
