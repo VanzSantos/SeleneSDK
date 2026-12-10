@@ -26,4 +26,9 @@ export default defineConfig({
   base: "/SeleneSDK/",
   plugins: [react(), prototableManifestPlugin()],
   define: { __SDK_VERSION__: JSON.stringify(version) },
+  // Os gráficos (Nivo) são carregados sob demanda (import dinâmico). Sem listar aqui, o Vite só os
+  // descobre ao abrir o primeiro gráfico, re-otimiza as dependências no meio da sessão e pode
+  // acabar com duas cópias do React ("Invalid hook call"). Listados, entram na primeira otimização.
+  optimizeDeps: { include: ["@nivo/bar", "@nivo/line", "@nivo/pie"] },
+  resolve: { dedupe: ["react", "react-dom"] },
 });
