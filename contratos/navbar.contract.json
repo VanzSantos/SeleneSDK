@@ -3,7 +3,7 @@
   "originalName": "BarraDeNavegacao",
   "oneLiner": "Barra de navegação principal do produto — marca à esquerda, links de navegação primária no meio (com até 4 níveis de submenu em dropdown), ações livres à direita; colapsa num Drawer abaixo de 768px.",
   "category": "action",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Navegação de topo entre as áreas principais do produto (ex.: 'Início', 'Pedidos', 'Relatórios'), presente em praticamente toda página logada — inclusive quando algumas dessas áreas têm subseções (submenu em dropdown, até 4 níveis).",
   "whenNotToUse": "Hierarquia de onde o usuário está dentro de uma página (isso é Breadcrumb); alternância entre painéis de conteúdo dentro da MESMA página (isso é Tabs); menu lateral persistente (isso é SideNav — ver side-nav.contract.json); menu de opções contextual de um item específico (isso é um Menu/Popover, fora de escopo aqui).",
   "anatomy": [
@@ -159,7 +159,9 @@
     "Profundidade máxima de 4 níveis é um limite validado em tempo de execução (erro, não silenciosamente truncado) — número que o próprio usuário definiu como razoável ('eu acho que funciona'); acima disso o dropdown em cascata provavelmente já não é mais utilizável na prática, então travar o contrato aqui evita que o componente vire suporte informal de hierarquias maiores no futuro.",
     "AJUSTADO a pedido do usuário — REVISA a paleta de cor dos itens: em repouso agora é texto-primario (branco no modo escuro, tom neutro escuro no modo claro — o mesmo token já usado no resto do texto primário do harness, então continua legível nos dois temas) em vez das cores fixas de link (acao-link-texto/-sobreposto); ativo/hover é acao-primaria (verde, igual nos dois temas). A cor é reaplicada por cima do átomo Link via um seletor CSS de maior especificidade (`.nav a`, `.dropdown a`) no próprio NavBar — Link continua 100% intacto (href, foco, aria-current, semântica), só a cor visual é reafirmada pelo contexto. `itemButton` (o botão-gatilho de um item com children, que não é Link) segue a mesma paleta diretamente, sem precisar de override.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto que usava acao-primaria como COR (estado ativo/hover/atual) ficava com 3,68:1 no modo escuro (#16814a sobre #161616; mínimo 4,5:1). Passou a usar acao-link-texto (#006631 no claro, #3ecf82 no escuro — 7,13:1 e 9,01:1). Bordas e fundos continuam em acao-primaria; só a cor do TEXTO mudou.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.5.8 — alvo mínimo de 24×24 px): os links e itens-botão da barra tinham 19–20px de altura; ganharam min-height de 24px."
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.5.8 — alvo mínimo de 24×24 px): os links e itens-botão da barra tinham 19–20px de altura; ganharam min-height de 24px.",
+    "MANTIDO — a página de Menu do AuroraDS só traz uma visão geral que não permite isolar o quadro da barra de navegação para comparação; a barra segue o sistema de tokens e já foi validada em contraste. Sem mudança visual; recomendada revisão visual lado a lado com o Figma.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Ações/Link, Textos, Ícones), Estrutural (raio-pp, espaco-xp/pp/p/m/g, sombra-p), Tipografia Estilo (texto-rotulo-botao, texto-p)"
