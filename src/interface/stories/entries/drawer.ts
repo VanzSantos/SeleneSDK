@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 610,
   title: "Drawer",
   group: "Organismos",
-  status: "draft",
+  status: "validation",
   category: "overlay",
   contractFile: "contratos/drawer.contract.json",
   dependencies: ["Icon"],

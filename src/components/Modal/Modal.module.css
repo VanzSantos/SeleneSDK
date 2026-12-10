@@ -9,7 +9,10 @@
 .dialog {
   padding: 0;
   border: 1px solid var(--borda-base);
-  border-radius: var(--raio-pp);
+  /* cantos e sombra mais generosos, como no AuroraDS (que usa 24px); o contorno
+     fica para a separação do fundo no tema escuro */
+  border-radius: var(--raio-m);
+  box-shadow: var(--sombra-m);
   box-sizing: border-box;
   max-height: min(85vh, 720px);
   overflow: hidden;
@@ -104,7 +107,7 @@
   height: 28px;
   background: none;
   border: none;
-  border-radius: var(--raio-xp);
+  border-radius: var(--raio-circular);
   cursor: pointer;
 }
 
