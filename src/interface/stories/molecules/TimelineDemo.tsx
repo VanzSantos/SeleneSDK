@@ -44,6 +44,19 @@ export function TimelineDemo() {
           ]}
         />
       </DemoCard>
+
+      <DemoCard title={'Em cartões (variant="cards")'} description="Um cartão por evento, com quem realizou. Estilo do histórico do Aurora.">
+        <Timeline
+          variant="cards"
+          accessibleLabel="Histórico de cadastro"
+          items={[
+            { title: "Cadastro criado", description: "Beneficiário incluído no sistema.", timestamp: "09:00", icon: "check", tone: "success", author: "@maria" },
+            { title: "Dados alterados", description: "Telefone e e-mail atualizados.", timestamp: "10:20", icon: "info", tone: "info", author: "@joao" },
+            { title: "Solicitação recusada", description: "Documentação incompleta.", timestamp: "11:45", icon: "x-circle", tone: "error", author: "@ana" },
+            { title: "Em análise", timestamp: "14:05" },
+          ]}
+        />
+      </DemoCard>
     </div>
   );
 }
