@@ -32,18 +32,24 @@
   height: var(--espaco-xgg);
 }
 
-/* "+N" no verde claro (mesma fórmula do Avatar secondary), com a tipografia
+/* "+N" no verde escuro (tom primary, padrão), verde claro (secondary) ou cinza (neutral), com a tipografia
    em negrito proporcional ao tamanho; no grupo neutral continua cinza. */
 .overflow {
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
-  color: var(--acao-link-texto);
+  /* padrão (tom primary): verde escuro com letra clara, o mesmo critério de contraste do avatar */
+  background: var(--acao-primaria-pressionada);
+  color: var(--acao-primaria-texto);
   font-family: var(--texto-micro-forte-family);
   font-size: var(--texto-micro-forte-size);
   font-weight: var(--texto-micro-forte-weight);
+}
+
+.overflowLight {
+  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
+  color: var(--acao-link-texto);
 }
 
 .overflowNeutral {

@@ -54,7 +54,7 @@
 }
 
 /* Tom do avatar sem foto, como no AuroraDS (hierarquia primário / secundário):
-   primary = verde sólido com letra clara; secondary (padrão) = verde claro com
+   primary (padrão) = verde sólido com letra clara; secondary = verde claro (só sobre fundos que o contrastem; sobre cartões e páginas claras some, ~1,2:1) com
    letra verde; neutral = o cinza de antes. O verde claro deriva de acao-primaria
    sobre a superfície, então acompanha os dois temas (mesma fórmula do Chip). */
 .primary .fallback {

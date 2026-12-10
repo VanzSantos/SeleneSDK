@@ -23,6 +23,7 @@ Para cada ponto: Aurora faz X, o Selene faz Y, decisão = **adotado / adaptado /
 - Token novo só se não der para derivar; se criar, vai com valor claro e escuro.
 - Prop nova é opcional e não muda quem já usa o componente. Dizer no PR que é mudança de API.
 - Contraste: texto ≥ 4,5:1 (3:1 se grande) nos dois temas; ícone e limite do controle ≥ 3:1. Medir em vez de supor e registrar o resultado, inclusive quando falha.
+- Contraste ENTRE componentes: além do texto dentro do componente, medir o componente contra o fundo onde ele realmente aparece (cartões, painéis, SideNav, página) nos dois temas, olhando os consumidores (UserCard, TicketCard, AppShell…). Tom claro sobre fundo claro some; se o preenchimento não chega a 3:1, trocar para o tom sólido (verde escuro, letra clara); aro ou borda fina foi tentado no Avatar e não funcionou. Regra do Vanz: o contraste entre componentes é sempre respeitado, para identificação visual.
 - Alvo de toque ≥ 24px (WCAG 2.5.8); respeitar `prefers-reduced-motion` em animação.
 - Toda mudança de contrato leva uma entrada nova em `decisions` (AJUSTADO / ADOTADO / NÃO ADOTADO / STATUS).
 
