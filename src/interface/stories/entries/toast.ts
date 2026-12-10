@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 550,
   title: "Toast",
   group: "Moléculas",
-  status: "draft",
+  status: "validation",
   category: "overlay",
   contractFile: "contratos/toast.contract.json",
   dependencies: ["Icon"],

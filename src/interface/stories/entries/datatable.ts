@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 640,
   title: "Datatable",
   group: "Organismos",
-  status: "draft",
+  status: "validation",
   category: "display",
   contractFile: "contratos/datatable.contract.json",
   dependencies: ["Icon", "Skeleton", "Button", "Checkbox", "Modal", "Select"],

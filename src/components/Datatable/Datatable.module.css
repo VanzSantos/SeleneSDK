@@ -121,6 +121,18 @@
   vertical-align: middle;
   border-bottom: 1px solid var(--borda-base);
   white-space: nowrap;
+  background: var(--fundo-secundario);
+}
+
+/* cabeçalho com pontas arredondadas, como no AuroraDS (pílula cinza) */
+.thead .th:first-child {
+  border-top-left-radius: var(--raio-m);
+  border-bottom-left-radius: var(--raio-m);
+}
+
+.thead .th:last-child {
+  border-top-right-radius: var(--raio-m);
+  border-bottom-right-radius: var(--raio-m);
 }
 
 /* Padding horizontal (left/right) é o MESMO nas 3 densidades — só o vertical
