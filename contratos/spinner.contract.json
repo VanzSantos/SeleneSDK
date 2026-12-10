@@ -3,37 +3,100 @@
   "originalName": "Carregando",
   "oneLiner": "Indicador visual de carregamento em andamento — um anel girando.",
   "category": "display",
-  "status": "draft",
+  "status": "validation",
   "whenToUse": "Uma ação ou carregamento está em progresso e não tem duração previsível (senão, prefira uma barra de progresso, fora deste harness). Caso mais comum: dentro do Button quando state=loading.",
   "whenNotToUse": "Duração é previsível/mensurável (usar progress bar, fora deste harness). Carregamento instantâneo (<300ms, aprox.) não precisa de indicador — evita 'flash' de spinner.",
-  "anatomy": ["Anel (borda circular com um segmento transparente, girando)"],
+  "anatomy": [
+    "Anel (borda circular com um segmento transparente, girando)"
+  ],
   "dependencies": [],
   "props": [
-    { "name": "size", "type": "enum", "enum": ["small", "medium", "large", "extraLarge"], "default": "medium", "required": false, "description": "Mesma escala do Icon (structural.icone-*), pra alinhar visualmente quando Spinner substitui um Icon (ex.: dentro do Button)." },
-    { "name": "color", "type": "string", "required": true, "description": "Token semântico de cor, já resolvido para um valor CSS (ex.: 'var(--acao-carregando-texto)'). Sempre explícito — mesma decisão do Icon, nunca herdado via currentColor implícito." },
-    { "name": "decorative", "type": "boolean", "default": true, "required": false, "description": "true = decorativo, escondido do leitor de tela (uso típico: dentro do Button, que já expõe aria-busy no próprio elemento). false = anuncia progresso via role='status'." },
-    { "name": "accessibleLabel", "type": "string", "required": false, "requiredWhen": "decorative = false", "description": "Texto para leitor de tela (ex.: 'Carregando'). Ausência quando decorative=false é erro em tempo de execução, não falha silenciosa — mesmo padrão do Icon." }
+    {
+      "name": "size",
+      "type": "enum",
+      "enum": [
+        "small",
+        "medium",
+        "large",
+        "extraLarge"
+      ],
+      "default": "medium",
+      "required": false,
+      "description": "Mesma escala do Icon (structural.icone-*), pra alinhar visualmente quando Spinner substitui um Icon (ex.: dentro do Button)."
+    },
+    {
+      "name": "thickness",
+      "type": "enum",
+      "enum": [
+        "thin",
+        "medium"
+      ],
+      "default": "medium",
+      "required": false,
+      "description": "Espessura do anel: thin (fino) ou medium (padrão), como os dois estilos do Loading circular do AuroraDS."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "required": true,
+      "description": "Token semântico de cor, já resolvido para um valor CSS (ex.: 'var(--acao-carregando-texto)'). Sempre explícito — mesma decisão do Icon, nunca herdado via currentColor implícito."
+    },
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "description": "true = decorativo, escondido do leitor de tela (uso típico: dentro do Button, que já expõe aria-busy no próprio elemento). false = anuncia progresso via role='status'."
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "string",
+      "required": false,
+      "requiredWhen": "decorative = false",
+      "description": "Texto para leitor de tela (ex.: 'Carregando'). Ausência quando decorative=false é erro em tempo de execução, não falha silenciosa — mesmo padrão do Icon."
+    }
   ],
   "variants": [],
-  "states": ["default"],
+  "states": [
+    "default"
+  ],
   "tokensAllowed": {
     "color": [
-      "semantic.acao-carregando-texto", "semantic.acao-primaria-texto", "semantic.acao-neutra-texto", "semantic.acao-sutil-texto", "semantic.acao-destrutiva-texto",
-      "semantic.icone-secundario", "semantic.texto-invertido", "semantic.texto-secundario"
+      "semantic.acao-carregando-texto",
+      "semantic.acao-primaria-texto",
+      "semantic.acao-neutra-texto",
+      "semantic.acao-sutil-texto",
+      "semantic.acao-destrutiva-texto",
+      "semantic.icone-secundario",
+      "semantic.texto-invertido",
+      "semantic.texto-secundario"
     ],
-    "size": ["structural.icone-pequeno", "structural.icone-medio", "structural.icone-grande", "structural.icone-extra-grande"]
+    "size": [
+      "structural.icone-pequeno",
+      "structural.icone-medio",
+      "structural.icone-grande",
+      "structural.icone-extra-grande"
+    ]
   },
   "a11y": {
     "role": "status quando decorative=false; nenhuma role quando decorative=true (padrão)",
-    "requiredAria": ["aria-hidden quando decorative=true", "aria-label quando decorative=false"],
+    "requiredAria": [
+      "aria-hidden quando decorative=true",
+      "aria-label quando decorative=false"
+    ],
     "keyboard": [],
     "contrastMin": "N/A diretamente — Spinner não carrega texto; o token de cor escolhido deve ter contraste adequado (AA/AAA) contra o fundo onde for usado, mesma régua do Icon.",
     "notes": "Quando usado dentro do Button (state=loading), fica decorative=true porque o próprio <button> já expõe aria-busy — duplicar com role='status' no Spinner geraria dois anúncios pro mesmo evento. Em uso standalone (fora de um elemento que já sinaliza o carregamento), decorative=false é obrigatório pra não deixar o carregamento silencioso pra quem usa leitor de tela."
   },
-  "events": { "status": "não definido — componente só visual, não dispara eventos" },
+  "events": {
+    "status": "não definido — componente só visual, não dispara eventos"
+  },
   "composition": {
     "canContain": [],
-    "canBeContainedBy": ["Button (state=loading)", "qualquer área em carregamento"],
+    "canBeContainedBy": [
+      "Button (state=loading)",
+      "qualquer área em carregamento"
+    ],
     "doNotCombine": []
   },
   "forbidden": [
@@ -51,7 +114,14 @@
     "REVISADO — auditoria de contratos (2026-08-28) encontrou 2 tokens fantasma na whitelist de cor (semantic.icone-primario, semantic.icone-invertido): nenhum dos 2 existe em tokens.css nem é usado em nenhum consumidor real do Spinner (grep confirma que só acao-carregando-texto é usado, dentro do Button). Removidos; semantic.texto-invertido entrou no lugar (cor real e existente pra um spinner sobre fundo escuro, ex.: dentro de um Button variant='destructive'/'primary' ou de uma superfície fundo-invertido), icone-secundario mantido como opção genérica válida.",
     "AJUSTADO a pedido do usuário — Fase 1: removida a variante Button secondary verde antes de reutilizar o nome. Gatilhos auxiliares de DatatableDemo e ConfirmDialogDemo migrados para subtle; sem ação principal ambígua. Removidos acao-secundaria-sobreposta/pressionada/texto sem consumo restante e suas entradas em whitelists. acao-secundaria base preservado por CallControlBar; subtle e seus tokens cinza permanecem nesta fase. Histórico, onPress e type preservados.",
     "AJUSTADO a pedido do usuário — whitelist inclui semantic.texto-secundario, já usado pelo Button no Spinner de loading sobre semantic.acao-carregando. Button passa size=large (structural.icone-grande, 24px) e mantém aria-busy no botão; Spinner permanece decorativo. Correção documental, sem alterar a implementação do Spinner compartilhado, os tokens ou o comportamento. Histórico preservado.",
-    "AJUSTADO a pedido do usuário — Button volta a size=medium (structural.icone-medio, 20px) no Spinner de loading, mantendo texto-secundario, aria-busy e dimensões do botão. Spinner compartilhado e tokens inalterados; decisão anterior preservada como histórico."
+    "AJUSTADO a pedido do usuário — Button volta a size=medium (structural.icone-medio, 20px) no Spinner de loading, mantendo texto-secundario, aria-busy e dimensões do botão. Spinner compartilhado e tokens inalterados; decisão anterior preservada como histórico.",
+    "AJUSTADO (aproximação ao AuroraDS, AB#168097) — o Loading circular do Aurora é um anel com trilha clara e um arco de pontas arredondadas que gira. O Spinner era um anel de 2px com um quarto transparente. Agora: SVG com trilha (a cor do spinner a 25%) e arco de pontas arredondadas que cresce e encolhe enquanto gira (1,4s). A cor continua explícita e vinda do consumidor (--spinner-color).",
+    "ADOTADO — prop `thickness` (thin | medium), vinda dos estilos Thin e medium do Aurora. A espessura é em unidades do viewBox, então escala com o tamanho.",
+    "ADOTADO — prefers-reduced-motion: sem o arco que cresce e encolhe, arco fixo girando a 3,2s. O carregamento continua perceptível sem a animação rápida.",
+    "NÃO ADOTADO — variantes Gradiente, Dots, com adorno (avatar no centro) e 'circular motion' do Aurora: não há caso de uso nas interfaces do SDK; ficam como backlog se aparecerem.",
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
-  "references": { "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/*-texto, Ícones), Estrutural (icone-pequeno/medio/grande/extra-grande)" }
+  "references": {
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/*-texto, Ícones), Estrutural (icone-pequeno/medio/grande/extra-grande)"
+  }
 }

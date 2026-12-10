@@ -1,18 +1,68 @@
+/* Anel com trilha e arco de pontas arredondadas que cresce e encolhe enquanto gira,
+   como o Loading circular do AuroraDS. A cor vem de --spinner-color (token passado
+   pelo consumidor); a trilha é a mesma cor com 25% de opacidade. */
 .spinner {
-  display: inline-block;
+  display: inline-flex;
   box-sizing: border-box;
   width: var(--spinner-size);
   height: var(--spinner-size);
-  border-style: solid;
-  border-width: 2px;
-  border-color: var(--spinner-color);
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: spin 0.6s linear infinite;
+  color: var(--spinner-color);
+  animation: spin 1.4s linear infinite;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.track,
+.arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--spinner-stroke);
+}
+
+.track {
+  opacity: 0.25;
+}
+
+.arc {
+  stroke-linecap: round;
+  stroke-dasharray: 5 95;
+  animation: arc 1.4s ease-in-out infinite;
 }
 
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes arc {
+  0% {
+    stroke-dasharray: 5 95;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 60 40;
+    stroke-dashoffset: -15;
+  }
+  100% {
+    stroke-dasharray: 5 95;
+    stroke-dashoffset: -98;
+  }
+}
+
+/* movimento reduzido: sem o arco que cresce e encolhe e giro bem mais lento. O
+   carregamento continua visível (arco fixo girando devagar), só sem a animação rápida. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3.2s;
+  }
+
+  .arc {
+    animation: none;
+    stroke-dasharray: 30 70;
   }
 }
