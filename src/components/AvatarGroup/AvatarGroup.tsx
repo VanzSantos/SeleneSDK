@@ -16,7 +16,7 @@ export interface AvatarGroupProps {
   accessibleLabel?: string;
 }
 
-export function AvatarGroup({ avatars, max = 5, size = "medium", tone = "secondary", accessibleLabel = "Participantes" }: AvatarGroupProps) {
+export function AvatarGroup({ avatars, max = 5, size = "medium", tone = "primary", accessibleLabel = "Participantes" }: AvatarGroupProps) {
   const visible = avatars.slice(0, max);
   const overflowCount = avatars.length - visible.length;
 
@@ -28,7 +28,7 @@ export function AvatarGroup({ avatars, max = 5, size = "medium", tone = "seconda
         </div>
       ))}
       {overflowCount > 0 && (
-        <div className={`${styles.item} ${styles.overflow} ${styles[size]} ${tone === "neutral" ? styles.overflowNeutral : ""}`} style={{ zIndex: 0 }}>
+        <div className={`${styles.item} ${styles.overflow} ${styles[size]} ${tone === "neutral" ? styles.overflowNeutral : tone === "secondary" ? styles.overflowLight : ""}`} style={{ zIndex: 0 }}>
           <span role="img" aria-label={`e mais ${overflowCount} ${overflowCount === 1 ? "pessoa" : "pessoas"}`}>
             <span aria-hidden="true">+{overflowCount}</span>
           </span>

@@ -48,7 +48,7 @@
         "secondary",
         "neutral"
       ],
-      "default": "secondary",
+      "default": "primary",
       "required": false,
       "description": "Tom dos avatares sem foto (repassado a cada Avatar). O '+N' fica em verde claro quando o tom não é neutral e em cinza quando é."
     },
@@ -67,12 +67,11 @@
   "tokensAllowed": {
     "background": [
       "semantic.acao-primaria",
-      "semantic.fundo-secundario"
+      "semantic.fundo-secundario",
+      "semantic.acao-primaria-pressionada"
     ],
     "border": [
-      "semantic.fundo-superficie",
-      "semantic.acao-primaria",
-      "semantic.icone-secundario"
+      "semantic.fundo-superficie"
     ],
     "text": [
       "semantic.acao-link-texto",
@@ -133,9 +132,9 @@
     "max com default 5 — número que cabe confortavelmente na maioria dos contextos (célula de tabela, cabeçalho de card) sem virar uma fileira longa demais; configurável quando o espaço disponível for maior/menor.",
     "avatars é a mesma forma de dado do átomo Avatar (src/name/accessibleLabel), não um tipo próprio — evita duplicar a lógica de fallback (iniciais/ícone genérico) que o Avatar já resolve; AvatarGroup só orquestra quantos mostrar e a sobreposição.",
     "Indicador '+N' NUNCA é clicável nesta v1 (ex.: abrir um popover com a lista completa) — não foi pedido; se aparecer um caso real, é decisão nova (provavelmente reaproveitando o átomo Popover, já disponível no harness).",
-    "AJUSTADO (aproximação ao AuroraDS, AB#168095) — o grupo do Aurora é uma pilha de avatares verdes sobrepostos com anel branco. Já era assim no Selene (anel de 2px da superfície, sobreposição de espaco-pp); o que muda é a cor: `tone` é repassado aos avatares, e o PADRÃO passa a ser secondary (verde claro), como no Avatar.",
+    "AJUSTADO (aproximação ao AuroraDS, AB#168095) — o grupo do Aurora é uma pilha de avatares verdes sobrepostos com anel branco. Já era assim no Selene (anel de 2px da superfície, sobreposição de espaco-pp); o que muda é a cor: `tone` é repassado aos avatares, e o PADRÃO é primary (verde sólido), como no Avatar.",
     "ADOTADO — o '+N' deixa de ser cinza fixo: usa o verde claro (mesma fórmula do Avatar secondary) e texto em negrito, e a fonte cresce com o tamanho (small 12px, medium 14px, large 16px, xlarge 18px), em vez de 12px em todos. No grupo neutral continua cinza.",
-    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — o '+N' e os avatares do grupo, no tom secondary (verde claro, ~1,2:1 contra o cartão cinza) e o neutral (cinza sobre cinza) perdiam o contorno. Agora os dois ganham um aro interno de 1px (box-shadow inset, não muda o tamanho): secondary em acao-primaria (6,5:1 no claro) e neutral em icone-secundario (4,4:1 no claro). O primary já contrastava. Regra: o avatar e o +N precisa ser identificável em qualquer fundo onde aparece.",
+    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — o verde claro (secondary) tem ~1,2:1 contra cartões e páginas claras (UserCard, por exemplo) e o contorno sumia; um aro de 1px foi tentado e não resolveu (ficou recortado e fraco). Decisão do Vanz: o PADRÃO volta a ser primary, verde escuro sólido com letra clara (acao-primaria sobre acao-primaria-texto, 9,4:1 no claro; 6,5:1 contra o cartão cinza), que identifica o avatar em qualquer fundo. O secondary e o neutral continuam disponíveis, para fundos que os contrastem. Isso substitui a decisão anterior de que o padrão seria secondary. No grupo, o +N também: verde escuro no primary (acao-primaria-pressionada), verde claro no secondary, cinza no neutral.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
   ],
   "references": {

@@ -23,9 +23,9 @@ export function AvatarGroupDemo() {
         <AvatarGroup avatars={pessoas.slice(0, 3)} accessibleLabel="Participantes da reunião" />
       </DemoCard>
 
-      <DemoCard title="Tom" description="O tom vai para todos os avatares sem foto; o +N fica em verde claro (cinza no neutral).">
+      <DemoCard title="Tom" description="O tom vai para todos os avatares sem foto; o +N acompanha (verde escuro, verde claro ou cinza). O verde claro só sobre fundos que o contrastem.">
         <div className={styles.row} style={{ alignItems: "center" }}>
-          <AvatarGroup avatars={pessoas} tone="primary" accessibleLabel="Responsáveis (verde sólido)" />
+          <AvatarGroup avatars={pessoas} tone="secondary" accessibleLabel="Responsáveis (verde claro)" />
           <AvatarGroup avatars={pessoas} tone="neutral" accessibleLabel="Responsáveis (neutro)" />
         </div>
       </DemoCard>

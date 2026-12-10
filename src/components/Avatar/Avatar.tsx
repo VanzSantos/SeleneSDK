@@ -5,7 +5,7 @@ import styles from "./Avatar.module.css";
 export type AvatarSize = "small" | "medium" | "large" | "xlarge";
 export type AvatarShape = "circle" | "square";
 export type AvatarStatus = "online" | "away" | "offline";
-/** Cor do avatar sem foto: primary = verde sólido, secondary = verde claro (padrão), neutral = cinza. */
+/** Cor do avatar sem foto: primary = verde sólido (padrão), secondary = verde claro, neutral = cinza. */
 export type AvatarTone = "primary" | "secondary" | "neutral";
 
 const FALLBACK_ICON_SIZE: Record<AvatarSize, IconSize> = {
@@ -32,7 +32,7 @@ function getInitials(name: string): string {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-export function Avatar({ src, name, accessibleLabel, size = "medium", shape = "circle", status, tone = "secondary" }: AvatarProps) {
+export function Avatar({ src, name, accessibleLabel, size = "medium", shape = "circle", status, tone = "primary" }: AvatarProps) {
   const accessibleName = accessibleLabel ?? name;
   if (!accessibleName) {
     throw new Error("Avatar: accessibleLabel ou name é obrigatório.");
