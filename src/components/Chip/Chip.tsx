@@ -1,4 +1,5 @@
-import { Icon } from "../Icon/Icon";
+import { Avatar } from "../Avatar/Avatar";
+import { Icon, type IconName } from "../Icon/Icon";
 import styles from "./Chip.module.css";
 
 export type ChipVariant = "neutral" | "info" | "success" | "warning" | "error";
@@ -11,6 +12,10 @@ export interface ChipProps {
   removable?: boolean;
   onRemove?: () => void;
   disabled?: boolean;
+  /** Ícone decorativo à esquerda do rótulo. Não combina com `avatar`. */
+  icon?: IconName;
+  /** Avatar (24px) à esquerda do rótulo, decorativo: o rótulo já diz quem é. Não combina com `icon`. */
+  avatar?: { name?: string; src?: string };
 }
 
 export function Chip({
@@ -21,6 +26,8 @@ export function Chip({
   removable = false,
   onRemove,
   disabled = false,
+  icon,
+  avatar,
 }: ChipProps) {
   if (selected !== undefined && !onToggle) {
     throw new Error("Chip: onToggle é obrigatório quando selected é fornecido.");
@@ -29,19 +36,44 @@ export function Chip({
     throw new Error("Chip: onRemove é obrigatório quando removable=true.");
   }
 
-  const stateClass = selected ? styles.selected : disabled ? styles.disabled : styles[variant];
+  if (icon && avatar) {
+    throw new Error("Chip: icon e avatar não combinam; use só um adorno à esquerda.");
+  }
+
+  const selectable = selected !== undefined;
+  // Selecionável e neutro: desligado = verde claro (secundário), ligado = verde sólido (primário).
+  const secondary = selectable && !selected && !disabled && variant === "neutral";
+  const stateClass = selected ? styles.selected : disabled ? styles.disabled : secondary ? styles.secondary : styles[variant];
+  const classes = [
+    styles.chip,
+    stateClass,
+    selectable && !disabled && styles.interactive,
+    icon && styles.withIcon,
+    avatar && styles.withAvatar,
+    removable && styles.withRemove,
+  ]
+    .filter(Boolean)
+    .join(" ");
   const removeIconColor = selected
     ? "var(--acao-primaria-texto)"
     : disabled
       ? "var(--acao-inativa-texto)"
-      : variant === "neutral"
-        ? "var(--texto-secundario)"
-        : variant === "warning"
-          ? "var(--texto-escuro-fixo)"
-          : "var(--texto-invertido)";
+      : secondary
+        ? "var(--acao-link-texto)"
+        : variant === "neutral"
+          ? "var(--texto-secundario)"
+          : variant === "warning"
+            ? "var(--texto-escuro-fixo)"
+            : "var(--texto-invertido)";
 
   return (
-    <span className={`${styles.chip} ${stateClass}`}>
+    <span className={classes}>
+      {icon && <Icon name={icon} size="medium" color="currentColor" decorative />}
+      {avatar && (
+        <span className={styles.avatar} aria-hidden="true">
+          <Avatar name={avatar.name} src={avatar.src} accessibleLabel={avatar.name ?? label} size="small" />
+        </span>
+      )}
       {selected !== undefined ? (
         <button
           type="button"
