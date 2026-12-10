@@ -11,14 +11,15 @@
 }
 
 .item {
+  position: relative;
   display: flex;
   align-items: flex-start;
-  flex: 1;
   min-width: 0;
 }
 
+/* stacked: marcador no topo, texto embaixo, conector ligando as bordas dos marcadores. */
 .itemStacked {
-  flex-direction: row;
+  flex: 1;
 }
 
 .itemInline {
@@ -29,11 +30,37 @@
   gap: var(--espaco-g);
 }
 
+/* vertical: coluna; marcador à esquerda, texto à direita, conector descendo do marcador. */
+.list.listVertical {
+  flex-direction: column;
+}
+
+.itemVertical {
+  width: 100%;
+  padding-bottom: var(--espaco-g);
+}
+
+.itemVertical:last-child {
+  padding-bottom: 0;
+}
+
 .connector {
-  flex: 1;
-  min-width: var(--espaco-g);
+  position: absolute;
+  top: 15px;
+  left: calc(-50% + 24px);
+  right: calc(50% + 24px);
   height: 2px;
-  margin-top: 15px;
+  border-radius: var(--raio-circular);
+  background: var(--borda-base);
+}
+
+.connectorVertical {
+  position: absolute;
+  top: 40px;
+  bottom: 8px;
+  left: 15px;
+  width: 2px;
+  border-radius: var(--raio-circular);
   background: var(--borda-base);
 }
 
@@ -52,20 +79,25 @@
 .stepInline {
   flex-direction: row;
   align-items: flex-start;
-  gap: var(--espaco-pp);
+  gap: var(--espaco-p);
   text-align: left;
 }
 
 .stepStacked {
   flex-direction: column;
   align-items: center;
-  gap: var(--espaco-xp);
+  gap: var(--espaco-pp);
   text-align: center;
   width: 100%;
 }
 
 button.step {
   cursor: pointer;
+  border-radius: var(--raio-pp);
+}
+
+button.step:hover .label {
+  text-decoration: underline;
 }
 
 .step:focus-visible {
@@ -73,6 +105,8 @@ button.step {
   outline-offset: 2px;
 }
 
+/* Marcador preenchido (referência Material UI): pendente = cinza, atual = verde com halo,
+   concluída = verde com check. */
 .marker {
   flex-shrink: 0;
   display: inline-flex;
@@ -81,8 +115,7 @@ button.step {
   width: 32px;
   height: 32px;
   border-radius: var(--raio-circular);
-  border: 2px solid var(--borda-base);
-  background: var(--fundo-superficie);
+  background: var(--fundo-secundario);
   color: var(--texto-secundario);
   font-family: var(--texto-rotulo-botao-family);
   font-size: var(--texto-rotulo-botao-size);
@@ -90,12 +123,12 @@ button.step {
 }
 
 .marker.current {
-  border-color: var(--acao-link-texto);
-  color: var(--acao-link-texto);
+  background: var(--acao-primaria);
+  color: var(--acao-primaria-texto);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acao-primaria) 20%, transparent);
 }
 
 .marker.completed {
-  border-color: var(--acao-primaria);
   background: var(--acao-primaria);
   color: var(--acao-primaria-texto);
 }
@@ -105,19 +138,31 @@ button.step {
   flex-direction: column;
   gap: var(--espaco-xp);
   min-width: 0;
+  /* alinha a 1ª linha do texto com o centro do marcador (32px) */
+  padding-top: 4px;
 }
 
 .stepStacked .texts {
   align-items: center;
-  max-width: 120px;
+  max-width: 160px;
+  padding-top: 0;
 }
 
 .label {
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 700;
+  font-weight: 500;
   line-height: var(--texto-p-line-height);
+  color: var(--texto-secundario);
+}
+
+.step[aria-current="step"] .label,
+.step:has(.completed) .label {
   color: var(--texto-primario);
+}
+
+.step[aria-current="step"] .label {
+  font-weight: 700;
 }
 
 .description {

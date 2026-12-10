@@ -142,6 +142,7 @@ const TRACK = [
   ["ProgressBar warning", "icone-aviso", "fundo-secundario"],
   ["ProgressBar critical", "acao-destrutiva", "fundo-secundario"],
   ["ProgressBar neutral", "icone-secundario", "fundo-secundario"],
+  ["Stepper: número do marcador pendente", "texto-secundario", "fundo-secundario"],
   ["CommentComposer: ícone no botão em pílula", "icone-secundario", "fundo-secundario"],
 ];
 

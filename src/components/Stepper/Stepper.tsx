@@ -7,7 +7,7 @@ export interface StepperItem {
   icon?: IconName;
 }
 
-export type StepperVariant = "inline" | "stacked";
+export type StepperVariant = "inline" | "stacked" | "vertical";
 
 export interface StepperProps {
   items: StepperItem[];
@@ -33,9 +33,12 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
     return "pending";
   }
 
+  const listClass = variant === "stacked" ? styles.listStacked : variant === "vertical" ? styles.listVertical : styles.listInline;
+  const itemClass = variant === "stacked" ? styles.itemStacked : variant === "vertical" ? styles.itemVertical : styles.itemInline;
+
   return (
     <nav aria-label={accessibleLabel} className={styles.nav}>
-      <ol className={`${styles.list} ${variant === "stacked" ? styles.listStacked : styles.listInline}`}>
+      <ol className={`${styles.list} ${listClass}`}>
         {items.map((item, index) => {
           const status = statusOf(index);
           const clickable = Boolean(onStepClick) && status !== "pending";
@@ -44,11 +47,7 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
               name={item.icon}
               size="small"
               color={
-                status === "completed"
-                  ? "var(--acao-primaria-texto)"
-                  : status === "current"
-                    ? "var(--acao-primaria)"
-                    : "var(--icone-secundario)"
+                status === "pending" ? "var(--icone-secundario)" : "var(--acao-primaria-texto)"
               }
               decorative
             />
@@ -73,11 +72,15 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
           );
 
           const stepClassName = `${styles.step} ${variant === "stacked" ? styles.stepStacked : styles.stepInline}`;
+          const isLast = index === items.length - 1;
 
           return (
-            <li key={item.label} className={`${styles.item} ${variant === "stacked" ? styles.itemStacked : styles.itemInline}`}>
+            <li key={item.label} className={`${styles.item} ${itemClass}`}>
               {variant === "stacked" && index > 0 && (
                 <span className={`${styles.connector} ${index <= currentStep ? styles.connectorDone : ""}`} aria-hidden="true" />
+              )}
+              {variant === "vertical" && !isLast && (
+                <span className={`${styles.connectorVertical} ${index < currentStep ? styles.connectorDone : ""}`} aria-hidden="true" />
               )}
               {clickable ? (
                 <button

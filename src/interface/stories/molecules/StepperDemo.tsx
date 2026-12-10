@@ -24,6 +24,10 @@ export function StepperDemo() {
         <Stepper items={etapas} currentStep={1} accessibleLabel="Etapas do cadastro (inline)" variant="inline" />
       </DemoCard>
 
+      <DemoCard title={"variant=\"vertical\""} description="Coluna: marcador à esquerda, texto à direita, conector descendo.">
+        <Stepper items={etapas} currentStep={1} accessibleLabel="Etapas do cadastro (vertical)" variant="vertical" />
+      </DemoCard>
+
       <DemoCard title="Interativo" description="OnStepClick — só etapas concluídas/atual são clicáveis.">
         <Stepper
           items={etapas}

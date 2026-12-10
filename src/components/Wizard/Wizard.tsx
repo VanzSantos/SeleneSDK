@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Stepper, type StepperItem } from "../Stepper/Stepper";
+import { Stepper, type StepperItem, type StepperVariant } from "../Stepper/Stepper";
 import { Button } from "../Button/Button";
 import styles from "./Wizard.module.css";
 
@@ -18,6 +18,8 @@ export interface WizardProps {
   previousLabel?: string;
   nextLabel?: string;
   completeLabel?: string;
+  /** Como as etapas aparecem. "vertical" põe as etapas numa coluna à esquerda do conteúdo. Padrão: "stacked". */
+  stepperVariant?: StepperVariant;
 }
 
 export function Wizard({
@@ -30,6 +32,7 @@ export function Wizard({
   previousLabel = "Anterior",
   nextLabel = "Próxima etapa",
   completeLabel = "Concluir",
+  stepperVariant = "stacked",
 }: WizardProps) {
   const [validating, setValidating] = useState(false);
   const isLastStep = currentStep === steps.length - 1;
@@ -57,15 +60,18 @@ export function Wizard({
     if (currentStep > 0) onStepChange(currentStep - 1);
   }
 
-  return (
-    <div className={styles.wizard}>
-      <Stepper
-        items={steps}
-        currentStep={currentStep}
-        accessibleLabel={accessibleLabel}
-        onStepClick={onStepChange}
-      />
+  const stepper = (
+    <Stepper
+      items={steps}
+      currentStep={currentStep}
+      accessibleLabel={accessibleLabel}
+      onStepClick={onStepChange}
+      variant={stepperVariant}
+    />
+  );
 
+  const main = (
+    <>
       <div className={styles.content} ref={contentRef} tabIndex={-1}>
         {steps[currentStep].content}
       </div>
@@ -84,6 +90,22 @@ export function Wizard({
           state={validating ? "loading" : "default"}
         />
       </div>
+    </>
+  );
+
+  if (stepperVariant === "vertical") {
+    return (
+      <div className={`${styles.wizard} ${styles.wizardVertical}`}>
+        <aside className={styles.side}>{stepper}</aside>
+        <div className={styles.main}>{main}</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.wizard}>
+      {stepper}
+      {main}
     </div>
   );
 }
