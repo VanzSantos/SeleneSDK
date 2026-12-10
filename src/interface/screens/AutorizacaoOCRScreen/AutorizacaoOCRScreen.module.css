@@ -38,7 +38,8 @@
   box-sizing: border-box;
   padding: var(--espaco-g);
   background: var(--fundo-superficie);
-  border-radius: var(--raio-p);
+  /* acompanha o raio do Card (raio-m) */
+  border-radius: var(--raio-m);
 }
 
 :root[data-theme="dark"] .contentCard {

@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 830,
   title: "Tipografia",
   group: "Tokens",
-  status: "draft",
+  status: "validation",
   tokenPage: "tipografia",
   description: "Títulos (20 a 64px), estilos de texto e a escala primitiva de família, tamanho, peso e entrelinha, com os componentes que usam cada estilo.",
   code: "",

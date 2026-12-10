@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 780,
   title: "ErrorScreen",
   group: "Páginas",
-  status: "draft",
+  status: "validation",
   category: "page",
   contractFile: "sem contrato — página, não componente",
   dependencies: ["Button", "Icon"],

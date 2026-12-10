@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 680,
   title: "DashboardTemplate",
   group: "Templates",
-  status: "draft",
+  status: "validation",
   category: "page",
   contractFile: "sem contrato — template, não componente",
   dependencies: ["NavBar", "FilterBar", "Select", "DatePicker", "StatCard", "Datatable", "Badge"],

@@ -6,7 +6,8 @@
   width: 100%;
   height: 100%;
   background: var(--fundo-superficie);
-  border-radius: var(--raio-p);
+  /* acompanha o raio do Card (raio-m) */
+  border-radius: var(--raio-m);
   box-sizing: border-box;
 }
 
