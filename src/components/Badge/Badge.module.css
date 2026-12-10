@@ -1,4 +1,5 @@
 .badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13,6 +14,36 @@
   font-size: var(--texto-micro-forte-size);
   font-weight: var(--texto-micro-forte-weight);
   line-height: var(--texto-micro-forte-line-height);
+}
+
+/* contador: círculo no caso de um dígito, cresce em pílula com mais dígitos */
+.count {
+  /* largura mínima = altura (linha + padding + borda) */
+  min-width: calc(
+    (var(--texto-micro-forte-size) * var(--texto-micro-forte-line-height)) + (var(--espaco-xp) * 2) +
+      (var(--borda-espessura) * 2)
+  );
+  padding-inline: var(--espaco-xp);
+}
+
+/* só a bolinha: o texto fica para o leitor de tela */
+.dot {
+  width: calc(var(--icone-pequeno) * 3 / 4);
+  height: calc(var(--icone-pequeno) * 3 / 4);
+  min-width: 0;
+  padding: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Status (fundo sólido = tom que antes era só o texto, tom 700; ver
@@ -150,6 +181,14 @@
   background: var(--fundo-secundario);
   border-color: var(--fundo-secundario);
   color: var(--texto-primario);
+}
+
+/* modo anexado: anel na cor da superfície separa o Badge do elemento atrás (ex.: Avatar) */
+.topRight,
+.topLeft,
+.bottomRight,
+.bottomLeft {
+  box-shadow: 0 0 0 calc(var(--borda-espessura) * 2) var(--fundo-superficie);
 }
 
 .topRight {

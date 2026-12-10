@@ -12,7 +12,7 @@ function anatomy(ctx: Ctx): Mark[] | null {
   const b = ctx.box(badge);
   const origin = badge.getBoundingClientRect();
   const icon = badge.querySelector("svg");
-  const textNode = [...badge.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
+  const textNode = [...badge.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim()) ?? badge.querySelector(":scope > span[aria-hidden]");
   let textBox: { x: number; w: number } | null = null;
   if (textNode) {
     const range = document.createRange();
@@ -63,7 +63,10 @@ const ROWS: TableRow[] = [
   { measure: "Padding lateral", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Entre a borda e o conteúdo, nos dois lados." },
   { measure: "Padding vertical", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "Somado à altura da linha do texto." },
   { measure: "Borda", tokens: [], value: () => "1px", usage: "Valor fixo no CSS; mesma cor do fundo (borda-base nas variantes sem cor)." },
-  { measure: "Largura mínima", tokens: ["icone-pequeno", "espaco-xp"], value: (t) => `${parseFloat(t("icone-pequeno")) + parseFloat(t("espaco-xp"))}px`, usage: "Piso da largura; na prática o padding lateral já a supera, e o Badge cresce com o texto." },
+  { measure: "Largura mínima (texto)", tokens: ["icone-pequeno", "espaco-xp"], value: (t) => `${parseFloat(t("icone-pequeno")) + parseFloat(t("espaco-xp"))}px`, usage: "Piso da largura; na prática o padding lateral já a supera, e o Badge cresce com o texto." },
+  { measure: "Contador", tokens: ["espaco-xp"], value: () => "largura = altura", usage: "Círculo com um dígito; com mais dígitos cresce na horizontal, com padding lateral de espaco-xp." },
+  { measure: "Bolinha (dot)", tokens: ["icone-pequeno"], value: (t) => `${parseFloat(t("icone-pequeno")) * 0.75}px`, usage: "Três quartos de icone-pequeno; sem texto visível." },
+  { measure: "Anel no modo anexado", tokens: ["borda-espessura", "fundo-superficie"], value: (t) => `${parseFloat(t("borda-espessura")) * 2}px`, usage: "Contorno na cor da superfície, só com position." },
   { measure: "Espaço entre ícone e texto", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "Só quando há ícone." },
   { measure: "Ícone", tokens: ["icone-pequeno"], value: (t) => `${t("icone-pequeno")} × ${t("icone-pequeno")}`, usage: "Decorativo, na cor do texto." },
   { measure: "Cantos", tokens: ["raio-circular"], value: () => "pílula", usage: "Totalmente arredondado." },
@@ -79,6 +82,7 @@ export function BadgeMeasures() {
         <Row>
           <Case caption="Texto" variant="info" label="Novo" />
           <Case caption="Ícone e texto" variant="success" label="Pago" icon="check" />
+          <Case caption="Bolinha" variant="error" label="Há novidades" dot />
           <Case caption="Contador de 1 dígito" variant="error" count={3} />
           <Case caption="Contador de 2 dígitos" variant="error" count={42} />
           <Case caption="Contador acima do limite" variant="error" count={120} />
