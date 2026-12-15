@@ -62,11 +62,8 @@ ${onGreenPaint ? `${onGreen}{${onGreenPaint}}\n` : ""}`;
 }
 
 function buildItems(selectedId: string): SideNavItem[] {
-  const about: SideNavItem = {
-    key: "grupo-sobre",
-    label: "Sobre",
-    children: [{ key: ABOUT_ID, label: "Como funciona o catálogo", href: hrefForStory(ABOUT_ID), active: selectedId === ABOUT_ID }],
-  };
+  // "Sobre" é um item direto (sem grupo): a página tem os assuntos em cards e o menu "Nesta página".
+  const about: SideNavItem = { key: ABOUT_ID, label: "Sobre", href: hrefForStory(ABOUT_ID), active: selectedId === ABOUT_ID };
   const groups: SideNavItem[] = [about, ...GROUP_ORDER.map((group) => ({
     key: `grupo-${group}`,
     label: group,

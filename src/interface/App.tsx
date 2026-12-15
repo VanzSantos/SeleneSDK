@@ -126,7 +126,7 @@ export function App() {
           />
           <main className={styles.main}>
             {selectedId === ABOUT_ID ? (
-              <AboutPage />
+              <AboutPage initialSection={route.section} />
             ) : selectedId === ICON_LIBRARY_ID ? (
               <IconLibrary />
             ) : story?.tokenPage ? (
