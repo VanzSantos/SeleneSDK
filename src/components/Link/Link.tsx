@@ -7,7 +7,6 @@ export interface LinkProps {
   href: string;
   label: string;
   external?: boolean;
-  /** @deprecated O Link agora é sempre sublinhado; a prop não tem mais efeito. */
   underline?: boolean;
   leftIcon?: IconName;
   rightIcon?: IconName;
@@ -20,6 +19,7 @@ export function Link({
   href,
   label,
   external = false,
+  underline = false,
   leftIcon,
   rightIcon,
   state = "default",
@@ -40,7 +40,7 @@ export function Link({
   return (
     <a
       href={effectiveHref}
-      className={`${styles.link} ${disabled ? styles.disabled : ""} ${current ? styles.current : ""}`}
+      className={`${styles.link} ${underline ? styles.underline : ""} ${disabled ? styles.disabled : ""} ${current ? styles.current : ""}`}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       aria-disabled={disabled || undefined}

@@ -13,7 +13,7 @@ export function TicketCardDemo() {
 
   return (
     <div className={styles.cards}>
-      <DemoCard title="Com botões de mover" description="Cima/baixo na coluna e coluna anterior/seguinte. Cada botão só aparece se o callback for dado; aqui o de cima fica desabilitado (canMoveUp=false).">
+      <DemoCard title="Com ações de mover no menu" description="Cima/baixo na coluna e coluna anterior/seguinte. Abra o '...': as ações de mover vêm depois das demais. Cada item só aparece se o callback for dado; aqui o de cima fica desabilitado (canMoveUp=false).">
         <div style={{ width: 280 }}>
           <TicketCard
             title="Protocolo #33561425"

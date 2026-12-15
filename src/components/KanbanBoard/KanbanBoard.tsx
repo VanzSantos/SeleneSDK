@@ -243,12 +243,9 @@ export function KanbanBoard({
     const total = toColumn.tickets.length + (toColumn.id === from.id ? 0 : 1);
     setLiveMessage(`Ticket ${ticket.title} movido para a coluna ${toColumn.title}, posição ${toIndex + 1} de ${total}.`);
     onMoveTicket?.({ ticketId, fromColumnId: from.id, toColumnId: toColumn.id, toIndex });
-    // o card pode remontar em outra coluna: devolve o foco ao mesmo botão (ou ao "...")
+    // o menu fecha e o card pode remontar em outra coluna: devolve o foco ao botão "..." do mesmo card
     requestAnimationFrame(() => {
-      const card = document.querySelector(`[data-ticket-id="${ticketId}"]`);
-      const target = card?.querySelector<HTMLButtonElement>(`[data-move="${kind}"]:not(:disabled)`)
-        ?? card?.querySelector<HTMLButtonElement>("button:not(:disabled)");
-      target?.focus();
+      document.querySelector<HTMLButtonElement>(`[data-ticket-id="${ticketId}"] button:not(:disabled)`)?.focus();
     });
   }
 

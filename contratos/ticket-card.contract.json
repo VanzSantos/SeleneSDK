@@ -97,53 +97,53 @@
       "name": "onMoveUp",
       "type": "function",
       "required": false,
-      "description": "Assinatura () => void. Presença mostra o botão \"Mover para cima\"."
+      "description": "Assinatura () => void. Presença mostra o item \"Mover para cima\"."
     },
     {
       "name": "onMoveDown",
       "type": "function",
       "required": false,
-      "description": "Assinatura () => void. Presença mostra o botão \"Mover para baixo\"."
+      "description": "Assinatura () => void. Presença mostra o item \"Mover para baixo\"."
     },
     {
       "name": "onMovePrevColumn",
       "type": "function",
       "required": false,
-      "description": "Assinatura () => void. Presença mostra o botão \"Mover para a coluna anterior\"."
+      "description": "Assinatura () => void. Presença mostra o item \"Mover para a coluna anterior\"."
     },
     {
       "name": "onMoveNextColumn",
       "type": "function",
       "required": false,
-      "description": "Assinatura () => void. Presença mostra o botão \"Mover para a próxima coluna\"."
+      "description": "Assinatura () => void. Presença mostra o item \"Mover para a próxima coluna\"."
     },
     {
       "name": "canMoveUp",
       "type": "boolean",
       "default": true,
       "required": false,
-      "description": "Desabilita o botão de subir (ex.: já é o primeiro da coluna)."
+      "description": "Desabilita o item do menu \"...\" de subir (ex.: já é o primeiro da coluna)."
     },
     {
       "name": "canMoveDown",
       "type": "boolean",
       "default": true,
       "required": false,
-      "description": "Desabilita o botão de descer (ex.: já é o último da coluna)."
+      "description": "Desabilita o item do menu \"...\" de descer (ex.: já é o último da coluna)."
     },
     {
       "name": "canMovePrevColumn",
       "type": "boolean",
       "default": true,
       "required": false,
-      "description": "Desabilita o botão de coluna anterior (ex.: já está na primeira)."
+      "description": "Desabilita o item do menu \"...\" de coluna anterior (ex.: já está na primeira)."
     },
     {
       "name": "canMoveNextColumn",
       "type": "boolean",
       "default": true,
       "required": false,
-      "description": "Desabilita o botão de próxima coluna (ex.: já está na última)."
+      "description": "Desabilita o item do menu \"...\" de próxima coluna (ex.: já está na última)."
     }
   ],
   "variants": [],
@@ -242,7 +242,8 @@
     "Menu sempre fecha (setMenuOpen(false)) ANTES de chamar o callback do item selecionado — usa a extensão open/onOpenChange recém-adicionada ao contrato do Popover (contratos/popover.contract.json) especificamente pra este caso real; sem isso, o painel ficaria aberto até um clique fora ou Esc, UX ruim pra um menu de ações que já executou.",
     "ADOTADO — herda os cantos maiores do Card (raio-m). MANTIDO — cabeçalho, informações e rodapé.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "AJUSTE (pedido do usuário): (1) o botão '...' ficou bem mais visível — 32px, com borda e fundo de superfície e ícone medium na cor primária (antes 28px, sem fundo, ícone secundário). (2) Botões de mover (cima/baixo e coluna anterior/seguinte) numa fileira no rodapé do card, alternativa por clique ao arrastar. Cada botão só existe se o callback for dado; as pontas ficam desabilitadas. A fileira para o evento de ponteiro e de teclado, para o botão não iniciar o arraste do Kanban (que escuta o card inteiro). Nome acessível por botão e grupo 'Mover <título>'. Contraste: ícone sobre fundo-secundario e sobre fundo-superficie no check:contrast."
+    "AJUSTE (pedido do usuário): (1) o botão '...' ficou bem mais visível — 32px, com borda e fundo de superfície e ícone medium na cor primária (antes 28px, sem fundo, ícone secundário). (2) Botões de mover (cima/baixo e coluna anterior/seguinte) numa fileira no rodapé do card, alternativa por clique ao arrastar. Cada botão só existe se o callback for dado; as pontas ficam desabilitadas. A fileira para o evento de ponteiro e de teclado, para o botão não iniciar o arraste do Kanban (que escuta o card inteiro). Nome acessível por botão e grupo 'Mover <título>'. Contraste: ícone sobre fundo-secundario e sobre fundo-superficie no check:contrast.",
+    "AJUSTE (pedido do usuário): os botões de mover (cima, baixo, coluna anterior, próxima coluna) saíram do rodapé e foram para DENTRO do menu '...', depois das ações existentes e separados por um divisor. Cada item só existe se o callback for dado; nas pontas o item fica desabilitado (canMove*). O menu aparece mesmo só com ações de mover. Pointerdown e Enter/Espaço no menu não sobem até o arraste do Kanban (o menu é um portal e os eventos do React sobem pela árvore)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Ícones, Fundos), Estrutural (raio-pp/xp, foco-espessura, espaco-xp/p), Tipografia Estilo (texto-m-forte, texto-p, texto-micro)"
