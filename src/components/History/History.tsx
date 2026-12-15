@@ -57,15 +57,29 @@ export interface HistoryProps {
 }
 
 const TONE_FILL: Record<HistoryTone, string> = {
-  neutral: "var(--icone-secundario)",
+  neutral: "var(--fundo-secundario)",
   success: "var(--fundo-sucesso-forte)",
   warning: "var(--fundo-aviso-forte)",
   error: "var(--fundo-erro-forte)",
   info: "var(--icone-info)",
 };
 
-// Amarelo-600 não passa AA com glyph branco: mesmo tratamento da Timeline.
-const TONE_FILL_ICON: Partial<Record<HistoryTone, string>> = { warning: "var(--texto-primario)" };
+// Amarelo-600 não passa com glyph branco; texto-escuro-fixo passa nos dois temas
+// (texto-primario viraria claro no escuro).
+const TONE_FILL_ICON: Record<HistoryTone, string> = {
+  neutral: "var(--icone-secundario)",
+  success: "var(--texto-invertido)",
+  warning: "var(--texto-escuro-fixo)",
+  error: "var(--texto-invertido)",
+  info: "var(--texto-invertido)",
+};
+
+// Borda do marcador forte: neutro (cinza sobre cinza-claro) e aviso (amarelo claro) precisam dela
+// para fechar 3:1 contra a superfície (WCAG 1.4.11); os demais não.
+const TONE_FILL_BORDER: Partial<Record<HistoryTone, string>> = {
+  neutral: "var(--icone-secundario)",
+  warning: "var(--texto-aviso)",
+};
 
 const TONE_SOFT_BG: Record<HistoryTone, string> = {
   neutral: "var(--fundo-secundario)",
@@ -76,7 +90,7 @@ const TONE_SOFT_BG: Record<HistoryTone, string> = {
 };
 
 const TONE_SOFT_ICON: Record<HistoryTone, string> = {
-  neutral: "var(--icone-secundario)",
+  neutral: "var(--texto-secundario)",
   success: "var(--texto-sucesso)",
   warning: "var(--texto-aviso)",
   error: "var(--texto-erro)",
@@ -182,8 +196,8 @@ export function History({
                 return (
                   <li key={event.id} className={detailed ? styles.card : styles.row}>
                     {detailed ? (
-                      <span className={styles.markerStrong} style={{ background: TONE_FILL[tone] }} aria-hidden="true">
-                        <Icon name={icon} size="medium" color={TONE_FILL_ICON[tone] ?? "var(--texto-invertido)"} decorative />
+                      <span className={styles.markerStrong} style={{ background: TONE_FILL[tone], borderColor: TONE_FILL_BORDER[tone] ?? "transparent" }} aria-hidden="true">
+                        <Icon name={icon} size="medium" color={TONE_FILL_ICON[tone]} decorative />
                       </span>
                     ) : (
                       <span className={styles.markerSoft} style={{ background: TONE_SOFT_BG[tone] }} aria-hidden="true">

@@ -1,0 +1,196 @@
+{
+  "name": "History",
+  "originalName": "Historico",
+  "oneLiner": "Histórico de eventos de uma tela ou registro, agrupado por dia — versão simples (linhas compactas) e detalhada (cartões com autor, alterações campo a campo e filtro por tipo).",
+  "category": "display",
+  "status": "validation",
+  "whenToUse": "Mostrar o que já aconteceu com um registro (cadastro, usuário, solicitação): quem fez, o quê e quando. 'simple' cabe no rodapé de uma tela ou num Drawer; 'detailed' é para a aba/página de histórico, quando importa ver o que mudou e filtrar por tipo.",
+  "whenNotToUse": "Progresso de um fluxo em andamento (Stepper); sequência curta e puramente ilustrativa sem autor nem agrupamento por dia (Timeline); notificações para o usuário agir (NotificationCenter); logs técnicos com milhares de linhas (Datatable).",
+  "anatomy": [
+    "Seção com nome acessível, contendo grupos por dia: título do dia (h2–h4) + lista (<ul>) de eventos",
+    "simple — linha: marcador suave de 32px (fundo-X claro, ícone na cor texto-X) + título em negrito + horário à direita + descrição opcional + 'Realizado por @usuário'; linhas separadas por divisor",
+    "detailed — cartão (borda-base, raio-m): marcador forte de 48px (fundo-X-forte, ícone branco) + título + horário em negrito à direita + descrição + caixa de alterações (campo: antes riscado → depois em negrito) + rodapé com Avatar, 'Realizado por @usuário' e etiqueta do tipo",
+    "Filtro por tipo (só detailed, quando há mais de um tipo): Chips 'Todos' + um por tipo, seleção única",
+    "Botão 'Carregar mais' (opcional) ao fim; mensagem de vazio"
+  ],
+  "dependencies": [
+    "Avatar",
+    "Button",
+    "Chip",
+    "Icon"
+  ],
+  "props": [
+    {
+      "name": "events",
+      "type": "HistoryEvent[]",
+      "required": true,
+      "description": "{ id, title, description?, date, time, datetime?, actor?: { name, handle?, avatarSrc? }, tone?: 'neutral'|'success'|'warning'|'error'|'info', icon?: IconName, type?: string, changes?: { field, from?, to? }[] }. Eventos seguidos com o mesmo `date` formam um grupo. `time` e `date` chegam formatados (o componente não formata datas). Sem `icon`, usa um padrão por tone (clock, check, warning-circle, x-circle, info). `changes` e a etiqueta de `type` só aparecem em 'detailed'."
+    },
+    {
+      "name": "variant",
+      "type": "'simple' | 'detailed'",
+      "default": "simple",
+      "required": false,
+      "description": "'simple' = linhas compactas. 'detailed' = cartões com autor, alterações e filtro por tipo."
+    },
+    {
+      "name": "accessibleLabel",
+      "type": "string",
+      "default": "Histórico",
+      "required": false,
+      "description": "Nome acessível da seção."
+    },
+    {
+      "name": "groupHeadingLevel",
+      "type": "2 | 3 | 4",
+      "default": 3,
+      "required": false,
+      "description": "Nível dos títulos de dia, para encaixar na hierarquia da página."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "default": "Nenhum evento no histórico.",
+      "required": false,
+      "description": "Texto quando não há eventos ou nenhum bate com o filtro."
+    },
+    {
+      "name": "onLoadMore",
+      "type": "function",
+      "required": false,
+      "description": "Assinatura () => void. Presença mostra o botão 'Carregar mais' (a paginação em si é de quem usa)."
+    },
+    {
+      "name": "loadMoreLabel",
+      "type": "string",
+      "default": "Carregar mais",
+      "required": false,
+      "description": "Rótulo do botão de carregar mais."
+    },
+    {
+      "name": "filterable",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "description": "Em 'detailed', mostra o filtro por tipo quando existe mais de um tipo."
+    }
+  ],
+  "variants": [
+    "simple",
+    "detailed"
+  ],
+  "states": [
+    "static"
+  ],
+  "tokensAllowed": {
+    "background": [
+      "semantic.fundo-superficie",
+      "semantic.fundo-secundario",
+      "semantic.icone-secundario",
+      "semantic.fundo-sucesso",
+      "semantic.fundo-aviso",
+      "semantic.fundo-erro",
+      "semantic.fundo-info",
+      "semantic.fundo-sucesso-forte",
+      "semantic.fundo-aviso-forte",
+      "semantic.fundo-erro-forte",
+      "semantic.icone-info"
+    ],
+    "border": [
+      "semantic.borda-base"
+    ],
+    "text": [
+      "semantic.texto-primario",
+      "semantic.texto-secundario",
+      "semantic.texto-sucesso",
+      "semantic.texto-aviso",
+      "semantic.texto-erro",
+      "semantic.texto-info",
+      "semantic.texto-invertido"
+    ],
+    "iconColor": [
+      "semantic.texto-invertido",
+      "semantic.texto-primario",
+      "semantic.icone-secundario",
+      "semantic.texto-sucesso",
+      "semantic.texto-aviso",
+      "semantic.texto-erro",
+      "semantic.texto-info"
+    ],
+    "iconSize": [
+      "structural.icone-pequeno",
+      "structural.icone-medio"
+    ],
+    "radius": [
+      "structural.raio-circular",
+      "structural.raio-pp",
+      "structural.raio-m"
+    ],
+    "spacing": [
+      "structural.espaco-xp",
+      "structural.espaco-pp",
+      "structural.espaco-p",
+      "structural.espaco-m"
+    ],
+    "typography": [
+      "type-style.texto-p",
+      "type-style.texto-m-forte",
+      "type-style.texto-micro"
+    ]
+  },
+  "a11y": {
+    "role": "<section> com aria-label; títulos de dia como h2–h4; eventos em <ul>/<li>. Horário em <time datetime>. Marcadores aria-hidden.",
+    "requiredAria": [
+      "marcadores decorativos (aria-hidden): o tom nunca é a única pista, o título já diz o que houve",
+      "filtro: role=group 'Filtrar por tipo' com Chips de seleção (aria-pressed)",
+      "lista de alterações com aria-label 'Alterações'; antes → depois vem em texto, não só em cor ou risco"
+    ],
+    "keyboard": [
+      "Chips do filtro e 'Carregar mais' entram na ordem de Tab; a lista em si é só leitura"
+    ],
+    "contrastMin": "Texto 4.5:1; ícone sobre o marcador 3:1 nos dois temas (medido em check:contrast).",
+    "notes": "Ao filtrar, a lista muda sem mover o foco; o foco fica no Chip acionado."
+  },
+  "events": {
+    "status": "onLoadMore () => void"
+  },
+  "composition": {
+    "canContain": [
+      "Avatar",
+      "Button",
+      "Chip",
+      "Icon"
+    ],
+    "canBeContainedBy": [
+      "páginas",
+      "abas de detalhe",
+      "Drawer",
+      "cards"
+    ],
+    "doNotCombine": [
+      "History dentro de History",
+      "History no lugar de NotificationCenter"
+    ]
+  },
+  "forbidden": [
+    "formatar data/hora dentro do componente (chegam prontos)",
+    "cor fora da whitelist de tokensAllowed",
+    "tone como única pista do que aconteceu",
+    "reimplementar Icon, Avatar ou Chip inline",
+    "centenas de eventos sem paginar (use onLoadMore)"
+  ],
+  "decisions": [
+    "NOVO (pedido do usuário) — componente de Histórico com duas versões: 'simple' para sistemas em geral (linhas compactas, baixa densidade visual) e 'detailed' (cartões do Aurora › Histórico, com autor, alterações campo a campo e filtro por tipo).",
+    "Referências: Aurora › Histórico (cartões com círculo colorido, título, horário, texto e 'Realizado por @usuário'; variações cadastro/usuário/segurança) e padrões de mercado — Linear/GitHub (agrupamento por dia, 'antes → depois' nas alterações), Stripe (log de eventos com autor) e Material (listas com ícone líder). Do mercado entra: grupo por dia, diff campo a campo e filtro por tipo. Não entra: edição inline, comentários e reações (isso é CommentComposer).",
+    "Diferença para Timeline: Timeline é ilustrativa (marcadores ligados por linha, anexos, caixa de valor) e já tem variant='cards'; History é de dados reais de auditoria (agrupa por dia, tem autor estruturado, alterações e filtro). Timeline continua como está.",
+    "'simple' usa marcador suave (fundo-X claro + ícone texto-X) para não competir com o conteúdo da tela; 'detailed' usa marcador forte (fundo-X-forte + ícone branco, amarelo com ícone escuro) como no Aurora e na Timeline.",
+    "Datas e horas chegam formatadas (date, time) e o agrupamento só junta eventos SEGUIDOS com o mesmo `date`: quem usa ordena a lista e decide o rótulo ('Hoje', 'Ontem', '12 de dezembro').",
+    "Paginação fica de fora: só o gancho onLoadMore ('Carregar mais'), porque a fonte dos dados (API, cursor) é de quem usa.",
+    "Status em validação: os dois visuais dependem de aprovação do usuário."
+  ],
+  "references": [
+    "Aurora › Histórico (9369:1158)",
+    "Linear / GitHub (histórico de atividade)",
+    "Stripe (log de eventos)"
+  ]
+}
