@@ -7,7 +7,7 @@ const story: StoryMeta = {
   order: 240,
   title: "Chip",
   group: "Átomos",
-  status: "validation",
+  status: "stable",
   category: "action",
   contractFile: "contratos/chip.contract.json",
   dependencies: ["Icon", "Avatar"],

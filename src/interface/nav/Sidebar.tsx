@@ -11,6 +11,7 @@ import type { Theme, ThemePreference } from "../theme/useTheme";
 import styles from "./Sidebar.module.css";
 
 export const ICON_LIBRARY_ID = "__icon-library__";
+export const ABOUT_ID = "__sobre__";
 
 /** Href de cada tela do Playground — hash da URL, o que dá link direto pra cada
     componente sem biblioteca de rotas (SideNav só navega por href). */
@@ -61,7 +62,12 @@ ${onGreenPaint ? `${onGreen}{${onGreenPaint}}\n` : ""}`;
 }
 
 function buildItems(selectedId: string): SideNavItem[] {
-  const groups: SideNavItem[] = GROUP_ORDER.map((group) => ({
+  const about: SideNavItem = {
+    key: "grupo-sobre",
+    label: "Sobre",
+    children: [{ key: ABOUT_ID, label: "Como funciona o catálogo", href: hrefForStory(ABOUT_ID), active: selectedId === ABOUT_ID }],
+  };
+  const groups: SideNavItem[] = [about, ...GROUP_ORDER.map((group) => ({
     key: `grupo-${group}`,
     label: group,
     children: STORIES.filter((story) => story.group === (group as StoryGroup)).map((story) => ({
@@ -70,7 +76,7 @@ function buildItems(selectedId: string): SideNavItem[] {
       href: hrefForStory(story.id),
       active: selectedId === story.id,
     })),
-  })).filter((group) => group.children!.length > 0);
+  })).filter((group) => group.children!.length > 0)];
 
   groups.push({
     key: "grupo-icones",

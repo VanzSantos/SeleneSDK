@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 150,
   title: "StackedText",
   group: "Átomos",
-  status: "validation",
+  status: "stable",
   category: "display",
   contractFile: "contratos/stacked-text.contract.json",
   dependencies: [],

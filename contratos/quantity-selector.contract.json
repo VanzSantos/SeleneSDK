@@ -3,7 +3,7 @@
   "originalName": "Incremental",
   "oneLiner": "Valor numérico com botões de incrementar/decrementar (+/-) ao lado, edição por clique, sem digitação livre por padrão.",
   "category": "data-entry",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Quantidade pequena e limitada (ex.: itens de um carrinho, quantidade de convidados) onde os passos são previsíveis e o usuário ajusta clicando, não digitando um número qualquer. Célula de tabela com uma quantidade editável é o caso real que originou este contrato (ver decisions).",
   "whenNotToUse": "Valor pode ser qualquer número grande ou digitado livremente — use um input numérico normal (fora de escopo deste harness ainda); múltiplos passos de tamanhos diferentes não-lineares (ex.: 1, 5, 10, 50) — este contrato só incrementa/decrementa por um step fixo.",
   "anatomy": [
@@ -168,7 +168,8 @@
     "NÃO ADOTADO — ícone de lixeira vermelha quando o valor chega a 1 (variante Delete do Aurora): exigiria uma nova ação de remover; fica como proposta.",
     "MANTIDO — contorno em borda-campo e valor com aria-live; desabilitado em icone-inativo.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "AJUSTE (pedido do usuário): duas formas — round (padrão) e square (mais quadrada). Só muda o raio; cores e tamanhos iguais, então o contraste não muda."
+    "AJUSTE (pedido do usuário): duas formas — round (padrão) e square (mais quadrada). Só muda o raio; cores e tamanhos iguais, então o contraste não muda.",
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-p)"

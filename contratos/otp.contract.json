@@ -3,7 +3,7 @@
   "originalName": "CodigoDeVerificacao",
   "oneLiner": "Um campo por dígito pra digitar um código de verificação (ex.: 2FA, confirmação de e-mail/SMS) — foco avança sozinho, cola o código inteiro de uma vez.",
   "category": "data-entry",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Capturar um código curto e numérico enviado por SMS/e-mail/app autenticador (2FA, confirmação de cadastro) — o padrão visual de 'uma caixa por dígito' já é reconhecido pelo usuário como esse tipo de campo especificamente.",
   "whenNotToUse": "Qualquer texto/número livre sem um formato fixo de N dígitos (isso é TextField); senha (tem seu próprio padrão de mascaramento em TextField type='password', não é um código de uso único).",
   "anatomy": [
@@ -163,7 +163,8 @@
     "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.fundo-superficie pra semantic.fundo-campo (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro fundo-campo é idêntico a fundo-superficie (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (fundo-campo um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
     "MANTIDO — o AuroraDS não tem componente de código único equivalente (a página tem só o seletor de tempo); o campo segue os campos de texto já revisados. Sem mudança visual.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp), Tipografia Estilo (texto-g-forte)"

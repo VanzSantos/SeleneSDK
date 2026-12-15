@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 30,
   title: "Tooltip",
   group: "Átomos",
-  status: "validation",
+  status: "stable",
   category: "overlay",
   contractFile: "contratos/tooltip.contract.json",
   dependencies: [],

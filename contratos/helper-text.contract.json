@@ -3,7 +3,7 @@
   "originalName": "MensagemApoio",
   "oneLiner": "Texto auxiliar abaixo de um campo, em intenção neutra (ajuda) ou de erro.",
   "category": "display",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Campo precisa de ajuda contextual ('mínimo 8 caracteres') ou mensagem de erro ('e-mail inválido').",
   "whenNotToUse": "Para nomear o campo, use FieldLabel. Para feedback de formulário inteiro ou notificações, use os componentes de feedback próprios (fora deste harness) — não este átomo.",
   "anatomy": [
@@ -79,7 +79,8 @@
     "text é estritamente obrigatório (revisado — uma versão anterior tratava como opcional e renderizava null; voltou atrás).",
     "Id é sempre derivado de fieldId (`${fieldId}-message`), nunca recebido pronto — mesmo padrão de responsabilidade usado em FieldLabel/Tooltip.",
     "MANTIDO — revisado contra o AuroraDS: mensagem de apoio em duas intenções (padrão e erro), com ligação ao campo por id. Sem mudança visual; o ícone de erro mora no campo, não na mensagem.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos/texto-secundario, Textos/Sinalização/texto-erro), Tipografia Estilo (texto-p)"

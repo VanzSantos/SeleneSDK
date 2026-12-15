@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 200,
   title: "Rating",
   group: "Átomos",
-  status: "validation",
+  status: "stable",
   category: "data-entry",
   contractFile: "contratos/rating.contract.json",
   dependencies: ["Icon"],
