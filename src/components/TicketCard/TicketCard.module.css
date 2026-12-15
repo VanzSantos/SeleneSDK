@@ -10,15 +10,17 @@
   justify-content: space-between;
 }
 
+/* "..." bem visível: botão de 32px com borda e fundo próprios, ícone na cor primária
+   (antes 28px, sem fundo, ícone secundário — quase invisível no card). */
 .overflowButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  background: none;
-  border: none;
-  border-radius: var(--raio-xp);
+  width: 32px;
+  height: 32px;
+  background: var(--fundo-superficie);
+  border: 1px solid var(--borda-base);
+  border-radius: var(--raio-pp);
   cursor: pointer;
 }
 
@@ -112,12 +114,57 @@
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--espaco-xp);
+  justify-content: space-between;
+  gap: var(--espaco-pp);
   margin-top: var(--espaco-xp);
 }
 
+.assignee {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-xp);
+  min-width: 0;
+}
+
+.moves {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-xp);
+  margin-left: auto;
+}
+
+.moveButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: var(--fundo-secundario);
+  border: none;
+  border-radius: var(--raio-xp);
+  cursor: pointer;
+}
+
+.moveButton:hover:not(:disabled) {
+  background: var(--borda-base);
+}
+
+.moveButton:disabled {
+  cursor: not-allowed;
+}
+
+.moveButton:focus-visible {
+  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline-offset: 1px;
+}
+
 .assigneeName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--texto-secundario);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
