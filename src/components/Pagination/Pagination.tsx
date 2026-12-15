@@ -28,27 +28,27 @@ export function Pagination({
 
   return (
     <nav className={styles.pagination} aria-label={accessibleLabel}>
+      {onPageSizeChange && (
+        <label className={styles.pageSizeLabel}>
+          Itens por página
+          <select
+            className={styles.pageSizeSelect}
+            value={pageSize}
+            onChange={(event) => onPageSizeChange(Number(event.target.value))}
+            disabled={disabled}
+          >
+            {pageSizeOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <div className={styles.summary} aria-live="polite">
         {totalItems === 0 ? "0 registros" : `${rangeStart}–${rangeEnd} de ${totalItems}`}
       </div>
       <div className={styles.controls}>
-        {onPageSizeChange && (
-          <label className={styles.pageSizeLabel}>
-            Itens por página
-            <select
-              className={styles.pageSizeSelect}
-              value={pageSize}
-              onChange={(event) => onPageSizeChange(Number(event.target.value))}
-              disabled={disabled}
-            >
-              {pageSizeOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
         <Button
           variant="link"
           iconOnly

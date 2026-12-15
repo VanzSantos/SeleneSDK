@@ -117,3 +117,36 @@
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
 }
+
+/* Tooltip com o valor, acima do polegar, só durante o arraste/teclado. */
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: var(--espaco-xp) var(--espaco-pp);
+  border-radius: var(--raio-pp);
+  background: var(--fundo-invertido);
+  color: var(--texto-invertido);
+  font-family: var(--texto-micro-family);
+  font-size: var(--texto-micro-size);
+  font-weight: 700;
+  line-height: var(--texto-micro-line-height);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--fundo-invertido);
+}
+
+/* no tema escuro o balão se perde no fundo: contorno de campo, como o Tooltip */
+:global(:root[data-theme="dark"]) .tooltip {
+  box-shadow: 0 0 0 1px var(--borda-campo);
+}

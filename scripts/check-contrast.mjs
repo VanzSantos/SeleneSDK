@@ -95,6 +95,7 @@ const TEXT = [
   ["Badge accent2", "texto-invertido", "fundo-apoio-1-forte"],
   ["Badge accent3", "texto-invertido", "fundo-apoio-2-forte"],
   ["Tooltip", "texto-invertido", "fundo-invertido"],
+  ["Slider: valor no tooltip", "texto-invertido", "fundo-invertido"],
   ["AvatarGroup +N (padrão)", "acao-primaria-texto", "acao-primaria-pressionada"],
 ];
 
@@ -134,6 +135,7 @@ const SHAPE = [
   ["Campo: borda e ícone de erro", "borda-erro", null],
   ["Campo: ícone de erro", "icone-erro", null],
   ["Tooltip (balão)", "fundo-invertido", { light: "fundo-invertido", dark: "borda-campo" }],
+  ["Slider: balão do valor", "fundo-invertido", { light: "fundo-invertido", dark: "borda-campo" }],
   ["AvatarGroup +N (padrão)", { light: "acao-primaria-pressionada", dark: "acao-primaria" }, null],
 ];
 
