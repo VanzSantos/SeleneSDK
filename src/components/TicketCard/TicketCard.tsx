@@ -26,6 +26,18 @@ export interface TicketCardProps {
   onEdit?: () => void;
   onViewDetails?: () => void;
   onDelete?: () => void;
+  /**
+   * Botões de mover o card: cima/baixo dentro da coluna e para a coluna anterior/seguinte.
+   * Cada botão só aparece se o callback for dado; `canMove*` (padrão true) desabilita nas pontas.
+   */
+  onMoveUp?: () => void;
+  onMoveDown?: () => void;
+  onMovePrevColumn?: () => void;
+  onMoveNextColumn?: () => void;
+  canMoveUp?: boolean;
+  canMoveDown?: boolean;
+  canMovePrevColumn?: boolean;
+  canMoveNextColumn?: boolean;
 }
 
 interface MenuItemDef {
@@ -61,6 +73,14 @@ export function TicketCard({
   onEdit,
   onViewDetails,
   onDelete,
+  onMoveUp,
+  onMoveDown,
+  onMovePrevColumn,
+  onMoveNextColumn,
+  canMoveUp = true,
+  canMoveDown = true,
+  canMovePrevColumn = true,
+  canMoveNextColumn = true,
 }: TicketCardProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -78,6 +98,14 @@ export function TicketCard({
   if (onDelete) items.push({ label: "Apagar", icon: "trash", onSelect: onDelete, destructive: true });
 
   const hasMenu = items.length > 0;
+
+  const moves: { key: string; label: string; icon: IconName; onPress?: () => void; enabled: boolean }[] = [
+    { key: "prev", label: "Mover para a coluna anterior", icon: "caret-left", onPress: onMovePrevColumn, enabled: canMovePrevColumn },
+    { key: "up", label: "Mover para cima", icon: "caret-up", onPress: onMoveUp, enabled: canMoveUp },
+    { key: "down", label: "Mover para baixo", icon: "caret-down", onPress: onMoveDown, enabled: canMoveDown },
+    { key: "next", label: "Mover para a próxima coluna", icon: "caret-right", onPress: onMoveNextColumn, enabled: canMoveNextColumn },
+  ];
+  const visibleMoves = moves.filter((move) => move.onPress);
 
   return (
     <Card padding="small">
@@ -120,7 +148,7 @@ export function TicketCard({
                 className={styles.overflowButton}
                 aria-label={`Mais opções para ${title}`}
               >
-                <Icon name="dots-three" size="small" color="var(--icone-secundario)" decorative />
+                <Icon name="dots-three" size="medium" color="var(--icone-primario)" decorative />
               </button>
             </Popover>
           )}
@@ -146,10 +174,39 @@ export function TicketCard({
           </div>
         )}
 
-        {assignee && (
+        {(assignee || visibleMoves.length > 0) && (
           <div className={styles.footer}>
-            <Avatar name={assignee.name} src={assignee.avatarSrc} size="small" />
-            <span className={styles.assigneeName}>{assignee.name}</span>
+            {assignee && (
+              <div className={styles.assignee}>
+                <Avatar name={assignee.name} src={assignee.avatarSrc} size="small" />
+                <span className={styles.assigneeName}>{assignee.name}</span>
+              </div>
+            )}
+            {visibleMoves.length > 0 && (
+              // O Kanban arrasta o card inteiro: estes eventos não podem subir até o arraste
+              // (ponteiro) nem iniciar o arraste por teclado (Enter/Espaço no botão).
+              <div
+                className={styles.moves}
+                role="group"
+                aria-label={`Mover ${title}`}
+                onPointerDown={(event) => event.stopPropagation()}
+                onKeyDown={(event) => event.stopPropagation()}
+              >
+                {visibleMoves.map((move) => (
+                  <button
+                    key={move.key}
+                    type="button"
+                    className={styles.moveButton}
+                    data-move={move.key}
+                    aria-label={move.label}
+                    disabled={!move.enabled}
+                    onClick={move.onPress}
+                  >
+                    <Icon name={move.icon} size="small" color={move.enabled ? "var(--icone-primario)" : "var(--icone-inativo)"} decorative />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>

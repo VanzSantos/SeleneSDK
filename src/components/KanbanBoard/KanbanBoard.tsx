@@ -58,6 +58,8 @@ export interface KanbanBoardProps {
   onEdit?: (ticketId: string) => void;
   onViewDetails?: (ticketId: string) => void;
   onDelete?: (ticketId: string) => void;
+  /** Com onMoveTicket, cada card ganha botões de mover (cima/baixo e coluna anterior/seguinte). Padrão true; false deixa só o arrastar. */
+  showMoveButtons?: boolean;
 }
 
 function findColumnId(cols: KanbanColumn[], id: string): string | undefined {
@@ -65,7 +67,12 @@ function findColumnId(cols: KanbanColumn[], id: string): string | undefined {
   return cols.find((c) => c.tickets.some((t) => t.id === id))?.id;
 }
 
+type MoveKind = "up" | "down" | "prev" | "next";
+
 interface TicketCardActionProps {
+  /** Posição do ticket para habilitar/desabilitar os botões de mover; ausente = sem botões. */
+  moveInfo?: (ticketId: string) => { canUp: boolean; canDown: boolean; canPrev: boolean; canNext: boolean };
+  onMove?: (ticketId: string, kind: MoveKind) => void;
   onDuplicate?: (ticketId: string) => void;
   onToggleEnabled?: (ticketId: string) => void;
   onEdit?: (ticketId: string) => void;
@@ -87,6 +94,21 @@ function renderTicketCard(ticket: KanbanTicket, actions: TicketCardActionProps) 
       onEdit={actions.onEdit ? () => actions.onEdit!(ticket.id) : undefined}
       onViewDetails={actions.onViewDetails ? () => actions.onViewDetails!(ticket.id) : undefined}
       onDelete={actions.onDelete ? () => actions.onDelete!(ticket.id) : undefined}
+      {...(actions.onMove && actions.moveInfo
+        ? (() => {
+            const info = actions.moveInfo!(ticket.id);
+            return {
+              onMoveUp: () => actions.onMove!(ticket.id, "up"),
+              onMoveDown: () => actions.onMove!(ticket.id, "down"),
+              onMovePrevColumn: () => actions.onMove!(ticket.id, "prev"),
+              onMoveNextColumn: () => actions.onMove!(ticket.id, "next"),
+              canMoveUp: info.canUp,
+              canMoveDown: info.canDown,
+              canMovePrevColumn: info.canPrev,
+              canMoveNextColumn: info.canNext,
+            };
+          })()
+        : {})}
     />
   );
 }
@@ -98,6 +120,7 @@ function SortableTicketCard({ ticket, actions }: { ticket: KanbanTicket; actions
     <div
       ref={setNodeRef}
       className={styles.dragHandle}
+      data-ticket-id={ticket.id}
       style={{ transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.4 : 1 }}
       {...attributes}
       {...listeners}
@@ -124,6 +147,7 @@ export function KanbanBoard({
   onEdit,
   onViewDetails,
   onDelete,
+  showMoveButtons = true,
 }: KanbanBoardProps) {
   const draggable = Boolean(onMoveTicket);
   const [localColumns, setLocalColumns] = useState(columns);
@@ -164,7 +188,79 @@ export function KanbanBoard({
       "Para mover o ticket, pressione Espaço ou Enter. Use as setas para escolher a posição ou a coluna, Espaço ou Enter para soltar e Esc para cancelar.",
   };
 
-  const actions: TicketCardActionProps = { onDuplicate, onToggleEnabled, onEdit, onViewDetails, onDelete };
+  const [liveMessage, setLiveMessage] = useState("");
+
+  function locate(ticketId: string) {
+    const columnIndex = localColumns.findIndex((c) => c.tickets.some((t) => t.id === ticketId));
+    if (columnIndex < 0) return undefined;
+    const index = localColumns[columnIndex].tickets.findIndex((t) => t.id === ticketId);
+    return { columnIndex, index };
+  }
+
+  const moveInfo = (ticketId: string) => {
+    const at = locate(ticketId);
+    if (!at) return { canUp: false, canDown: false, canPrev: false, canNext: false };
+    const column = localColumns[at.columnIndex];
+    return {
+      canUp: at.index > 0,
+      canDown: at.index < column.tickets.length - 1,
+      canPrev: at.columnIndex > 0,
+      canNext: at.columnIndex < localColumns.length - 1,
+    };
+  };
+
+  // Mesma operação do arrastar, por botão: calcula destino, atualiza o quadro e avisa onMoveTicket.
+  function moveByButton(ticketId: string, kind: MoveKind) {
+    const at = locate(ticketId);
+    if (!at) return;
+    const from = localColumns[at.columnIndex];
+    let toColumn = from;
+    let toIndex = at.index;
+    if (kind === "up") toIndex = at.index - 1;
+    if (kind === "down") toIndex = at.index + 1;
+    if (kind === "prev" || kind === "next") {
+      toColumn = localColumns[at.columnIndex + (kind === "prev" ? -1 : 1)];
+      if (!toColumn) return;
+      toIndex = Math.min(at.index, toColumn.tickets.length);
+    }
+    if (toColumn === from && (toIndex < 0 || toIndex > from.tickets.length - 1)) return;
+
+    const ticket = from.tickets[at.index];
+    setLocalColumns((prev) =>
+      prev.map((c) => {
+        if (c.id === from.id && toColumn.id === from.id) {
+          return { ...c, tickets: arrayMove(c.tickets, at.index, toIndex) };
+        }
+        if (c.id === from.id) return { ...c, tickets: c.tickets.filter((t) => t.id !== ticketId) };
+        if (c.id === toColumn.id) {
+          const next = [...c.tickets];
+          next.splice(toIndex, 0, ticket);
+          return { ...c, tickets: next };
+        }
+        return c;
+      })
+    );
+    const total = toColumn.tickets.length + (toColumn.id === from.id ? 0 : 1);
+    setLiveMessage(`Ticket ${ticket.title} movido para a coluna ${toColumn.title}, posição ${toIndex + 1} de ${total}.`);
+    onMoveTicket?.({ ticketId, fromColumnId: from.id, toColumnId: toColumn.id, toIndex });
+    // o card pode remontar em outra coluna: devolve o foco ao mesmo botão (ou ao "...")
+    requestAnimationFrame(() => {
+      const card = document.querySelector(`[data-ticket-id="${ticketId}"]`);
+      const target = card?.querySelector<HTMLButtonElement>(`[data-move="${kind}"]:not(:disabled)`)
+        ?? card?.querySelector<HTMLButtonElement>("button:not(:disabled)");
+      target?.focus();
+    });
+  }
+
+  const moveEnabled = draggable && showMoveButtons;
+  const actions: TicketCardActionProps = {
+    onDuplicate,
+    onToggleEnabled,
+    onEdit,
+    onViewDetails,
+    onDelete,
+    ...(moveEnabled ? { moveInfo, onMove: moveByButton } : {}),
+  };
 
   function handleDragStart(event: DragStartEvent) {
     const id = event.active.id as string;
@@ -263,6 +359,12 @@ export function KanbanBoard({
 
   if (!draggable) return board;
 
+  const liveRegion = (
+    <div className={styles.srOnly} role="status" aria-live="polite">
+      {liveMessage}
+    </div>
+  );
+
   return (
     <DndContext
       sensors={sensors}
@@ -273,6 +375,7 @@ export function KanbanBoard({
       onDragEnd={handleDragEnd}
     >
       {board}
+      {liveRegion}
       <DragOverlay>{activeTicket ? renderTicketCard(activeTicket, actions) : null}</DragOverlay>
     </DndContext>
   );

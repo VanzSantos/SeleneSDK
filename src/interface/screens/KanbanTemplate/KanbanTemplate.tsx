@@ -167,7 +167,6 @@ export function KanbanTemplate({ embedded = false }: KanbanTemplateProps) {
       <div className={styles.header}>
         <h1 className={styles.title}>Fila de tickets</h1>
         <div className={styles.headerActions}>
-          <Button variant="primary" label="Novo card" onPress={() => {}} />
           <Popover
             role="dialog"
             placement="bottom-end"
@@ -207,7 +206,7 @@ export function KanbanTemplate({ embedded = false }: KanbanTemplateProps) {
           >
             <button type="button" className={styles.filterTrigger}>
               <Icon name="funnel" size="small" color="var(--icone-secundario)" decorative />
-              Filtrar
+              <span className={styles.filterLabel}>Filtrar</span>
               {activeFilterCount > 0 && (
                 <span className={styles.filterBadge}>
                   <Badge variant="info" count={activeFilterCount} />
@@ -215,6 +214,14 @@ export function KanbanTemplate({ embedded = false }: KanbanTemplateProps) {
               )}
             </button>
           </Popover>
+          {/* À direita. Em telas estreitas (container query) vira só o "+" — os dois ficam no DOM,
+              o CSS mostra um por vez. */}
+          <span className={styles.newCardFull}>
+            <Button variant="primary" label="Novo card" onPress={() => {}} />
+          </span>
+          <span className={styles.newCardIcon}>
+            <Button variant="primary" iconOnly accessibleLabel="Novo card" leftIcon="plus" onPress={() => {}} />
+          </span>
         </div>
       </div>
 

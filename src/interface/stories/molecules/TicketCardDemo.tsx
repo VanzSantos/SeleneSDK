@@ -13,6 +13,23 @@ export function TicketCardDemo() {
 
   return (
     <div className={styles.cards}>
+      <DemoCard title="Com botões de mover" description="Cima/baixo na coluna e coluna anterior/seguinte. Cada botão só aparece se o callback for dado; aqui o de cima fica desabilitado (canMoveUp=false).">
+        <div style={{ width: 280 }}>
+          <TicketCard
+            title="Protocolo #33561425"
+            priority="urgente"
+            deadlineLabel="Vence hoje"
+            assignee={{ name: "Pedro Alves" }}
+            onEdit={() => registrar("Editar")}
+            onMoveUp={() => registrar("Mover para cima")}
+            onMoveDown={() => registrar("Mover para baixo")}
+            onMovePrevColumn={() => registrar("Coluna anterior")}
+            onMoveNextColumn={() => registrar("Próxima coluna")}
+            canMoveUp={false}
+          />
+        </div>
+      </DemoCard>
+
       <DemoCard title="Todas as prioridades, com prazo, metadado, responsável e menu de ações" description="···.">
         <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
           <div style={{ width: 260 }}>

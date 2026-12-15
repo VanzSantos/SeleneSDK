@@ -61,6 +61,13 @@
       "type": "function",
       "required": false,
       "description": "Assinatura (ticketId: string) => void."
+    },
+    {
+      "name": "showMoveButtons",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "description": "Com onMoveTicket, os cards ganham botões de mover (cima/baixo e coluna anterior/seguinte), além do arrastar. false deixa só o arrastar."
     }
   ],
   "variants": [],
@@ -143,7 +150,8 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.1.1): a limitação 'só PointerSensor, sem teclado' foi resolvida. KeyboardSensor com sortableKeyboardCoordinates (já no @dnd-kit/sortable, sem dependência nova) — Espaço/Enter pega, setas movem inclusive entre colunas, Espaço/Enter solta, Esc cancela. Anúncios (pegou, passou sobre, soltou, cancelou) e instruções de uso em pt-BR via DndContext accessibility, citando coluna e posição. A entrada antiga de LIMITAÇÃO CONHECIDA saiu de a11y.keyboard, forbidden e decisions.",
     "ADOTADO (aproximação ao AuroraDS, Coluna kanban) — coluna com cantos maiores (raio-m; o Aurora usa 24px). Borda verde no hover do card: não adotado aqui, pois o card é o componente Card, revisado à parte.",
     "MANTIDO — cabeçalho da coluna, arrastar e soltar e estado vazio.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "AJUSTE (pedido do usuário): quando onMoveTicket existe, cada card mostra botões de mover. Mover por botão faz a mesma operação do arrastar: atualiza o quadro local, dispara onMoveTicket com {ticketId, fromColumnId, toColumnId, toIndex} e anuncia 'Ticket X movido para a coluna Y, posição N de M' numa região aria-live. Entre colunas o card entra na mesma posição (limitada ao tamanho da coluna destino). O foco volta ao mesmo botão após o card remontar. Com filtros ativos, a posição é relativa à lista visível."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, espaco-xp/p), Tipografia Estilo (texto-m-forte, texto-p)"
