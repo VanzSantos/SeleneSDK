@@ -92,6 +92,58 @@
       "type": "function",
       "required": false,
       "description": "Assinatura () => void. Presença ativa o item 'Apagar' no menu, estilizado em texto-erro (única ação destrutiva do menu) — TicketCard não pede confirmação sozinho antes de chamar, mesmo racional de onHangUp do CallControlBar: a confirmação (se houver) é responsabilidade de quem consome."
+    },
+    {
+      "name": "onMoveUp",
+      "type": "function",
+      "required": false,
+      "description": "Assinatura () => void. Presença mostra o botão \"Mover para cima\"."
+    },
+    {
+      "name": "onMoveDown",
+      "type": "function",
+      "required": false,
+      "description": "Assinatura () => void. Presença mostra o botão \"Mover para baixo\"."
+    },
+    {
+      "name": "onMovePrevColumn",
+      "type": "function",
+      "required": false,
+      "description": "Assinatura () => void. Presença mostra o botão \"Mover para a coluna anterior\"."
+    },
+    {
+      "name": "onMoveNextColumn",
+      "type": "function",
+      "required": false,
+      "description": "Assinatura () => void. Presença mostra o botão \"Mover para a próxima coluna\"."
+    },
+    {
+      "name": "canMoveUp",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "description": "Desabilita o botão de subir (ex.: já é o primeiro da coluna)."
+    },
+    {
+      "name": "canMoveDown",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "description": "Desabilita o botão de descer (ex.: já é o último da coluna)."
+    },
+    {
+      "name": "canMovePrevColumn",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "description": "Desabilita o botão de coluna anterior (ex.: já está na primeira)."
+    },
+    {
+      "name": "canMoveNextColumn",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "description": "Desabilita o botão de próxima coluna (ex.: já está na última)."
     }
   ],
   "variants": [],
@@ -189,7 +241,8 @@
     "Apagar é o único item destrutivo (texto-erro) e não pede confirmação por dentro do TicketCard — mesmo racional já estabelecido em onHangUp do CallControlBar: se o caso de uso pedir confirmação (ex.: via ConfirmDialog), é responsabilidade de quem consome, chamado depois do onDelete.",
     "Menu sempre fecha (setMenuOpen(false)) ANTES de chamar o callback do item selecionado — usa a extensão open/onOpenChange recém-adicionada ao contrato do Popover (contratos/popover.contract.json) especificamente pra este caso real; sem isso, o painel ficaria aberto até um clique fora ou Esc, UX ruim pra um menu de ações que já executou.",
     "ADOTADO — herda os cantos maiores do Card (raio-m). MANTIDO — cabeçalho, informações e rodapé.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "AJUSTE (pedido do usuário): (1) o botão '...' ficou bem mais visível — 32px, com borda e fundo de superfície e ícone medium na cor primária (antes 28px, sem fundo, ícone secundário). (2) Botões de mover (cima/baixo e coluna anterior/seguinte) numa fileira no rodapé do card, alternativa por clique ao arrastar. Cada botão só existe se o callback for dado; as pontas ficam desabilitadas. A fileira para o evento de ponteiro e de teclado, para o botão não iniciar o arraste do Kanban (que escuta o card inteiro). Nome acessível por botão e grupo 'Mover <título>'. Contraste: ícone sobre fundo-secundario e sobre fundo-superficie no check:contrast."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Ícones, Fundos), Estrutural (raio-pp/xp, foco-espessura, espaco-xp/p), Tipografia Estilo (texto-m-forte, texto-p, texto-micro)"
