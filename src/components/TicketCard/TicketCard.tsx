@@ -27,8 +27,8 @@ export interface TicketCardProps {
   onViewDetails?: () => void;
   onDelete?: () => void;
   /**
-   * Botões de mover o card: cima/baixo dentro da coluna e para a coluna anterior/seguinte.
-   * Cada botão só aparece se o callback for dado; `canMove*` (padrão true) desabilita nas pontas.
+   * Ações de mover o card, dentro do menu "...": cima/baixo na coluna e coluna anterior/seguinte.
+   * Cada item só aparece se o callback for dado; `canMove*` (padrão true) desabilita nas pontas.
    */
   onMoveUp?: () => void;
   onMoveDown?: () => void;
@@ -45,6 +45,9 @@ interface MenuItemDef {
   icon: IconName;
   onSelect: () => void;
   destructive?: boolean;
+  disabled?: boolean;
+  /** Primeiro item do grupo "mover": ganha um divisor acima. */
+  separatorBefore?: boolean;
 }
 
 const PRIORITY_VARIANT: Record<TicketPriority, BadgeVariant> = {
@@ -97,15 +100,27 @@ export function TicketCard({
   if (onViewDetails) items.push({ label: "Ver detalhes", icon: "eye", onSelect: onViewDetails });
   if (onDelete) items.push({ label: "Apagar", icon: "trash", onSelect: onDelete, destructive: true });
 
-  const hasMenu = items.length > 0;
-
-  const moves: { key: string; label: string; icon: IconName; onPress?: () => void; enabled: boolean }[] = [
-    { key: "prev", label: "Mover para a coluna anterior", icon: "caret-left", onPress: onMovePrevColumn, enabled: canMovePrevColumn },
-    { key: "up", label: "Mover para cima", icon: "caret-up", onPress: onMoveUp, enabled: canMoveUp },
-    { key: "down", label: "Mover para baixo", icon: "caret-down", onPress: onMoveDown, enabled: canMoveDown },
-    { key: "next", label: "Mover para a próxima coluna", icon: "caret-right", onPress: onMoveNextColumn, enabled: canMoveNextColumn },
+  // Mover o card: dentro do menu "...", depois das demais ações (cada item só existe se o callback for dado).
+  const moves: { label: string; icon: IconName; onSelect?: () => void; enabled: boolean }[] = [
+    { label: "Mover para cima", icon: "caret-up", onSelect: onMoveUp, enabled: canMoveUp },
+    { label: "Mover para baixo", icon: "caret-down", onSelect: onMoveDown, enabled: canMoveDown },
+    { label: "Mover para a coluna anterior", icon: "caret-left", onSelect: onMovePrevColumn, enabled: canMovePrevColumn },
+    { label: "Mover para a próxima coluna", icon: "caret-right", onSelect: onMoveNextColumn, enabled: canMoveNextColumn },
   ];
-  const visibleMoves = moves.filter((move) => move.onPress);
+  let firstMove = true;
+  for (const move of moves) {
+    if (!move.onSelect) continue;
+    items.push({
+      label: move.label,
+      icon: move.icon,
+      onSelect: move.onSelect,
+      disabled: !move.enabled,
+      separatorBefore: firstMove && items.length > 0,
+    });
+    firstMove = false;
+  }
+
+  const hasMenu = items.length > 0;
 
   return (
     <Card padding="small">
@@ -120,12 +135,21 @@ export function TicketCard({
               open={menuOpen}
               onOpenChange={setMenuOpen}
               content={
-                <div className={styles.menu}>
+                // O Kanban arrasta o card inteiro e o menu é um portal (eventos do React sobem até o card):
+                // pointerdown e Enter/Espaço no menu não podem iniciar o arraste.
+                <div
+                  className={styles.menu}
+                  onPointerDown={(event) => event.stopPropagation()}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") event.stopPropagation();
+                  }}
+                >
                   {items.map((item) => (
                     <button
                       key={item.label}
                       type="button"
-                      className={`${styles.menuItem} ${item.destructive ? styles.menuItemDestructive : ""}`}
+                      disabled={item.disabled}
+                      className={`${styles.menuItem} ${item.destructive ? styles.menuItemDestructive : ""} ${item.separatorBefore ? styles.menuItemSeparated : ""}`}
                       onClick={() => {
                         setMenuOpen(false);
                         item.onSelect();
@@ -134,7 +158,7 @@ export function TicketCard({
                       <Icon
                         name={item.icon}
                         size="small"
-                        color={item.destructive ? "var(--texto-erro)" : "var(--icone-secundario)"}
+                        color={item.destructive ? "var(--texto-erro)" : item.disabled ? "var(--icone-inativo)" : "var(--icone-secundario)"}
                         decorative
                       />
                       {item.label}
@@ -174,39 +198,10 @@ export function TicketCard({
           </div>
         )}
 
-        {(assignee || visibleMoves.length > 0) && (
+        {assignee && (
           <div className={styles.footer}>
-            {assignee && (
-              <div className={styles.assignee}>
-                <Avatar name={assignee.name} src={assignee.avatarSrc} size="small" />
-                <span className={styles.assigneeName}>{assignee.name}</span>
-              </div>
-            )}
-            {visibleMoves.length > 0 && (
-              // O Kanban arrasta o card inteiro: estes eventos não podem subir até o arraste
-              // (ponteiro) nem iniciar o arraste por teclado (Enter/Espaço no botão).
-              <div
-                className={styles.moves}
-                role="group"
-                aria-label={`Mover ${title}`}
-                onPointerDown={(event) => event.stopPropagation()}
-                onKeyDown={(event) => event.stopPropagation()}
-              >
-                {visibleMoves.map((move) => (
-                  <button
-                    key={move.key}
-                    type="button"
-                    className={styles.moveButton}
-                    data-move={move.key}
-                    aria-label={move.label}
-                    disabled={!move.enabled}
-                    onClick={move.onPress}
-                  >
-                    <Icon name={move.icon} size="small" color={move.enabled ? "var(--icone-primario)" : "var(--icone-inativo)"} decorative />
-                  </button>
-                ))}
-              </div>
-            )}
+            <Avatar name={assignee.name} src={assignee.avatarSrc} size="small" />
+            <span className={styles.assigneeName}>{assignee.name}</span>
           </div>
         )}
       </div>
