@@ -138,9 +138,9 @@
     "ADOTADO — Tooltip do SDK em cada barra (hover e foco por teclado), no lugar do tooltip do Nivo; o Tooltip foi levado a portal para não ser cortado pelo SVG.",
     "ADOTADO — tabela de dados equivalente ('Ver como tabela'): leitor de tela e teclado leem os mesmos números.",
     "NÃO ADOTADO — animação de entrada: desligada (animate=false) até haver decisão de movimento do SDK.",
-    "PENDENTE — conferir o visual contra o quadro de gráficos do AuroraDS e sincronizar os tokens grafico-serie com tokens.json/Figma (hoje só existem em tokens.css).",
     "ADOTADO (comparação com o AuroraDS, Charts) — paleta reordenada (verde, laranja, roxo, azul…) e legenda com bolinhas em vez de quadradinhos. As cores e o contraste (3:1 nos dois temas) não mudam: só a ordem.",
-    "STATUS — passa de Rascunho para Validação: protótipo completo, com contrato e contraste medido; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual."
+    "STATUS — passa de Rascunho para Validação: protótipo completo, com contrato e contraste medido; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual.",
+    "ADOTADO (pedido do usuário: cores fortes e conflitantes) — paleta harmonizada com as famílias que o SDK já usa em outros componentes (verde Medsênior, azul de info, kiwi, roxo, âmbar de aviso, cinza), sem o laranja e o amarelo vivos, que brigavam com os estados de erro/aviso. Claro: #006631 #1c63d9 #6c9013 #9471d1 #b07a0a #0d8f4f #2f80ed #6b7280. Escuro: #22ab65 #3a97f7 #95c11f #b095d8 #ebb612 #78d6a6 #92d1fe #9ca3af (todos primitivos da escala). Continua com 3:1 contra fundo-superficie e fundo-secundario nos dois temas (check:contrast 208/208); a ordem das séries segue sendo escolhida para vizinhas contrastarem. Atualizado também em tokens.json."
   ],
   "references": {
     "tokensFile": "tokens/tokens.css — grafico-serie-1..8 (pendente de sync com tokens.json), Estrutural (raio-xp), Tipografia Estilo (texto-p)",

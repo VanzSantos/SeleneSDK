@@ -481,12 +481,12 @@
      separadas por uma borda na cor da superfície, e a ordem usada é escolhida para que cores de
      baixo contraste não fiquem lado a lado (ver chartTokens.ts). Pendente de sync com tokens.json/Figma. */
   --grafico-serie-1: #006631;
-  --grafico-serie-2: #e46404;
-  --grafico-serie-3: #7d50cd;
-  --grafico-serie-4: #1c63d9;
-  --grafico-serie-5: #769919;
-  --grafico-serie-6: #ab850d;
-  --grafico-serie-7: #2f9c65;
+  --grafico-serie-2: #1c63d9;
+  --grafico-serie-3: #6c9013;
+  --grafico-serie-4: #9471d1;
+  --grafico-serie-5: #b07a0a;
+  --grafico-serie-6: #0d8f4f;
+  --grafico-serie-7: #2f80ed;
   --grafico-serie-8: #6b7280;
 
   /* Tipografia Primitiva — escala do Figma; os estilos acima são combinações dela */
@@ -695,12 +695,12 @@
   --sombra-m: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
 
   /* Gráficos no escuro: tons que contrastam com a superfície escura, alternando claro e escuro para que séries vizinhas se distingam. */
-  --grafico-serie-1: #0a7a40;
-  --grafico-serie-2: #fb7614;
-  --grafico-serie-3: #b095d8;
-  --grafico-serie-4: #2f80ed;
-  --grafico-serie-5: #b5dd3e;
-  --grafico-serie-6: #f6db4e;
-  --grafico-serie-7: #78d6a6;
+  --grafico-serie-1: #22ab65;
+  --grafico-serie-2: #3a97f7;
+  --grafico-serie-3: #95c11f;
+  --grafico-serie-4: #b095d8;
+  --grafico-serie-5: #ebb612;
+  --grafico-serie-6: #78d6a6;
+  --grafico-serie-7: #92d1fe;
   --grafico-serie-8: #9ca3af;
 }
