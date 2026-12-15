@@ -120,6 +120,11 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espaco-p);
+  /* O painel é escuro (fundo-invertido): o Switch usa fundo-secundario/acao-sutil-sobreposta
+     no hover/pressionado, que aqui viravam um bloco CLARO. Redefine os dois tokens só
+     neste escopo, com o mesmo véu translúcido dos itens do menu de dispositivos. */
+  --fundo-secundario: color-mix(in srgb, var(--texto-invertido) 15%, transparent);
+  --acao-sutil-sobreposta: color-mix(in srgb, var(--texto-invertido) 25%, transparent);
 }
 
 .settingsLabel {
