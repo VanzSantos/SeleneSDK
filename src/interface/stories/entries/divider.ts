@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 110,
   title: "Divider",
   group: "Átomos",
-  status: "validation",
+  status: "stable",
   category: "display",
   contractFile: "contratos/divider.contract.json",
   dependencies: [],

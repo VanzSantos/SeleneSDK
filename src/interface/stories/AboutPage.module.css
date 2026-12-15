@@ -1,0 +1,72 @@
+.wrapper {
+  padding: calc(var(--espaco-m) * 2) calc(var(--espaco-m) * 2.5);
+  max-width: 880px;
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-m-size);
+  color: var(--texto-primario);
+}
+
+.title {
+  margin: 0 0 var(--espaco-p);
+  font-family: var(--texto-m-family);
+  font-size: var(--titulo-m-size);
+  font-weight: 600;
+}
+
+.section {
+  margin-top: calc(var(--espaco-m) * 1.5);
+}
+
+.h2 {
+  margin: 0 0 var(--espaco-pp);
+  font-family: var(--texto-m-family);
+  font-size: var(--texto-m-forte-size);
+  font-weight: 700;
+}
+
+.p {
+  margin: 0 0 var(--espaco-pp);
+  color: var(--texto-secundario);
+  line-height: var(--texto-m-line-height);
+}
+
+.list {
+  margin: 0;
+  padding-left: var(--espaco-m);
+  color: var(--texto-secundario);
+  line-height: var(--texto-m-line-height);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-p-size);
+}
+
+.table th,
+.table td {
+  padding: var(--espaco-pp) var(--espaco-p);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--borda-base);
+}
+
+.table th {
+  color: var(--texto-secundario);
+  font-weight: 700;
+}
+
+.table td:first-child {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.p code,
+.list code,
+.table code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--fundo-secundario);
+  padding: 1px 4px;
+  border-radius: var(--raio-xp);
+}

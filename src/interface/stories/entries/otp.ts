@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 190,
   title: "Otp",
   group: "Átomos",
-  status: "validation",
+  status: "stable",
   category: "data-entry",
   contractFile: "contratos/otp.contract.json",
   dependencies: ["FieldLabel", "HelperText"],

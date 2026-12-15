@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 170,
   title: "QuantitySelector",
   group: "Átomos",
-  status: "validation",
+  status: "stable",
   category: "data-entry",
   contractFile: "contratos/quantity-selector.contract.json",
   dependencies: ["Icon"],

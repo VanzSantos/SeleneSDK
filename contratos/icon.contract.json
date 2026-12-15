@@ -3,7 +3,7 @@
   "originalName": "Icone",
   "oneLiner": "Renderiza um ícone da biblioteca do sistema (Phosphor), dimensionado e colorido por tokens.",
   "category": "display",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Sempre que precisar de um ícone — é a única porta de entrada para a biblioteca Phosphor; nenhum outro componente importa Phosphor diretamente.",
   "whenNotToUse": "Não é interativo por si só. Se o ícone precisa reagir a clique/hover, quem cuida disso é o componente que o contém (ex.: Button), não o Icon.",
   "anatomy": [
@@ -146,7 +146,8 @@
     "EXTENSÃO — 'pencil-ruler' adicionado ao registro (2026-11-10), sob demanda do consumidor real: identidade do módulo ProtoTable (régua + lápis, desenho técnico) no menu lateral do SeleneSDK.",
     "AJUSTADO a pedido do usuário — Fase 1: removida a variante Button secondary verde antes de reutilizar o nome. Gatilhos auxiliares de DatatableDemo e ConfirmDialogDemo migrados para subtle; sem ação principal ambígua. Removidos acao-secundaria-sobreposta/pressionada/texto sem consumo restante e suas entradas em whitelists. acao-secundaria base preservado por CallControlBar; subtle e seus tokens cinza permanecem nesta fase. Histórico, onPress e type preservados.",
     "MANTIDO — o AuroraDS usa a biblioteca própria de ícones; o Selene usa Phosphor com tamanhos e cores por token. Trocar a biblioteca é decisão de produto e fica fora desta revisão. Sem mudança visual.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — coleções Cores Semânticas (grupo Ícones) e Estrutural (grupo Ícones)"

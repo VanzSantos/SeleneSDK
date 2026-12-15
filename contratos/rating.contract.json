@@ -3,7 +3,7 @@
   "originalName": "AvaliacaoPorEstrelas",
   "oneLiner": "Avaliação por estrelas, clicável (inteiro ou com meio-ponto) ou só leitura (ex.: nota média de um produto).",
   "category": "data-entry",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Capturar ou exibir uma avaliação numérica curta e comparável visualmente (ex.: nota de um produto/atendimento), tanto no modo em que o usuário avalia (interativo) quanto no modo em que só mostra uma nota já existente (readOnly, ex.: 'nota média: 4.5').",
   "whenNotToUse": "Escala numérica ampla ou textual (isso é um Select/RadioGroup com as opções certas); métrica que não é uma 'nota comparável' no sentido de avaliação (ex.: progresso — isso é Progress Bar).",
   "anatomy": [
@@ -193,7 +193,8 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.5.8 — alvo mínimo de 24×24 px): o slider de estrelas tinha 20px de altura; ganhou min-height de 24px.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): o valor numérico do modo compacto verde usava acao-primaria como cor de texto (3,68:1 no escuro); passou a acao-link-texto. A área do slider de estrelas ganhou min-height de 24px (WCAG 2.5.8).",
     "MANTIDO — revisado contra o AuroraDS (Avaliação): estrela cinza vazia e estrela cheia colorida já equivalem. Sem mudança visual.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primária, Ícones), Estrutural (icone-medio, foco-espessura, espaco-xp)"

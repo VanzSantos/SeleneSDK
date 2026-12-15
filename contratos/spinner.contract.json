@@ -3,7 +3,7 @@
   "originalName": "Carregando",
   "oneLiner": "Indicador visual de carregamento em andamento — um anel girando.",
   "category": "display",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Uma ação ou carregamento está em progresso e não tem duração previsível (senão, prefira uma barra de progresso, fora deste harness). Caso mais comum: dentro do Button quando state=loading.",
   "whenNotToUse": "Duração é previsível/mensurável (usar progress bar, fora deste harness). Carregamento instantâneo (<300ms, aprox.) não precisa de indicador — evita 'flash' de spinner.",
   "anatomy": [
@@ -119,7 +119,8 @@
     "ADOTADO — prop `thickness` (thin | medium), vinda dos estilos Thin e medium do Aurora. A espessura é em unidades do viewBox, então escala com o tamanho.",
     "ADOTADO — prefers-reduced-motion: sem o arco que cresce e encolhe, arco fixo girando a 3,2s. O carregamento continua perceptível sem a animação rápida.",
     "NÃO ADOTADO — variantes Gradiente, Dots, com adorno (avatar no centro) e 'circular motion' do Aurora: não há caso de uso nas interfaces do SDK; ficam como backlog se aparecerem.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/*-texto, Ícones), Estrutural (icone-pequeno/medio/grande/extra-grande)"
