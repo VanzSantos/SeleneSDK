@@ -37,6 +37,12 @@ export function ComboBoxDemo() {
         />
       </DemoCard>
 
+      <DemoCard title={"menuWidth=\"field\""} description="O cartão de opções tem a mesma largura do campo.">
+        <div style={{ width: 360, maxWidth: "100%" }}>
+          <ComboBox label="País" placeholder="Selecione" options={PAISES} value={pais} onChange={setPais} menuWidth="field" />
+        </div>
+      </DemoCard>
+
       <DemoCard title="Seleção múltipla" description="Mesmo resumo truncado do Select.">
         <ComboBox
           label="Países visitados"

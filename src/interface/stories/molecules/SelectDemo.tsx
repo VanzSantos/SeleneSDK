@@ -32,6 +32,12 @@ export function SelectDemo() {
         />
       </DemoCard>
 
+      <DemoCard title={"menuWidth=\"field\""} description="O cartão de opções tem a mesma largura do campo.">
+        <div style={{ width: 360, maxWidth: "100%" }}>
+          <Select label="País" placeholder="Selecione" options={PAISES} value={pais} onChange={setPais} menuWidth="field" />
+        </div>
+      </DemoCard>
+
       <DemoCard title="Seleção múltipla" description="Fica aberto ao marcar.">
         <Select
           label="Países visitados"

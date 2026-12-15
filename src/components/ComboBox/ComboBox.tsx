@@ -9,6 +9,7 @@ import {
   offset,
   flip,
   shift,
+  size,
   autoUpdate,
   FloatingPortal,
 } from "@floating-ui/react";
@@ -37,6 +38,11 @@ interface ComboBoxBaseProps {
   state?: ComboBoxState;
   helperText?: string;
   name?: string;
+  /**
+   * Largura do cartão de opções. "content" (padrão) = acompanha o conteúdo das opções;
+   * "field" = exatamente a largura do campo.
+   */
+  menuWidth?: "content" | "field";
 }
 
 export interface ComboBoxSingleProps extends ComboBoxBaseProps {
@@ -64,6 +70,7 @@ export function ComboBox(props: ComboBoxProps) {
     state = "default",
     helperText,
     name,
+    menuWidth = "content",
   } = props;
   const multiple = props.multiple === true;
 
@@ -71,6 +78,7 @@ export function ComboBox(props: ComboBoxProps) {
   const disabled = state === "disabled";
   const error = state === "error";
 
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [query, setQuery] = useState("");
@@ -124,9 +132,29 @@ export function ComboBox(props: ComboBoxProps) {
     },
     placement: "bottom-start",
     whileElementsMounted: autoUpdate,
-    middleware: [offset(4), flip({ padding: 8 }), shift({ padding: 8 })],
+    middleware: [
+      offset(4),
+      flip({ padding: 8 }),
+      shift({ padding: 8 }),
+      size({
+        apply({ rects, elements }) {
+          if (menuWidth === "field") {
+            const field = containerRef.current?.getBoundingClientRect().width ?? rects.reference.width;
+            elements.floating.style.width = `${field}px`;
+          } else {
+            elements.floating.style.width = "";
+          }
+        },
+      }),
+    ],
   });
   const mergedInputRef = useMergeRefs([refs.setReference, inputRef]);
+
+  // menuWidth="field": o cartão se alinha e se mede pelo campo todo (borda a borda),
+  // não pelo <input>, que é menor por causa do padding interno.
+  useLayoutEffect(() => {
+    refs.setPositionReference(menuWidth === "field" ? containerRef.current : null);
+  }, [menuWidth, refs]);
 
   // Sem useClick: diferente do gatilho-botão do Select, aqui é um <input> de
   // texto — clicar nele já foca nativamente (dispara onFocus, que abre e
@@ -206,7 +234,7 @@ export function ComboBox(props: ComboBoxProps) {
         />
       )}
 
-      <div className={`${styles.container} ${styles[state]}`}>
+      <div ref={containerRef} className={`${styles.container} ${styles[state]}`}>
         <input
           ref={mergedInputRef}
           id={fieldId}
