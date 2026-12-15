@@ -17,6 +17,9 @@ export function QuantitySelectorDemo() {
           onChange={setQuantidade}
         />
       </DemoCard>
+      <DemoCard title={"shape=\"square\""} description="Versão mais quadrada, com cantos retos suaves.">
+        <QuantitySelector value={quantidade} min={0} max={10} accessibleLabel="Quantidade (quadrada)" shape="square" onChange={setQuantidade} />
+      </DemoCard>
       <DemoCard title="Nos limites" description="Desabilita o lado correspondente.">
         <div className={styles.row}>
           <QuantitySelector value={0} min={0} max={10} accessibleLabel="No mínimo" />

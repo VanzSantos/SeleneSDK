@@ -14,14 +14,14 @@ export function LinkDemo() {
       <DemoCard title="Sublinhado" description="Padrão: só no hover (traço engrossa). Em texto corrido, prefira sempre sublinhado: a cor sozinha não distingue o link.">
         <div className={styles.row}>
           <Link href="#" label="Só no hover (passe o mouse)" />
-          <Link href="#" label="Sempre sublinhado" underline />
+          <Link href="#" label="Sublinhado sempre" />
         </div>
       </DemoCard>
 
       <DemoCard title="Com ícones" description="O ícone acompanha a cor do texto, inclusive no hover.">
         <div className={styles.row}>
           <Link href="#" label="Voltar" leftIcon="arrow-left" />
-          <Link href="#" label="Saiba mais" rightIcon="arrow-right" underline />
+          <Link href="#" label="Saiba mais" rightIcon="arrow-right" />
         </div>
       </DemoCard>
 

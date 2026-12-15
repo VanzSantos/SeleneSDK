@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "../Icon/Icon";
+import { useOptionalToast } from "../Toast/ToastProvider";
 import styles from "./CopyButton.module.css";
 
 export type CopyButtonState = "default" | "disabled";
@@ -9,9 +10,12 @@ export interface CopyButtonProps {
   accessibleLabel?: string;
   onCopy?: () => void;
   state?: CopyButtonState;
+  /** Texto do toast de confirmação (só aparece dentro de um <ToastProvider>). `false` desliga o toast. */
+  copiedMessage?: string | false;
 }
 
-export function CopyButton({ value, accessibleLabel = "Copiar", onCopy, state = "default" }: CopyButtonProps) {
+export function CopyButton({ value, accessibleLabel = "Copiar", onCopy, state = "default", copiedMessage = "Conteúdo copiado" }: CopyButtonProps) {
+  const toaster = useOptionalToast();
   const [copied, setCopied] = useState(false);
   const disabled = state === "disabled";
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -30,6 +34,7 @@ export function CopyButton({ value, accessibleLabel = "Copiar", onCopy, state = 
       return;
     }
     setCopied(true);
+    if (copiedMessage !== false) toaster?.toast({ intent: "success", message: copiedMessage, duration: 3000 });
     onCopy?.();
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => setCopied(false), 2000);

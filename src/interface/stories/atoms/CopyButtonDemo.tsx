@@ -1,9 +1,11 @@
 import { CopyButton } from "../../../components/CopyButton/CopyButton";
+import { ToastProvider } from "../../../components/Toast/ToastProvider";
 import styles from "../Demo.module.css";
 import { DemoCard } from "../DemoCard";
 
 export function CopyButtonDemo() {
   return (
+    <ToastProvider>
     <div className={styles.cards}>
       <DemoCard title="Ao lado de uma API key">
         <div className={styles.row} style={{ alignItems: "center" }}>
@@ -21,9 +23,17 @@ export function CopyButtonDemo() {
         </div>
       </DemoCard>
 
+      <DemoCard title="Toast de confirmação" description="Dentro de um ToastProvider, copiar abre um toast. copiedMessage muda o texto; false desliga.">
+        <div className={styles.row} style={{ alignItems: "center" }}>
+          <CopyButton value="PROTO-2026-0042" accessibleLabel="Copiar protocolo" copiedMessage="Protocolo copiado" />
+          <CopyButton value="sem toast" accessibleLabel="Copiar sem aviso" copiedMessage={false} />
+        </div>
+      </DemoCard>
+
       <DemoCard title="Desabilitado">
         <CopyButton value="não copiável" state="disabled" />
       </DemoCard>
     </div>
+    </ToastProvider>
   );
 }

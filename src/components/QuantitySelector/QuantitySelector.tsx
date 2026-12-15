@@ -2,6 +2,7 @@ import { Icon } from "../Icon/Icon";
 import styles from "./QuantitySelector.module.css";
 
 export type QuantitySelectorState = "default" | "disabled";
+export type QuantitySelectorShape = "round" | "square";
 
 export interface QuantitySelectorProps {
   value: number;
@@ -10,6 +11,8 @@ export interface QuantitySelectorProps {
   step?: number;
   accessibleLabel: string;
   state?: QuantitySelectorState;
+  /** "round" (padrão) = pílula com botões circulares; "square" = cantos retos suaves. */
+  shape?: QuantitySelectorShape;
   onChange?: (value: number) => void;
 }
 
@@ -20,6 +23,7 @@ export function QuantitySelector({
   step = 1,
   accessibleLabel,
   state = "default",
+  shape = "round",
   onChange,
 }: QuantitySelectorProps) {
   const disabled = state === "disabled";
@@ -39,7 +43,7 @@ export function QuantitySelector({
   }
 
   return (
-    <div className={`${styles.group} ${disabled ? styles.disabled : ""}`} role="group" aria-label={accessibleLabel}>
+    <div className={`${styles.group} ${shape === "square" ? styles.square : ""} ${disabled ? styles.disabled : ""}`} role="group" aria-label={accessibleLabel}>
       <button
         type="button"
         className={styles.button}
