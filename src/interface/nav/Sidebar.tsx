@@ -64,7 +64,9 @@ ${onGreenPaint ? `${onGreen}{${onGreenPaint}}\n` : ""}`;
 /* Divisor entre "Sobre" (item direto) e os grupos de componentes. SideNav não tem item de
    divisor, então a linha vai no <li> do Sobre, por CSS. */
 function dividerAfterAboutCss() {
-  return `li:has(> a[href="${hrefForStory(ABOUT_ID)}"]){padding-bottom:var(--espaco-pp);margin-bottom:var(--espaco-pp);border-bottom:var(--borda-espessura) solid var(--borda-base)}`;
+  // border-radius:0 — o <li> herda cantos de 12px, que curvavam a linha. Respiro igual acima e abaixo:
+  // o link se estende ~3px além do <li> e a lista tem 4px de gap, daí 15px de padding e 8px de margem.
+  return `li:has(> a[href="${hrefForStory(ABOUT_ID)}"]){border-radius:0;padding-bottom:15px;margin-bottom:8px;border-bottom:var(--borda-espessura) solid var(--borda-base)}`;
 }
 
 function buildItems(selectedId: string): SideNavItem[] {
