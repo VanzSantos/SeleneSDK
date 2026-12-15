@@ -82,7 +82,8 @@
         "stacked",
         "vertical",
         "minimal",
-        "bars"
+        "bars",
+        "compact"
       ],
       "default": "stacked",
       "required": false,
