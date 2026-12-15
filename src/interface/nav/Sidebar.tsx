@@ -12,6 +12,7 @@ import styles from "./Sidebar.module.css";
 
 export const ICON_LIBRARY_ID = "__icon-library__";
 export const ABOUT_ID = "__sobre__";
+export const ABOUT_THEMES_ID = "__sobre-temas__";
 
 /** Href de cada tela do Playground — hash da URL, o que dá link direto pra cada
     componente sem biblioteca de rotas (SideNav só navega por href). */
@@ -65,7 +66,10 @@ function buildItems(selectedId: string): SideNavItem[] {
   const about: SideNavItem = {
     key: "grupo-sobre",
     label: "Sobre",
-    children: [{ key: ABOUT_ID, label: "Como funciona o catálogo", href: hrefForStory(ABOUT_ID), active: selectedId === ABOUT_ID }],
+    children: [
+      { key: ABOUT_ID, label: "Como funciona o catálogo", href: hrefForStory(ABOUT_ID), active: selectedId === ABOUT_ID },
+      { key: ABOUT_THEMES_ID, label: "Temas: Padrão e Sênior", href: hrefForStory(ABOUT_THEMES_ID), active: selectedId === ABOUT_THEMES_ID },
+    ],
   };
   const groups: SideNavItem[] = [about, ...GROUP_ORDER.map((group) => ({
     key: `grupo-${group}`,

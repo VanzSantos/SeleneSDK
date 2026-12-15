@@ -1,14 +1,35 @@
+import { Card } from "../../components/Card/Card";
 import styles from "./AboutPage.module.css";
+
+/** Moldura das páginas do grupo Sobre: título + o texto dentro de um card. */
+export function AboutFrame({ title, lead, children }: { title: string; lead?: string; children: React.ReactNode }) {
+  return (
+    <div className={styles.wrapper}>
+      <header className={styles.header}>
+        <span className={styles.eyebrow}>Sobre</span>
+        <h1 className={styles.title}>{title}</h1>
+        {lead && <p className={styles.lead}>{lead}</p>}
+      </header>
+      <Card padding="large" elevation="low">
+        <div className={styles.content}>{children}</div>
+      </Card>
+    </div>
+  );
+}
 
 export function AboutPage() {
   return (
-    <div className={styles.wrapper}>
-      <h1 className={styles.title}>Como funciona o catálogo</h1>
-      <p className={styles.p}>
-        Este catálogo (Playground) é a vitrine do SeleneSDK: cada tela mostra um componente vivo, o código de uso, as medidas e o
-        contrato dele. O SDK é pensado primeiro para <strong>desktop, com teclado e mouse</strong>; o responsivo é um extra de
-        praticidade. Por isso os componentes ocupam a tela toda e também cabem em áreas menores (telas divididas, cards, modais).
-      </p>
+    <AboutFrame
+      title="Como funciona o catálogo"
+      lead="A vitrine do SeleneSDK: cada tela mostra um componente vivo, o código de uso, as medidas e o contrato dele."
+    >
+      <section className={styles.section}>
+        <h2 className={styles.h2}>Desktop primeiro</h2>
+        <p className={styles.p}>
+          O SDK é pensado primeiro para <strong>desktop, com teclado e mouse</strong>; o responsivo é um extra de praticidade. Por
+          isso os componentes ocupam a tela toda e também cabem em áreas menores (telas divididas, cards, modais).
+        </p>
+      </section>
 
       <section className={styles.section}>
         <h2 className={styles.h2}>Como o menu é organizado</h2>
@@ -63,6 +84,6 @@ export function AboutPage() {
           <li>Teclado e leitor de tela fazem parte do componente, não são extras.</li>
         </ul>
       </section>
-    </div>
+    </AboutFrame>
   );
 }

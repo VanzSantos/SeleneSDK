@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Sidebar, ICON_LIBRARY_ID, ABOUT_ID } from "./nav/Sidebar";
+import { Sidebar, ICON_LIBRARY_ID, ABOUT_ID, ABOUT_THEMES_ID } from "./nav/Sidebar";
 import { STORIES } from "./stories/registry";
 import { StoryDetail } from "./stories/StoryDetail";
 import { TokensPage } from "./stories/tokens/TokensPage";
 import { IconLibrary } from "./stories/IconLibrary";
 import { AboutPage } from "./stories/AboutPage";
+import { AboutThemesPage } from "./stories/AboutThemesPage";
 import { ProtoTablePage } from "./prototable/ProtoTablePage";
 import { SCREENS } from "./prototable/registry";
 import { useTheme } from "./theme/useTheme";
@@ -67,7 +68,7 @@ export function App() {
   useEffect(() => {
     if (standaloneId) return;
     const screen =
-      mode === "prototable" ? "ProtoTable" : selectedId === ICON_LIBRARY_ID ? "Ícones (Phosphor)" : selectedId === ABOUT_ID ? "Sobre" : story?.title;
+      mode === "prototable" ? "ProtoTable" : selectedId === ICON_LIBRARY_ID ? "Ícones (Phosphor)" : selectedId === ABOUT_ID ? "Sobre" : selectedId === ABOUT_THEMES_ID ? "Temas" : story?.title;
     document.title = screen ? `${screen} · SeleneSDK` : "SeleneSDK";
   }, [standaloneId, mode, selectedId, story?.title]);
   /* Protótipos ProtoTable-only (sem entrada em stories/registry.ts — pedido
@@ -127,6 +128,8 @@ export function App() {
           <main className={styles.main}>
             {selectedId === ABOUT_ID ? (
               <AboutPage />
+            ) : selectedId === ABOUT_THEMES_ID ? (
+              <AboutThemesPage />
             ) : selectedId === ICON_LIBRARY_ID ? (
               <IconLibrary />
             ) : story?.tokenPage ? (
