@@ -97,6 +97,12 @@ const TEXT = [
   ["Tooltip", "texto-invertido", "fundo-invertido"],
   ["Slider: valor no tooltip", "texto-invertido", "fundo-invertido"],
   ["AvatarGroup +N (padrão)", "acao-primaria-texto", "acao-primaria-pressionada"],
+  ["History: ícone neutro no marcador suave", "texto-secundario", "fundo-secundario"],
+  ["History: ícone de sucesso no marcador suave", "texto-sucesso", "fundo-sucesso"],
+  ["History: ícone de aviso no marcador suave", "texto-aviso", "fundo-aviso"],
+  ["History: ícone de erro no marcador suave", "texto-erro", "fundo-erro"],
+  ["History: ícone de info no marcador suave", "texto-info", "fundo-info"],
+  ["History: marcador forte aviso", "texto-escuro-fixo", "fundo-aviso-forte"],
 ];
 
 /** shape: [componente, fill, border|{light,dark}|null, grounds?] — fill OU border ≥ 3 */
@@ -107,6 +113,8 @@ const SHAPE = [
   ["Chip secundário (borda)", "mix(acao-primaria,12,fundo-superficie)", "acao-primaria"],
   ["Chip/Badge info", "fundo-info-forte", null],
   ["Chip/Badge success", "fundo-sucesso-forte", null],
+  ["History: marcador forte neutro (ícone e borda)", "fundo-secundario", "icone-secundario"],
+  ["History: marcador forte aviso (borda)", "fundo-aviso-forte", "texto-aviso"],
   ["Chip/Badge error", "fundo-erro-forte", null],
   ["Chip/Badge warning", "borda-aviso", { light: "texto-aviso", dark: "borda-aviso" }],
   ["Badge critical", "acao-destrutiva-pressionada", { light: "acao-destrutiva-pressionada", dark: "borda-erro" }],
