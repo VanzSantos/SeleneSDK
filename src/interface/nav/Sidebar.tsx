@@ -61,6 +61,12 @@ ${onGreenPaint ? `${onGreen}{${onGreenPaint}}\n` : ""}`;
     .join("\n");
 }
 
+/* Divisor entre "Sobre" (item direto) e os grupos de componentes. SideNav não tem item de
+   divisor, então a linha vai no <li> do Sobre, por CSS. */
+function dividerAfterAboutCss() {
+  return `li:has(> a[href="${hrefForStory(ABOUT_ID)}"]){padding-bottom:var(--espaco-pp);margin-bottom:var(--espaco-pp);border-bottom:var(--borda-espessura) solid var(--borda-base)}`;
+}
+
 function buildItems(selectedId: string): SideNavItem[] {
   // "Sobre" é um item direto (sem grupo): a página tem os assuntos em cards e o menu "Nesta página".
   const about: SideNavItem = { key: ABOUT_ID, label: "Sobre", href: hrefForStory(ABOUT_ID), active: selectedId === ABOUT_ID };
@@ -163,7 +169,7 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
 
   return (
     <>
-    <style>{statusMarkCss()}</style>
+    <style>{statusMarkCss()}{dividerAfterAboutCss()}</style>
     <SideNav
       items={items}
       openKeys={searching ? items.map((item) => item.key) : openKeys}
