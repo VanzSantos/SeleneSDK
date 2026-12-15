@@ -7,7 +7,7 @@ export interface StepperItem {
   icon?: IconName;
 }
 
-export type StepperVariant = "inline" | "stacked" | "vertical" | "minimal" | "bars";
+export type StepperVariant = "inline" | "stacked" | "vertical" | "minimal" | "bars" | "compact";
 
 export interface StepperProps {
   items: StepperItem[];
@@ -15,11 +15,13 @@ export interface StepperProps {
   accessibleLabel: string;
   onStepClick?: (index: number) => void;
   variant?: StepperVariant;
+  /** Só em variant="bars": mostra, abaixo das barras, o título (e a descrição) da etapa atual; muda a cada avanço. */
+  showTitle?: boolean;
 }
 
 type StepStatus = "pending" | "current" | "completed";
 
-export function Stepper({ items, currentStep, accessibleLabel, onStepClick, variant = "stacked" }: StepperProps) {
+export function Stepper({ items, currentStep, accessibleLabel, onStepClick, variant = "stacked", showTitle = false }: StepperProps) {
   if (items.length < 2) {
     throw new Error("Stepper: precisa de pelo menos 2 items (contratos/stepper.contract.json, forbidden).");
   }
@@ -33,8 +35,8 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
     return "pending";
   }
 
-  const listClass = variant === "bars" ? styles.listBars : variant === "stacked" ? styles.listStacked : variant === "vertical" || variant === "minimal" ? styles.listVertical : styles.listInline;
-  const itemClass = variant === "bars" ? styles.itemBars : variant === "stacked" ? styles.itemStacked : variant === "vertical" ? styles.itemVertical : variant === "minimal" ? styles.itemMinimal : styles.itemInline;
+  const listClass = variant === "compact" ? styles.listCompact : variant === "bars" ? styles.listBars : variant === "stacked" ? styles.listStacked : variant === "vertical" || variant === "minimal" ? styles.listVertical : styles.listInline;
+  const itemClass = variant === "compact" ? styles.itemCompact : variant === "bars" ? styles.itemBars : variant === "stacked" ? styles.itemStacked : variant === "vertical" ? styles.itemVertical : variant === "minimal" ? styles.itemMinimal : styles.itemInline;
 
   return (
     <nav aria-label={accessibleLabel} className={styles.nav}>
@@ -68,9 +70,9 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
           ) : (
             <>
               <span className={`${styles.marker} ${styles[status]} ${variant === "minimal" ? styles.markerMinimal : ""}`}>{indicator}</span>
-              <span className={styles.texts}>
+              <span className={`${styles.texts} ${variant === "compact" && status !== "current" ? styles.srOnly : ""}`}>
                 <span className={styles.label}>{item.label}</span>
-                {item.description && <span className={styles.description}>{item.description}</span>}
+                {item.description && variant !== "compact" && <span className={styles.description}>{item.description}</span>}
               </span>
               {/* Estado como texto só pra leitor de tela: o nome acessível do botão continua
                   CONTENDO o texto visível (marcador + rótulo + descrição), como pede WCAG 2.5.3 —
@@ -79,11 +81,14 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
             </>
           );
 
-          const stepClassName = `${styles.step} ${variant === "bars" ? styles.stepBars : variant === "stacked" ? styles.stepStacked : styles.stepInline}`;
+          const stepClassName = `${styles.step} ${variant === "bars" ? styles.stepBars : variant === "compact" ? styles.stepCompact : variant === "stacked" ? styles.stepStacked : styles.stepInline}`;
           const isLast = index === items.length - 1;
 
           return (
             <li key={item.label} className={`${styles.item} ${itemClass}`}>
+              {variant === "compact" && index > 0 && (
+                <span className={`${styles.connectorCompact} ${index <= currentStep ? styles.connectorDone : ""}`} aria-hidden="true" />
+              )}
               {variant === "stacked" && index > 0 && (
                 <span className={`${styles.connector} ${index <= currentStep ? styles.connectorDone : ""}`} aria-hidden="true" />
               )}
@@ -108,6 +113,12 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
           );
         })}
       </ol>
+      {variant === "bars" && showTitle && (
+        <div className={styles.barsTitle} aria-live="polite">
+          <span className={styles.barsTitleText}>{items[currentStep].label}</span>
+          {items[currentStep].description && <span className={styles.description}>{items[currentStep].description}</span>}
+        </div>
+      )}
     </nav>
   );
 }

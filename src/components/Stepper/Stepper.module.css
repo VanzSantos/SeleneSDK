@@ -254,3 +254,61 @@ button.step:hover .label {
 .bar_current {
   background: var(--acao-primaria);
 }
+
+/* compact (responsivo): só a etapa atual mostra o texto; as demais ficam só com o marcador. */
+.list.listCompact {
+  align-items: center;
+}
+
+.itemCompact {
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
+}
+
+.itemCompact:not(:first-child) {
+  flex: 1 1 auto;
+}
+
+.stepCompact {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--espaco-pp);
+  min-width: 0;
+  text-align: left;
+}
+
+.itemCompact .texts {
+  padding-top: 0;
+}
+
+.itemCompact .label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.connectorCompact {
+  flex: 1 1 16px;
+  min-width: 16px;
+  height: 2px;
+  margin: 0 var(--espaco-pp);
+  border-radius: var(--raio-circular);
+  background: var(--borda-base);
+}
+
+/* bars + showTitle: título da etapa atual abaixo das barras (título da seção). */
+.barsTitle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xp);
+  margin-top: var(--espaco-p);
+}
+
+.barsTitleText {
+  color: var(--texto-primario);
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-m-size);
+  font-weight: 700;
+  line-height: var(--texto-m-line-height);
+}
