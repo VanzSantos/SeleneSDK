@@ -11,6 +11,7 @@ import {
   offset,
   flip,
   shift,
+  size,
   autoUpdate,
   FloatingPortal,
 } from "@floating-ui/react";
@@ -39,6 +40,11 @@ interface SelectBaseProps {
   state?: SelectState;
   helperText?: string;
   name?: string;
+  /**
+   * Largura do cartão de opções. "content" (padrão) = acompanha o conteúdo das opções;
+   * "field" = exatamente a largura do campo.
+   */
+  menuWidth?: "content" | "field";
 }
 
 export interface SelectSingleProps extends SelectBaseProps {
@@ -66,6 +72,7 @@ export function Select(props: SelectProps) {
     state = "default",
     helperText,
     name,
+    menuWidth = "content",
   } = props;
   const multiple = props.multiple === true;
 
@@ -96,7 +103,21 @@ export function Select(props: SelectProps) {
     },
     placement: "bottom-start",
     whileElementsMounted: autoUpdate,
-    middleware: [offset(4), flip({ padding: 8 }), shift({ padding: 8 })],
+    middleware: [
+      offset(4),
+      flip({ padding: 8 }),
+      shift({ padding: 8 }),
+      size({
+        apply({ rects, elements }) {
+          if (menuWidth === "field") {
+            const field = rects.reference.width;
+            elements.floating.style.width = `${field}px`;
+          } else {
+            elements.floating.style.width = "";
+          }
+        },
+      }),
+    ],
   });
   const mergedTriggerRef = useMergeRefs([refs.setReference, triggerRef]);
 

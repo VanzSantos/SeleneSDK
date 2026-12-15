@@ -95,6 +95,17 @@
       "type": "string",
       "required": false,
       "description": "<input type=\"hidden\"> espelhado, sempre (mesmo com multiple=false) — diferente do Select: aqui o <input> visível carrega texto de exibição (label/resumo/busca), nunca o value real, então o hidden é a única fonte correta pro FormData nativo."
+    },
+    {
+      "name": "menuWidth",
+      "type": "enum",
+      "enum": [
+        "content",
+        "field"
+      ],
+      "default": "content",
+      "required": false,
+      "description": "Largura do cartão de opções. 'content' (padrão) acompanha o conteúdo das opções; 'field' = exatamente a largura do campo, borda a borda."
     }
   ],
   "variants": [],
@@ -218,7 +229,8 @@
     "ADOTADO — seta em acao-primaria (verde) em repouso e foco, e invertida (caret-up) com a lista aberta, como no Aurora; em erro a seta fica em icone-secundario e desabilitado em icone-inativo. acao-primaria dá 7,1:1 no claro e 3,7:1 no escuro contra a superfície.",
     "MANTIDO — altura de 44px (alinhada ao Button e ao TextField; o Aurora usa 56px), borda em borda-campo (4,8:1, o Aurora usa um cinza de ~1,5:1 que não passa WCAG 1.4.11), valor em peso normal (o Aurora usa negrito) e lista com borda-base.",
     "MANTIDO — botão de limpar (x) antes da seta, digitação com filtro e mensagem 'Nenhum resultado encontrado.' já equivalem ao Input - autocomplete do Aurora.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "AJUSTE (pedido do usuário): nova prop menuWidth='field' — o cartão de opções tem a mesma largura do campo (middleware size do floating-ui, recalculado a cada reposicionamento/resize). Padrão 'content' mantém o comportamento anterior. No ComboBox o cartão também se alinha pelo contêiner do campo (e não pelo <input>, menor por causa do padding). Sem cor nova: sem impacto no contraste."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno/medio), Tipografia Estilo (texto-m)"
