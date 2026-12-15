@@ -48,3 +48,12 @@
 .disabled .value {
   color: var(--texto-inativo);
 }
+
+/* shape="square": mesma estrutura, cantos retos suaves em vez de pílula. */
+.square {
+  border-radius: var(--raio-pp);
+}
+
+.square .button {
+  border-radius: var(--raio-xp);
+}

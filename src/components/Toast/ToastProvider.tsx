@@ -69,3 +69,8 @@ export function useToast(): ToastContextValue {
   }
   return ctx;
 }
+
+/** Como useToast, mas devolve null fora de um <ToastProvider> em vez de lançar erro — para componentes (ex.: CopyButton) que só avisam se houver provider. */
+export function useOptionalToast(): ToastContextValue | null {
+  return useContext(ToastContext);
+}

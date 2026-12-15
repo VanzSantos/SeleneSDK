@@ -39,7 +39,7 @@
       "type": "boolean",
       "default": false,
       "required": false,
-      "description": "false (padrão) = sem sublinhado em repouso, só no hover. true = sublinhado sempre visível, não só no hover. Mesmo par de cores nos dois casos — só muda quando o traço aparece, não é uma variante de cor."
+      "description": "DEPRECIADA: o Link agora é sempre sublinhado; a prop não tem mais efeito (mantida só para não quebrar quem já a usa)."
     },
     {
       "name": "leftIcon",
@@ -162,7 +162,8 @@
     "ADOTADO — sublinhado mais cuidado: espessura de 1 borda (borda-espessura) e respiro de espaco-xp abaixo do texto, em vez do traço colado nos descendentes. No hover o traço engrossa para 2 bordas, um segundo sinal além da troca de cor.",
     "AJUSTADO — foco: o anel usa foco-deslocamento (antes 2px fixo) e raio-xp, como o resto do SDK.",
     "NÃO ADOTADO — sublinhado sempre visível como padrão: NavBar, SideNav, Breadcrumb e Timeline usam Link sem sublinhado e sublinhar todos mudaria a navegação inteira. `underline` continua opt-in; a demo recomenda `underline` em link dentro de texto corrido, onde a cor sozinha não distingue o link (WCAG 1.4.1).",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "AJUSTE (pedido do usuário): o Link é sempre sublinhado, em repouso e no hover (no hover o traço engrossa). Atende WCAG 1.4.1 (cor sozinha não distingue o link). A prop underline ficou depreciada e sem efeito."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Link), Estrutural (foco-espessura, espaco-xp, icone-pequeno)"
