@@ -69,3 +69,33 @@
 .table td:nth-child(2) {
   white-space: nowrap;
 }
+
+/* Marcas iguais às do menu (Sidebar.tsx): só forma, em cinza. */
+.mark {
+  display: inline-block;
+  vertical-align: middle;
+  width: var(--espaco-pp);
+  height: var(--espaco-pp);
+  box-sizing: border-box;
+  border-radius: var(--raio-circular);
+  color: var(--icone-secundario);
+}
+
+.markRing {
+  border: var(--borda-espessura) solid var(--icone-secundario);
+}
+
+.markDot {
+  background: var(--icone-secundario);
+}
+
+.markX {
+  border-radius: 0;
+  background: var(--icone-secundario);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1L1 7' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1L1 7' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.markNone {
+  color: var(--texto-secundario);
+}
