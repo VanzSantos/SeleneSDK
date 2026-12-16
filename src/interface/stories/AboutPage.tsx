@@ -61,10 +61,10 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
               <tr><th>Status</th><th>Marca no menu</th><th>Significa</th></tr>
             </thead>
             <tbody>
-              <tr><td>Rascunho</td><td>Bolinha vazada</td><td>Definições gerais. Pode ficar assim por muito tempo.</td></tr>
-              <tr><td>Validação</td><td>Bolinha cheia</td><td>Revisão feita; falta testar nas interfaces. Deve durar pouco.</td></tr>
-              <tr><td>Pronto</td><td>Sem marca</td><td>Estado esperado de todo componente: revisado e testado.</td></tr>
-              <tr><td>Obsoleto</td><td>X</td><td>Descontinuado; sai do SDK quando nenhuma tela usar.</td></tr>
+              <tr><td>Rascunho</td><td><span className={`${styles.mark} ${styles.markRing}`} role="img" aria-label="Bolinha vazada" /></td><td>Definições gerais. Pode ficar assim por muito tempo.</td></tr>
+              <tr><td>Validação</td><td><span className={`${styles.mark} ${styles.markDot}`} role="img" aria-label="Bolinha cheia" /></td><td>Revisão feita; falta testar nas interfaces. Deve durar pouco.</td></tr>
+              <tr><td>Pronto</td><td><span className={styles.markNone} role="img" aria-label="Sem marca">—</span></td><td>Estado esperado de todo componente: revisado e testado.</td></tr>
+              <tr><td>Obsoleto</td><td><span className={`${styles.mark} ${styles.markX}`} role="img" aria-label="X" /></td><td>Descontinuado; sai do SDK quando nenhuma tela usar.</td></tr>
             </tbody>
           </table>
           <p className={styles.p} style={{ marginTop: "var(--espaco-p)" }}>
