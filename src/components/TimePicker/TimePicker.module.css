@@ -96,17 +96,14 @@
 
 .columnHeader {
   flex-shrink: 0;
-  padding: var(--espaco-pp) 0;
-  color: var(--texto-secundario);
-  font-family: var(--texto-micro-forte-family);
-  font-size: var(--texto-micro-forte-size);
-  font-weight: var(--texto-micro-forte-weight);
-  line-height: var(--texto-micro-forte-line-height);
+  /* mesma altura e aparência do cabeçalho do Calendar (DatePicker) */
+  padding: calc(var(--espaco-p) + var(--espaco-xp)) 0 calc(var(--espaco-pp) + var(--espaco-xp));
+  color: var(--texto-primario);
+  font-family: var(--texto-rotulo-botao-family);
+  font-size: var(--texto-rotulo-botao-size);
+  font-weight: var(--texto-rotulo-botao-weight);
   text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   border-bottom: 1px solid var(--borda-base);
-  background: var(--fundo-secundario);
 }
 
 .columnList {

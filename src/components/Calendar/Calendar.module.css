@@ -182,3 +182,17 @@
   color: var(--acao-primaria-texto);
   font-weight: 700;
 }
+
+/* hoje: círculo verde claro (o mesmo do hover); hoje indisponível: círculo cinza claro */
+.dayToday:not(.daySelected):not(:disabled) {
+  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
+}
+
+.dayToday:not(.daySelected):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--acao-primaria) 20%, var(--fundo-superficie));
+}
+
+.dayToday:not(.daySelected):disabled {
+  background: var(--fundo-secundario);
+  color: var(--texto-inativo);
+}

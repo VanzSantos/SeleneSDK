@@ -70,23 +70,27 @@
   cursor: not-allowed;
 }
 
+/* um único cartão em volta do calendário e das colunas de hora */
 .popover {
   z-index: 1000;
   display: flex;
   align-items: stretch;
-  gap: var(--espaco-p);
+  border: 1px solid var(--borda-base);
+  border-radius: var(--raio-m);
+  background: var(--fundo-superficie);
+  box-shadow: var(--sombra-p);
+  overflow: hidden;
 }
 
-.popover > :global(*) {
-  box-shadow: var(--sombra-p);
+/* o Calendar de dentro perde a própria moldura (classe repetida para vencer a dele) */
+.popover.popover > :first-child {
+  border: none;
+  border-radius: 0;
 }
 
 .timeColumns {
   display: flex;
-  border: 1px solid var(--borda-base);
-  border-radius: var(--raio-p);
-  background: var(--fundo-superficie);
-  overflow: hidden;
+  border-left: 1px solid var(--borda-base);
 }
 
 .column {
@@ -101,17 +105,14 @@
 
 .columnHeader {
   flex-shrink: 0;
-  padding: var(--espaco-pp) 0;
-  color: var(--texto-secundario);
-  font-family: var(--texto-micro-forte-family);
-  font-size: var(--texto-micro-forte-size);
-  font-weight: var(--texto-micro-forte-weight);
-  line-height: var(--texto-micro-forte-line-height);
+  /* mesma altura e aparência do cabeçalho do Calendar (DatePicker) */
+  padding: calc(var(--espaco-p) + var(--espaco-xp)) 0 calc(var(--espaco-pp) + var(--espaco-xp));
+  color: var(--texto-primario);
+  font-family: var(--texto-rotulo-botao-family);
+  font-size: var(--texto-rotulo-botao-size);
+  font-weight: var(--texto-rotulo-botao-weight);
   text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   border-bottom: 1px solid var(--borda-base);
-  background: var(--fundo-secundario);
 }
 
 .columnList {
@@ -119,7 +120,9 @@
   flex-direction: column;
   align-items: center;
   gap: var(--espaco-xp);
-  max-height: 232px;
+  /* acompanha a altura do calendário */
+  flex: 1 1 0;
+  min-height: 0;
   overflow-y: auto;
   padding: var(--espaco-pp);
 }
