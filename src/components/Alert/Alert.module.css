@@ -115,3 +115,42 @@
   border-color: var(--borda-base);
   color: var(--texto-primario);
 }
+
+/* Forte: fundo sólido por intent, mesma lógica do Toast. O aviso ganha borda em
+   texto-aviso (o amarelo sozinho não chega a 3:1) e o neutro em icone-secundario
+   (no tema escuro o fundo invertido se confunde com a superfície). */
+.strong.info {
+  background: var(--fundo-info-forte);
+  border-color: var(--fundo-info-forte);
+  color: var(--texto-invertido);
+}
+
+.strong.success {
+  background: var(--fundo-sucesso-forte);
+  border-color: var(--fundo-sucesso-forte);
+  color: var(--texto-invertido);
+}
+
+.strong.warning {
+  background: var(--fundo-aviso-forte);
+  border-color: var(--texto-aviso);
+  color: var(--texto-escuro-fixo);
+}
+
+.strong.error {
+  background: var(--fundo-erro-forte);
+  border-color: var(--fundo-erro-forte);
+  color: var(--texto-invertido);
+}
+
+.strong.neutral {
+  background: var(--fundo-invertido);
+  border-color: var(--icone-secundario);
+  color: var(--texto-invertido);
+}
+
+/* anel de foco na cor do texto: o verde de foco some sobre os fundos sólidos */
+.strong .action:focus-visible,
+.strong .dismissButton:focus-visible {
+  outline-color: currentColor;
+}
