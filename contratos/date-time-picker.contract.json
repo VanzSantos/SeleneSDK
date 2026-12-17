@@ -205,6 +205,9 @@
     ],
     "shadow": [
       "structural.sombra-p"
+    ],
+    "icon": [
+      "semantic.icone-erro"
     ]
   },
   "a11y": {
@@ -268,7 +271,8 @@
     "AJUSTADO a pedido do usuário — novo Icon 'calendar' fixo à esquerda do trigger (antes o DateTimePicker não tinha ícone nenhum à esquerda, só o caret-down à direita), com nova prop showIcon (default true) pra permitir escondê-lo. Reaproveita o mesmo ícone 'calendar' do DatePicker em vez de um ícone combinado data+hora (não existe um no registro fechado do Icon, e criar um agora seria antecipar sem um pedido explícito por ele) — mesmo pedido de uma vez pros três pickers de data/hora do harness (ver decisions do DatePicker/TimePicker).",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
     "MANTIDO — revisado contra o AuroraDS: combina Calendário e Horário, herdando as mudanças dos dois. Sem mudança própria.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "2026-12-17 — estado de erro mostra o ícone de erro à direita do campo, à esquerda do caret."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-pp/p/circular, foco-espessura, espaco-xp/pp/p/m, sombra-p), Tipografia Estilo (texto-m, texto-p, texto-micro, texto-micro-forte)"

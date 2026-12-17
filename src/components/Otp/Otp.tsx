@@ -1,6 +1,7 @@
 import { useId, useRef } from "react";
 import { FieldLabel } from "../FieldLabel/FieldLabel";
 import { HelperText } from "../HelperText/HelperText";
+import { Icon } from "../Icon/Icon";
 import styles from "./Otp.module.css";
 
 export type OtpState = "default" | "error" | "disabled";
@@ -111,6 +112,7 @@ export function Otp({
             onPaste={(event) => handlePaste(index, event)}
           />
         ))}
+        {error && <Icon name="warning-circle" size="medium" color="var(--icone-erro)" decorative />}
       </div>
 
       {name && <input type="hidden" name={name} value={value} />}

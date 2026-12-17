@@ -105,7 +105,7 @@ const TEXT = [
   ["History: marcador forte aviso", "texto-escuro-fixo", "fundo-aviso-forte"],
   ["Alert forte info", "texto-invertido", "fundo-info-forte"],
   ["Alert forte sucesso", "texto-invertido", "fundo-sucesso-forte"],
-  ["Alert forte aviso", "texto-escuro-fixo", "fundo-aviso-forte"],
+  ["Alert/Toast forte aviso", "texto-escuro-fixo", "borda-aviso"],
   ["Alert forte erro", "texto-invertido", "fundo-erro-forte"],
   ["Alert forte neutro", "texto-invertido", "fundo-invertido"],
 ];
@@ -124,7 +124,7 @@ const SHAPE = [
   ["Alert forte info (caixa)", "fundo-info-forte", null],
   ["Alert forte sucesso (caixa)", "fundo-sucesso-forte", null],
   ["Alert forte erro (caixa)", "fundo-erro-forte", null],
-  ["Alert forte aviso (borda)", "fundo-aviso-forte", "texto-aviso"],
+  ["Alert/Toast forte aviso (borda)", "borda-aviso", { light: "texto-aviso", dark: "borda-aviso" }],
   ["Alert forte neutro (borda)", "fundo-invertido", "icone-secundario"],
   ["Chip/Badge warning", "borda-aviso", { light: "texto-aviso", dark: "borda-aviso" }],
   ["Badge critical", "acao-destrutiva-pressionada", { light: "acao-destrutiva-pressionada", dark: "borda-erro" }],

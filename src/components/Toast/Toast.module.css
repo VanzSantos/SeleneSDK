@@ -80,8 +80,9 @@
 }
 
 .warning {
-  background: var(--fundo-aviso-forte);
-  border-color: var(--fundo-aviso-forte);
+  background: var(--borda-aviso);
+  /* o amarelo sozinho não chega a 3:1 contra a página */
+  border-color: var(--texto-aviso);
   color: var(--texto-escuro-fixo);
 }
 
@@ -89,4 +90,13 @@
   background: var(--fundo-erro-forte);
   border-color: var(--fundo-erro-forte);
   color: var(--texto-invertido);
+}
+
+/* elevação só no tema claro (no escuro a sombra não aparece) */
+.toast {
+  box-shadow: var(--sombra-m);
+}
+
+:root[data-theme="dark"] .toast {
+  box-shadow: none;
 }
