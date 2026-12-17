@@ -22,7 +22,7 @@ export interface BadgeProps {
   max?: number;
   position?: BadgePosition;
   icon?: IconName;
-  inverted?: boolean;
+  subtle?: boolean;
   /** Só a bolinha, sem texto visível (ex.: "há novidades" no canto de um Avatar). label ou count vira o nome acessível, lido só por leitor de tela. */
   dot?: boolean;
 }
@@ -34,7 +34,7 @@ const POSITION_CLASS: Record<BadgePosition, string> = {
   "bottom-left": styles.bottomLeft,
 };
 
-export function Badge({ variant = "neutral", label, count, max = 99, position, icon, inverted = false, dot = false }: BadgeProps) {
+export function Badge({ variant = "neutral", label, count, max = 99, position, icon, subtle = false, dot = false }: BadgeProps) {
   if (label !== undefined && count !== undefined) {
     throw new Error("Badge: label e count são mutuamente exclusivos — use só um.");
   }
@@ -50,7 +50,7 @@ export function Badge({ variant = "neutral", label, count, max = 99, position, i
   const classes = [
     styles.badge,
     styles[variant],
-    inverted ? styles.inverted : "",
+    subtle ? styles.subtle : "",
     count !== undefined && !dot ? styles.count : "",
     dot ? styles.dot : "",
     position ? POSITION_CLASS[position] : "",

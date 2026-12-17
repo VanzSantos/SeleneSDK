@@ -99,7 +99,7 @@ export function NotificationCenter({
 
       <Drawer open={open} onClose={closeDrawer} title="Notificações" accessibleLabel={accessibleLabel} size="medium">
         <div className={styles.panel}>
-          <Switch label="Exibir apenas não lidas" checked={onlyUnread} onChange={setOnlyUnread} size="small" />
+          <Switch label="Exibir apenas não lidas" checked={onlyUnread} onChange={setOnlyUnread} />
 
           {selected.size === 0 ? (
             unreadCount > 0 && (

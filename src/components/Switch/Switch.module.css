@@ -8,25 +8,6 @@
   border-radius: var(--raio-pp);
 }
 
-.row:not(.disabled):hover {
-  background: var(--fundo-secundario);
-}
-
-.row:not(.disabled):active {
-  background: var(--acao-sutil-sobreposta);
-}
-
-.row.selected:not(.disabled):hover {
-  background: var(--acao-primaria-transparente);
-}
-
-/* pressionado = duas camadas do mesmo token transparente, um degrau acima do hover */
-.row.selected:not(.disabled):active {
-  background:
-    linear-gradient(var(--acao-primaria-transparente), var(--acao-primaria-transparente)),
-    var(--acao-primaria-transparente);
-}
-
 /* mesmo anel de foco do Button, em volta da linha toda */
 .row:has(.input:focus-visible) {
   outline: var(--foco-espessura) solid var(--borda-foco);
@@ -87,15 +68,20 @@
   border-radius: var(--raio-circular);
   /* trilho desligado preenchido: 3:1 contra a superfície (WCAG 1.4.11) */
   background: var(--borda-campo);
-  transition: background-color 0.15s ease;
-}
-
-.small .track {
-  --thumb-size: var(--icone-pequeno);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .checked {
   background: var(--acao-primaria);
+}
+
+/* hover e pressionado vivem no próprio trilho (halo), não na linha toda */
+.row:not(.disabled) .target:hover .track {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acao-primaria) 20%, transparent);
+}
+
+.row:not(.disabled) .target:active .track {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acao-primaria) 32%, transparent);
 }
 
 .thumb {
@@ -191,4 +177,19 @@
 .help:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
   outline-offset: var(--foco-deslocamento);
+}
+
+/* rótulo à esquerda: inverte as duas colunas; o subtexto acompanha o rótulo */
+.labelLeft .track {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.labelLeft .labelText,
+.labelLeft .helper {
+  grid-column: 1;
+}
+
+.labelLeft .labelText {
+  grid-row: 1;
 }
