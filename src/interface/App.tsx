@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Sidebar, ICON_LIBRARY_ID, ABOUT_ID } from "./nav/Sidebar";
 import { STORIES } from "./stories/registry";
 import { StoryDetail } from "./stories/StoryDetail";
@@ -53,6 +53,13 @@ export function App() {
   const [mode] = useState<AppMode>(readInitialMode);
   const { theme, setPreference } = useTheme();
   const [standaloneId] = useState<string | null>(readStandaloneId);
+
+  // <main> é o mesmo elemento em todas as telas e guarda a rolagem da anterior: tela nova começa no
+  // topo. Com seção na URL ("#/radio/props"), quem rola é a própria tela.
+  const mainRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (!route.section) mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [route]);
 
   useEffect(() => {
     const onHashChange = () => setRoute(readRoute());
@@ -124,7 +131,7 @@ export function App() {
             theme={theme}
             onThemePreferenceChange={setPreference}
           />
-          <main className={styles.main}>
+          <main ref={mainRef} className={styles.main}>
             {selectedId === ABOUT_ID ? (
               <AboutPage initialSection={route.section} />
             ) : selectedId === ICON_LIBRARY_ID ? (
