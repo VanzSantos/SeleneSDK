@@ -91,9 +91,9 @@
       "semantic.fundo-secundario",
       "semantic.fundo-erro-forte",
       "semantic.fundo-sucesso-forte",
-      "semantic.fundo-aviso-forte",
       "semantic.fundo-info-forte",
-      "semantic.fundo-invertido"
+      "semantic.fundo-invertido",
+      "semantic.borda-aviso"
     ],
     "border": [
       "semantic.borda-erro",
@@ -194,7 +194,8 @@
     "ADOTADO (aproximação ao AuroraDS, Feedback / Alerta em tela e Snackbar) — botão de fechar circular com fundo translúcido da própria cor do texto (12%, 22% no hover), em vez do X solto. O alvo continua 28px.",
     "MANTIDO — intenções, cores tintadas com borda suave (secundário do Aurora) e ação em texto; o Aurora tem ainda a versão primária com fundo sólido, que no Selene é o Toast. Contraste do texto sobre o fundo de cada intenção já medido.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "2026-12-17 — nova prop emphasis ('subtle' padrão, 'strong') a pedido do Design: fundo sólido seguindo a lógica do Toast (fundo-*-forte + texto-invertido; aviso com texto-escuro-fixo). Neutro usa fundo-invertido. Aviso tem borda texto-aviso e neutro borda icone-secundario pra manter 3:1 com o fundo da página. Substitui a ideia de que fundo sólido é exclusivo do Toast: a diferença entre os dois é persistência, não cor. Continua em Validação."
+    "2026-12-17 — nova prop emphasis ('subtle' padrão, 'strong') a pedido do Design: fundo sólido seguindo a lógica do Toast (fundo-*-forte + texto-invertido; aviso com texto-escuro-fixo). Neutro usa fundo-invertido. Aviso tem borda texto-aviso e neutro borda icone-secundario pra manter 3:1 com o fundo da página. Substitui a ideia de que fundo sólido é exclusivo do Toast: a diferença entre os dois é persistência, não cor. Continua em Validação.",
+    "2026-12-17 — aviso forte em amarelo mais claro (borda-aviso, o mesmo do Badge)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos/Sinalização, Bordas/Sinalização, Textos/Sinalização, Ícones/Sinalização), Estrutural (raio-pp, espaco-pp/m, icone-medio), Tipografia Estilo (texto-m, texto-m-forte)"

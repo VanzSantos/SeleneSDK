@@ -214,6 +214,10 @@ function TimePickerField({
             onBlur: handleBlur,
           })}
         />
+        {error && (
+          // erro sem depender só da cor da borda; à esquerda do caret, como no Select
+          <Icon name="warning-circle" size="small" color="var(--icone-erro)" decorative />
+        )}
         {showPicker && (
           <Icon name="caret-down" size="small" color={disabled ? "var(--icone-inativo)" : "var(--icone-secundario)"} decorative />
         )}

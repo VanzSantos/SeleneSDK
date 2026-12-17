@@ -132,7 +132,7 @@
 }
 
 .strong.warning {
-  background: var(--fundo-aviso-forte);
+  background: var(--borda-aviso);
   border-color: var(--texto-aviso);
   color: var(--texto-escuro-fixo);
 }
