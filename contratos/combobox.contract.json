@@ -209,6 +209,7 @@
     "reimplementar FieldLabel, HelperText, Icon ou Tooltip inline — mesma regra do Select/TextField/Textarea"
   ],
   "decisions": [
+    "2026-12-17 — BUG corrigido: com menuWidth=\"content\" (padrão) o cartão de opções abria no canto superior esquerdo da tela, porque a âncora de posição era limpa com null. Agora a âncora é o <input> (content) ou o campo inteiro (field).",
     "CORRIGIDO — auditoria de contratos (2026-09-01): raio-xp adicionado a radius, mesmo gap do select.contract.json (botão-gatilho e ícone de limpar usam raio-xp, só o popup usava raio-pp, já declarado).",
     "multiple=true desde a v1, mesma decisão já tomada pro Select — reaproveita o mesmo formato de value/onChange (string vs string[]) e a mesma lógica de resumo truncado com '+N' (ver decisions do select.contract.json) quando fechado.",
     "Estado interno de 'busca' (query) é separado do value controlado: o <input> mostra o texto digitado enquanto o popup está aberto, mas volta a mostrar o label selecionado (single) ou o resumo truncado (multiple) assim que fecha — sem confirmação explícita (Enter ou clique numa opção), a busca digitada nunca vira o value.",

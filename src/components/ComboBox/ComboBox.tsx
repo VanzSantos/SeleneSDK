@@ -152,8 +152,10 @@ export function ComboBox(props: ComboBoxProps) {
 
   // menuWidth="field": o cartão se alinha e se mede pelo campo todo (borda a borda),
   // não pelo <input>, que é menor por causa do padding interno.
+  // Nos outros casos a âncora é o próprio <input> — nunca null, que solta a âncora e
+  // joga o cartão no canto superior esquerdo da tela.
   useLayoutEffect(() => {
-    refs.setPositionReference(menuWidth === "field" ? containerRef.current : null);
+    refs.setPositionReference(menuWidth === "field" ? containerRef.current : inputRef.current);
   }, [menuWidth, refs]);
 
   // Sem useClick: diferente do gatilho-botão do Select, aqui é um <input> de
