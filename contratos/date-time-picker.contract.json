@@ -3,7 +3,7 @@
   "originalName": "SeletorDeDataEHorario",
   "oneLiner": "Campo de texto único que abre UM popover com Calendar (data) + colunas de Hora/Minuto (horário) juntos — data e horário únicos, ou intervalo (início/fim, dois campos independentes).",
   "category": "data-entry",
-  "status": "validation",
+  "status": "draft",
   "whenToUse": "Formulário precisa capturar data E horário como um valor combinado só (ex.: 'início do evento em 18/08/2026 às 14:30'), não dois campos separados que o usuário preenche/entende como coisas distintas.",
   "whenNotToUse": "Só data (isso é DatePicker); só horário (isso é TimePicker); data e horário fazem mais sentido como dois campos claramente separados na tela (nesse caso, use DatePicker + TimePicker lado a lado em vez deste componente).",
   "anatomy": [
@@ -251,6 +251,7 @@
     "formatar a data/horário exibidos fora de 'DD/MM/AAAA HH:MM' (padrão pt-BR do harness)"
   ],
   "decisions": [
+    "2026-12-17 — status movido de Validação para Rascunho a pedido do Design.",
     "CORRIGIDO — auditoria de contratos (2026-09-01): texto-secundario adicionado a text — usado no componente (provavelmente rótulo/legenda auxiliar) mas ausente da whitelist.",
     "UM só popover com Calendar + colunas de Hora/Minuto juntos, ancorado num ÚNICO gatilho — decisão explícita pra diferenciar este componente de simplesmente usar DatePicker + TimePicker lado a lado (que já é possível hoje sem este contrato). DateTimePicker existe pro caso onde data+horário são conceitualmente UM valor só, não dois campos.",
     "value/onChange mudam de formato conforme range, mesmo padrão de discriminated union já usado em DatePicker/TimePicker/Select.",
