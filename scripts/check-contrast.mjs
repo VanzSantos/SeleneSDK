@@ -103,6 +103,11 @@ const TEXT = [
   ["History: ícone de erro no marcador suave", "texto-erro", "fundo-erro"],
   ["History: ícone de info no marcador suave", "texto-info", "fundo-info"],
   ["History: marcador forte aviso", "texto-escuro-fixo", "fundo-aviso-forte"],
+  ["Alert forte info", "texto-invertido", "fundo-info-forte"],
+  ["Alert forte sucesso", "texto-invertido", "fundo-sucesso-forte"],
+  ["Alert forte aviso", "texto-escuro-fixo", "fundo-aviso-forte"],
+  ["Alert forte erro", "texto-invertido", "fundo-erro-forte"],
+  ["Alert forte neutro", "texto-invertido", "fundo-invertido"],
 ];
 
 /** shape: [componente, fill, border|{light,dark}|null, grounds?] — fill OU border ≥ 3 */
@@ -116,6 +121,11 @@ const SHAPE = [
   ["History: marcador forte neutro (ícone e borda)", "fundo-secundario", "icone-secundario"],
   ["History: marcador forte aviso (borda)", "fundo-aviso-forte", "texto-aviso"],
   ["Chip/Badge error", "fundo-erro-forte", null],
+  ["Alert forte info (caixa)", "fundo-info-forte", null],
+  ["Alert forte sucesso (caixa)", "fundo-sucesso-forte", null],
+  ["Alert forte erro (caixa)", "fundo-erro-forte", null],
+  ["Alert forte aviso (borda)", "fundo-aviso-forte", "texto-aviso"],
+  ["Alert forte neutro (borda)", "fundo-invertido", "icone-secundario"],
   ["Chip/Badge warning", "borda-aviso", { light: "texto-aviso", dark: "borda-aviso" }],
   ["Badge critical", "acao-destrutiva-pressionada", { light: "acao-destrutiva-pressionada", dark: "borda-erro" }],
   ["Badge accent1", "borda-apoio-3", { light: "fundo-sucesso-forte", dark: "borda-apoio-3" }],
