@@ -80,13 +80,13 @@ export function BadgeDemo() {
         </div>
       </DemoCard>
 
-      <DemoCard title="Invertido" description="Inverted — fundo claro + texto colorido, modelo antigo.">
+      <DemoCard title="Sutil" description="subtle: fundo claro + texto colorido.">
         <div className={styles.row}>
-          <Badge variant="info" label="Em análise" inverted />
-          <Badge variant="success" label="Ativo" inverted />
-          <Badge variant="warning" label="Pendente" inverted />
-          <Badge variant="error" label="Bloqueado" inverted />
-          <Badge variant="critical" label="Atrasado" inverted />
+          <Badge variant="info" label="Em análise" subtle />
+          <Badge variant="success" label="Ativo" subtle />
+          <Badge variant="warning" label="Pendente" subtle />
+          <Badge variant="error" label="Bloqueado" subtle />
+          <Badge variant="critical" label="Atrasado" subtle />
         </div>
       </DemoCard>
     </div>

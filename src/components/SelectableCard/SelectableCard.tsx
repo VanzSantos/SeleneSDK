@@ -74,7 +74,7 @@ export function SelectableCard({
         <span className={`${styles.circle} ${checked ? styles.circleMarked : ""}`} aria-hidden="true">
           {checked && <span className={styles.dot} />}
         </span>
-        {badgeLabel && <Badge variant={badgeVariant} label={badgeLabel} inverted={badgeClashesWithSelection} />}
+        {badgeLabel && <Badge variant={badgeVariant} label={badgeLabel} subtle={badgeClashesWithSelection} />}
       </span>
       <span className={styles.title}>{title}</span>
       {description && <span className={styles.description}>{description}</span>}

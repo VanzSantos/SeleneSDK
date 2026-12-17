@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Avatar } from "../Avatar/Avatar";
 import { Button } from "../Button/Button";
 import { Chip } from "../Chip/Chip";
@@ -42,8 +42,9 @@ export interface HistoryProps {
   /**
    * "simple" (padrão): lista compacta agrupada por dia, ideal para o rodapé de uma tela ou um drawer.
    * "detailed": um cartão por evento, com autor, alterações campo a campo e filtro por tipo.
+   * "accordion": como "detailed", mas descrição e alterações abrem e fecham no título.
    */
-  variant?: "simple" | "detailed";
+  variant?: "simple" | "detailed" | "accordion";
   accessibleLabel?: string;
   /** Nível dos títulos de dia (h2–h4). Padrão 3. */
   groupHeadingLevel?: 2 | 3 | 4;
@@ -153,6 +154,64 @@ function Changes({ changes }: { changes: HistoryChange[] }) {
   );
 }
 
+/** Acima disso o conteúdo do evento é resumido e ganha "Ver mais". */
+const LONG_DESCRIPTION = 140;
+const VISIBLE_CHANGES = 2;
+
+function Body({ event, detailed, accordion }: { event: HistoryEvent; detailed: boolean; accordion: boolean }) {
+  const [open, setOpen] = useState(false);
+  const contentId = useId();
+  const changes = detailed ? (event.changes ?? []) : [];
+  const hasContent = Boolean(event.description) || changes.length > 0;
+  const long = (event.description?.length ?? 0) > LONG_DESCRIPTION || changes.length > VISIBLE_CHANGES;
+  const collapsible = accordion && hasContent;
+  const clamp = !accordion && long && !open;
+  const shownChanges = clamp ? changes.slice(0, VISIBLE_CHANGES) : changes;
+
+  const header = (
+    <>
+      <span className={styles.title}>{event.title}</span>
+      <span className={styles.headerEnd}>
+        <Time event={event} />
+        {collapsible && <Icon name={open ? "caret-up" : "caret-down"} size="small" color="var(--acao-primaria)" decorative />}
+      </span>
+    </>
+  );
+
+  return (
+    <div className={styles.body}>
+      {collapsible ? (
+        <button type="button" className={`${styles.headerRow} ${styles.headerButton}`} aria-expanded={open} aria-controls={contentId} onClick={() => setOpen(!open)}>
+          {header}
+        </button>
+      ) : (
+        <div className={styles.headerRow}>{header}</div>
+      )}
+      {hasContent && (!accordion || open) && (
+        <div id={contentId} className={styles.content}>
+          {event.description && <span className={`${styles.description}${clamp ? ` ${styles.clamp}` : ""}`}>{event.description}</span>}
+          {shownChanges.length > 0 && <Changes changes={shownChanges} />}
+        </div>
+      )}
+      {!accordion && long && (
+        <button type="button" className={styles.seeMore} aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? "Ver menos" : "Ver mais"}
+          <span className={styles.srOnly}> sobre {event.title}</span>
+        </button>
+      )}
+      {event.actor && (
+        <span className={styles.actor}>
+          {detailed && <Avatar name={event.actor.name} src={event.actor.avatarSrc} size="small" />}
+          <span>
+            Realizado por <strong>{actorLabel(event.actor)}</strong>
+          </span>
+          {detailed && event.type && <span className={styles.type}>{event.type}</span>}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export function History({
   events,
   variant = "simple",
@@ -163,7 +222,8 @@ export function History({
   loadMoreLabel = "Carregar mais",
   filterable = true,
 }: HistoryProps) {
-  const detailed = variant === "detailed";
+  const accordion = variant === "accordion";
+  const detailed = variant === "detailed" || accordion;
   const [activeType, setActiveType] = useState<string | null>(null);
 
   const types = useMemo(() => Array.from(new Set(events.map((e) => e.type).filter((t): t is string => Boolean(t)))), [events]);
@@ -204,23 +264,7 @@ export function History({
                         <Icon name={icon} size="small" color={TONE_SOFT_ICON[tone]} decorative />
                       </span>
                     )}
-                    <div className={styles.body}>
-                      <div className={styles.headerRow}>
-                        <span className={styles.title}>{event.title}</span>
-                        <Time event={event} />
-                      </div>
-                      {event.description && <span className={styles.description}>{event.description}</span>}
-                      {detailed && event.changes && event.changes.length > 0 && <Changes changes={event.changes} />}
-                      {event.actor && (
-                        <span className={styles.actor}>
-                          {detailed && <Avatar name={event.actor.name} src={event.actor.avatarSrc} size="small" />}
-                          <span>
-                            Realizado por <strong>{actorLabel(event.actor)}</strong>
-                          </span>
-                          {detailed && event.type && <span className={styles.type}>{event.type}</span>}
-                        </span>
-                      )}
-                    </div>
+                    <Body event={event} detailed={detailed} accordion={accordion} />
                   </li>
                 );
               })}

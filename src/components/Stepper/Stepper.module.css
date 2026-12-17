@@ -300,8 +300,9 @@ button.step:hover .label {
 /* bars + showTitle: título da etapa atual abaixo das barras (título da seção). */
 .barsTitle {
   display: flex;
-  flex-direction: column;
-  gap: var(--espaco-xp);
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espaco-p);
   margin-top: var(--espaco-p);
 }
 
@@ -310,5 +311,21 @@ button.step:hover .label {
   font-family: var(--texto-p-family);
   font-size: var(--texto-m-size);
   font-weight: 700;
+  line-height: var(--texto-m-line-height);
+}
+
+.barsTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xp);
+  min-width: 0;
+}
+
+.barsCount {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--texto-secundario);
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-p-size);
   line-height: var(--texto-m-line-height);
 }

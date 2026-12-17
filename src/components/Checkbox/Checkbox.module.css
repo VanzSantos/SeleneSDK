@@ -164,3 +164,8 @@
   outline: var(--foco-espessura) solid var(--borda-foco);
   outline-offset: var(--foco-deslocamento);
 }
+
+/* desabilitado: subtexto na mesma cor do rótulo */
+.disabled .helper > * {
+  color: var(--texto-inativo);
+}

@@ -17,29 +17,3 @@
   align-items: center;
   gap: var(--espaco-xp);
 }
-
-.utilityButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 40px;
-  background: var(--fundo-secundario);
-  border: none;
-  border-radius: var(--raio-circular);
-  cursor: pointer;
-  transition: background-color 0.12s ease;
-}
-
-.utilityButton:hover:not(:disabled) {
-  background: var(--borda-base);
-}
-
-.utilityButton:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
-}
-
-.utilityButton:disabled {
-  cursor: not-allowed;
-}

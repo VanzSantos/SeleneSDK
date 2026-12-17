@@ -3,7 +3,7 @@
   "originalName": "Switch",
   "oneLiner": "Controle de liga/desliga que aplica o efeito na hora, sem precisar de submit.",
   "category": "data-entry",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Alternar uma configuração binária que tem efeito imediato assim que o usuário interage (ex.: 'notificações por e-mail', 'modo escuro') — diferente de um formulário que só aplica no submit.",
   "whenNotToUse": "O valor só é aplicado depois de um submit explícito (use Checkbox); escolher 1 entre N opções mutuamente exclusivas (use Radio); a ação precisa de confirmação/validação antes de valer (Switch neste contrato não tem state=error — ver decisions).",
   "anatomy": [
@@ -52,17 +52,6 @@
       "description": "Sem state=error neste contrato — ver decisions."
     },
     {
-      "name": "size",
-      "type": "enum",
-      "enum": [
-        "medium",
-        "small"
-      ],
-      "default": "medium",
-      "required": false,
-      "description": "small = trilho/thumb reduzidos, pra contextos densos (ex.: coluna de ações de uma Datatable). A área clicável mínima de 44×44px é preservada nos dois tamanhos via padding invisível no <label> — só o desenho visual do trilho encolhe, não o alvo de toque real (ver decisions)."
-    },
-    {
       "name": "helperText",
       "type": "string",
       "required": false,
@@ -84,6 +73,24 @@
       "name": "name",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "labelPosition",
+      "type": "enum",
+      "enum": [
+        "right",
+        "left"
+      ],
+      "default": "right",
+      "required": false,
+      "description": "Lado do rótulo em relação ao trilho."
+    },
+    {
+      "name": "showIcon",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "description": "false = botão deslizante sem os glifos de check e traço."
     }
   ],
   "variants": [],
@@ -193,7 +200,8 @@
     "EXTENSÃO (AB#168091) — mudança de API: props opcionais helperText e helpText, iguais às de Radio. Nenhum consumidor precisa mudar.",
     "AJUSTADO (AB#168091) — tokens: thumb usa acao-primaria-texto (branco nos dois temas); 2px/4px fixos do trilho viraram espaco-xp; linha usa botao-altura no lugar de 44px. Dimensões do trilho inalteradas (56×28 e 48×24).",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
+    "2026-12-17 — a pedido do Design: tamanho único (prop size removida), nova labelPosition ('right'/'left'), nova showIcon, e o hover/pressionado sai da linha e vai pro trilho (halo). O anel de foco continua em volta da linha."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos), Estrutural (raio-circular, foco-espessura, espaco-pp, espaco-xp, icone-medio), Tipografia Estilo (texto-m)"

@@ -202,3 +202,64 @@
   display: flex;
   justify-content: center;
 }
+
+.headerEnd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-pp);
+  flex-shrink: 0;
+}
+
+.headerButton {
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--raio-xp);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.headerButton:focus-visible,
+.seeMore:focus-visible {
+  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline-offset: 2px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xp);
+}
+
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.seeMore {
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--raio-xp);
+  cursor: pointer;
+  color: var(--acao-link-texto);
+  text-decoration: underline;
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-p-size);
+  font-weight: 700;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

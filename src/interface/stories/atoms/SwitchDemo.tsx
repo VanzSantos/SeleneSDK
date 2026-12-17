@@ -42,10 +42,18 @@ export function SwitchDemo() {
         </div>
       </DemoCard>
 
-      <DemoCard title={"size=\"small\""} description="Contextos densos, ex.: coluna de ações de Datatable.">
-        <div className={styles.row} style={{ alignItems: "center" }}>
-          <Switch accessibleLabel="Ativo" size="small" checked={notificacoes} onChange={setNotificacoes} />
-          <Switch accessibleLabel="Ativo, desabilitado" size="small" checked={true} state="disabled" />
+      <DemoCard title={"labelPosition=\"left\""} description="Rótulo antes do trilho.">
+        <div className={styles.column} style={{ maxWidth: 320 }}>
+          <Switch label="Notificações por e-mail" labelPosition="left" checked={notificacoes} onChange={setNotificacoes} />
+          <Switch label="Resumo semanal" labelPosition="left" helperText="Enviado toda segunda-feira." checked={resumo} onChange={setResumo} />
+        </div>
+      </DemoCard>
+
+      <DemoCard title={"showIcon={false}"} description="Botão deslizante liso, sem ícone.">
+        <div className={styles.column} style={{ maxWidth: 320 }}>
+          <Switch label="Desligado" showIcon={false} checked={false} />
+          <Switch label="Ligado" showIcon={false} checked />
+          <Switch label="Desabilitado, ligado" showIcon={false} checked state="disabled" />
         </div>
       </DemoCard>
 

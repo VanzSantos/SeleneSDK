@@ -3,7 +3,7 @@
   "originalName": "CaixaSelecao",
   "oneLiner": "Controle de formulário booleano — marcado, desmarcado ou indeterminado.",
   "category": "data-entry",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Usuário precisa marcar/desmarcar uma opção independente (ex.: aceitar termos, 'lembrar-me'), ou uma de uma lista onde mais de uma pode estar marcada ao mesmo tempo.",
   "whenNotToUse": "Escolher exatamente 1 entre N opções mutuamente exclusivas (use Radio); valor precisa de mais de 2 estados reais além do indeterminado; alternar uma configuração que aplica na hora, sem precisar de submit (considerar Switch, fora deste harness por enquanto).",
   "anatomy": [
@@ -211,7 +211,8 @@
     "EXTENSÃO — helpText (prop nova, opcional, mudança de API não prevista no WIT 168088 e aprovada por Vanz na definição da direção): botão de ajuda com Tooltip, 32x32px, irmão do <label>. Substitui a proibição anterior de gatilho extra pela proibição de colocá-lo dentro do <label>. Comportamento, callbacks e demais props não mudam.",
     "AJUSTADO — medidas fixas trocadas por tokens: 44px vira botao-altura e a borda de 2px vira 2x borda-espessura (revê a decisão anterior de borda fixa). Nenhum token novo; propor no PR um nome próprio para a altura de controles (botao-altura é reaproveitado fora do Button).",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
+    "2026-12-17 — desabilitado: subtexto usa a mesma cor do rótulo (texto-inativo)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos, Textos), Estrutural (raio-xp, foco-espessura, espaco-pp, icone-pequeno/medio), Tipografia Estilo (texto-m)"

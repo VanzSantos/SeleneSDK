@@ -175,7 +175,8 @@
     "EXTENSÃO — accessibleLabel (default 'Comentário'): auditoria de acessibilidade (2026-11-10, perfil padrão) — o textarea só tinha placeholder como identificação.",
     "MANTIDO — a página do AuroraDS não traz quadro isolado equivalente para comparação direta; o componente segue os tokens e já respeita os contrastes. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
     "APROXIMAÇÃO AO AURORA (Chat › Input de chat): os botões de utilitário viraram pílulas de 56×40 com fundo-secundario (antes 32×32 sem fundo), como no Aurora; o hover escurece para borda-base. O ícone sobre a pílula é medido em check:contrast (3:1). NÃO adotados: botão 'apagar' e emoji do Aurora (sem função no Selene), e o foco verde do cartão (o Textarea já tem o próprio anel de foco).",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "2026-12-17 — botões de anexar e marcar usam o Button secondary (só ícone); mensagem enviada passa a mostrar nome, data e hora pela peça CommentNote."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ícones), Estrutural (raio-xp, foco-espessura, espaco-xp/pp/p)"
