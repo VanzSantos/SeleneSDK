@@ -257,7 +257,8 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
     "ADOTADO (aproximação ao AuroraDS, Horário) — hover da opção em verde claro (12% de acao-primaria); a opção selecionada já era uma pílula verde escura com texto claro, como no Aurora.",
     "NÃO ADOTADO — mostrador grande do horário no topo (0 : 00 : 00 em verde): fica como proposta, pois exige um novo bloco de cabeçalho.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "2026-12-17 — cabeçalho das colunas com a mesma altura e aparência do cabeçalho do DatePicker (sem caixa alta nem fundo cinza)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-pp, raio-p, raio-circular, foco-espessura, espaco-xp/pp/p/m, sombra-p), Tipografia Estilo (texto-m, texto-p, texto-micro-forte)"

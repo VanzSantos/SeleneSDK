@@ -160,7 +160,8 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava texto-inativo, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a texto-secundario (6,87:1 / 8,70:1). texto-inativo fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
     "ADOTADO (aproximação ao AuroraDS, Calendário) — dias da semana em negrito, divisor sob o cabeçalho (borda-base) e hover do dia em verde claro (12% de acao-primaria sobre a superfície; o texto segue em texto-primario).",
     "MANTIDO — dia selecionado em círculo verde escuro com texto claro (acao-primaria / acao-primaria-texto) e dias adjacentes e desabilitados em tons de texto, como no Aurora. NÃO ADOTADO — cabeçalho com o dia em destaque grande no topo: o Selene mantém a navegação por mês/ano no topo, mais compacta.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "2026-12-17 — a data de hoje ganha círculo verde claro (igual ao hover); quando hoje está indisponível, o círculo é cinza claro."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-circular/pp, foco-espessura, espaco-xp/pp/p/m, icone-pequeno), Tipografia Estilo (texto-p, texto-micro, texto-rotulo-botao)"
