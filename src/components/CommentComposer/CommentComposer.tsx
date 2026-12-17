@@ -1,6 +1,5 @@
 import { Textarea } from "../Textarea/Textarea";
 import { Button } from "../Button/Button";
-import { Icon } from "../Icon/Icon";
 import styles from "./CommentComposer.module.css";
 
 export type CommentComposerLimitMode = "block" | "warn";
@@ -56,14 +55,10 @@ export function CommentComposer({
       <div className={styles.toolbar}>
         <div className={styles.utilities}>
           {onAttachImage && (
-            <button type="button" className={styles.utilityButton} onClick={onAttachImage} disabled={disabled} aria-label="Anexar imagem">
-              <Icon name="image" size="small" color="var(--icone-secundario)" decorative />
-            </button>
+            <Button variant="secondary" iconOnly leftIcon="image" accessibleLabel="Anexar imagem" onPress={onAttachImage} state={disabled ? "disabled" : "default"} />
           )}
           {onMarkImportant && (
-            <button type="button" className={styles.utilityButton} onClick={onMarkImportant} disabled={disabled} aria-label="Marcar como importante">
-              <Icon name="warning-circle" size="small" color="var(--icone-secundario)" decorative />
-            </button>
+            <Button variant="secondary" iconOnly leftIcon="warning-circle" accessibleLabel="Marcar como importante" onPress={onMarkImportant} state={disabled ? "disabled" : "default"} />
           )}
         </div>
         <Button

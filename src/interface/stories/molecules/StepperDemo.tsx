@@ -44,6 +44,10 @@ export function StepperDemo() {
         </div>
       </DemoCard>
 
+      <DemoCard title={"variant=\"bars\" + showTitle + showCount"} description="Com a contagem da etapa.">
+        <Stepper items={etapas} currentStep={passo} accessibleLabel="Etapas do cadastro (barras com contagem)" variant="bars" showTitle showCount />
+      </DemoCard>
+
       <DemoCard title={"variant=\"compact\""} description="Para telas estreitas: só a etapa atual mostra o texto.">
         <div style={{ width: "100%", maxWidth: 360 }}>
           <Stepper items={etapas} currentStep={passo} accessibleLabel="Etapas do cadastro (compacto)" variant="compact" />

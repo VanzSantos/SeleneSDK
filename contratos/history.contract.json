@@ -77,7 +77,8 @@
   ],
   "variants": [
     "simple",
-    "detailed"
+    "detailed",
+    "accordion"
   ],
   "states": [
     "static"
@@ -186,7 +187,8 @@
     "'simple' usa marcador suave (fundo-X claro + ícone texto-X) para não competir com o conteúdo da tela; 'detailed' usa marcador forte (fundo-X-forte + ícone branco, amarelo com ícone escuro) como no Aurora e na Timeline.",
     "Datas e horas chegam formatadas (date, time) e o agrupamento só junta eventos SEGUIDOS com o mesmo `date`: quem usa ordena a lista e decide o rótulo ('Hoje', 'Ontem', '12 de dezembro').",
     "Paginação fica de fora: só o gancho onLoadMore ('Carregar mais'), porque a fonte dos dados (API, cursor) é de quem usa.",
-    "Status em validação: os dois visuais dependem de aprovação do usuário."
+    "Status em validação: os dois visuais dependem de aprovação do usuário.",
+    "2026-12-17 — conteúdo longo (descrição acima de 140 caracteres ou mais de 2 alterações) fica resumido com 'Ver mais'; nova variant 'accordion', em que o título abre e fecha descrição e alterações."
   ],
   "references": [
     "Aurora › Histórico (9369:1158)",

@@ -65,6 +65,14 @@ const EVENTS: HistoryEvent[] = [
   },
 ];
 
+const LONG_EVENTS: HistoryEvent[] = [
+  {
+    ...EVENTS[0],
+    description:
+      "Dados de contato do beneficiário foram alterados depois de uma solicitação feita pela central de atendimento, com conferência de documento e confirmação por e-mail antes da gravação no cadastro.",
+  },
+];
+
 export function HistoryDemo() {
   const [count, setCount] = useState(3);
   return (
@@ -78,6 +86,18 @@ export function HistoryDemo() {
       <DemoCard title="Detalhada" description="Cartões com autor, alterações campo a campo (antes → depois) e filtro por tipo.">
         <div style={{ maxWidth: 640 }}>
           <History variant="detailed" accessibleLabel="Histórico detalhado do cadastro" events={EVENTS} />
+        </div>
+      </DemoCard>
+
+      <DemoCard title="Com 'Ver mais'" description="Descrição longa ou mais de duas alterações ficam resumidas.">
+        <div style={{ maxWidth: 640 }}>
+          <History variant="detailed" accessibleLabel="Histórico com conteúdo longo" events={LONG_EVENTS} />
+        </div>
+      </DemoCard>
+
+      <DemoCard title={"variant=\"accordion\""} description="O título abre e fecha a descrição e as alterações.">
+        <div style={{ maxWidth: 640 }}>
+          <History variant="accordion" accessibleLabel="Histórico em accordion" events={EVENTS} />
         </div>
       </DemoCard>
 
