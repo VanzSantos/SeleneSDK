@@ -60,6 +60,13 @@
       "default": false,
       "required": false,
       "description": "Só vale em variant='bars'. Mostra abaixo das barras o título (e a descrição) da etapa atual, como título da seção; o texto muda a cada avanço e é anunciado (aria-live polite)."
+    },
+    {
+      "name": "showCount",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Só em variant='bars': mostra a contagem da etapa atual (ex.: '2 de 4')."
     }
   ],
   "variants": [
@@ -171,7 +178,8 @@
     "REVISÃO VISUAL (referência Material UI + Untitled UI/AtoB): marcadores preenchidos — pendente cinza (fundo-secundario), atual verde com halo de 4px, concluída verde com check — em vez de anel com borda. Conector passa a ocupar todo o espaço entre as bordas dos marcadores (antes um traço curto solto). Rótulo da etapa pendente em texto-secundario/500, atual em 700 e concluída em texto-primario. Nova variant='vertical'. Contraste: número do marcador pendente medido em check:contrast; atual/concluída usam acao-primaria-texto sobre acao-primaria.",
     "variant='minimal' (pedido do usuário, ref. changelog do GitHub): mesma estrutura da vertical, mas o marcador é uma bolinha de 10px sem número/ícone e o conector tem 1px. Estados: pendente = icone-secundario, concluída = acao-primaria, atual = acao-primaria com halo. O estado continua anunciado por leitor de tela (', concluída'/', etapa atual'). Pares de contraste (forma ≥3:1) no check:contrast.",
     "variant='bars' (pedido do usuário, ref. segmentos de progresso e 'Stepper: Etapa linear' do Aurora): é variante do Stepper, não outro componente, pois usa os mesmos items/currentStep/onStepClick. Rótulo e estado ficam em texto só para leitor de tela (o nome acessível do botão clicável continua o rótulo da etapa). Como não há texto visível, só adote quando a etapa atual é identificada em outro lugar da tela. Concluídas e atual usam acao-primaria (forma ≥3:1, no check:contrast); pendentes usam borda-base, mesmo padrão do trilho do ProgressBar.",
-    "AJUSTE (pedido do usuário): (1) variant='compact' para designs responsivos — marcador + conector, texto só na etapa ativa (rótulo truncado com reticências se faltar espaço; descrição omitida). Etapas inativas continuam com nome acessível completo (texto sr-only + estado). (2) bars + showTitle: título e descrição da etapa atual abaixo das barras, em texto-m bold, com aria-live polite — resolve o ponto de 'bars' sem texto visível. Cores já medidas nas variantes anteriores; nada novo no check:contrast."
+    "AJUSTE (pedido do usuário): (1) variant='compact' para designs responsivos — marcador + conector, texto só na etapa ativa (rótulo truncado com reticências se faltar espaço; descrição omitida). Etapas inativas continuam com nome acessível completo (texto sr-only + estado). (2) bars + showTitle: título e descrição da etapa atual abaixo das barras, em texto-m bold, com aria-live polite — resolve o ponto de 'bars' sem texto visível. Cores já medidas nas variantes anteriores; nada novo no check:contrast.",
+    "2026-12-17 — nova showCount: em bars, mostra a contagem da etapa ('2 de 4'), junto do título ou sozinha."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária), Estrutural (raio-circular, foco-espessura, espaco-xp/pp/p, icone-pequeno), Tipografia Estilo (texto-p, texto-micro, texto-rotulo-botao)"

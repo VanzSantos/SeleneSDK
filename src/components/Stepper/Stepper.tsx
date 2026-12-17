@@ -17,11 +17,13 @@ export interface StepperProps {
   variant?: StepperVariant;
   /** Só em variant="bars": mostra, abaixo das barras, o título (e a descrição) da etapa atual; muda a cada avanço. */
   showTitle?: boolean;
+  /** Só em variant="bars": mostra a contagem da etapa atual (ex.: "2 de 4"). */
+  showCount?: boolean;
 }
 
 type StepStatus = "pending" | "current" | "completed";
 
-export function Stepper({ items, currentStep, accessibleLabel, onStepClick, variant = "stacked", showTitle = false }: StepperProps) {
+export function Stepper({ items, currentStep, accessibleLabel, onStepClick, variant = "stacked", showTitle = false, showCount = false }: StepperProps) {
   if (items.length < 2) {
     throw new Error("Stepper: precisa de pelo menos 2 items (contratos/stepper.contract.json, forbidden).");
   }
@@ -113,10 +115,19 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
           );
         })}
       </ol>
-      {variant === "bars" && showTitle && (
+      {variant === "bars" && (showTitle || showCount) && (
         <div className={styles.barsTitle} aria-live="polite">
-          <span className={styles.barsTitleText}>{items[currentStep].label}</span>
-          {items[currentStep].description && <span className={styles.description}>{items[currentStep].description}</span>}
+          {showTitle && (
+            <div className={styles.barsTitleGroup}>
+              <span className={styles.barsTitleText}>{items[currentStep].label}</span>
+              {items[currentStep].description && <span className={styles.description}>{items[currentStep].description}</span>}
+            </div>
+          )}
+          {showCount && (
+            <span className={styles.barsCount}>
+              {currentStep + 1} de {items.length}
+            </span>
+          )}
         </div>
       )}
     </nav>
