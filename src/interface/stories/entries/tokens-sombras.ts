@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 850,
   title: "Sombras e foco",
   group: "Tokens",
-  status: "validation",
+  status: "stable",
   tokenPage: "sombras",
   description: "Sombras de elevação e o anel de foco do teclado.",
   code: "",
