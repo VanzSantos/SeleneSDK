@@ -3,7 +3,7 @@
   "originalName": "SeletorDeDataEHorario",
   "oneLiner": "Campo de texto único que abre UM popover com Calendar (data) + colunas de Hora/Minuto (horário) juntos — data e horário únicos, ou intervalo (início/fim, dois campos independentes).",
   "category": "data-entry",
-  "status": "stable",
+  "status": "draft",
   "whenToUse": "Formulário precisa capturar data E horário como um valor combinado só (ex.: 'início do evento em 18/08/2026 às 14:30'), não dois campos separados que o usuário preenche/entende como coisas distintas.",
   "whenNotToUse": "Só data (isso é DatePicker); só horário (isso é TimePicker); data e horário fazem mais sentido como dois campos claramente separados na tela (nesse caso, use DatePicker + TimePicker lado a lado em vez deste componente).",
   "anatomy": [
@@ -274,7 +274,7 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-17 — um único cartão envolve calendário e seleção de hora; cabeçalhos alinhados.",
     "2026-12-17 — estado de erro mostra o ícone de erro à direita do campo, à esquerda do caret.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Rascunho (draft) mantido: decisão do usuário. O DateTimePicker continua em Rascunho mesmo com o restante das Moléculas em Pronto."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-pp/p/circular, foco-espessura, espaco-xp/pp/p/m, sombra-p), Tipografia Estilo (texto-m, texto-p, texto-micro, texto-micro-forte)"
