@@ -2,98 +2,168 @@ import { useEffect } from "react";
 import { Chip } from "../../components/Chip/Chip";
 import { OnThisPage, scrollToSection, type TocItem } from "./OnThisPage";
 import { SectionCard } from "./SectionCard";
+import { STORIES } from "./registry";
 import detail from "./StoryDetail.module.css";
 import styles from "./AboutPage.module.css";
 
 export const ABOUT_PAGE_ID = "__sobre__";
 
 const TOC: TocItem[] = [
-  { id: "como-funciona", label: "Como funciona" },
+  { id: "o-que-e", label: "O que é o Selene" },
+  { id: "como-usar", label: "Como usar o catálogo" },
+  { id: "organizacao", label: "Como está organizado" },
+  { id: "status", label: "Status dos componentes" },
+  { id: "principios", label: "Princípios" },
   { id: "temas", label: "Temas" },
 ];
 
-/** Página "Sobre": um card por assunto, com o menu "Nesta página" à direita, como nas telas de componente.
-    Assunto novo = um SectionCard a mais aqui e uma linha em TOC. */
+const COMPONENT_GROUPS = ["Átomos", "Moléculas", "Organismos"];
+
+/** Página "Boas-vindas": um card por assunto, com o menu "Nesta página" à direita, como nas telas de componente.
+    Assunto novo = um SectionCard a mais aqui e uma linha em TOC. (O id da rota continua "__sobre__"
+    para não quebrar links já compartilhados.) */
 export function AboutPage({ initialSection }: { initialSection?: string }) {
   // link direto "#/__sobre__/temas" rola até o card
   useEffect(() => {
     if (initialSection) scrollToSection(initialSection, "auto");
   }, [initialSection]);
 
+  const componentCount = STORIES.filter((story) => COMPONENT_GROUPS.includes(story.group)).length;
+  const screenCount = STORIES.filter((story) => story.group === "Templates" || story.group === "Páginas").length;
+
   return (
     <div className={detail.layout}>
       <div className={detail.content}>
         <div id="inicio" className={detail.pageHeader}>
           <header className={detail.header}>
-            <h1 className={detail.title}>Sobre</h1>
+            <h1 className={detail.title}>Boas-vindas</h1>
           </header>
-          <p className={detail.description}>A lógica do catálogo do SeleneSDK e as decisões que valem para todos os componentes.</p>
+          <p className={detail.description}>
+            Este é o catálogo do Selene, o SDK de interface da Engenharia da MedSênior. Aqui você vê, testa e comenta cada peça que
+            usamos para montar as telas.
+          </p>
         </div>
 
-        <SectionCard id="como-funciona" title="Como funciona">
+        <SectionCard id="o-que-e" title="O que é o Selene">
           <div className={styles.stack}>
-          <div className={styles.block}>
-          <h3 className={styles.h3}>Desktop primeiro</h3>
-          <p className={styles.p}>
-            O SDK é pensado primeiro para <strong>desktop, com teclado e mouse</strong>; o responsivo é um extra de praticidade. Por
-            isso os componentes ocupam a tela toda e também cabem em áreas menores (telas divididas, cards, modais).
-          </p>
+            <div className={styles.block}>
+              <h3 className={styles.h3}>Um kit de peças prontas para montar telas</h3>
+              <p className={styles.p}>
+                O Selene reúne, em um só lugar, as peças de interface que aparecem nos nossos produtos: botões, campos de texto,
+                tabelas, calendários, avisos, menus e muito mais. Hoje são <strong>{componentCount} componentes</strong> e{" "}
+                <strong>{screenCount} modelos de tela</strong>, todos com o mesmo visual, o mesmo comportamento e as mesmas regras de
+                acessibilidade.
+              </p>
+            </div>
+            <div className={styles.block}>
+              <h3 className={styles.h3}>E o que é um SDK de UI?</h3>
+              <p className={styles.p}>
+                SDK vem de <em>software development kit</em>, um “kit para desenvolver”. Um SDK de UI (ou de front-end) é o kit
+                dedicado à parte que as pessoas veem e tocam no sistema. Em vez de cada time desenhar e programar o seu próprio botão,
+                todos usam o mesmo, que já nasce testado, acessível e igual em todo lugar.
+              </p>
+            </div>
+            <div className={styles.block}>
+              <h3 className={styles.h3}>Por que isso importa</h3>
+              <ul className={styles.list}>
+                <li><strong>Consistência.</strong> Quem usa os produtos reconhece os mesmos padrões em qualquer tela.</li>
+                <li><strong>Velocidade.</strong> Montar uma tela nova vira juntar peças que já existem, e não começar do zero.</li>
+                <li><strong>Acessibilidade.</strong> Teclado, leitor de tela e contraste são resolvidos uma vez, dentro da peça.</li>
+                <li><strong>Manutenção.</strong> Ajustou uma peça aqui, todas as telas que a usam melhoram juntas.</li>
+              </ul>
+            </div>
           </div>
-          <div className={styles.block}>
-          <h3 className={styles.h3}>Como o menu é organizado</h3>
-          <ul className={styles.list}>
-            <li><strong>Tokens</strong>: cores, tipografia, espaçamento e sombras. A base de tudo.</li>
-            <li><strong>Átomos</strong>: peças simples e indivisíveis (Button, Chip, Avatar).</li>
-            <li><strong>Moléculas</strong>: átomos combinados (TextField, Timeline, TicketCard).</li>
-            <li><strong>Organismos</strong>: blocos maiores (Datatable, KanbanBoard, Wizard).</li>
-            <li><strong>Templates e Páginas</strong>: telas inteiras montadas com os componentes.</li>
-            <li><strong>Biblioteca de Ícones</strong>: o registro fechado de ícones (Phosphor).</li>
-          </ul>
+        </SectionCard>
+
+        <SectionCard id="como-usar" title="Como usar o catálogo">
+          <div className={styles.stack}>
+            <div className={styles.block}>
+              <h3 className={styles.h3}>Explorando</h3>
+              <p className={styles.p}>
+                Escolha uma peça no menu à esquerda. Em cada página você vê o componente funcionando, com todas as variações e estados,
+                e pode trocar entre o modo claro e o escuro no rodapé do menu. O menu “Nesta página”, à direita, leva direto a cada
+                seção.
+              </p>
+            </div>
+            <div className={styles.block}>
+              <h3 className={styles.h3}>Dando feedback</h3>
+              <p className={styles.p}>
+                Viu algo estranho, ficou com uma dúvida ou teve uma ideia? Use o botão <strong>Dar feedback</strong>, no canto
+                superior direito de cada página. Ele abre um formulário já com o componente, o tema e o link da página preenchidos.
+                Basta contar o que você viu e o que esperava, e anexar um print se ajudar.
+              </p>
+            </div>
+            <div className={styles.block}>
+              <h3 className={styles.h3}>O que tem em cada página de componente</h3>
+              <ul className={styles.list}>
+                <li><strong>Pré-visualização:</strong> o componente em uso, com cada variação e estado.</li>
+                <li><strong>Código:</strong> o trecho pronto para copiar, para quem desenvolve.</li>
+                <li><strong>Medidas:</strong> tamanhos, espaços e áreas de toque (quando existe).</li>
+                <li><strong>Contrato:</strong> a “ficha técnica” do componente, com o que ele aceita, as regras de acessibilidade, os tokens permitidos e as decisões já tomadas sobre ele.</li>
+              </ul>
+            </div>
           </div>
-          <div className={styles.block}>
-          <h3 className={styles.h3}>Status dos componentes</h3>
-          <p className={styles.p}>
-            O status aparece à esquerda do nome, no menu, e como tag no topo da página. As marcas são só forma, em cinza, para não
-            depender de cor.
-          </p>
-          <table className={styles.table}>
-            <thead>
-              <tr><th>Status</th><th>Marca no menu</th><th>Significa</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Rascunho</td><td><span className={`${styles.mark} ${styles.markRing}`} role="img" aria-label="Bolinha vazada" /></td><td>Definições gerais. Pode ficar assim por muito tempo.</td></tr>
-              <tr><td>Validação</td><td><span className={`${styles.mark} ${styles.markDot}`} role="img" aria-label="Bolinha cheia" /></td><td>Revisão feita; falta testar nas interfaces. Deve durar pouco.</td></tr>
-              <tr><td>Pronto</td><td><span className={styles.markNone} role="img" aria-label="Sem marca">—</span></td><td>Estado esperado de todo componente: revisado e testado.</td></tr>
-              <tr><td>Obsoleto</td><td><span className={`${styles.mark} ${styles.markX}`} role="img" aria-label="X" /></td><td>Descontinuado; sai do SDK quando nenhuma tela usar.</td></tr>
-            </tbody>
-          </table>
-          <p className={styles.p} style={{ marginTop: "var(--espaco-p)" }}>
-            Fluxo: Rascunho → Validação → Pronto. A passagem para Pronto é manual, depois dos testes nas interfaces, e fica registrada
-            em <code>decisions</code> no contrato. Todo componente ajustado volta para Validação até ser aprovado de novo.
-          </p>
+        </SectionCard>
+
+        <SectionCard id="organizacao" title="Como o catálogo está organizado">
+          <div className={styles.stack}>
+            <p className={styles.p}>
+              O menu segue do mais simples para o mais completo, como peças de montar:
+            </p>
+            <ul className={styles.list}>
+              <li><strong>Tokens:</strong> a base de tudo. Cores, tipografia, espaçamento e sombras, com nome e valor.</li>
+              <li><strong>Átomos:</strong> peças simples, que não se dividem (um botão, uma etiqueta, um avatar).</li>
+              <li><strong>Moléculas:</strong> átomos combinados (um campo de texto, uma linha do tempo, um cartão de ticket).</li>
+              <li><strong>Organismos:</strong> blocos maiores (tabela de dados, quadro kanban, assistente passo a passo).</li>
+              <li><strong>Templates e Páginas:</strong> telas inteiras já montadas com os componentes.</li>
+              <li><strong>Biblioteca de Ícones:</strong> o conjunto fechado de ícones permitidos (Phosphor).</li>
+            </ul>
           </div>
-          <div className={styles.block}>
-          <h3 className={styles.h3}>O que tem em cada tela</h3>
-          <ul className={styles.list}>
-            <li><strong>Pré-visualização</strong>: o componente em uso, com cada variante e estado.</li>
-            <li><strong>Código</strong>: o trecho pronto para copiar.</li>
-            <li><strong>Medidas</strong>: anatomia, áreas de toque e tokens usados (quando existe).</li>
-            <li><strong>Contrato</strong>: props, regras de acessibilidade, tokens permitidos e as decisões tomadas, em <code>contratos/*.contract.json</code>.</li>
-          </ul>
+        </SectionCard>
+
+        <SectionCard id="status" title="Status dos componentes">
+          <div className={styles.stack}>
+            <p className={styles.p}>
+              Cada componente mostra em que etapa está. A marca aparece à esquerda do nome, no menu, e como etiqueta no topo da página.
+              As marcas usam só forma, em cinza, para não depender de cor.
+            </p>
+            <table className={styles.table}>
+              <thead>
+                <tr><th>Status</th><th>Marca no menu</th><th>Significa</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Rascunho</td><td><span className={`${styles.mark} ${styles.markRing}`} role="img" aria-label="Bolinha vazada" /></td><td>Em definição. Pode ficar assim por um bom tempo, e tudo bem.</td></tr>
+                <tr><td>Validação</td><td><span className={`${styles.mark} ${styles.markDot}`} role="img" aria-label="Bolinha cheia" /></td><td>Revisado e quase pronto; falta testar nas interfaces. É o melhor momento para dar feedback, e deve durar pouco.</td></tr>
+                <tr><td>Pronto</td><td><span className={styles.markNone} role="img" aria-label="Sem marca">—</span></td><td>Revisado e testado. É o estado esperado de todo componente, por isso não tem marca.</td></tr>
+                <tr><td>Obsoleto</td><td><span className={`${styles.mark} ${styles.markX}`} role="img" aria-label="X" /></td><td>Descontinuado. Sai do SDK quando nenhuma tela usar mais.</td></tr>
+              </tbody>
+            </table>
+            <p className={styles.p}>
+              O caminho é <strong>Rascunho → Validação → Pronto</strong>. A passagem para Pronto é feita à mão, depois dos testes nas
+              interfaces, e fica registrada no contrato. Se um componente pronto é ajustado, ele volta para Validação até ser
+              aprovado de novo.
+            </p>
           </div>
-          <div className={styles.block}>
-          <h3 className={styles.h3}>Regras que valem para tudo</h3>
-          <ul className={styles.list}>
-            <li>Todo componente respeita o contraste entre componentes (WCAG 1.4.3 e 1.4.11), nos temas claro e escuro. Isso é medido em <code>npm run check:contrast</code>.</li>
-            <li>Só tokens: nenhuma cor, espaço ou raio fora dos tokens do contrato.</li>
-            <li>Teclado e leitor de tela fazem parte do componente, não são extras.</li>
-          </ul>
-          </div>
+        </SectionCard>
+
+        <SectionCard id="principios" title="Princípios">
+          <div className={styles.stack}>
+            <p className={styles.p}>Algumas regras valem para todos os componentes, sem exceção:</p>
+            <ul className={styles.list}>
+              <li><strong>Desktop primeiro.</strong> O Selene é pensado para telas grandes, com teclado e mouse. O responsivo é um extra, e os componentes também cabem em áreas menores, como telas divididas, cartões e janelas.</li>
+              <li><strong>Legível em qualquer tema.</strong> Todo componente respeita o contraste mínimo (WCAG 1.4.3 e 1.4.11) nos modos claro e escuro. Isso é medido automaticamente, com o comando <code>npm run check:contrast</code>.</li>
+              <li><strong>Só tokens.</strong> Nenhuma cor, espaço ou arredondamento fora dos tokens. É isso que mantém tudo igual e permite trocar de tema.</li>
+              <li><strong>Acessível desde o início.</strong> Teclado e leitor de tela fazem parte do componente, não são um extra.</li>
+            </ul>
           </div>
         </SectionCard>
 
         <SectionCard id="temas" title="Temas: Padrão e Sênior">
           <div className={styles.stack}>
+          <p className={styles.p}>
+            Um <strong>tema</strong> é o jeito do Selene se vestir: cores, tamanhos, espaços e arredondamentos. Hoje existe só o Padrão;
+            o Sênior está previsto para o futuro.
+          </p>
           <div className={styles.block}>
           <h3 className={styles.h3}>Situação hoje</h3>
           <table className={styles.table}>
@@ -115,7 +185,7 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
           </table>
           </div>
           <div className={styles.block}>
-          <h3 className={styles.h3}>Tema não é modo claro/escuro</h3>
+          <h3 className={styles.h3}>Tema não é o mesmo que modo claro ou escuro</h3>
           <p className={styles.p}>
             São dois eixos independentes. O <strong>modo</strong> (claro ou escuro) já existe e é trocado no rodapé do menu. O{" "}
             <strong>tema</strong> (Padrão ou Sênior) é o conjunto de decisões de design. Cada tema terá os dois modos:
@@ -123,7 +193,7 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
           </p>
           </div>
           <div className={styles.block}>
-          <h3 className={styles.h3}>Como um tema novo deve entrar</h3>
+          <h3 className={styles.h3}>Como um tema novo vai entrar (para quem desenvolve)</h3>
           <ul className={styles.list}>
             <li><strong>Só por tokens.</strong> O tema troca os valores de cor, tipografia, espaçamento, raio e tamanho de alvo. O componente não muda e não ganha ramificação por tema.</li>
             <li><strong>Componente usa token, nunca valor fixo.</strong> É o que torna a troca possível; por isso o contrato proíbe cor, espaço ou raio fora dos tokens.</li>
@@ -133,7 +203,7 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
           </ul>
           </div>
           <div className={styles.block}>
-          <h3 className={styles.h3}>O que fazer desde já</h3>
+          <h3 className={styles.h3}>O que fazer desde já (para quem desenvolve)</h3>
           <ul className={styles.list}>
             <li>Não assumir tamanho fixo de texto, alvo ou espaço no componente: usar sempre token.</li>
             <li>Testar o componente com texto maior e áreas menores, como já se faz com a largura do contêiner.</li>
