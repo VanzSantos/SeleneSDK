@@ -137,7 +137,7 @@ export function App() {
             ) : selectedId === ICON_LIBRARY_ID ? (
               <IconLibrary />
             ) : story?.tokenPage ? (
-              <TokensPage key={story.id} story={story} initialSection={route.section} />
+              <TokensPage key={story.id} story={story} theme={theme} initialSection={route.section} />
             ) : story ? (
               <StoryDetail key={story.id} story={story} theme={theme} initialSection={route.section} />
             ) : null}

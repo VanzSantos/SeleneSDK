@@ -4,6 +4,8 @@ import { Button } from "../../../components/Button/Button";
 import { Link } from "../../../components/Link/Link";
 import { OnThisPage, scrollToSection, type TocItem } from "../OnThisPage";
 import { SectionCard } from "../SectionCard";
+import { FeedbackButton } from "../FeedbackButton";
+import type { Theme } from "../../theme/useTheme";
 import { TokenVisual } from "../specs/ContractSpecs";
 import { resolveCssVar, resolveToken } from "../specs/tokenResolver";
 import type { StoryMeta } from "../types";
@@ -207,7 +209,7 @@ function TokenTable({ rows, label }: { rows: RowDef[]; label: string }) {
 }
 
 /** Página do grupo "Tokens": gerada de tokens/tokens.css + contratos (nada digitado à mão). */
-export function TokensPage({ story, initialSection }: { story: StoryMeta; initialSection?: string }) {
+export function TokensPage({ story, theme, initialSection }: { story: StoryMeta; theme: Theme; initialSection?: string }) {
   const sections = useMemo(() => sectionsFor(story.tokenPage ?? "cores"), [story.tokenPage]);
   const tocItems = useMemo<TocItem[]>(
     () => [{ id: "inicio", label: "Início" }, ...sections.map((s) => ({ id: s.id, label: s.title }))],
@@ -224,7 +226,6 @@ export function TokensPage({ story, initialSection }: { story: StoryMeta; initia
         <div id="inicio" className={layout.pageHeader}>
           <header className={layout.header}>
             <h1 className={layout.title}>{story.title}</h1>
-            <Badge variant="neutral" label="Rascunho" />
           </header>
           {story.description && <p className={layout.description}>{story.description}</p>}
           <p className={styles.source}>
@@ -240,6 +241,7 @@ export function TokensPage({ story, initialSection }: { story: StoryMeta; initia
         ))}
       </div>
       <aside className={layout.toc}>
+        <div className={layout.feedback}><FeedbackButton title={story.title} storyId={story.id} theme={theme} /></div>
         <OnThisPage storyId={story.id} items={tocItems} />
       </aside>
     </div>

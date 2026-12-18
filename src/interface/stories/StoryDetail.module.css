@@ -42,6 +42,17 @@
   align-self: start;
 }
 
+/* "Dar feedback": na ponta direita da coluna, acima do menu "Nesta página". */
+.feedback {
+  margin-bottom: var(--espaco-m);
+}
+
+/* Largura da coluna; balão à esquerda, "abre em nova aba" à direita e o texto entre os dois. */
+.feedback button > span:first-child {
+  width: 100%;
+  justify-content: space-between;
+}
+
 @media (max-height: 640px) {
   .toc {
     position: static;
