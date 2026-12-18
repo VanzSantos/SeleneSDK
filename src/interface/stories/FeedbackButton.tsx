@@ -1,4 +1,4 @@
-import { Link } from "../../components/Link/Link";
+import { Button } from "../../components/Button/Button";
 import type { Theme } from "../theme/useTheme";
 
 /** Formulário de feedback (Microsoft Forms). Os três códigos "r…" são os campos
@@ -23,7 +23,14 @@ export function feedbackUrl(componentTitle: string, storyId: string, theme: Them
   return `${FORM_URL}&${params.toString().replace(/\+/g, "%20")}`;
 }
 
-/** Abre o formulário numa aba nova já com componente, tema e link da página preenchidos. */
-export function FeedbackLink({ title, storyId, theme }: { title: string; storyId: string; theme: Theme }) {
-  return <Link href={feedbackUrl(title, storyId, theme)} label="Dar feedback" external leftIcon="pencil-simple" />;
+/** Botão que abre o formulário numa aba nova já com componente, tema e link da página preenchidos. */
+export function FeedbackButton({ title, storyId, theme }: { title: string; storyId: string; theme: Theme }) {
+  return (
+    <Button
+      variant="secondary"
+      label="Dar feedback"
+      leftIcon="pencil-simple"
+      onPress={() => window.open(feedbackUrl(title, storyId, theme), "_blank", "noopener,noreferrer")}
+    />
+  );
 }

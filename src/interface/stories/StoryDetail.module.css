@@ -42,6 +42,13 @@
   align-self: start;
 }
 
+/* "Dar feedback": na ponta direita da coluna, acima do menu "Nesta página". */
+.feedback {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--espaco-m);
+}
+
 @media (max-height: 640px) {
   .toc {
     position: static;
@@ -64,13 +71,6 @@
   align-items: center;
   gap: var(--espaco-pp);
   margin-bottom: var(--espaco-xp);
-}
-
-/* "Dar feedback" fica na ponta direita do cabeçalho. */
-.headerAction {
-  margin-left: auto;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
 }
 
 .title {

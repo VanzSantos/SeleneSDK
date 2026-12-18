@@ -4,7 +4,7 @@ import { Button } from "../../../components/Button/Button";
 import { Link } from "../../../components/Link/Link";
 import { OnThisPage, scrollToSection, type TocItem } from "../OnThisPage";
 import { SectionCard } from "../SectionCard";
-import { FeedbackLink } from "../FeedbackLink";
+import { FeedbackButton } from "../FeedbackButton";
 import type { Theme } from "../../theme/useTheme";
 import { TokenVisual } from "../specs/ContractSpecs";
 import { resolveCssVar, resolveToken } from "../specs/tokenResolver";
@@ -226,7 +226,6 @@ export function TokensPage({ story, theme, initialSection }: { story: StoryMeta;
         <div id="inicio" className={layout.pageHeader}>
           <header className={layout.header}>
             <h1 className={layout.title}>{story.title}</h1>
-            <span className={layout.headerAction}><FeedbackLink title={story.title} storyId={story.id} theme={theme} /></span>
           </header>
           {story.description && <p className={layout.description}>{story.description}</p>}
           <p className={styles.source}>
@@ -242,6 +241,7 @@ export function TokensPage({ story, theme, initialSection }: { story: StoryMeta;
         ))}
       </div>
       <aside className={layout.toc}>
+        <div className={layout.feedback}><FeedbackButton title={story.title} storyId={story.id} theme={theme} /></div>
         <OnThisPage storyId={story.id} items={tocItems} />
       </aside>
     </div>
