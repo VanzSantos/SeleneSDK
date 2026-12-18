@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 480,
   title: "Breadcrumb",
   group: "Moléculas",
-  status: "validation",
+  status: "stable",
   category: "action",
   contractFile: "contratos/breadcrumb.contract.json",
   dependencies: ["Link", "Icon"],

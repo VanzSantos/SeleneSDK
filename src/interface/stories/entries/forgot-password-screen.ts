@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 730,
   title: "ForgotPasswordScreen",
   group: "Páginas",
-  status: "validation",
+  status: "draft",
   category: "page",
   contractFile: "sem contrato — página, não componente",
   dependencies: ["TextField", "Button", "Alert"],

@@ -3,7 +3,7 @@
   "originalName": "ListaDeProgresso",
   "oneLiner": "Lista de barras de progresso rotuladas, cada uma com um rótulo em cima e a barra + contagem numérica ao lado embaixo — pra listar categorias de prioridade/status comparáveis lado a lado (ex.: 'No prazo — 50', 'Atrasado — 25').",
   "category": "display",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Mostrar várias categorias comparáveis (prioridade, status, tipo de atendimento) cada uma com um valor proporcional e uma contagem, dentro de um painel de indicadores/dashboard — ex.: 'Prioridade' (No prazo/Atenção/Urgente/Atrasado) ou 'Rede de atendimento' num dashboard. Padrão identificado na análise de sistemas legados (analise-sistemas-legados.md, item 1.7), repetido em múltiplos blocos do mesmo dashboard.",
   "whenNotToUse": "Uma única barra de progresso isolada (isso é ProgressBar direto, sem a lista); gráfico com proporção relativa entre categorias que precisa somar 100% visualmente (isso seria um gráfico de pizza/rosca, explicitamente fora de escopo do harness — ver ROADMAP.md); lista de itens sem noção de progresso/proporção (isso é uma lista comum).",
   "anatomy": [
@@ -82,7 +82,8 @@
     "Layout de 2 linhas por item (rótulo em cima, barra+contagem embaixo) em vez de 1 linha só (rótulo — barra — contagem lado a lado) — reflete fielmente o padrão visual observado nos prints legados, e dá mais espaço horizontal pra barra em rótulos longos sem espremer a barra.",
     "BUG REAL corrigido em teste no navegador — a raiz do componente (<ul class='list'>) não tinha width:100%. Como o Playground usa um wrapper de demo com `align-items: center` (que faz filhos flex SEM largura explícita encolherem ao próprio conteúdo, em vez de esticar), a lista inteira colapsava pra poucos pixels de largura, e cada ProgressBar interno virava um pontinho quase invisível em vez de uma barra proporcional. `flex: 1` no wrapper da barra (dentro de `.row`) não bastava sozinho, porque o problema começava um nível acima: sem uma largura de referência na raiz, não havia espaço nenhum pra distribuir entre os itens de `.row`. Corrigido adicionando `width: 100%` em `.list` — mesma técnica que o próprio ProgressBar já usa na raiz do seu wrapper (contratos/progress-bar.contract.json não documentava isso explicitamente porque nunca tinha quebrado antes; ProgressList herdou o mesmo raciocínio agora, documentado aqui pra não se perder de novo). Lição pro harness: qualquer componente cuja raiz precisa ocupar a largura do container (não só encolher ao conteúdo) precisa de width:100% explícito na raiz — não é suficiente só os filhos internos terem flex:1, sem uma largura de referência acima deles.",
     "MANTIDO — a página Resumos do AuroraDS não traz um quadro isolado equivalente à lista de progresso; usa Spinner/ProgressBar já revisados. Sem mudança visual.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos), Estrutural (espaco-xp/pp/p), Tipografia Estilo (texto-p)"

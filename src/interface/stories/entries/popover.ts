@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 340,
   title: "Popover",
   group: "Moléculas",
-  status: "validation",
+  status: "stable",
   category: "overlay",
   contractFile: "contratos/popover.contract.json",
   dependencies: [],

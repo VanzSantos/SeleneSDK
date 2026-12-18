@@ -3,7 +3,7 @@
   "originalName": "Notificação Transiente",
   "oneLiner": "Feedback rápido e não bloqueante que aparece sozinho, empilha com outros, e some sozinho — diferente do Alert, que é persistente e fica na página até ser removido por quem consome.",
   "category": "overlay",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Confirmar o resultado de uma ação pontual do usuário sem exigir leitura imediata nem interação (ex.: 'Item salvo', 'Link copiado', 'Falha ao enviar — tente novamente'), disparado via useToast().toast(...) de qualquer lugar da árvore envolvida por ToastProvider.",
   "whenNotToUse": "Mensagem que precisa ficar visível até a pessoa resolver/ler com calma, sem prazo (isso é Alert); confirmação que bloqueia o fluxo até uma decisão explícita (Modal/Dialog, fora do harness ainda); erro de UM campo de formulário (HelperText, já associado via aria-describedby).",
   "anatomy": [
@@ -180,7 +180,8 @@
     "ADOTADO (aproximação ao AuroraDS, Feedback / Alerta em tela e Snackbar) — botão de fechar circular com fundo translúcido da própria cor do texto (12%, 22% no hover), em vez do X solto. O alvo continua 28px.",
     "MANTIDO — fundo sólido por intenção, como o Snackbar do Aurora; texto escuro fixo no aviso para manter o contraste.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "2026-12-17 — aviso em amarelo mais claro (borda-aviso, o mesmo do Badge) com borda texto-aviso; sombra-m no tema claro."
+    "2026-12-17 — aviso em amarelo mais claro (borda-aviso, o mesmo do Badge) com borda texto-aviso; sombra-m no tema claro.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — mesmos grupos usados em alert.contract.json (Cores Semânticas Sinalização), Estrutural (raio-pp, espaco-pp/m, icone-medio), Tipografia Estilo (texto-m, texto-m-forte, texto-rotulo-botao)"

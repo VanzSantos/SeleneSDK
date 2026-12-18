@@ -3,7 +3,7 @@
   "originalName": "EnvioDeArquivo",
   "oneLiner": "Seleção de arquivo(s) local(is) — três variantes visuais (campo, botão, dropzone) sobre o mesmo comportamento: coleta File[], não faz upload de verdade.",
   "category": "data-entry",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Usuário precisa anexar um ou mais arquivos do próprio computador a um formulário (ex.: documento, foto de perfil, planilha de importação).",
   "whenNotToUse": "Já existe uma imagem/arquivo remoto só pra exibir (isso é ImageThumbnail); a lógica de upload de verdade (progresso, multipart, retry) — este componente só coleta os File[] e entrega via onChange, o resto é responsabilidade de quem consome.",
   "anatomy": [
@@ -248,7 +248,8 @@
     "ATUALIZAÇÃO DOCUMENTAL — a matriz atual do Button tem 135 combinações por tema (120 preenchidas: quatro variantes, seis formatos e cinco estados; 15 de link: cinco formatos e três estados), 270 no total. Contagens anteriores de 150/300 nas decisões permanecem apenas como histórico. Variantes atuais: primary, secondary cinza, neutral, destructive e link; link não aceita count, pressed ou loading. Sem mudança de comportamento deste componente.",
     "ADOTADO (aproximação ao AuroraDS, Upload e Download) — área de soltar com tom verde claro (12% de acao-primaria sobre a superfície) no hover e ao arrastar um arquivo, mantendo a borda verde; o texto segue em texto-primario/texto-secundario com contraste acima de 4,5:1.",
     "MANTIDO — borda tracejada em borda-campo (o Aurora usa um verde claro de baixo contraste, abaixo de 3:1, WCAG 1.4.11), estados de erro e desabilitado, e arquivos listados como chips. NÃO ADOTADO — item de arquivo em pílula com lixeira vermelha: o Selene usa Chip removível; fica como proposta.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones, Ação Primária), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-m)"

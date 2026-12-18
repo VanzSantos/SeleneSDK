@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 280,
   title: "TimePicker",
   group: "Moléculas",
-  status: "validation",
+  status: "stable",
   category: "data-entry",
   contractFile: "contratos/time-picker.contract.json",
   dependencies: ["FieldLabel", "HelperText", "Icon"],

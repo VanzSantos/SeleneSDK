@@ -3,7 +3,7 @@
   "originalName": "Abas",
   "oneLiner": "Navegação entre painéis de conteúdo mutuamente exclusivos, no mesmo espaço da tela — padrão WAI-ARIA Tabs (ativação automática).",
   "category": "action",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Organizar conteúdo relacionado em seções que o usuário alterna deliberadamente, todas relevantes ao mesmo contexto (ex.: 'Detalhes' / 'Histórico' / 'Configurações' de uma mesma entidade).",
   "whenNotToUse": "Passos sequenciais de um fluxo (isso é um wizard/stepper, fora do harness); menos de 2 opções (não faz sentido ter só 1 aba); navegação entre páginas/rotas diferentes da aplicação (isso é NavBar, fora do harness ainda); grupo de chips selecionáveis onde mais de um pode ficar ativo (isso é Chip, Tabs é sempre mutuamente exclusivo).",
   "anatomy": [
@@ -120,7 +120,8 @@
     "EXTENSÃO — accessibleLabel (opcional) no tablist: auditoria de acessibilidade (2026-11-10, perfil padrão) achou o tablist sem nome em 67 telas. Opcional porque a aba única de uma tela costuma já ter contexto visual; recomendado quando houver mais de um grupo.",
     "ADOTADO (aproximação ao AuroraDS, Tab - genérico) — hover da aba em cinza claro (fundo-secundario) e aba selecionada em negrito além da cor e do sublinhado, para o estado não depender só da cor.",
     "NÃO ADOTADO — estilos 'contained' em pílula (cinza, verde e branco) do Aurora: fica como proposta; o Selene mantém abas sublinhadas.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Bordas, Textos, Ações/Primárias), Estrutural (espaco-m/pp, foco-espessura), Tipografia Estilo (texto-rotulo-botao)"

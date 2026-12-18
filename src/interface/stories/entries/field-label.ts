@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 490,
   title: "FieldLabel",
   group: "Moléculas",
-  status: "validation",
+  status: "stable",
   category: "display",
   contractFile: "contratos/field-label.contract.json",
   dependencies: ["Icon", "Tooltip"],

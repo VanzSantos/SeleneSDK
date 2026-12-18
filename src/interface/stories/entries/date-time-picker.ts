@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 290,
   title: "DateTimePicker",
   group: "Moléculas",
-  status: "draft",
+  status: "stable",
   category: "data-entry",
   contractFile: "contratos/date-time-picker.contract.json",
   dependencies: ["Calendar", "FieldLabel", "HelperText", "Icon"],

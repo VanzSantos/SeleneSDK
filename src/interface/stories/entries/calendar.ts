@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 260,
   title: "Calendar",
   group: "Moléculas",
-  status: "validation",
+  status: "stable",
   category: "data-entry",
   contractFile: "contratos/calendar.contract.json",
   dependencies: ["Icon"],

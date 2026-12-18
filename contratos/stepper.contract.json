@@ -3,7 +3,7 @@
   "originalName": "PassoAPasso",
   "oneLiner": "Indicador horizontal de progresso por etapas nomeadas (ex.: 'Dados pessoais → Endereço → Pagamento → Revisão') — cada etapa com indicador numérico ou ícone, texto principal e texto secundário.",
   "category": "display",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Formulário ou fluxo dividido em etapas sequenciais e nomeadas, onde o usuário se beneficia de ver quantas etapas existem, em qual está agora, e quais já completou. Progress Bar já existente no harness cobre 'X% concluído' sem nomear as partes — Stepper é o oposto: nomeia cada parte, sem necessariamente comunicar uma % contínua.",
   "whenNotToUse": "Progresso contínuo sem etapas nomeadas (isso é Progress Bar); navegação entre painéis de conteúdo não-sequenciais (isso é Tabs); a orquestração real de avançar/voltar entre as telas de cada etapa — Stepper só MOSTRA o progresso, não move o usuário entre telas (isso é o organismo Wizard, que reaproveita Stepper como indicador).",
   "anatomy": [
@@ -179,7 +179,8 @@
     "variant='minimal' (pedido do usuário, ref. changelog do GitHub): mesma estrutura da vertical, mas o marcador é uma bolinha de 10px sem número/ícone e o conector tem 1px. Estados: pendente = icone-secundario, concluída = acao-primaria, atual = acao-primaria com halo. O estado continua anunciado por leitor de tela (', concluída'/', etapa atual'). Pares de contraste (forma ≥3:1) no check:contrast.",
     "variant='bars' (pedido do usuário, ref. segmentos de progresso e 'Stepper: Etapa linear' do Aurora): é variante do Stepper, não outro componente, pois usa os mesmos items/currentStep/onStepClick. Rótulo e estado ficam em texto só para leitor de tela (o nome acessível do botão clicável continua o rótulo da etapa). Como não há texto visível, só adote quando a etapa atual é identificada em outro lugar da tela. Concluídas e atual usam acao-primaria (forma ≥3:1, no check:contrast); pendentes usam borda-base, mesmo padrão do trilho do ProgressBar.",
     "AJUSTE (pedido do usuário): (1) variant='compact' para designs responsivos — marcador + conector, texto só na etapa ativa (rótulo truncado com reticências se faltar espaço; descrição omitida). Etapas inativas continuam com nome acessível completo (texto sr-only + estado). (2) bars + showTitle: título e descrição da etapa atual abaixo das barras, em texto-m bold, com aria-live polite — resolve o ponto de 'bars' sem texto visível. Cores já medidas nas variantes anteriores; nada novo no check:contrast.",
-    "2026-12-17 — nova showCount: em bars, mostra a contagem da etapa ('2 de 4'), junto do título ou sozinha."
+    "2026-12-17 — nova showCount: em bars, mostra a contagem da etapa ('2 de 4'), junto do título ou sozinha.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária), Estrutural (raio-circular, foco-espessura, espaco-xp/pp/p, icone-pequeno), Tipografia Estilo (texto-p, texto-micro, texto-rotulo-botao)"

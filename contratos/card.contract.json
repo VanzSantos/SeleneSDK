@@ -3,7 +3,7 @@
   "originalName": "Cartao",
   "oneLiner": "Superfície que agrupa conteúdo relacionado, visualmente distinta do fundo da página.",
   "category": "display",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Agrupar conteúdo relacionado (ex.: um formulário, um resumo de item) numa superfície com borda/fundo próprios, destacada do restante da página.",
   "whenNotToUse": "Conteúdo não precisa de agrupamento visual (evita aninhar superfícies sem necessidade real); layout inteiro de uma página (isso é Template, fora deste harness); precisa ser clicável/interativo como uma unidade (fora de escopo deste contrato — não é um botão).",
   "anatomy": [
@@ -124,7 +124,8 @@
     "Card sempre renderiza um <div> — não tem prop 'as'/polimorfismo. Quando o consumidor precisa de semântica diferente (ex.: LoginScreen precisa de <form> pra onSubmit funcionar), ele envolve o Card com o elemento certo por fora, em vez do Card decidir sua própria tag.",
     "ADOTADO (aproximação ao AuroraDS, Cards) — cantos maiores (raio-m, 16px; o Aurora usa 24px). StatCard, ActionCard e TicketCard compõem o Card e herdam o raio; o anel do StatCard crítico acompanha.",
     "MANTIDO — contorno borda-base, elevação opcional e preenchimentos por tamanho.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (fundo-superficie, borda-base), Estrutural (raio-pp, espaco-p/g/gg, sombra-pp/p/m — sombra ainda não existe como coleção no Figma, ver decisions)"

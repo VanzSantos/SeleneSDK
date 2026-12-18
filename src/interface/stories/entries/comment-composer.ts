@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 410,
   title: "CommentComposer",
   group: "Moléculas",
-  status: "validation",
+  status: "stable",
   category: "data-entry",
   contractFile: "contratos/comment-composer.contract.json",
   dependencies: ["Textarea", "Button", "Icon"],

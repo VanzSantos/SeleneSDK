@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 580,
   title: "Modal",
   group: "Organismos",
-  status: "validation",
+  status: "stable",
   category: "overlay",
   contractFile: "contratos/modal.contract.json",
   dependencies: ["Icon"],
