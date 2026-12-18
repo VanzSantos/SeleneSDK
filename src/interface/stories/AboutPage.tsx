@@ -64,6 +64,19 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
               </p>
             </div>
             <div className={styles.block}>
+              <h3 className={styles.h3}>Por que o nome Selene?</h3>
+              <p className={styles.p}>
+                Na mitologia greco-romana, <strong>Aurora</strong> (Eos, para os gregos) é a deusa do amanhecer, a que abre o dia.{" "}
+                <strong>Selene</strong> é a deusa da Lua, que cruza o céu à noite. Segundo Hesíodo, na <em>Teogonia</em>, as duas são
+                irmãs, filhas dos titãs Hiperião e Teia, e irmãs também de Hélio, o Sol.
+              </p>
+              <p className={styles.p}>
+                Os nomes seguem essa lógica. O <strong>Aurora</strong> é o nosso design system no Figma, onde o desenho nasce. O{" "}
+                <strong>Selene</strong> é o SDK de interface, onde o desenho vira código. Como o amanhecer e a noite fecham o mesmo
+                ciclo, um completa o outro: juntos, dão uma solução mais robusta.
+              </p>
+            </div>
+            <div className={styles.block}>
               <h3 className={styles.h3}>Por que isso importa</h3>
               <ul className={styles.list}>
                 <li><strong>Consistência.</strong> Quem usa os produtos reconhece os mesmos padrões em qualquer tela.</li>
