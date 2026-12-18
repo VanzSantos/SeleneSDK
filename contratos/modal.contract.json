@@ -3,7 +3,7 @@
   "originalName": "Modal/Diálogo",
   "oneLiner": "Superfície que interrompe o fluxo da página, exigindo atenção ou uma decisão antes de continuar — diferente do Toast (não bloqueia) e do Card (não flutua sobre a página).",
   "category": "overlay",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Uma ação precisa de confirmação explícita antes de prosseguir (ex.: excluir algo), ou um fluxo curto precisa acontecer sem sair da página atual (ex.: editar um item numa lista), sempre bloqueando a interação com o resto da tela até ser resolvido.",
   "whenNotToUse": "Feedback que não precisa de decisão nem bloquear nada (isso é Toast); painel lateral persistente que não precisa cobrir o centro da tela (isso é Drawer, próximo da fila); confirmação tão simples que caberia num Tooltip/inline (modal é pesado demais pra isso).",
   "anatomy": [
@@ -191,7 +191,8 @@
     "BUG REAL corrigido em teste no navegador (modo escuro) — .dialog nunca declarava background/color próprios; o <dialog> nativo tem um fundo branco (ou 'Canvas', dependendo do navegador) no user-agent stylesheet por padrão, então o Modal continuava com o card claro mesmo no tema escuro, mesmo com o resto da página já correto. Adicionado `background: var(--fundo-superficie); color: var(--texto-primario)` explícitos em .dialog — os dois já eram tokens corretos, só faltava declará-los (o :root[data-theme] já cuidava do valor certo por tema, o componente só não estava lendo).",
     "ADOTADO (aproximação ao AuroraDS, Modal) — cantos mais arredondados (raio-m, 16px; o Aurora usa 24px) e sombra de elevação (sombra-m); botão de fechar circular. O contorno borda-base continua, para separar o modal do fundo no tema escuro.",
     "NÃO ADOTADO — ícone circular colorido no topo e botões em pílula (o Aurora monta isso nos modais de decisão): o Selene mantém o conteúdo livre (children) e os botões do Button.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (fundo-superficie, fundo-secundario, fundo-sobreposicao, borda-base, textos), Estrutural (raio-pp, espaco-pp/m/g, icone-pequeno)"

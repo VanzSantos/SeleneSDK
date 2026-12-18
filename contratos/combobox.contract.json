@@ -3,7 +3,7 @@
   "originalName": "SelecaoComBusca",
   "oneLiner": "Como o Select, mas o próprio campo aceita digitação pra filtrar as opções em tempo real (padrão 'Select2') — pra listas longas onde navegar sem busca é inviável.",
   "category": "data-entry",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Escolher 1 ou mais opções de uma lista LONGA (dezenas ou mais), onde encontrar a opção certa navegando visualmente (como no Select) seria lento demais.",
   "whenNotToUse": "Lista curta (até ~15-20 opções) onde navegar sem busca já é rápido — nesse caso use Select, que é mais simples e barato de manter; texto verdadeiramente livre, sem lista de opções pré-definidas (use TextField).",
   "anatomy": [
@@ -231,7 +231,8 @@
     "MANTIDO — altura de 44px (alinhada ao Button e ao TextField; o Aurora usa 56px), borda em borda-campo (4,8:1, o Aurora usa um cinza de ~1,5:1 que não passa WCAG 1.4.11), valor em peso normal (o Aurora usa negrito) e lista com borda-base.",
     "MANTIDO — botão de limpar (x) antes da seta, digitação com filtro e mensagem 'Nenhum resultado encontrado.' já equivalem ao Input - autocomplete do Aurora.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "AJUSTE (pedido do usuário): nova prop menuWidth='field' — o cartão de opções tem a mesma largura do campo (middleware size do floating-ui, recalculado a cada reposicionamento/resize). Padrão 'content' mantém o comportamento anterior. No ComboBox o cartão também se alinha pelo contêiner do campo (e não pelo <input>, menor por causa do padding). Sem cor nova: sem impacto no contraste."
+    "AJUSTE (pedido do usuário): nova prop menuWidth='field' — o cartão de opções tem a mesma largura do campo (middleware size do floating-ui, recalculado a cada reposicionamento/resize). Padrão 'content' mantém o comportamento anterior. No ComboBox o cartão também se alinha pelo contêiner do campo (e não pelo <input>, menor por causa do padding). Sem cor nova: sem impacto no contraste.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno/medio), Tipografia Estilo (texto-m)"

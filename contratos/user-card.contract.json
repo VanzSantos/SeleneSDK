@@ -3,7 +3,7 @@
   "originalName": "CartaoDeUsuario",
   "oneLiner": "Gatilho de identificação do usuário — Avatar + nome/e-mail (StackedText) + caret — pensado pro rodapé do SideNav, sem popover/menu embutido: só o cartão, o consumidor decide o que abre.",
   "category": "action",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Identificar o usuário logado num ponto fixo da interface que também funciona como gatilho de um menu de conta (ex.: rodapé do SideNav, mesma composição já usada em SideNavDemo/BackofficeTemplate antes de virar componente) — sempre acompanhado de um Popover por fora, com o menu de conta como content.",
   "whenNotToUse": "Exibir o usuário só como informação, sem nenhuma ação/menu (isso é só Avatar+StackedText direto, sem UserCard); avatar sozinho sem nome/e-mail (isso é Avatar puro — ex.: footerCollapsed do SideNav).",
   "anatomy": [
@@ -122,7 +122,8 @@
     "forwardRef — primeiro componente customizado do harness usado como children direto de Popover (até aqui só elementos nativos como <button> eram usados). Popover faz cloneElement injetando ref+onClick no children (ver popover.contract.json) — sem forwardRef, o ref cairia no vazio (componentes de função não aceitam ref por padrão) e o floating-ui não conseguiria medir a posição real do gatilho no DOM.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): o nome acessível era só o accessibleLabel ('Menu da conta de Ana Souza') e não continha o e-mail visível (WCAG 2.5.3). Agora aria-label = nome, secondaryText e accessibleLabel; accessibleLabel passou a descrever só a FINALIDADE ('Menu da conta'), sem repetir o nome.",
     "MANTIDO — a linha do usuário (raio-p, fundo-secundario) é um item interno e não um cartão independente; o avatar em verde escuro foi tratado antes (contraste). Sem mudança visual.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos), Estrutural (raio-p, foco-espessura, espaco-pp)"

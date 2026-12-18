@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 810,
   title: "FullPageLoading",
   group: "Páginas",
-  status: "validation",
+  status: "draft",
   category: "page",
   contractFile: "sem contrato — página, não componente",
   dependencies: ["Spinner"],

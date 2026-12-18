@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 450,
   title: "Stepper",
   group: "Moléculas",
-  status: "validation",
+  status: "stable",
   category: "display",
   contractFile: "contratos/stepper.contract.json",
   dependencies: ["Icon"],

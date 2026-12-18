@@ -69,6 +69,13 @@ function dividerAfterAboutCss() {
   return `li:has(> a[href="${hrefForStory(ABOUT_ID)}"]){border-radius:0;padding-bottom:15px;margin-bottom:8px;border-bottom:var(--borda-espessura) solid var(--borda-base)}`;
 }
 
+/* Os itens de dentro de uma categoria não têm recuo próprio: a bolinha (ou o X) de status fica no
+   mesmo alinhamento do texto da categoria, e o nome do componente vem logo depois dela. O recuo vem
+   de um style inline do SideNav, daí o !important, só neste menu. */
+function nestedAlignmentCss() {
+  return `nav[aria-label="Navegação de componentes"] ul ul{padding-left:0!important}`;
+}
+
 function buildItems(selectedId: string): SideNavItem[] {
   // "Boas-vindas" é um item direto (sem grupo): a página tem os assuntos em cards e o menu "Nesta página".
   const about: SideNavItem = { key: ABOUT_ID, label: "Boas-vindas", href: hrefForStory(ABOUT_ID), active: selectedId === ABOUT_ID };
@@ -171,7 +178,7 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
 
   return (
     <>
-    <style>{statusMarkCss()}{dividerAfterAboutCss()}</style>
+    <style>{statusMarkCss()}{dividerAfterAboutCss()}{nestedAlignmentCss()}</style>
     <SideNav
       items={items}
       openKeys={searching ? items.map((item) => item.key) : openKeys}

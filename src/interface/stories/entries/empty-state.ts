@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 530,
   title: "Empty State",
   group: "Moléculas",
-  status: "validation",
+  status: "stable",
   category: "display",
   contractFile: "contratos/empty-state.contract.json",
   dependencies: ["Icon", "Button"],

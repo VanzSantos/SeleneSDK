@@ -3,7 +3,7 @@
   "originalName": "SeletorDeData",
   "oneLiner": "Campo de texto que abre o Calendar num popover ancorado — data única ou intervalo (início/fim, como dois campos independentes).",
   "category": "data-entry",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Formulário precisa capturar uma data (ou um intervalo de datas) digitada/selecionada dentro do fluxo normal de campos, em vez de um Calendar sempre visível ocupando espaço permanente na tela.",
   "whenNotToUse": "Calendar sempre visível é aceitável/desejável (ex.: uma página de agendamento onde a grade de dias é o conteúdo principal — use Calendar direto, sem popover); selecionar hora (isso é TimePicker); selecionar data E hora juntas (isso é DateTimePicker, que reaproveita DatePicker + TimePicker).",
   "anatomy": [
@@ -267,7 +267,8 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
     "MANTIDO — revisado contra o AuroraDS: campo com ícone de calendário e popover com o Calendário já equivalem; herda as mudanças do Calendar e do TextField. Sem mudança própria.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "2026-12-17 — estado de erro mostra o ícone de erro à direita do campo, à esquerda do caret."
+    "2026-12-17 — estado de erro mostra o ícone de erro à direita do campo, à esquerda do caret.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/m, sombra-p), Tipografia Estilo (texto-m)"

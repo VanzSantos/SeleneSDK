@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 630,
   title: "SideNav",
   group: "Organismos",
-  status: "validation",
+  status: "stable",
   category: "action",
   contractFile: "contratos/side-nav.contract.json",
   // Cabeçalhos preservam aria-controls no painel oculto; setas respeitam movimento reduzido.

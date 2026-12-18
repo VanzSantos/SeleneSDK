@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 330,
   title: "SegmentedControl",
   group: "Moléculas",
-  status: "validation",
+  status: "stable",
   category: "action",
   contractFile: "contratos/segmented-control.contract.json",
   dependencies: ["Icon"],

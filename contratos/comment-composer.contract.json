@@ -3,7 +3,7 @@
   "originalName": "CompositorDeComentario",
   "oneLiner": "Campo de texto multi-linha (reaproveita Textarea) + barra de utilitários opcionais + botão de publicar, desabilitado até haver texto. Pensado pra notas/observações/comentários em painéis operacionais.",
   "category": "data-entry",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Coletar uma nota/observação/comentário curto de um usuário operacional dentro de um painel (ex.: notas de atendimento numa videochamada, observações de auditoria, comentário num ticket) — sempre com um botão de confirmação explícito (nunca salva a cada tecla). Padrão identificado na análise de sistemas legados (analise-sistemas-legados.md, item 1.8).",
   "whenNotToUse": "Campo de texto de formulário comum sem o padrão 'digitar + publicar' (isso é só Textarea/TextField direto); chat em tempo real com envio por Enter (fora de escopo — este componente sempre exige clicar Publicar, nunca submete no Enter); comentário que precisa de formatação rica (negrito, links, listas) — isso é um editor rich-text, fora deste harness nesta v1.",
   "anatomy": [
@@ -176,7 +176,8 @@
     "MANTIDO — a página do AuroraDS não traz quadro isolado equivalente para comparação direta; o componente segue os tokens e já respeita os contrastes. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
     "APROXIMAÇÃO AO AURORA (Chat › Input de chat): os botões de utilitário viraram pílulas de 56×40 com fundo-secundario (antes 32×32 sem fundo), como no Aurora; o hover escurece para borda-base. O ícone sobre a pílula é medido em check:contrast (3:1). NÃO adotados: botão 'apagar' e emoji do Aurora (sem função no Selene), e o foco verde do cartão (o Textarea já tem o próprio anel de foco).",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "2026-12-17 — botões de anexar e marcar usam o Button secondary (só ícone); mensagem enviada passa a mostrar nome, data e hora pela peça CommentNote."
+    "2026-12-17 — botões de anexar e marcar usam o Button secondary (só ícone); mensagem enviada passa a mostrar nome, data e hora pela peça CommentNote.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ícones), Estrutural (raio-xp, foco-espessura, espaco-xp/pp/p)"

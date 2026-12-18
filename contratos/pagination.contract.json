@@ -3,7 +3,7 @@
   "originalName": "Paginacao",
   "oneLiner": "Navegação entre páginas de uma lista/coleção qualquer — resumo de itens, seletor opcional de itens por página, anterior/próxima.",
   "category": "action",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Qualquer lista paginada que não seja uma tabela (galeria de imagens, resultados de busca, feed de itens) — a Datatable já tem paginação embutida própria (ver decisions), este componente cobre os outros casos.",
   "whenNotToUse": "Dentro de uma Datatable — ela já tem paginação embutida (paginationEnabled), não deveria compor este componente por dentro (ver decisions); navegação sequencial de ETAPAS de um formulário/fluxo (isso é Stepper, que nomeia cada etapa, não pagina uma coleção de itens).",
   "anatomy": [
@@ -149,7 +149,8 @@
     "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
     "MANTIDO — revisado contra o AuroraDS (Menu e navegação): sem equivalente específico; segue o padrão de ações e foco do sistema. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "AJUSTE (pedido do usuário): com onPageSizeChange, o seletor 'Itens por página' vem PRIMEIRO, antes do resumo ('1–10 de 120') e dos controles de página. Ordem do DOM e visual iguais, então a leitura por teclado/leitor de tela segue a mesma ordem."
+    "AJUSTE (pedido do usuário): com onPageSizeChange, o seletor 'Itens por página' vem PRIMEIRO, antes do resumo ('1–10 de 120') e dos controles de página. Ordem do DOM e visual iguais, então a leitura por teclado/leitor de tela segue a mesma ordem.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Bordas), Estrutural (espaco-xp/pp/m), Tipografia Estilo (texto-p, texto-rotulo-campo)"

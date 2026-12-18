@@ -3,7 +3,7 @@
   "originalName": "LinhaDoTempo",
   "oneLiner": "Lista vertical de eventos ordenados cronologicamente, cada um com marcador (ícone/cor por tom), título, descrição opcional e data/hora — ex.: histórico de auditoria, log de atividades.",
   "category": "display",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Mostrar uma sequência de eventos que já aconteceram, em ordem cronológica, cada um com peso visual próprio (não é progresso a caminho de um objetivo — isso é Stepper).",
   "whenNotToUse": "Etapas de um fluxo ainda em andamento com noção de 'atual/concluída/pendente' (isso é Stepper); lista sem relação de ordem/tempo entre os itens (uma lista comum já resolve).",
   "anatomy": [
@@ -141,7 +141,8 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava texto-inativo, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a texto-secundario (6,87:1 / 8,70:1). texto-inativo fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
     "MANTIDO — a página Históricos do AuroraDS é grande e não foi possível isolar um quadro equivalente à linha do tempo; o componente segue os tokens do sistema. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "APROXIMAÇÃO AO AURORA (Histórico): o Aurora é uma lista de cartões, não uma linha. Criada a variante variant='cards' SEM remover a linha (padrão, compatível com quem já usa). Cartão = fundo-superficie + borda-base + raio-m; marcador de 48px com as mesmas cores por tone; horário em negrito à direita; item.author mostra 'Realizado por @user' sublinhado. Contraste: reusa as cores de tone já medidas; texto sobre fundo-superficie igual ao da variante linha."
+    "APROXIMAÇÃO AO AURORA (Histórico): o Aurora é uma lista de cartões, não uma linha. Criada a variante variant='cards' SEM remover a linha (padrão, compatível com quem já usa). Cartão = fundo-superficie + borda-base + raio-m; marcador de 48px com as mesmas cores por tone; horário em negrito à direita; item.author mostra 'Realizado por @user' sublinhado. Contraste: reusa as cores de tone já medidas; texto sobre fundo-superficie igual ao da variante linha.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos e Ícones de Sinalização), Estrutural (raio-circular, espaco-xp/pp/p, icone-pequeno), Tipografia Estilo (texto-p, texto-micro)"

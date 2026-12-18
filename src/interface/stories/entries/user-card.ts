@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 400,
   title: "UserCard",
   group: "Moléculas",
-  status: "validation",
+  status: "stable",
   category: "action",
   contractFile: "contratos/user-card.contract.json",
   dependencies: ["Avatar", "StackedText", "Icon"],

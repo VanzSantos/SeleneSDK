@@ -2,7 +2,7 @@
   "name": "ChartCard",
   "originalName": "CartaoGrafico",
   "category": "data",
-  "status": "validation",
+  "status": "stable",
   "oneLiner": "Cartão de gráfico: título em negrito, subtítulo cinza e ação à direita, com o gráfico embaixo.",
   "whenToUse": "Envolver um BarChart, LineChart ou PieChart que precisa de título, período dos dados ou uma ação (menu, filtro de período).",
   "whenNotToUse": "Gráfico solto dentro de outro cartão que já tem título (use só o gráfico). Qualquer conteúdo que não seja um gráfico (use Card).",
@@ -101,7 +101,8 @@
     "ADOTADO (comparação com o AuroraDS, Charts) — o quadro 'Charts Medsênior' envolve cada gráfico num cartão com título em negrito, subtítulo cinza ('Atualizações referentes a…') e ação à direita. O ChartCard repete esse cabeçalho sobre o Card do SDK, então herda cantos (raio-m) e contorno.",
     "MANTIDO — o gráfico segue sem cartão por padrão: BarChart, LineChart e PieChart continuam usáveis soltos, dentro de outro cartão ou de um painel.",
     "NÃO ADOTADO — destaque de valor ('Vendas do mês R$ 15.768,00') dentro do cartão de linha do Aurora: já é o StatCard.",
-    "STATUS — passa de Rascunho para Validação: componente completo, com contrato; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual."
+    "STATUS — passa de Rascunho para Validação: componente completo, com contrato; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (texto-primario, texto-secundario), Estrutural (espaco-xp, espaco-m), Tipografia Estilo (texto-m, texto-p)"

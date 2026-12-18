@@ -3,7 +3,7 @@
   "originalName": "Grupo de Radio",
   "oneLiner": "Formaliza o agrupamento de Radios que hoje é responsabilidade de quem consome (via name compartilhado) — gerencia value/onChange central, name automático, rótulo do grupo e erro/helper compartilhado.",
   "category": "data-entry",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Escolher exatamente 1 entre N opções (2 a ~6, mesma régua do Radio) quando o grupo como um todo precisa de um rótulo próprio, mensagem de erro compartilhada, ou quando montar os Radios individualmente com name/checked repetidos manualmente vira fricção real.",
   "whenNotToUse": "Só 1 Radio isolado sem noção de grupo (usa Radio direto, sem RadioGroup); lista longa de opções (Select); mais de uma opção pode ficar marcada (Checkbox, não Radio).",
   "anatomy": [
@@ -146,7 +146,8 @@
     "disabled é por option (não uma prop do grupo) — via options[i].disabled, repassado Radio a Radio. Não existe uma prop 'disabled' no nível do RadioGroup inteiro neste contrato; se precisar desabilitar o grupo inteiro, quem consome marca todas as options como disabled (mecanicamente simples, sem precisar de um caminho especial).",
     "AJUSTADO a pedido do usuário — nova prop 'orientation' (vertical/horizontal, default vertical). horizontal usa flex-direction: row + flex-wrap: wrap (não uma grid fixa de N colunas) — o grupo simplesmente quebra pra próxima linha quando os labels não cabem na largura disponível, sem exigir que quem consome calcule quantas colunas cabem. Espaçamento horizontal entre opções usa espaco-m (mais generoso que o espaco-xp vertical original) porque, lado a lado, opções muito próximas ficam mais difíceis de escanear como itens distintos do que empilhadas.",
     "MANTIDO — revisado contra o AuroraDS (RadioButton): grupo de Radios já revisado, com legenda, obrigatório e orientação vertical/horizontal. Sem mudança visual.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos), Estrutural (espaco-xp/pp), Tipografia Estilo (texto-rotulo-campo)"
