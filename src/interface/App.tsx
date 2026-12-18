@@ -74,7 +74,7 @@ export function App() {
   useEffect(() => {
     if (standaloneId) return;
     const screen =
-      mode === "prototable" ? "ProtoTable" : selectedId === ICON_LIBRARY_ID ? "Ícones (Phosphor)" : selectedId === ABOUT_ID ? "Sobre" : story?.title;
+      mode === "prototable" ? "ProtoTable" : selectedId === ICON_LIBRARY_ID ? "Ícones (Phosphor)" : selectedId === ABOUT_ID ? "Boas-vindas" : story?.title;
     document.title = screen ? `${screen} · SeleneSDK` : "SeleneSDK";
   }, [standaloneId, mode, selectedId, story?.title]);
   /* Protótipos ProtoTable-only (sem entrada em stories/registry.ts — pedido
