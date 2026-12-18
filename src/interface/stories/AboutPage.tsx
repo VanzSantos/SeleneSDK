@@ -150,7 +150,7 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
           <div className={styles.stack}>
             <p className={styles.p}>Algumas regras valem para todos os componentes, sem exceção:</p>
             <ul className={styles.list}>
-              <li><strong>Desktop primeiro.</strong> O Selene é pensado para telas grandes, com teclado e mouse. O responsivo é um extra, e os componentes também cabem em áreas menores, como telas divididas, cartões e janelas.</li>
+              <li><strong>Cada tema tem o seu foco.</strong> No tema Padrão, o desktop vem primeiro: telas grandes, com teclado e mouse, e o responsivo é um extra. No tema Sênior, que vem em breve, o foco é o mobile e o toque. Em qualquer tema, os componentes também cabem em áreas menores, como telas divididas, cartões e janelas.</li>
               <li><strong>Legível em qualquer tema.</strong> Todo componente respeita o contraste mínimo (WCAG 1.4.3 e 1.4.11) nos modos claro e escuro. Isso é medido automaticamente, com o comando <code>npm run check:contrast</code>.</li>
               <li><strong>Só tokens.</strong> Nenhuma cor, espaço ou arredondamento fora dos tokens. É isso que mantém tudo igual e permite trocar de tema.</li>
               <li><strong>Acessível desde o início.</strong> Teclado e leitor de tela fazem parte do componente, não são um extra.</li>
@@ -174,12 +174,12 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
               <tr>
                 <td>Padrão</td>
                 <td><Chip label="Atual e único" variant="success" /></td>
-                <td>Desktop, com teclado e mouse. O responsivo é um extra de praticidade.</td>
+                <td>Desktop primeiro, com teclado e mouse. O responsivo é um extra de praticidade.</td>
               </tr>
               <tr>
                 <td>Sênior</td>
                 <td><Chip label="Previsto, ainda não existe" /></td>
-                <td>Ainda a definir: o perfil de uso e as diferenças em relação ao Padrão serão decididos quando o tema entrar.</td>
+                <td>Mobile e toque. As demais diferenças em relação ao Padrão serão decididas quando o tema entrar.</td>
               </tr>
             </tbody>
           </table>
