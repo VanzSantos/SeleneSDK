@@ -66,6 +66,13 @@
   margin-bottom: var(--espaco-xp);
 }
 
+/* "Dar feedback" fica na ponta direita do cabeçalho. */
+.headerAction {
+  margin-left: auto;
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-p-size);
+}
+
 .title {
   margin: 0;
   font-family: var(--texto-m-family);

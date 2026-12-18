@@ -4,6 +4,7 @@ import type { Theme } from "../theme/useTheme";
 import { ContractPanel, contractNavItems } from "./specs/ContractPanel";
 import { OnThisPage, scrollToSection, type TocItem } from "./OnThisPage";
 import { SectionCard } from "./SectionCard";
+import { FeedbackLink } from "./FeedbackLink";
 import { getContractSource } from "./contractSource";
 import { Badge, type BadgeVariant } from "../../components/Badge/Badge";
 import { Link } from "../../components/Link/Link";
@@ -114,6 +115,7 @@ export function StoryDetail({ story, theme, initialSection }: { story: StoryMeta
           <header className={styles.header}>
             <h1 className={styles.title}>{story.title}</h1>
             {STATUS_LABEL[story.status] && <Badge variant={STATUS_VARIANT[story.status]} label={STATUS_LABEL[story.status]!} />}
+            <span className={styles.headerAction}><FeedbackLink title={story.title} storyId={story.id} theme={theme} /></span>
           </header>
           {story.description && <p className={styles.description}>{story.description}</p>}
         </div>
