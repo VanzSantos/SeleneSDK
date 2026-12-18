@@ -27,9 +27,11 @@ export function feedbackUrl(componentTitle: string, storyId: string, theme: Them
 export function FeedbackButton({ title, storyId, theme }: { title: string; storyId: string; theme: Theme }) {
   return (
     <Button
-      variant="secondary"
+      variant="primary"
+      fullWidth
       label="Dar feedback"
-      leftIcon="pencil-simple"
+      leftIcon="chat-circle-text"
+      rightIcon="arrow-square-out"
       onPress={() => window.open(feedbackUrl(title, storyId, theme), "_blank", "noopener,noreferrer")}
     />
   );
