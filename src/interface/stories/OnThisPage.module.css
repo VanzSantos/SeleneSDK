@@ -26,6 +26,10 @@
   padding-left: var(--espaco-pp);
 }
 
+.subsub {
+  padding-left: var(--espaco-m);
+}
+
 /* Links discretos: o Link do SDK é verde por padrão; num índice de página todos verdes
    competem com o conteúdo. Só a seção atual ganha cor e peso. */
 .toc a {
@@ -69,4 +73,29 @@
 
 .expanded a:focus-visible {
   outline-offset: var(--foco-deslocamento);
+}
+
+/* Grupo que abre e fecha (ano e mês nas Notas de versão): mesma cara dos links do índice. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-xp);
+  width: 100%;
+  min-height: var(--alvo-minimo);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  color: var(--texto-secundario);
+}
+
+.toggle:hover {
+  color: var(--texto-primario);
+}
+
+.toggle:focus-visible {
+  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline-offset: 2px;
 }

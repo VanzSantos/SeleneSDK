@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { Icon } from "../../components/Icon/Icon";
 import { Link } from "../../components/Link/Link";
 import styles from "./OnThisPage.module.css";
 
 export interface TocItem {
   id: string;
   label: string;
-  /** 1 = seção da página; 2 = subseção (recuada) */
-  level?: 1 | 2;
+  /** 1 = seção da página; 2 e 3 = subseções (recuadas) */
+  level?: 1 | 2 | 3;
+  /** vira botão que abre e fecha os itens de nível maior que vêm depois dele */
+  collapsible?: boolean;
 }
 
 /** Rola até a seção `id` (âncora dentro da tela do componente). Sem biblioteca de rotas:
@@ -27,7 +30,25 @@ export function sectionHref(storyId: string, sectionId: string) {
 }
 
 /** Menu fixo à direita, "Nesta página" — links de âncora pras seções da tela. */
-export function OnThisPage({ storyId, items, keepActiveVisible = false }: { storyId: string; items: TocItem[]; keepActiveVisible?: boolean }) {
+export function OnThisPage({ storyId, items, keepActiveVisible = false, defaultOpen = [] }: { storyId: string; items: TocItem[]; keepActiveVisible?: boolean; defaultOpen?: string[] }) {
+  const [openIds, setOpenIds] = useState(() => new Set(defaultOpen));
+
+  // Some com tudo que está dentro de um grupo fechado.
+  const visible: TocItem[] = [];
+  let closedLevel: number | null = null;
+  for (const item of items) {
+    const level = item.level ?? 1;
+    if (closedLevel !== null && level > closedLevel) continue;
+    closedLevel = item.collapsible && !openIds.has(item.id) ? level : null;
+    visible.push(item);
+  }
+
+  function toggle(id: string) {
+    const next = new Set(openIds);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setOpenIds(next);
+  }
   const navRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState(items[0]?.id);
 
@@ -90,9 +111,16 @@ export function OnThisPage({ storyId, items, keepActiveVisible = false }: { stor
     <nav ref={navRef} className={keepActiveVisible ? `${styles.toc} ${styles.expanded}` : styles.toc} aria-label="Nesta página" onClick={handleClick}>
       <h2 className={styles.title}>Nesta página</h2>
       <ul className={styles.list}>
-        {items.map((item) => (
-          <li key={item.id} className={item.level === 2 ? styles.sub : undefined}>
-            <Link href={sectionHref(storyId, item.id)} label={item.label} current={item.id === activeId} />
+        {visible.map((item) => (
+          <li key={item.id} className={item.level === 3 ? styles.subsub : item.level === 2 ? styles.sub : undefined}>
+            {item.collapsible ? (
+              <button type="button" className={styles.toggle} aria-expanded={openIds.has(item.id)} onClick={() => toggle(item.id)}>
+                <Icon name={openIds.has(item.id) ? "caret-down" : "caret-right"} size="small" color="currentColor" decorative />
+                {item.label}
+              </button>
+            ) : (
+              <Link href={sectionHref(storyId, item.id)} label={item.label} current={item.id === activeId} />
+            )}
           </li>
         ))}
       </ul>

@@ -136,7 +136,7 @@ export function App() {
             {selectedId === ABOUT_ID ? (
               <AboutPage initialSection={route.section} />
             ) : selectedId === NOTES_ID ? (
-              <ReleaseNotesPage />
+              <ReleaseNotesPage initialSection={route.section} />
             ) : selectedId === ICON_LIBRARY_ID ? (
               <IconLibrary />
             ) : story?.tokenPage ? (
