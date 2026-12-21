@@ -12,6 +12,19 @@ Crie um arquivo em `notas/pendentes/<assunto>.md`, em linguagem simples (quem l�
 
 `tipo` é `novidade`, `correcao` ou `quebra` (algo que quem já usa precisa mudar). Cada linha vira um item.
 
+### Perguntas antes de escrever a nota
+
+1. Quem contribuiu com cada componente alterado?
+2. A mudança teve origem em alguma área (CX, Engenharia, Design...) ou em um feedback do formulário?
+3. Quem já usa o componente precisa fazer algum ajuste?
+4. Pode esperar a segunda-feira ou é uma correção urgente?
+
+Origem e contribuição vão entre parênteses, no fim da linha:
+
+    Botão maior no formulário (sugestão do CX; contribuição de Fulano).
+
+O site é público: um nome só entra na nota se a pessoa concordar. Sem resposta, a linha sai sem o parêntese.
+
 ## No dia da versão
 
     npm run release
