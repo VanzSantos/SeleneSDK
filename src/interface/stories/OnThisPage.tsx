@@ -5,8 +5,8 @@ import styles from "./OnThisPage.module.css";
 export interface TocItem {
   id: string;
   label: string;
-  /** 1 = seção da página; 2 = subseção (recuada) */
-  level?: 1 | 2;
+  /** 1 = seção da página; 2 e 3 = subseções (recuadas) */
+  level?: 1 | 2 | 3;
 }
 
 /** Rola até a seção `id` (âncora dentro da tela do componente). Sem biblioteca de rotas:
@@ -91,7 +91,7 @@ export function OnThisPage({ storyId, items, keepActiveVisible = false }: { stor
       <h2 className={styles.title}>Nesta página</h2>
       <ul className={styles.list}>
         {items.map((item) => (
-          <li key={item.id} className={item.level === 2 ? styles.sub : undefined}>
+          <li key={item.id} className={item.level === 3 ? styles.subsub : item.level === 2 ? styles.sub : undefined}>
             <Link href={sectionHref(storyId, item.id)} label={item.label} current={item.id === activeId} />
           </li>
         ))}

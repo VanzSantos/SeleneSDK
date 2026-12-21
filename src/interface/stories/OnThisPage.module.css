@@ -26,6 +26,10 @@
   padding-left: var(--espaco-pp);
 }
 
+.subsub {
+  padding-left: var(--espaco-m);
+}
+
 /* Links discretos: o Link do SDK é verde por padrão; num índice de página todos verdes
    competem com o conteúdo. Só a seção atual ganha cor e peso. */
 .toc a {
