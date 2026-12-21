@@ -42,12 +42,19 @@ const shortDate = (date: string) => date.split("-").reverse().slice(0, 2).join("
 const longDate = (date: string) => date.split("-").reverse().join("/");
 
 const TOC: TocItem[] = YEARS.flatMap(({ year, months }) => [
-  { id: `ano-${year}`, label: year },
+  { id: `ano-${year}`, label: year, collapsible: true },
   ...months.flatMap(({ month, versions: list }) => [
-    { id: `mes-${year}-${month}`, label: MONTHS[Number(month) - 1], level: 2 as const },
+    { id: `mes-${year}-${month}`, label: MONTHS[Number(month) - 1], level: 2 as const, collapsible: true },
     ...list.map((version) => ({ id: `v${version.versao}`, label: `v${version.versao} · ${shortDate(version.data)}`, level: 3 as const })),
   ]),
 ]);
+
+/** Começam abertos só o ano e o mês da nota mais recente, mais os de um link direto para uma versão antiga. */
+function openGroups(section?: string): string[] {
+  const all = YEARS.flatMap(({ year, months }) => months.map(({ month, versions: list }) => ({ year, month, list })));
+  const linked = all.find(({ year, month, list }) => section === `mes-${year}-${month}` || list.some((version) => section === `v${version.versao}`));
+  return [all[0], linked].flatMap((group) => (group ? [`ano-${group.year}`, `mes-${group.year}-${group.month}`] : []));
+}
 
 /** "Notas de versão": gerada de notas/versoes.json (npm run release), agrupada por ano e mês, mais recente primeiro. */
 export function ReleaseNotesPage({ initialSection }: { initialSection?: string }) {
@@ -97,7 +104,7 @@ export function ReleaseNotesPage({ initialSection }: { initialSection?: string }
         ))}
       </div>
       <aside className={`${detail.toc} ${detail.tocExpanded}`}>
-        <OnThisPage storyId={PAGE_ID} items={TOC} keepActiveVisible />
+        <OnThisPage storyId={PAGE_ID} items={TOC} keepActiveVisible defaultOpen={openGroups(initialSection)} />
       </aside>
     </div>
   );
