@@ -5,6 +5,7 @@ import { ContractPanel, contractNavItems } from "./specs/ContractPanel";
 import { OnThisPage, scrollToSection, type TocItem } from "./OnThisPage";
 import { SectionCard } from "./SectionCard";
 import { FeedbackButton } from "./FeedbackButton";
+import { UsageNotice } from "./UsageNotice";
 import { getContractSource } from "./contractSource";
 import { Badge, type BadgeVariant } from "../../components/Badge/Badge";
 import { Link } from "../../components/Link/Link";
@@ -118,6 +119,8 @@ export function StoryDetail({ story, theme, initialSection }: { story: StoryMeta
           </header>
           {story.description && <p className={styles.description}>{story.description}</p>}
         </div>
+
+        <UsageNotice status={story.status} contractSource={contractSource} />
 
         {story.previewAsCards ? (
           <section id="preview" className={styles.previewGroup} aria-labelledby="preview-titulo">

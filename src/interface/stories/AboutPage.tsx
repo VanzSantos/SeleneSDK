@@ -12,7 +12,8 @@ const TOC: TocItem[] = [
   { id: "o-que-e", label: "O que é o Selene" },
   { id: "como-usar", label: "Como usar o catálogo" },
   { id: "organizacao", label: "Como está organizado" },
-  { id: "status", label: "Status dos componentes" },
+  { id: "status", label: "Status e critério de uso" },
+  { id: "versoes", label: "Versões" },
   { id: "principios", label: "Princípios" },
   { id: "temas", label: "Temas" },
 ];
@@ -134,7 +135,7 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
           </div>
         </SectionCard>
 
-        <SectionCard id="status" title="Status dos componentes">
+        <SectionCard id="status" title="Status e critério de uso">
           <div className={styles.stack}>
             <p className={styles.p}>
               Cada componente mostra em que etapa está. A marca aparece à esquerda do nome, no menu, e como etiqueta no topo da página.
@@ -142,19 +143,51 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
             </p>
             <table className={styles.table}>
               <thead>
-                <tr><th>Status</th><th>Marca no menu</th><th>Significa</th></tr>
+                <tr><th>Status</th><th>Marca no menu</th><th>Significa</th><th>Usar em produtos?</th></tr>
               </thead>
               <tbody>
-                <tr><td>Rascunho</td><td><span className={`${styles.mark} ${styles.markRing}`} role="img" aria-label="Bolinha vazada" /></td><td>Em definição. Pode ficar assim por um bom tempo, e tudo bem.</td></tr>
-                <tr><td>Validação</td><td><span className={`${styles.mark} ${styles.markDot}`} role="img" aria-label="Bolinha cheia" /></td><td>Revisado e quase pronto; falta testar nas interfaces. É o melhor momento para dar feedback, e deve durar pouco.</td></tr>
-                <tr><td>Pronto</td><td><span className={styles.markNone} role="img" aria-label="Sem marca">—</span></td><td>Revisado e testado. É o estado esperado de todo componente, por isso não tem marca.</td></tr>
-                <tr><td>Obsoleto</td><td><span className={`${styles.mark} ${styles.markX}`} role="img" aria-label="X" /></td><td>Descontinuado. Sai do SDK quando nenhuma tela usar mais.</td></tr>
+                <tr><td>Rascunho</td><td><span className={`${styles.mark} ${styles.markRing}`} role="img" aria-label="Bolinha vazada" /></td><td>Em definição. Pode ficar assim por um bom tempo, e tudo bem.</td><td>Não</td></tr>
+                <tr><td>Validação</td><td><span className={`${styles.mark} ${styles.markDot}`} role="img" aria-label="Bolinha cheia" /></td><td>Revisado e quase pronto; falta testar nas interfaces. É o melhor momento para dar feedback, e deve durar pouco.</td><td>Não</td></tr>
+                <tr><td>Pronto</td><td><span className={styles.markNone} role="img" aria-label="Sem marca">—</span></td><td>Revisado e testado. É o estado esperado de todo componente, por isso não tem marca.</td><td><strong>Sim</strong></td></tr>
+                <tr><td>Obsoleto</td><td><span className={`${styles.mark} ${styles.markX}`} role="img" aria-label="X" /></td><td>Descontinuado. Sai do SDK quando nenhuma tela usar mais.</td><td>Não em uso novo</td></tr>
               </tbody>
             </table>
+            <div className={styles.block}>
+              <h3 className={styles.h3}>A regra de uso</h3>
+              <ul className={styles.list}>
+                <li><strong>Só componentes Prontos entram em produtos.</strong> Rascunho e Validação ainda podem mudar.</li>
+                <li><strong>Obsoleto não é implementado em tela nova.</strong> Onde já existe, segue recebendo manutenção.</li>
+                <li><strong>Todo Obsoleto indica uma alternativa</strong>, mostrada no topo da página do componente.</li>
+              </ul>
+            </div>
             <p className={styles.p}>
               O caminho é <strong>Rascunho → Validação → Pronto</strong>. A passagem para Pronto é feita à mão, depois dos testes nas
               interfaces, e fica registrada no contrato. Se um componente pronto é ajustado, ele volta para Validação até ser
               aprovado de novo.
+            </p>
+          </div>
+        </SectionCard>
+
+        <SectionCard id="versoes" title="Versões">
+          <div className={styles.stack}>
+            <p className={styles.p}>
+              Sai uma versão do Selene <strong>toda segunda-feira, no fim do dia</strong>, acompanhando os checkpoints semanais. O número
+              no rodapé do menu é o da versão que está no ar, e a página <a href="#/__versoes__">Notas de versão</a> conta o que mudou
+              em cada uma. Uma correção urgente pode sair antes.
+            </p>
+            <table className={styles.table}>
+              <thead>
+                <tr><th>Parte do número</th><th>Sobe quando</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Primeiro (1.0.0)</td><td>Algo muda e quem já usa precisa se adaptar.</td></tr>
+                <tr><td>Do meio (0.1.0)</td><td>Entra uma novidade.</td></tr>
+                <tr><td>Último (0.0.1)</td><td>Só correções.</td></tr>
+              </tbody>
+            </table>
+            <p className={styles.p}>
+              Enquanto o número começar com 0, o Selene está em construção e até mudanças maiores sobem só o número do meio. O 1.0.0 sai
+              quando o primeiro produto usar o Selene em produção.
             </p>
           </div>
         </SectionCard>

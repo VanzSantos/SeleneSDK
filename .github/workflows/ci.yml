@@ -32,6 +32,8 @@ jobs:
       - run: npm run build
       # contraste dos pares de tokens dos componentes nos dois temas (WCAG 1.4.3 e 1.4.11)
       - run: npm run check:contrast
+      # critério de uso: obsoleto tem alternativa, pronto não depende de não pronto
+      - run: npm run check:status
 
       - name: Resumir contratos alterados
         if: github.event_name == 'pull_request'
