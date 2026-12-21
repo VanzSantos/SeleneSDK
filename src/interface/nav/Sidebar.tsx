@@ -12,6 +12,7 @@ import styles from "./Sidebar.module.css";
 
 export const ICON_LIBRARY_ID = "__icon-library__";
 export const ABOUT_ID = "__sobre__";
+export const NOTES_ID = "__versoes__";
 
 /** Href de cada tela do Playground — hash da URL, o que dá link direto pra cada
     componente sem biblioteca de rotas (SideNav só navega por href). */
@@ -61,12 +62,12 @@ ${onGreenPaint ? `${onGreen}{${onGreenPaint}}\n` : ""}`;
     .join("\n");
 }
 
-/* Divisor entre "Boas-vindas" (item direto) e os grupos de componentes. SideNav não tem item de
-   divisor, então a linha vai no <li> de Boas-vindas, por CSS. */
+/* Divisor entre os itens diretos (Boas-vindas, Notas de versão) e os grupos de componentes. SideNav não
+   tem item de divisor, então a linha vai no <li> do último item direto, por CSS. */
 function dividerAfterAboutCss() {
   // border-radius:0 — o <li> herda cantos de 12px, que curvavam a linha. Respiro igual acima e abaixo:
   // o link se estende ~3px além do <li> e a lista tem 4px de gap, daí 15px de padding e 8px de margem.
-  return `li:has(> a[href="${hrefForStory(ABOUT_ID)}"]){border-radius:0;padding-bottom:15px;margin-bottom:8px;border-bottom:var(--borda-espessura) solid var(--borda-base)}`;
+  return `li:has(> a[href="${hrefForStory(NOTES_ID)}"]){border-radius:0;padding-bottom:15px;margin-bottom:8px;border-bottom:var(--borda-espessura) solid var(--borda-base)}`;
 }
 
 /* Os itens de dentro de uma categoria não têm recuo próprio: a bolinha (ou o X) de status fica no
@@ -79,7 +80,8 @@ function nestedAlignmentCss() {
 function buildItems(selectedId: string): SideNavItem[] {
   // "Boas-vindas" é um item direto (sem grupo): a página tem os assuntos em cards e o menu "Nesta página".
   const about: SideNavItem = { key: ABOUT_ID, label: "Boas-vindas", href: hrefForStory(ABOUT_ID), active: selectedId === ABOUT_ID };
-  const groups: SideNavItem[] = [about, ...GROUP_ORDER.map((group) => ({
+  const notes: SideNavItem = { key: NOTES_ID, label: "Notas de versão", href: hrefForStory(NOTES_ID), active: selectedId === NOTES_ID };
+  const groups: SideNavItem[] = [about, notes, ...GROUP_ORDER.map((group) => ({
     key: `grupo-${group}`,
     label: group,
     children: STORIES.filter((story) => story.group === (group as StoryGroup)).map((story) => ({

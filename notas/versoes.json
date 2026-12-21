@@ -1,0 +1,16 @@
+[
+  {
+    "versao": "0.1.0",
+    "data": "2026-12-21",
+    "novidades": [
+      "Primeira versão numerada do Selene: catálogo de componentes, tokens e modelos de tela.",
+      "Página de Boas-vindas, com a apresentação do Selene e a origem do nome.",
+      "Botão \"Dar feedback\" nas páginas de componentes e tokens.",
+      "Status revisados: átomos, moléculas e organismos prontos, com poucas exceções ainda em Validação ou Rascunho.",
+      "Critério de uso: só componentes Prontos entram em produtos, e a página de cada um avisa quando ainda não pode ser usado.",
+      "Notas de versão, com uma versão nova toda segunda-feira."
+    ],
+    "correcoes": [],
+    "quebras": []
+  }
+]
