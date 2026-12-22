@@ -3,9 +3,10 @@
   display: flex;
   align-items: flex-start;
   gap: var(--espaco-p);
-  /* o ícone da direita fica à mesma distância da borda que o texto da esquerda: desconta a
-     folga da área de clique (44px) em volta do ícone */
-  padding: var(--espaco-m) calc(var(--espaco-m) - (var(--botao-altura) - var(--icone-medio)) / 2) var(--espaco-m) var(--espaco-m);
+  /* o envelope fica à mesma distância da borda (direita e de baixo) que o texto da esquerda:
+     desconta a folga da área de clique (44px) em volta do ícone */
+  --recuo-acao: calc(var(--espaco-m) - (var(--botao-altura) - var(--icone-medio)) / 2);
+  padding: var(--espaco-m) var(--recuo-acao) var(--recuo-acao) var(--espaco-m);
   border-radius: var(--raio-pp);
 }
 

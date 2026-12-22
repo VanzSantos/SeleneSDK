@@ -155,7 +155,8 @@
     "Sem onSelectedChange não há checkbox, e sem o callback do estado atual o envelope é só um ícone: assim o card também serve fora do NotificationCenter.",
     "AJUSTADO a pedido do usuário — o envelope fica sempre no rodapé, também quando não há checkbox.",
     "AJUSTADO a pedido do usuário — as ações (Revisar, Baixar e afins) são sempre do tipo link.",
-    "AJUSTADO a pedido do usuário — as ações principais têm ícone ligado ao rótulo (icon obrigatório em action)."
+    "AJUSTADO a pedido do usuário — as ações principais têm ícone ligado ao rótulo (icon obrigatório em action).",
+    "AJUSTADO a pedido do usuário — o respiro de baixo segue a mesma lógica do da direita: o ícone do envelope fica a espaco-m das duas bordas."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json"
