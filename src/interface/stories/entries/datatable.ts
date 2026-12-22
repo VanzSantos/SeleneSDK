@@ -9,7 +9,7 @@ const story: StoryMeta = {
   status: "validation",
   category: "display",
   contractFile: "contratos/datatable.contract.json",
-  dependencies: ["Icon", "Skeleton", "Button", "Checkbox", "Modal", "Select"],
+  dependencies: ["Icon", "Skeleton", "Button", "Checkbox", "Modal", "Select", "Pagination"],
   tokensSummary: ["semantic.fundo-superficie/secundario", "semantic.acao-primaria-transparente (linha selecionada)", "semantic.borda-base", "structural.espaco-p/pp (density)", "type-style.texto-p/texto-micro-forte"],
   description: "Um componente só, recursos opt-in por prop/coluna: ordenação (só pelo caret), filtro oculto por coluna (abre pelo nome ou ícone de funil, com chips de filtros ativos), seleção (átomo Checkbox), paginação, edição de linha inline (com Modal de confirmação), habilitar/desabilitar registro (ícone de olho + Modal de confirmação), colunas ocultas com Alert de aviso, loading e vazio.",
   code: `<Datatable

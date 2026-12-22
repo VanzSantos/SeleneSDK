@@ -20,6 +20,7 @@ import { Modal } from "../Modal/Modal";
 import { Select, type SelectOption } from "../Select/Select";
 import { Alert } from "../Alert/Alert";
 import { Chip } from "../Chip/Chip";
+import { Pagination } from "../Pagination/Pagination";
 import { normalizeForSearch } from "../shared/normalizeForSearch";
 import styles from "./Datatable.module.css";
 
@@ -349,9 +350,6 @@ export function Datatable<T extends Record<string, unknown>>({
     setConfirmation(null);
   }
 
-  const totalPages = Math.max(1, Math.ceil(totalRowsComputed / pageSize));
-  const rangeStart = totalRowsComputed === 0 ? 0 : (page - 1) * pageSize + 1;
-  const rangeEnd = Math.min(page * pageSize, totalRowsComputed);
   const totalColCount = visibleColumns.length + (selectable ? 1 : 0);
 
   function handlePageSizeChange(newSize: number) {
@@ -684,47 +682,16 @@ export function Datatable<T extends Record<string, unknown>>({
 
         {paginationEnabled && (
           <div className={styles.pagination}>
-            <div className={styles.paginationSummary}>
-              {totalRowsComputed === 0
-                ? "0 registros"
-                : `${rangeStart}–${rangeEnd} de ${totalRowsComputed}`}
-            </div>
-            <div className={styles.paginationControls}>
-              <label className={styles.pageSizeLabel}>
-                Itens por página
-                <select
-                  className={styles.pageSizeSelect}
-                  value={pageSize}
-                  onChange={(event) => handlePageSizeChange(Number(event.target.value))}
-                  disabled={loading}
-                >
-                  {pageSizeOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <Button
-                variant="link"
-                iconOnly
-                accessibleLabel="Página anterior"
-                leftIcon="caret-left"
-                onPress={() => onPageChange?.(page - 1)}
-                state={page <= 1 || loading ? "disabled" : "default"}
-              />
-              <span className={styles.pageIndicator}>
-                {page} de {totalPages}
-              </span>
-              <Button
-                variant="link"
-                iconOnly
-                accessibleLabel="Próxima página"
-                leftIcon="caret-right"
-                onPress={() => onPageChange?.(page + 1)}
-                state={page >= totalPages || loading ? "disabled" : "default"}
-              />
-            </div>
+            <Pagination
+              page={page}
+              onPageChange={(next) => onPageChange?.(next)}
+              totalItems={totalRowsComputed}
+              pageSize={pageSize}
+              pageSizeOptions={pageSizeOptions}
+              onPageSizeChange={handlePageSizeChange}
+              disabled={loading}
+              accessibleLabel={`Paginação: ${accessibleLabel}`}
+            />
           </div>
         )}
       </div>

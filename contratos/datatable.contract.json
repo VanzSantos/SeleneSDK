@@ -34,7 +34,8 @@
     "Modal",
     "Select",
     "Alert",
-    "Chip"
+    "Chip",
+    "Pagination"
   ],
   "props": [
     {
@@ -410,7 +411,8 @@
       "Chip",
       "StackedText (em column.render, pra células de texto principal+secundário)",
       "QuantitySelector (em column.render, pra células de quantidade editável)",
-      "ImageThumbnail (em column.render, pra células de imagem)"
+      "ImageThumbnail (em column.render, pra células de imagem)",
+      "Pagination"
     ],
     "canBeContainedBy": [
       "páginas",
@@ -508,7 +510,8 @@
     "ADOTADO (aproximação ao AuroraDS, Tabela) — cabeçalho em pílula cinza, com as pontas arredondadas (raio-m) sobre fundo-secundario; linhas, densidades e seleção seguem iguais.",
     "NÃO ADOTADO — célula de avatar em círculo verde claro e menu de ações em popover: o Selene já tem tipos de célula próprios; fica como proposta.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "CORRIGIDO (pedido do usuário): o cabeçalho cinza (fundo-secundario) estava com as pontas muito arredondadas (pílula, raio-m). Agora não tem raio próprio: segue o contêiner da tabela (raio-pp, overflow hidden). Só o cinza do cabeçalho muda; linhas, densidades e seleção seguem iguais."
+    "CORRIGIDO (pedido do usuário): o cabeçalho cinza (fundo-secundario) estava com as pontas muito arredondadas (pílula, raio-m). Agora não tem raio próprio: segue o contêiner da tabela (raio-pp, overflow hidden). Só o cinza do cabeçalho muda; linhas, densidades e seleção seguem iguais.",
+    "AJUSTADO a pedido do usuário — o rodapé de paginação passa a ser o componente Pagination, em vez de uma cópia interna."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m/g, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro-forte, texto-g-forte)"
