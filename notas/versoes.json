@@ -1,5 +1,15 @@
 [
   {
+    "versao": "0.3.0",
+    "data": "2026-12-22",
+    "novidades": [],
+    "correcoes": [],
+    "quebras": [
+      "Componentes passam a ser validados por CX e Engenharia antes de liberados, com o botão Validar na página de cada um.",
+      "Os componentes que estavam Prontos voltam para Validação e não devem ir para produtos até a aprovação."
+    ]
+  },
+  {
     "versao": "0.2.0",
     "data": "2026-12-22",
     "novidades": [
