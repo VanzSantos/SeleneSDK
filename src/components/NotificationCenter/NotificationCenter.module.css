@@ -39,15 +39,38 @@
   height: 100%;
 }
 
-.bulkActionsRow {
+.toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--espaco-m);
   flex-shrink: 0;
 }
 
-.selectionBar {
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espaco-g);
   flex-shrink: 0;
+  padding-top: var(--espaco-m);
+  border-top: var(--borda-espessura) solid var(--borda-base);
+}
+
+.groupTitle {
+  margin: 0;
+  padding: var(--espaco-p) var(--espaco-p) var(--espaco-pp);
+  color: var(--texto-secundario);
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-p-size);
+  font-weight: 700;
 }
 
 .list {
@@ -57,34 +80,51 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow-y: auto;
-  flex: 1;
-  min-height: 0;
 }
 
 .item {
   display: flex;
   align-items: flex-start;
-  gap: var(--espaco-pp);
-  padding: var(--espaco-p);
+  gap: var(--espaco-p);
+  padding: var(--espaco-m) var(--espaco-p);
   border-radius: var(--raio-pp);
 }
 
-.item:hover {
-  background: var(--fundo-secundario);
-}
-
-/* não lida: tom verde claro, como no AuroraDS (o título também fica em negrito) */
+/* não lida: tom verde claro, ponto no ícone e título em negrito */
 .itemUnread {
   background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
+}
+
+.itemIcon {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: var(--espaco-pp);
+  height: var(--espaco-pp);
+  border-radius: var(--raio-circular);
+  background: var(--acao-primaria);
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--espaco-xp);
   min-width: 0;
   flex: 1;
+}
+
+.itemActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-m);
+  margin-top: var(--espaco-pp);
 }
 
 .titleUnread {
@@ -111,4 +151,18 @@
   font-family: var(--texto-micro-family);
   font-size: var(--texto-micro-size);
   color: var(--texto-secundario);
+}
+
+.description {
+  line-height: var(--texto-p-line-height);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
