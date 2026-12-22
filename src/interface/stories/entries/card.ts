@@ -13,7 +13,7 @@ const story: StoryMeta = {
   tokensSummary: ["semantic.fundo-superficie", "semantic.borda-base", "structural.espaco-p/g/gg", "structural.sombra-pp/p/m"],
   description: "Superfície genérica que agrupa conteúdo — sem slots fixos. elevation opcional (none=só borda, o padrão; low/medium sutis; high mais perceptível).",
   code: `<Card padding="large">
-  <form onSubmit={...}>...</form>
+  <form onSubmit={salvar}>{/* campos */}</form>
 </Card>
 <Card elevation="high">Card destacado</Card>`,
   previewAsCards: true,
