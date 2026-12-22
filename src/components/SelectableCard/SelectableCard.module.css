@@ -5,10 +5,10 @@
   gap: var(--espaco-xp);
   width: 100%;
   box-sizing: border-box;
-  padding: var(--espaco-p);
+  padding: var(--espaco-m);
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-campo);
-  border-radius: var(--raio-pp);
+  border: 1px solid var(--borda-base);
+  border-radius: var(--raio-m);
   cursor: pointer;
 }
 
@@ -33,8 +33,12 @@
 
 .input:focus-visible ~ .header,
 .input:focus-visible ~ .title {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  margin-top: var(--espaco-pp);
+  color: var(--texto-primario);
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-p-size);
+  font-weight: 700;
+  line-height: var(--texto-p-line-height);
 }
 
 .header {
@@ -68,11 +72,12 @@
 }
 
 .title {
+  margin-top: var(--espaco-pp);
   color: var(--texto-primario);
-  font-family: var(--texto-m-forte-family);
-  font-size: var(--texto-m-forte-size);
-  font-weight: var(--texto-m-forte-weight);
-  line-height: var(--texto-m-forte-line-height);
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-p-size);
+  font-weight: 700;
+  line-height: var(--texto-p-line-height);
 }
 
 .description {
@@ -91,60 +96,134 @@
   line-height: var(--texto-g-forte-line-height);
 }
 
-/* Selecionado — fundo sólido, cor escolhida via selectedTone (ver decisions). O texto/
-   círculo usam currentColor (herdado do `color` de cada .tone*), então só o bloco de tons
-   abaixo precisa saber a cor de texto certa por tom — título/preço/círculo não repetem a
-   cor em cada tom. */
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espaco-pp);
+  margin-top: var(--espaco-pp);
+}
+
+.oldPrice {
+  color: var(--texto-secundario);
+  font-family: var(--texto-micro-family);
+  font-size: var(--texto-micro-size);
+}
+
+.seals {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espaco-pp);
+  margin-left: auto;
+}
+
+.seal {
+  display: inline-flex;
+}
+
+.card:not(.disabled):hover {
+  border-color: var(--acao-primaria);
+}
+
+/* Selecionado: o tom define o fundo */
 .checked {
   border-color: transparent;
-  color: var(--texto-invertido);
 }
 
-.checked .circle {
-  background: transparent;
-  border-color: currentColor;
+.toneDefault {
+  background: color-mix(in srgb, var(--acao-primaria) 8%, var(--fundo-superficie));
 }
 
-.checked .dot {
-  background: currentColor;
+.toneDefault .title,
+.toneDefault .price {
+  color: var(--acao-link-texto);
 }
 
-.checked .title,
-.checked .price {
-  color: currentColor;
-}
-
-.checked .description {
-  color: currentColor;
-  opacity: 0.8;
-}
-
-.toneDark {
-  background: var(--fundo-invertido);
-  color: var(--texto-invertido);
+.tonePrimary,
+.toneDark,
+.toneInfo {
+  color: var(--cartao-texto);
 }
 
 .tonePrimary {
-  background: var(--acao-primaria);
-  color: var(--acao-primaria-texto);
+  background: linear-gradient(135deg, var(--cartao-primario-inicio), var(--cartao-primario-fim));
 }
 
-.toneAccent1 {
-  background: var(--borda-apoio-3);
-  color: var(--texto-escuro-fixo);
+.toneDark {
+  background: linear-gradient(135deg, var(--cartao-escuro-inicio), var(--cartao-escuro-fim));
 }
 
-.toneAccent2 {
-  background: var(--fundo-apoio-1-forte);
-  color: var(--texto-invertido);
-}
-
-.toneAccent3 {
-  background: var(--fundo-apoio-2-forte);
-  color: var(--texto-invertido);
-}
-
+/* as duas elipses imitam as ondas do cartão azul do AuroraDS */
 .toneInfo {
-  background: var(--fundo-info-forte);
+  background:
+    radial-gradient(70% 45% at 85% 115%, var(--cartao-azul-fim) 98%, transparent 100%),
+    radial-gradient(110% 90% at 0% -20%, transparent 68%, #ffffff14 69%, transparent 100%),
+    linear-gradient(160deg, var(--cartao-azul-inicio), var(--cartao-azul-fim));
+}
+
+.tonePrimary .title,
+.tonePrimary .price,
+.toneDark .title,
+.toneDark .price,
+.toneInfo .title,
+.toneInfo .price {
+  color: var(--cartao-texto);
+}
+
+.tonePrimary .description,
+.tonePrimary .oldPrice,
+.toneDark .description,
+.toneDark .oldPrice,
+.toneInfo .description,
+.toneInfo .oldPrice {
+  color: var(--cartao-texto-secundario);
+}
+
+.tonePrimary .circle,
+.toneDark .circle,
+.toneInfo .circle {
+  background: transparent;
+  border-color: var(--cartao-texto);
+}
+
+.tonePrimary .dot,
+.toneDark .dot,
+.toneInfo .dot {
+  background: var(--cartao-texto);
+}
+
+/* Selos: ajustam a cor do Badge ao tom, sem criar variantes novas no átomo */
+.card .sealPrimary > span {
+  background: var(--fundo-sucesso);
+  border-color: var(--fundo-sucesso);
+  color: var(--texto-sucesso);
+}
+
+.card.tonePrimary:not(.discounted) .sealPrimary > span {
+  background: var(--fundo-sucesso-forte);
+  border-color: var(--fundo-sucesso-forte);
   color: var(--texto-invertido);
+}
+
+.card .sealDark > span {
+  background: var(--cartao-escuro-fim);
+  border-color: var(--cartao-escuro-fim);
+  color: var(--cartao-texto);
+}
+
+.sealDark svg {
+  fill: var(--cartao-escuro-destaque);
+}
+
+.card .sealInfo > span {
+  background: var(--cartao-azul-selo);
+  border-color: var(--cartao-azul-selo);
+  color: var(--cartao-texto);
+}
+
+.card.toneInfo:not(.discounted) .sealInfo > span {
+  background: var(--cartao-texto);
+  border-color: var(--cartao-texto);
+  color: var(--cartao-azul-selo);
 }

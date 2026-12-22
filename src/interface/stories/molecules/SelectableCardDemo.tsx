@@ -1,112 +1,58 @@
 import { useState } from "react";
-import { SelectableCard } from "../../../components/SelectableCard/SelectableCard";
+import { SelectableCard, type SelectableCardTone } from "../../../components/SelectableCard/SelectableCard";
+import type { IconName } from "../../../components/Icon/Icon";
 import styles from "../Demo.module.css";
 import { DemoCard } from "../DemoCard";
 
+const TONES: { tone: SelectableCardTone; title: string; badge: string; icon?: IconName }[] = [
+  { tone: "default", title: "Tom default", badge: "Padrão" },
+  { tone: "primary", title: "Tom primary", badge: "Oferta", icon: "seal-percent" },
+  { tone: "dark", title: "Tom dark", badge: "Premium", icon: "crown" },
+  { tone: "info", title: "Tom info", badge: "Exclusivo", icon: "infinity" },
+];
+
+const GRID = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 12, width: "100%" };
+
 export function SelectableCardDemo() {
-  const [plano, setPlano] = useState("infinite");
+  const [selected, setSelected] = useState<Record<string, string>>({});
 
   return (
     <div className={styles.cards}>
-      <DemoCard title="Grade de planos" description="Grupo radio, mesmo name.">
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12 }}>
-          <SelectableCard
-            name="plano"
-            value="topazio"
-            title="Topázio Enfermaria"
-            description="Ambulatorial e hospitalar, sem obstetrícia"
-            price="R$ 000,00"
-            badgeLabel="Padrão"
-            checked={plano === "topazio"}
-            onChange={setPlano}
-          />
-          <SelectableCard
-            name="plano"
-            value="esmeralda"
-            title="Esmeralda Apartamento"
-            description="Ambulatorial e hospitalar, sem obstetrícia"
-            price="R$ 000,00"
-            badgeLabel="Promocional"
-            badgeVariant="success"
-            checked={plano === "esmeralda"}
-            onChange={setPlano}
-          />
-          <SelectableCard
-            name="plano"
-            value="black"
-            title="MedSênior Black ES"
-            description="Ambulatorial e hospitalar, sem obstetrícia"
-            price="R$ 000,00"
-            badgeLabel="Black"
-            badgeVariant="dark"
-            checked={plano === "black"}
-            onChange={setPlano}
-          />
-          <SelectableCard
-            name="plano"
-            value="infinite"
-            title="Infinite ME"
-            description="Ambulatorial e hospitalar, sem obstetrícia"
-            price="R$ 000,00"
-            badgeLabel="Infinite"
-            badgeVariant="accent2"
-            selectedTone="accent2"
-            checked={plano === "infinite"}
-            onChange={setPlano}
-          />
-        </div>
-        <p style={{ marginTop: 8, fontSize: 13, color: "var(--texto-secundario)" }}>
-          Selecionado: {plano} — "Infinite" usa badgeVariant="accent2" (roxo) e
-          selectedTone="accent2" (roxo) de propósito: quando as duas cores colidem, o Badge
-          inverte pra fundo claro + texto roxo automaticamente (ver seção abaixo).
-        </p>
-      </DemoCard>
+      {TONES.map(({ tone, title, badge, icon }) => (
+        <DemoCard key={tone} title={title} description="Sem e com desconto. Passe o mouse e selecione.">
+          <div style={GRID}>
+            {[undefined, "000,00"].map((oldPrice) => {
+              const value = oldPrice ? "desconto" : "cheio";
+              return (
+                <SelectableCard
+                  key={value}
+                  name={tone}
+                  value={value}
+                  tone={tone}
+                  badgeLabel={badge}
+                  badgeIcon={icon}
+                  title="Nome da opção"
+                  description="Uma ou duas linhas descrevendo o que a opção inclui."
+                  price="R$ 000,00"
+                  oldPrice={oldPrice}
+                  checked={(selected[tone] ?? "cheio") === value}
+                  onChange={(v) => setSelected((s) => ({ ...s, [tone]: v }))}
+                />
+              );
+            })}
+          </div>
+        </DemoCard>
+      ))}
 
-      <DemoCard title="Badge x fundo selecionado da mesma cor" description="Inversão automática.">
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12 }}>
-          <SelectableCard
-            name="colisao-accent2"
-            value="sem-colisao"
-            title="Sem colisão"
-            price="R$ 000,00"
-            badgeLabel="Infinite"
-            badgeVariant="accent2"
-            selectedTone="dark"
-            checked
-          />
-          <SelectableCard
-            name="colisao-accent2"
-            value="com-colisao"
-            title="Com colisão (mesma cor)"
-            price="R$ 000,00"
-            badgeLabel="Infinite"
-            badgeVariant="accent2"
-            selectedTone="accent2"
-            checked
-          />
-        </div>
-      </DemoCard>
-
-      <DemoCard title="Tons do estado selecionado" description="SelectedTone.">
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
-          <SelectableCard name="tom" value="dark" title="Preto (padrão)" price="R$ 000,00" checked selectedTone="dark" />
-          <SelectableCard name="tom" value="primary" title="Verde (principal)" price="R$ 000,00" checked selectedTone="primary" />
-          <SelectableCard name="tom" value="accent1" title="Kiwi" price="R$ 000,00" checked selectedTone="accent1" />
-          <SelectableCard name="tom" value="accent2" title="Roxo" price="R$ 000,00" checked selectedTone="accent2" />
-          <SelectableCard name="tom" value="accent3" title="Laranja" price="R$ 000,00" checked selectedTone="accent3" />
-          <SelectableCard name="tom" value="info" title="Azul" price="R$ 000,00" checked selectedTone="info" />
-        </div>
-      </DemoCard>
-
-      <DemoCard title="Sem badge / sem preço" description="Props opcionais.">
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12, maxWidth: 400 }}>
+      <DemoCard title="Sem selo" description="Props opcionais.">
+        <div style={GRID}>
           <SelectableCard name="simples" value="a" title="Opção A" checked={false} onChange={() => {}} />
           <SelectableCard name="simples" value="b" title="Opção B" checked onChange={() => {}} />
         </div>
       </DemoCard>
 
       <DemoCard title="Desabilitado">
-        <div style={{ maxWidth: 200 }}>
+        <div style={{ maxWidth: 240 }}>
           <SelectableCard name="desabilitado" value="x" title="Indisponível" price="R$ 000,00" checked={false} state="disabled" />
         </div>
       </DemoCard>

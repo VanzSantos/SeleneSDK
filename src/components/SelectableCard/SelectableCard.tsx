@@ -1,27 +1,16 @@
 import { useId } from "react";
 import { Badge, type BadgeVariant } from "../Badge/Badge";
+import type { IconName } from "../Icon/Icon";
 import styles from "./SelectableCard.module.css";
 
 export type SelectableCardState = "default" | "disabled";
-export type SelectableCardTone = "dark" | "primary" | "accent1" | "accent2" | "accent3" | "info";
+export type SelectableCardTone = "default" | "primary" | "dark" | "info";
 
-const TONE_CLASS: Record<SelectableCardTone, string> = {
-  dark: styles.toneDark,
-  primary: styles.tonePrimary,
-  accent1: styles.toneAccent1,
-  accent2: styles.toneAccent2,
-  accent3: styles.toneAccent3,
-  info: styles.toneInfo,
-};
-
-// Nem todo SelectableCardTone tem um BadgeVariant "da mesma família de cor" — 'primary'
-// (verde-ação) não existe como variant do Badge, então nunca colide. Ver decisions.
-const TONE_TO_BADGE_VARIANT: Partial<Record<SelectableCardTone, BadgeVariant>> = {
-  dark: "dark",
-  accent1: "accent1",
-  accent2: "accent2",
-  accent3: "accent3",
-  info: "info",
+const TONE: Record<SelectableCardTone, { badge: BadgeVariant; card: string; seal: string }> = {
+  default: { badge: "white", card: styles.toneDefault, seal: "" },
+  primary: { badge: "success", card: styles.tonePrimary, seal: styles.sealPrimary },
+  dark: { badge: "dark", card: styles.toneDark, seal: styles.sealDark },
+  info: { badge: "info", card: styles.toneInfo, seal: styles.sealInfo },
 };
 
 export interface SelectableCardProps {
@@ -32,10 +21,14 @@ export interface SelectableCardProps {
   onChange?: (value: string) => void;
   description?: string;
   price?: string;
+  /** Preço anterior, riscado. Também mostra o selo "Com desconto". */
+  oldPrice?: string;
+  /** Texto do selo de destaque, definido por quem consome. */
   badgeLabel?: string;
-  badgeVariant?: BadgeVariant;
+  badgeIcon?: IconName;
+  /** Aparência do selo e do cartão selecionado. */
+  tone?: SelectableCardTone;
   state?: SelectableCardState;
-  selectedTone?: SelectableCardTone;
 }
 
 export function SelectableCard({
@@ -46,20 +39,27 @@ export function SelectableCard({
   onChange,
   description,
   price,
+  oldPrice,
   badgeLabel,
-  badgeVariant = "neutral",
+  badgeIcon,
+  tone = "default",
   state = "default",
-  selectedTone = "dark",
 }: SelectableCardProps) {
   const id = useId();
   const disabled = state === "disabled";
-  const badgeClashesWithSelection = checked && TONE_TO_BADGE_VARIANT[selectedTone] === badgeVariant;
+  const config = TONE[tone];
+  const classes = [
+    styles.card,
+    checked ? styles.checked : "",
+    checked ? config.card : "",
+    oldPrice ? styles.discounted : "",
+    disabled ? styles.disabled : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <label
-      htmlFor={id}
-      className={`${styles.card} ${checked ? `${styles.checked} ${TONE_CLASS[selectedTone]}` : ""} ${disabled ? styles.disabled : ""}`}
-    >
+    <label htmlFor={id} className={classes}>
       <input
         id={id}
         type="radio"
@@ -74,11 +74,27 @@ export function SelectableCard({
         <span className={`${styles.circle} ${checked ? styles.circleMarked : ""}`} aria-hidden="true">
           {checked && <span className={styles.dot} />}
         </span>
-        {badgeLabel && <Badge variant={badgeVariant} label={badgeLabel} subtle={badgeClashesWithSelection} />}
+        <span className={styles.seals}>
+          {badgeLabel && (
+            <span className={`${styles.seal} ${config.seal}`}>
+              <Badge variant={config.badge} label={badgeLabel} icon={badgeIcon} />
+            </span>
+          )}
+          {oldPrice && <Badge variant="success" label="Com desconto" />}
+        </span>
       </span>
       <span className={styles.title}>{title}</span>
       {description && <span className={styles.description}>{description}</span>}
-      {price && <span className={styles.price}>{price}</span>}
+      {price && (
+        <span className={styles.prices}>
+          <span className={styles.price}>{price}</span>
+          {oldPrice && (
+            <span className={styles.oldPrice}>
+              de <s>{oldPrice}</s>
+            </span>
+          )}
+        </span>
+      )}
     </label>
   );
 }

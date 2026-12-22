@@ -509,6 +509,18 @@
   --entrelinha-130: 1.3;
   --entrelinha-140: 1.4;
   --entrelinha-150: 1.5;
+
+  /* Cartão selecionável (SelectableCard): apontam para as cores dos tokens; iguais nos dois temas */
+  --cartao-texto: var(--branco);
+  --cartao-texto-secundario: var(--cinza-200);
+  --cartao-primario-inicio: var(--verde-700);
+  --cartao-primario-fim: var(--verde-900);
+  --cartao-escuro-inicio: var(--fundo-invertido);
+  --cartao-escuro-fim: var(--preto);
+  --cartao-escuro-destaque: var(--amarelo-300);
+  --cartao-azul-inicio: var(--azul-900);
+  --cartao-azul-fim: var(--azul-950);
+  --cartao-azul-selo: var(--azul-950);
 }
 
 /*
