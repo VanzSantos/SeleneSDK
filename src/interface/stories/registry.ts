@@ -16,8 +16,15 @@ const modules = import.meta.glob<{ default: StoryMeta }>(["./entries/*.ts", "!./
 
 const NO_ORDER = Number.MAX_SAFE_INTEGER;
 
-export const STORIES: StoryMeta[] = Object.values(modules)
+/** Todas as telas, inclusive rascunhos. Só o modo standalone (usado pelo ProtoTable) precisa delas. */
+export const ALL_STORIES: StoryMeta[] = Object.values(modules)
   .map((module) => module.default)
   .sort((a, b) => (a.order ?? NO_ORDER) - (b.order ?? NO_ORDER) || a.id.localeCompare(b.id));
+
+/* Rascunho aparece só rodando local; no site publicado (build) fica de fora do menu, da busca e das rotas. */
+const isHidden = (story: StoryMeta) => import.meta.env.PROD && story.status === "draft";
+
+export const STORIES: StoryMeta[] = ALL_STORIES.filter((story) => !isHidden(story));
+export const HIDDEN_IDS = new Set(ALL_STORIES.filter(isHidden).map((story) => story.id));
 
 export const GROUP_ORDER = ["Tokens", "Átomos", "Moléculas", "Organismos", "Templates", "Páginas"] as const;

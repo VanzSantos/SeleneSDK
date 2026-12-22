@@ -51,8 +51,12 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
               <h3 className={styles.h3}>Um kit de peças prontas para montar telas</h3>
               <p className={styles.p}>
                 O Selene reúne, em um só lugar, as peças de interface que aparecem nos nossos produtos: botões, campos de texto,
-                tabelas, calendários, avisos, menus e muito mais. Hoje são <strong>{componentCount} componentes</strong> e{" "}
-                <strong>{screenCount} modelos de tela</strong>, todos com o mesmo visual, o mesmo comportamento e as mesmas regras de
+                tabelas, calendários, avisos, menus e muito mais. Hoje são <strong>{componentCount} componentes</strong>
+                {screenCount > 0 && (
+                  <>
+                    {" "}e <strong>{screenCount} modelos de tela</strong>
+                  </>
+                )}, todos com o mesmo visual, o mesmo comportamento e as mesmas regras de
                 acessibilidade.
               </p>
             </div>
@@ -160,6 +164,9 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
                 <li><strong>Todo Obsoleto indica uma alternativa</strong>, mostrada no topo da página do componente.</li>
               </ul>
             </div>
+            <p className={styles.p}>
+              <strong>Rascunho não aparece no site publicado:</strong> o item surge aqui quando entra em Validação.
+            </p>
             <p className={styles.p}>
               O caminho é <strong>Rascunho → Validação → Pronto</strong>. A passagem para Pronto é feita à mão, depois dos testes nas
               interfaces, e fica registrada no contrato. Se um componente pronto é ajustado, ele volta para Validação até ser

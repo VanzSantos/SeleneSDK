@@ -62,3 +62,7 @@
 .main:focus {
   outline: none;
 }
+
+.soon {
+  padding: var(--espaco-gg);
+}
