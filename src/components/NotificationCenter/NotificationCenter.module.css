@@ -154,15 +154,17 @@
   flex: 1;
 }
 
-.itemActions {
+/* rodapé do card: ação à esquerda, data e hora à direita, na altura do envelope */
+.itemFooter {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--espaco-m);
+  min-height: var(--botao-altura);
   margin-top: var(--espaco-pp);
 }
 
-/* ação à esquerda e "Marcar como lida" à direita, na mesma posição em todos os itens */
+/* ação em link ocupa a mesma posição e altura do botão */
 .actionLink {
   display: inline-flex;
   align-items: center;
@@ -199,6 +201,7 @@
 }
 
 .timestamp {
+  margin-left: auto;
   font-family: var(--texto-micro-family);
   font-size: var(--texto-micro-size);
   color: var(--texto-secundario);

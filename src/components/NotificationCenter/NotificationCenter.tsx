@@ -131,16 +131,17 @@ export function NotificationCenter({
                     {item.title}
                   </span>
                   {item.description && <div className={styles.description}>{item.description}</div>}
-                  {item.timestamp && <span className={styles.timestamp}>{item.timestamp}</span>}
-                  {item.action && (
-                    <div className={styles.itemActions}>
-                      {item.action.href ? (
+                  {(item.action || item.timestamp) && (
+                    <div className={styles.itemFooter}>
+                      {item.action &&
+                        (item.action.href ? (
                           <span className={styles.actionLink}>
                             <Link href={item.action.href} label={item.action.label} external={item.action.external} underline onPress={item.action.onPress} />
                           </span>
                         ) : (
                           <Button variant="secondary" label={item.action.label} onPress={item.action.onPress} />
-                        )}
+                        ))}
+                      {item.timestamp && <span className={styles.timestamp}>{item.timestamp}</span>}
                     </div>
                   )}
                 </div>
