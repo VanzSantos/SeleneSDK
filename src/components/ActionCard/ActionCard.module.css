@@ -6,7 +6,7 @@
 
 .header {
   /* altura dos utilitários, para os títulos alinharem entre cards com e sem eles */
-  min-height: 28px;
+  min-height: var(--controle-compacto);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -28,8 +28,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: var(--controle-compacto);
+  height: var(--controle-compacto);
   background: none;
   border: none;
   border-radius: var(--raio-xp);

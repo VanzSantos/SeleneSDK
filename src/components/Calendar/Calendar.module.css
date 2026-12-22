@@ -22,8 +22,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: var(--controle-compacto);
+  height: var(--controle-compacto);
   background: none;
   border: none;
   border-radius: var(--raio-pp);
@@ -69,7 +69,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
+  height: var(--controle-compacto);
   color: var(--texto-secundario);
   font-family: var(--texto-micro-family);
   font-size: var(--texto-micro-size);

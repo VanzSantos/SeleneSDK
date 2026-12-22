@@ -64,8 +64,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: var(--controle-compacto);
+  height: var(--controle-compacto);
   border: none;
   border-radius: var(--raio-circular);
   /* sem fundo em repouso: o cinza conflitava com as cores do aviso */

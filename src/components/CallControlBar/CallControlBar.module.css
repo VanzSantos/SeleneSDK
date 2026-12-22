@@ -53,7 +53,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 28px;
+  width: var(--controle-compacto);
   height: var(--botao-altura);
   background: color-mix(in srgb, var(--texto-invertido) 15%, transparent);
   border: none;

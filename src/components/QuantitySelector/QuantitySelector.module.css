@@ -12,8 +12,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: var(--controle-compacto);
+  height: var(--controle-compacto);
   padding: 0;
   border: none;
   border-radius: var(--raio-circular);
@@ -36,7 +36,7 @@
 }
 
 .value {
-  min-width: 28px;
+  min-width: var(--controle-compacto);
   padding: 0 var(--espaco-xp);
   text-align: center;
   font-family: var(--texto-p-family);
