@@ -11,7 +11,7 @@
     "Título (opcional, negrito)",
     "Descrição (mensagem)",
     "Ação em texto sublinhado (opcional, na mesma linha da descrição, alinhada à direita — só quando action é fornecido, ver decisions)",
-    "Botão de fechar (direita, opcional — só quando dismissible=true)"
+    "Botão de fechar sem fundo em repouso (direita, opcional — só quando dismissible=true)"
   ],
   "dependencies": [
     "Icon"
@@ -32,15 +32,11 @@
       "description": "neutral não é um status (nem erro, nem sucesso, nem aviso, nem informação) — é pra mensagem de contexto sem carga emocional/semântica, fundo cinza claro e texto escuro (ver decisions)."
     },
     {
-      "name": "emphasis",
-      "type": "enum",
-      "enum": [
-        "subtle",
-        "strong"
-      ],
-      "default": "subtle",
+      "name": "subtle",
+      "type": "boolean",
+      "default": false,
       "required": false,
-      "description": "subtle: fundo tintado. strong: fundo sólido na cor do intent, mesma lógica do Toast, pra avisos que precisam chamar mais atenção."
+      "description": "Sem ele, o Alert é o principal: fundo sólido na cor do intent. Com subtle, fundo claro, para avisos que acompanham o conteúdo (mesmo nome usado no Badge)."
     },
     {
       "name": "title",
@@ -195,7 +191,9 @@
     "MANTIDO — intenções, cores tintadas com borda suave (secundário do Aurora) e ação em texto; o Aurora tem ainda a versão primária com fundo sólido, que no Selene é o Toast. Contraste do texto sobre o fundo de cada intenção já medido.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-17 — nova prop emphasis ('subtle' padrão, 'strong') a pedido do Design: fundo sólido seguindo a lógica do Toast (fundo-*-forte + texto-invertido; aviso com texto-escuro-fixo). Neutro usa fundo-invertido. Aviso tem borda texto-aviso e neutro borda icone-secundario pra manter 3:1 com o fundo da página. Substitui a ideia de que fundo sólido é exclusivo do Toast: a diferença entre os dois é persistência, não cor. Continua em Validação.",
-    "2026-12-17 — aviso forte em amarelo mais claro (borda-aviso, o mesmo do Badge)."
+    "2026-12-17 — aviso forte em amarelo mais claro (borda-aviso, o mesmo do Badge).",
+    "AJUSTADO a pedido do usuário — a cor forte passa a ser a principal (padrão) e a clara vira 'Sutil'; a prop emphasis dá lugar a subtle. Telas que já usavam o Alert receberam subtle para não mudar de aparência.",
+    "AJUSTADO a pedido do usuário — o botão de fechar perde o fundo cinza em repouso; o fundo translúcido aparece só no hover."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos/Sinalização, Bordas/Sinalização, Textos/Sinalização, Ícones/Sinalização), Estrutural (raio-pp, espaco-pp/m, icone-medio), Tipografia Estilo (texto-m, texto-m-forte)"

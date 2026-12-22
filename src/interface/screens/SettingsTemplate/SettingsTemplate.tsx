@@ -41,7 +41,7 @@ function ProfileSection() {
 
   return (
     <div className={styles.form}>
-      {salvo && <Alert intent="success" description="Perfil atualizado." dismissible onDismiss={() => setSalvo(false)} />}
+      {salvo && <Alert subtle intent="success" description="Perfil atualizado." dismissible onDismiss={() => setSalvo(false)} />}
       {/* AJUSTADO a pedido do usuário — o gatilho de upload reaproveita o
           átomo FileUpload já existente (contratos/file-upload.contract.json,
           variant='button'), em vez de um <input type="file"> montado à mão.
@@ -82,7 +82,7 @@ function SecuritySection() {
 
   return (
     <div className={styles.form}>
-      {salvo && <Alert intent="success" description="Configurações de segurança atualizadas." dismissible onDismiss={() => setSalvo(false)} />}
+      {salvo && <Alert subtle intent="success" description="Configurações de segurança atualizadas." dismissible onDismiss={() => setSalvo(false)} />}
       <TextField label="Senha atual" type="password" value={senhaAtual} onChange={setSenhaAtual} />
       <div className={styles.field}>
         <TextField label="Nova senha" type="password" value={novaSenha} onChange={setNovaSenha} />

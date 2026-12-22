@@ -38,8 +38,8 @@ export function TwoFactorScreen({ embedded = false }: TwoFactorScreenProps) {
             <p className={styles.subtitle}>Enviamos um código de 6 dígitos para o seu e-mail. Digite-o abaixo.</p>
           </div>
 
-          {erro && <Alert intent="error" description="Código inválido. Tente novamente." dismissible onDismiss={() => setErro(false)} />}
-          {verificado && <Alert intent="success" description="Verificado com sucesso!" />}
+          {erro && <Alert subtle intent="error" description="Código inválido. Tente novamente." dismissible onDismiss={() => setErro(false)} />}
+          {verificado && <Alert subtle intent="success" description="Verificado com sucesso!" />}
 
           <Otp
             accessibleLabel="Código de verificação"

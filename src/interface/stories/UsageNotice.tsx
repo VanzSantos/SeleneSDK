@@ -7,12 +7,12 @@ export function UsageNotice({ status, contractSource }: { status: StoryMeta["sta
   if (status === "deprecated") {
     const replacement: string | undefined = contractSource ? JSON.parse(contractSource).replacement : undefined;
     return (
-      <Alert
+      <Alert subtle
         intent="warning"
         title="Obsoleto: não use em telas novas"
         description={replacement ? `Use ${replacement} no lugar. Onde este já existe, ele segue recebendo manutenção.` : "Onde já existe, ele segue recebendo manutenção."}
       />
     );
   }
-  return <Alert intent="warning" title="Ainda não use em produtos" description="Só componentes com status Pronto podem ser implementados." />;
+  return <Alert subtle intent="warning" title="Ainda não use em produtos" description="Só componentes com status Pronto podem ser implementados." />;
 }

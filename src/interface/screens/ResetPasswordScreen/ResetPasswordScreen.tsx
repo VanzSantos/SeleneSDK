@@ -45,8 +45,8 @@ export function ResetPasswordScreen({ embedded = false }: ResetPasswordScreenPro
             <p className={styles.subtitle}>Escolha uma nova senha para sua conta.</p>
           </div>
 
-          {erro && <Alert intent="error" description={erro} dismissible onDismiss={() => setErro(null)} />}
-          {sucesso && <Alert intent="success" description="Senha redefinida com sucesso." />}
+          {erro && <Alert subtle intent="error" description={erro} dismissible onDismiss={() => setErro(null)} />}
+          {sucesso && <Alert subtle intent="success" description="Senha redefinida com sucesso." />}
 
           <div className={styles.field}>
             <TextField

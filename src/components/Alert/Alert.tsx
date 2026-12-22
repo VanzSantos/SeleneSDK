@@ -3,8 +3,6 @@ import styles from "./Alert.module.css";
 
 export type AlertIntent = "info" | "success" | "warning" | "error" | "neutral";
 
-export type AlertEmphasis = "subtle" | "strong";
-
 export interface AlertAction {
   label: string;
   onAction: () => void;
@@ -12,8 +10,8 @@ export interface AlertAction {
 
 export interface AlertProps {
   intent?: AlertIntent;
-  /** "strong": fundo sólido na cor do intent, como o Toast. */
-  emphasis?: AlertEmphasis;
+  /** Sem ele, fundo sólido na cor do intent (principal). Com ele, fundo claro. */
+  subtle?: boolean;
   title?: string;
   description: string;
   action?: AlertAction;
@@ -32,25 +30,25 @@ const INTENT_ICON: Record<AlertIntent, IconName> = {
   neutral: "info",
 };
 
-export function Alert({ intent = "info", emphasis = "subtle", title, description, action, dismissible = false, onDismiss }: AlertProps) {
+export function Alert({ intent = "info", subtle = false, title, description, action, dismissible = false, onDismiss }: AlertProps) {
   if (dismissible && !onDismiss) {
     throw new Error("Alert: onDismiss é obrigatório quando dismissible=true.");
   }
 
   const role = intent === "error" || intent === "warning" ? "alert" : "status";
-  // forte: texto e ícone seguem o Toast (claro, menos no aviso, que é amarelo nos dois temas)
-  const strongColor = intent === "warning" ? "var(--texto-escuro-fixo)" : "var(--texto-invertido)";
+  // principal (sólido): texto e ícone seguem o Toast (claro, menos no aviso, que é amarelo nos dois temas)
+  const solidColor = intent === "warning" ? "var(--texto-escuro-fixo)" : "var(--texto-invertido)";
   const iconColor =
-    emphasis === "strong" ? strongColor
+    !subtle ? solidColor
     : intent === "neutral" ? "var(--icone-secundario)"
     : `var(--icone-${VARIANT_SUFFIX[intent]})`;
   const textColor =
-    emphasis === "strong" ? strongColor
+    !subtle ? solidColor
     : intent === "neutral" ? "var(--texto-primario)"
     : `var(--texto-${VARIANT_SUFFIX[intent]})`;
 
   return (
-    <div className={`${styles.alert} ${styles[intent]} ${emphasis === "strong" ? styles.strong : ""}`} role={role}>
+    <div className={`${styles.alert} ${styles[intent]} ${subtle ? "" : styles.solid}`} role={role}>
       <Icon name={INTENT_ICON[intent]} size="medium" color={iconColor} />
       <div className={styles.content}>
         {title && <strong className={styles.title}>{title}</strong>}
