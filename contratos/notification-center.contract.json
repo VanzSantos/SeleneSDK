@@ -101,7 +101,8 @@
     "typography": [
       "type-style.texto-p",
       "type-style.texto-micro",
-      "type-style.titulo-pp"
+      "type-style.titulo-pp",
+      "type-style.texto-m"
     ],
     "border": [
       "semantic.borda-base",
@@ -187,7 +188,8 @@
     "AJUSTADO a pedido do usuário — a área de clique do envelope passa a ter a altura dos botões de ação (botao-altura, 44px); o ícone mantém o tamanho.",
     "AJUSTADO a pedido do usuário — o envelope aberto também é clicável e marca como não lida, uma por vez (sem ação em lote); o respiro da direita do card passa a igualar o da esquerda.",
     "AJUSTADO a pedido do usuário — o título 'Notificações' passa a titulo-pp (20px), só neste componente; o Drawer não muda.",
-    "AJUSTADO a pedido do usuário — data e hora vão para o rodapé do card, alinhadas à direita, ao lado do envelope."
+    "AJUSTADO a pedido do usuário — data e hora vão para o rodapé do card, alinhadas à direita, ao lado do envelope.",
+    "AJUSTADO a pedido do usuário — título e mensagem passam de 14px (texto-p) para 16px (texto-m), o mesmo tamanho dos botões; a data segue em texto-micro (12px)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"
