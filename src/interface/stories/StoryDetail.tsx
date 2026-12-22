@@ -5,6 +5,7 @@ import { ContractPanel, contractNavItems } from "./specs/ContractPanel";
 import { OnThisPage, scrollToSection, type TocItem } from "./OnThisPage";
 import { SectionCard } from "./SectionCard";
 import { FeedbackButton } from "./FeedbackButton";
+import { ValidationButton } from "./ValidationButton";
 import { UsageNotice } from "./UsageNotice";
 import { getContractSource } from "./contractSource";
 import { Badge, type BadgeVariant } from "../../components/Badge/Badge";
@@ -190,7 +191,10 @@ export function StoryDetail({ story, theme, initialSection }: { story: StoryMeta
         )}
       </div>
       <aside className={story.previewSections?.length ? `${styles.toc} ${styles.tocExpanded}` : styles.toc}>
-        <div className={styles.feedback}><FeedbackButton title={story.title} storyId={story.id} theme={theme} /></div>
+        <div className={styles.feedback}>
+          <FeedbackButton title={story.title} storyId={story.id} theme={theme} />
+          {story.status === "validation" && <ValidationButton title={story.title} />}
+        </div>
         <OnThisPage storyId={story.id} items={tocItems} keepActiveVisible={Boolean(story.previewSections?.length)} />
       </aside>
     </div>
