@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Accordion } from "../../../components/Accordion/Accordion";
+import { Badge } from "../../../components/Badge/Badge";
 import styles from "../Demo.module.css";
 import { DemoCard } from "../DemoCard";
 
@@ -7,6 +8,21 @@ export function AccordionDemo() {
   const [singleOpen, setSingleOpen] = useState<string[]>(["faq-1"]);
   const [multipleOpen, setMultipleOpen] = useState<string[]>(["notas", "entrega"]);
   const [soloOpen, setSoloOpen] = useState<string[]>([]);
+
+  const [richOpen, setRichOpen] = useState<string[]>([]);
+
+  const richItems = [
+    { key: "dados", label: "Dados pessoais", subtitle: "Nome, documento e contato", icon: "user" as const, badge: <Badge variant="success" label="Completo" subtle />, content: <p>Todos os campos obrigatórios foram preenchidos.</p> },
+    { key: "preferencias", label: "Preferências", subtitle: "Idioma e notificações", icon: "gear" as const, badge: <Badge variant="warning" label="2 pendentes" subtle />, content: <p>Escolha o idioma e como quer receber os avisos.</p> },
+  ];
+
+  const [iconOpen, setIconOpen] = useState<string[]>([]);
+
+  const iconItems = [
+    { key: "conta", label: "Minha conta", icon: "user" as const, content: <p>Altere nome, e-mail e senha.</p> },
+    { key: "ajustes", label: "Configurações", icon: "gear" as const, content: <p>Escolha idioma, tema e notificações.</p> },
+    { key: "ajuda", label: "Ajuda", icon: "info" as const, content: <p>Perguntas frequentes e canais de atendimento.</p> },
+  ];
 
   const faqItems = [
     { key: "faq-1", label: "Como funciona o frete grátis?", content: <p>Pedidos acima de R$ 150 têm frete grátis pra todo o Brasil, calculado automaticamente no carrinho.</p> },
@@ -32,6 +48,14 @@ export function AccordionDemo() {
 
       <DemoCard title={"mode=\"multiple\""} description="Padrão — vários abertos ao mesmo tempo.">
         <Accordion items={detalhesItems} openKeys={multipleOpen} onChange={setMultipleOpen} />
+      </DemoCard>
+
+      <DemoCard title="Com ícone" description="Linha simples: ícone e título.">
+        <Accordion items={iconItems} openKeys={iconOpen} onChange={setIconOpen} />
+      </DemoCard>
+
+      <DemoCard title="Ícone, subtítulo e status" description="Opcionais por item.">
+        <Accordion items={richItems} openKeys={richOpen} onChange={setRichOpen} />
       </DemoCard>
 
       <DemoCard title="Item único" description="Collapsible — mesmo componente, array de 1.">

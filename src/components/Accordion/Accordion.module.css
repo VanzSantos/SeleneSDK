@@ -12,10 +12,14 @@
   border-top: 1px solid var(--borda-base);
 }
 
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
 .header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--espaco-m);
   width: 100%;
   background: none;
@@ -30,6 +34,14 @@
   line-height: var(--texto-m-forte-line-height);
 }
 
+.header:not(:disabled):hover {
+  background: var(--fundo-secundario);
+}
+
+.header:not(:disabled):active {
+  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
+}
+
 .header:disabled {
   color: var(--texto-inativo);
   cursor: not-allowed;
@@ -41,13 +53,35 @@
 }
 
 .label {
+  flex: 1;
   min-width: 0;
+}
+
+.subtitle {
+  display: block;
+  color: var(--texto-secundario);
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-p-size);
+  font-weight: 400;
+  line-height: var(--texto-p-line-height);
+}
+
+.leading,
+.badge {
+  flex-shrink: 0;
+  display: inline-flex;
 }
 
 .caret {
   flex-shrink: 0;
   display: inline-flex;
+  color: var(--acao-primaria);
   transition: transform 0.15s ease;
+}
+
+.header:disabled .caret,
+.header:disabled .subtitle {
+  color: var(--texto-inativo);
 }
 
 .caretOpen {
@@ -58,6 +92,17 @@
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.2s ease;
+}
+
+/* fechado: fora do Tab e do leitor de tela; a visibilidade só some depois da animação */
+.panel {
+  visibility: hidden;
+  transition: visibility 0s 0.2s;
+}
+
+.panelWrapperOpen .panel {
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .panelWrapperOpen {
@@ -75,4 +120,12 @@
 
 .panelWrapperOpen .panel {
   padding-bottom: var(--espaco-p);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .panelWrapper,
+  .panel {
+    transition: none;
+  }
 }
