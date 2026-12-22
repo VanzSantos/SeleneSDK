@@ -1,0 +1,165 @@
+{
+  "name": "NotificationCard",
+  "originalName": "CardDeNotificacao",
+  "oneLiner": "Card de uma notificação: título, mensagem, ação, data e o envelope de lida/não lida, com seleção opcional.",
+  "category": "display",
+  "status": "stable",
+  "whenToUse": "Uma notificação ou mensagem com estado de lida/não lida, no NotificationCenter ou em uma lista de avisos na própria página.",
+  "whenNotToUse": "Aviso de uma ação que acabou de acontecer (Toast); mensagem de estado da página (Alert); cartão sem lido/não lido (Card ou ActionCard).",
+  "anatomy": [
+    "Título sempre em negrito (texto-m)",
+    "Mensagem opcional (texto-p), aceita Link",
+    "Rodapé — ação à esquerda, sempre com aparência de link (Button link, ou Link quando há href) e data à direita (texto-micro)",
+    "Coluna da direita — checkbox no canto superior (só com onSelectedChange) e envelope no canto inferior (fechado = não lida, aberto = lida)",
+    "Fundo verde claro na não lida e cinza bem claro na lida"
+  ],
+  "dependencies": [
+    "Button",
+    "Checkbox",
+    "Link",
+    "Icon"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Título da notificação."
+    },
+    {
+      "name": "description",
+      "type": "node",
+      "required": false,
+      "description": "Mensagem; aceita Link."
+    },
+    {
+      "name": "timestamp",
+      "type": "string",
+      "required": false,
+      "description": "Data e hora já formatadas."
+    },
+    {
+      "name": "read",
+      "type": "boolean",
+      "required": true,
+      "description": "Lida ou não lida."
+    },
+    {
+      "name": "action",
+      "type": "object",
+      "required": false,
+      "description": "{ label, icon, href?, external?, onPress? }."
+    },
+    {
+      "name": "onMarkAsRead",
+      "type": "function",
+      "required": false,
+      "description": "Quando existe, o envelope fechado vira botão."
+    },
+    {
+      "name": "onMarkAsUnread",
+      "type": "function",
+      "required": false,
+      "description": "Quando existe, o envelope aberto vira botão."
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "required": false,
+      "description": "Seleção marcada."
+    },
+    {
+      "name": "onSelectedChange",
+      "type": "function",
+      "required": false,
+      "description": "(selected) => void. Quando existe, o card ganha o checkbox."
+    },
+    {
+      "name": "selecting",
+      "type": "boolean",
+      "required": false,
+      "description": "Mantém o checkbox visível quando há seleção em andamento na lista."
+    }
+  ],
+  "variants": [],
+  "states": [
+    "unread",
+    "read",
+    "selected"
+  ],
+  "tokensAllowed": {
+    "background": [
+      "semantic.fundo-secundario",
+      "semantic.fundo-superficie",
+      "semantic.acao-primaria"
+    ],
+    "text": [
+      "semantic.texto-primario",
+      "semantic.texto-secundario",
+      "semantic.icone-secundario"
+    ],
+    "radius": [
+      "structural.raio-pp"
+    ],
+    "spacing": [
+      "structural.espaco-xp",
+      "structural.espaco-pp",
+      "structural.espaco-p",
+      "structural.espaco-m"
+    ],
+    "typography": [
+      "type-style.texto-m",
+      "type-style.texto-p",
+      "type-style.texto-micro"
+    ]
+  },
+  "a11y": {
+    "role": "sem role própria; em listas, o consumidor envolve em ul/li.",
+    "requiredAria": [
+      "Envelope e checkbox com nome acessível que inclui o título",
+      "Não lida anunciada por texto oculto, não só pela cor"
+    ],
+    "keyboard": [
+      "Tab percorre links, ação, checkbox (aparece ao receber foco) e envelope"
+    ],
+    "contrastMin": "4,5:1 para textos sobre os dois fundos."
+  },
+  "events": {
+    "status": "não definido no contrato original"
+  },
+  "composition": {
+    "canContain": [
+      "Button",
+      "Checkbox",
+      "Link",
+      "Icon"
+    ],
+    "canBeContainedBy": [
+      "NotificationCenter",
+      "lista de avisos em uma página"
+    ],
+    "doNotCombine": [
+      "card dentro de card"
+    ]
+  },
+  "forbidden": [
+    "ícone decorativo à esquerda",
+    "checkbox visível só no hover (precisa aparecer no foco do teclado e em tela de toque)",
+    "ação principal dentro do texto",
+    "cor fora da whitelist de tokensAllowed",
+    "ação do card como botão preenchido ou secundário",
+    "ação sem ícone, ou com ícone sem relação com o rótulo"
+  ],
+  "decisions": [
+    "Extraído do NotificationCenter a pedido do usuário — 'o card deve virar um componente separado'. Visual e comportamento são os mesmos já aprovados lá.",
+    "Sem onSelectedChange não há checkbox, e sem o callback do estado atual o envelope é só um ícone: assim o card também serve fora do NotificationCenter.",
+    "AJUSTADO a pedido do usuário — o envelope fica sempre no rodapé, também quando não há checkbox.",
+    "AJUSTADO a pedido do usuário — as ações (Revisar, Baixar e afins) são sempre do tipo link.",
+    "AJUSTADO a pedido do usuário — as ações principais têm ícone ligado ao rótulo (icon obrigatório em action).",
+    "AJUSTADO a pedido do usuário — o respiro de baixo segue a mesma lógica do da direita: o ícone do envelope fica a espaco-m das duas bordas.",
+    "STATUS — Pronto, aprovado por Vangelis Santos."
+  ],
+  "references": {
+    "tokensFile": "tokens/tokens.json"
+  }
+}

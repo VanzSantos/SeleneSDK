@@ -1,27 +1,18 @@
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useState } from "react";
 import { Button } from "../Button/Button";
 import { Badge } from "../Badge/Badge";
 import { Drawer } from "../Drawer/Drawer";
-import { Checkbox } from "../Checkbox/Checkbox";
 import { EmptyState } from "../EmptyState/EmptyState";
 import { ConfirmDialog } from "../ConfirmDialog/ConfirmDialog";
-import { Link } from "../Link/Link";
-import { Icon } from "../Icon/Icon";
 import { Tabs } from "../Tabs/Tabs";
 import { TabPanel } from "../Tabs/TabPanel";
+import { NotificationCard, type NotificationCardProps } from "../NotificationCard/NotificationCard";
 import styles from "./NotificationCenter.module.css";
 
-export interface NotificationItem {
+export interface NotificationItem extends Pick<NotificationCardProps, "title" | "description" | "timestamp" | "read" | "action"> {
   id: string;
-  title: string;
-  /** Texto da mensagem; aceita Link no meio do texto (use underline). */
-  description?: ReactNode;
-  timestamp?: string;
-  read: boolean;
   /** Título de agrupamento (ex.: "Hoje", "15 de abril"); itens seguidos com o mesmo valor ficam juntos. */
   group?: string;
-  /** Ação principal; aparece sempre no mesmo lugar. Com href vira link, sem href vira botão. */
-  action?: { label: string; href?: string; external?: boolean; onPress?: () => void };
 }
 
 export interface NotificationCenterProps {
@@ -90,11 +81,6 @@ export function NotificationCenter({
     setSelected(allVisibleSelected ? new Set() : new Set(visible.map((item) => item.id)));
   }
 
-  function toggleRead(item: NotificationItem) {
-    if (item.read) onMarkAsUnread?.(item.id);
-    else onMarkAsRead(item.id);
-  }
-
   function markSelectedAsRead() {
     selected.forEach((id) => onMarkAsRead(id));
     setSelected(new Set());
@@ -124,52 +110,19 @@ export function NotificationCenter({
           {group.title && <h3 className={styles.groupTitle}>{group.title}</h3>}
           <ul className={styles.list}>
             {group.items.map((item) => (
-              <li key={item.id} className={`${styles.item} ${item.read ? "" : styles.itemUnread} ${selected.size > 0 ? styles.itemSelecting : ""}`}>
-                <div className={styles.content}>
-                  <span className={item.read ? styles.titleRead : styles.titleUnread}>
-                    {!item.read && <span className={styles.srOnly}>Não lida: </span>}
-                    {item.title}
-                  </span>
-                  {item.description && <div className={styles.description}>{item.description}</div>}
-                  {(item.action || item.timestamp) && (
-                    <div className={styles.itemFooter}>
-                      {item.action &&
-                        (item.action.href ? (
-                          <span className={styles.actionLink}>
-                            <Link href={item.action.href} label={item.action.label} external={item.action.external} underline onPress={item.action.onPress} />
-                          </span>
-                        ) : (
-                          <Button variant="secondary" label={item.action.label} onPress={item.action.onPress} />
-                        ))}
-                      {item.timestamp && <span className={styles.timestamp}>{item.timestamp}</span>}
-                    </div>
-                  )}
-                </div>
-
-                {/* coluna da direita: checkbox e, na mesma vertical, o envelope (fechado = não lida) */}
-                <div className={styles.aside}>
-                  <span className={styles.itemCheckbox}>
-                    <Checkbox
-                      checked={selected.has(item.id)}
-                      onChange={(checked) => toggleSelected(item.id, checked)}
-                      label={`Selecionar "${item.title}"`}
-                      hideLabel
-                    />
-                  </span>
-                  <span className={styles.envelope}>
-                    {item.read && !onMarkAsUnread ? (
-                      <Icon name="envelope-simple-open" size="medium" color="var(--icone-secundario)" decorative={false} accessibleLabel="Lida" />
-                    ) : (
-                      <Button
-                        variant="link"
-                        iconOnly
-                        leftIcon={item.read ? "envelope-simple-open" : "envelope-simple"}
-                        accessibleLabel={`Marcar como ${item.read ? "não lida" : "lida"}: ${item.title}`}
-                        onPress={() => toggleRead(item)}
-                      />
-                    )}
-                  </span>
-                </div>
+              <li key={item.id}>
+                <NotificationCard
+                  title={item.title}
+                  description={item.description}
+                  timestamp={item.timestamp}
+                  read={item.read}
+                  action={item.action}
+                  onMarkAsRead={() => onMarkAsRead(item.id)}
+                  onMarkAsUnread={onMarkAsUnread && (() => onMarkAsUnread(item.id))}
+                  selected={selected.has(item.id)}
+                  onSelectedChange={(checked) => toggleSelected(item.id, checked)}
+                  selecting={selected.size > 0}
+                />
               </li>
             ))}
           </ul>

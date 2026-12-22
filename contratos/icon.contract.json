@@ -148,7 +148,8 @@
     "MANTIDO — o AuroraDS usa a biblioteca própria de ícones; o Selene usa Phosphor com tamanhos e cores por token. Trocar a biblioteca é decisão de produto e fica fora desta revisão. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
-    "EXTENSÃO — 'envelope-simple' e 'envelope-simple-open', sob demanda do NotificationCenter (mensagem não lida e lida)."
+    "EXTENSÃO — 'envelope-simple' e 'envelope-simple-open', sob demanda do NotificationCenter (mensagem não lida e lida).",
+    "EXTENSÃO — 'book-open', sob demanda do NotificationCard (ações de leitura, como Ler política)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — coleções Cores Semânticas (grupo Ícones) e Estrutural (grupo Ícones)"
