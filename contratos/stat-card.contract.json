@@ -214,7 +214,8 @@
     "AJUSTADO a pedido do usuário (referências visuais) — variação opcional no topo (trendPosition='header').",
     "AJUSTADO a pedido do usuário — ação opcional 'Ver mais' clicável no rodapé (Link). O card em si continua sem onClick.",
     "AJUSTADO a pedido do usuário (referências visuais) — versão sem divisória (divider=false).",
-    "AJUSTADO a pedido do usuário — valor maior (titulo-p) e mesmo respiro nos quatro lados (o do Card); substitui o padding vertical reduzido."
+    "AJUSTADO a pedido do usuário — valor maior (titulo-p) e mesmo respiro nos quatro lados (o do Card); substitui o padding vertical reduzido.",
+    "AJUSTADO a pedido do usuário — o respiro de 24px em cima e embaixo ficou grande; volta para 16px, com 24px nas laterais. O valor maior permanece."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos e Ícones de Sinalização), Estrutural (raio-pp, espaco-xp/pp/p, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro, texto-g-forte)"

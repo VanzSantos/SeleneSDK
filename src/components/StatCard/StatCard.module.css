@@ -5,8 +5,9 @@
 }
 
 .content {
-  /* o respiro é o do Card: 24px nos quatro lados */
-  margin: 0;
+  /* 16px em cima e embaixo (o Card dá 24px, que ficava folgado); 24px nas laterais */
+  margin-top: calc(var(--espaco-pp) * -1);
+  margin-bottom: calc(var(--espaco-pp) * -1);
 }
 
 /* com rodapé, ele encosta na base do Card e define o próprio respiro */
