@@ -86,6 +86,12 @@
       "default": false,
       "required": false,
       "description": "true = borda do card fica vermelha clara (borda-erro, mesmo token usado em campos com state='error'), via box-shadow 1px por FORA da borda do Card. Opt-in, NÃO derivado automaticamente de trendTone='error' — nem todo card com tendência ruim precisa desse destaque extra de borda, é uma decisão de quem consome caso a caso (ver decisions)."
+    },
+    {
+      "name": "trendPosition",
+      "type": "enum (\"footer\" | \"header\")",
+      "required": false,
+      "description": "Onde fica a variação. header = no topo, à direita do rótulo; com icon ela permanece no rodapé. Padrão: footer."
     }
   ],
   "variants": [],
@@ -190,7 +196,8 @@
     "BUG REAL corrigido a pedido do usuário — o gap entre o rótulo (topo) e o valor grande ficava MAIOR quando icon estava presente do que quando ausente (~9px vs. 0px). Causa: o cabeçalho (label + iconCircle) era um flex row com align-items:center — como o iconCircle (36px) é mais alto que o texto do label (~20px), o label ficava centralizado dentro de uma linha de 36px, sobrando espaço vazio embaixo do próprio texto antes do valor começar; sem ícone, a linha do cabeçalho tinha exatamente a altura do label, sem sobra. Corrigido tirando o iconCircle do fluxo flex (position:absolute, ancorado no canto superior direito do header, que virou position:relative) — a altura do cabeçalho passa a ser SEMPRE só a do texto do label, com ou sem ícone, garantindo o mesmo gap label→valor nos dois casos. .header ganha padding-right (só quando icon está presente, via classe condicional) pra reservar o espaço do círculo e não deixar o texto do label passar por baixo dele.",
     "ADOTADO — herda os cantos maiores do Card (raio-m); o anel de estado crítico (borda-erro) foi ajustado para o mesmo raio.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "AJUSTADO a pedido do usuário — a divisória do rodapé vai de borda a borda do card e o rodapé tem o mesmo respiro em cima e embaixo (espaco-p)."
+    "AJUSTADO a pedido do usuário — a divisória do rodapé vai de borda a borda do card e o rodapé tem o mesmo respiro em cima e embaixo (espaco-p).",
+    "AJUSTADO a pedido do usuário (referências visuais) — variação opcional no topo (trendPosition='header')."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos e Ícones de Sinalização), Estrutural (raio-pp, espaco-xp/pp/p, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro, texto-g-forte)"

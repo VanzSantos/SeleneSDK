@@ -12,6 +12,8 @@ export interface StatCardProps {
   trendDirection?: StatCardTrendDirection;
   trendValue?: string;
   trendTone?: StatCardTrendTone;
+  /** "header" leva a variação para o topo, ao lado do rótulo. Com icon ela fica no rodapé. */
+  trendPosition?: "footer" | "header";
   helperText?: string;
   elevation?: CardElevation;
   /** true = borda do card fica vermelha (acao-destrutiva). Opt-in, não derivado automaticamente de trendTone — nem todo card com tendência de erro é "crítico" a ponto de precisar de borda. */
@@ -43,6 +45,7 @@ export function StatCard({
   trendDirection,
   trendValue,
   trendTone,
+  trendPosition = "footer",
   helperText,
   elevation = "none",
   critical = false,
@@ -50,14 +53,23 @@ export function StatCard({
   const tone = trendDirection ? (trendTone ?? DEFAULT_TONE[trendDirection]) : undefined;
   const toneColor = tone ? TONE_COLOR_VAR[tone] : "var(--icone-secundario)";
   const resolvedTone = tone ?? "neutral";
-  const hasFooter = Boolean((trendDirection && trendValue) || helperText);
+  const trend =
+    trendDirection && trendValue ? (
+      <span className={styles.trend} style={{ color: toneColor }}>
+        {trendValue}
+      </span>
+    ) : null;
+  const trendInHeader = trendPosition === "header" && !icon;
+  const footerTrend = trendInHeader ? null : trend;
+  const hasFooter = Boolean(footerTrend || helperText);
 
   return (
     <div className={critical ? styles.criticalWrapper : undefined}>
       <Card padding="medium" elevation={elevation}>
         <div className={hasFooter ? `${styles.content} ${styles.withFooter}` : styles.content}>
-          <div className={icon ? `${styles.header} ${styles.headerWithIcon}` : styles.header}>
+          <div className={[styles.header, icon ? styles.headerWithIcon : "", trendInHeader ? styles.headerWithTrend : ""].filter(Boolean).join(" ")}>
             <span className={styles.label}>{label}</span>
+            {trendInHeader && trend}
             {icon && (
               <span
                 className={styles.iconCircle}
@@ -83,11 +95,7 @@ export function StatCard({
           {hasFooter ? (
             <div className={styles.footer}>
               <span className={styles.footerText}>
-                {trendDirection && trendValue && (
-                  <span className={styles.trend} style={{ color: toneColor }}>
-                    {trendValue}
-                  </span>
-                )}
+                {footerTrend}
                 {helperText && <span className={styles.helperText}>{helperText}</span>}
               </span>
               <Icon name="arrow-right" size="small" color="var(--icone-secundario)" decorative />

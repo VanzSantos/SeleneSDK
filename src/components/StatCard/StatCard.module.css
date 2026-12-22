@@ -36,6 +36,13 @@
   padding-right: 44px;
 }
 
+.headerWithTrend {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espaco-pp);
+}
+
 .iconCircle {
   position: absolute;
   top: 0;
