@@ -11,7 +11,7 @@
     "Drawer reaproveitado, à direita, title='Notificações', size='large'",
     "Abas — 'Todas as mensagens' e 'Somente não lidas' (com a quantidade de não lidas)",
     "Lista agrupada por group — título sempre em negrito; fundo verde claro se não lida, cinza bem claro se lida, texto, data; ação à esquerda",
-    "Coluna da direita: envelope abaixo do checkbox (fechado = não lida, e clicar marca como lida; aberto = lida). Checkbox no canto superior direito de cada item — aparece no hover, no foco do teclado, com alguma seleção e sempre em tela de toque",
+    "Coluna da direita: checkbox no canto superior e envelope no canto inferior (fechado = não lida, e clicar marca como lida; aberto = lida). Checkbox no canto superior direito de cada item — aparece no hover, no foco do teclado, com alguma seleção e sempre em tela de toque",
     "Rodapé fixo — 'Selecionar todas'/'Desmarcar todas'; sem seleção, 'Marcar todas como lidas'; com seleção, 'Apagar' com contador e 'Marcar como lidas'",
     "Lista vazia (sem notificações, ou filtro 'apenas não lidas' sem nenhum resultado) — EmptyState (ícone 'bell', título/descrição variam conforme o motivo de estar vazia)",
     "ConfirmDialog (componente já existente, reaproveitado) — sempre aparece antes de excluir as selecionadas, confirmVariant='destructive', descrição sempre deixa claro que a ação não pode ser desfeita"
@@ -174,7 +174,8 @@
     "AJUSTADO a pedido do usuário — os rótulos das abas passam a ser 'Todas as mensagens' e 'Somente não lidas'.",
     "AJUSTADO a pedido do usuário — o título das lidas também fica em negrito e as lidas ganham fundo cinza bem claro; o que separa lida de não lida é o fundo (cinza ou verde), o 'Marcar como lida' e o texto 'Não lida' para leitor de tela.",
     "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
-    "AJUSTADO a pedido do usuário — 'Marcar como lida' vira um envelope abaixo do checkbox: fechado na não lida (clicar marca como lida), aberto na lida. Volta para Validação até nova aprovação."
+    "AJUSTADO a pedido do usuário — 'Marcar como lida' vira um envelope abaixo do checkbox: fechado na não lida (clicar marca como lida), aberto na lida. Volta para Validação até nova aprovação.",
+    "AJUSTADO a pedido do usuário — o envelope fica no canto inferior direito do item, na mesma vertical do checkbox."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"

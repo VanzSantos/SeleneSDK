@@ -95,12 +95,14 @@
   background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
 }
 
-/* coluna da direita: checkbox em cima, envelope logo abaixo, os dois centrados na mesma vertical */
+/* coluna da direita: checkbox no canto de cima, envelope no canto de baixo, centrados na mesma vertical */
 .aside {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  align-self: stretch;
   align-items: center;
+  justify-content: space-between;
   gap: var(--espaco-pp);
   width: var(--espaco-gg);
 }
