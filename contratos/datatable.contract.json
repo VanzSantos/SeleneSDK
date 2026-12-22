@@ -301,6 +301,24 @@
       "name": "emptyStateDescription",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "rowActions",
+      "type": "function",
+      "required": false,
+      "description": "(row, helpers) => Array de { label, icon, onPress, accessibleLabel?, destructive? }. A tabela cria a coluna fixa 'Ações'; em edição mostra Salvar e Cancelar."
+    },
+    {
+      "name": "rowActionsDisplay",
+      "type": "enum",
+      "enum": [
+        "auto",
+        "icons",
+        "menu"
+      ],
+      "default": "auto",
+      "required": false,
+      "description": "'auto' mostra ícones e troca para o menu '…' quando a tabela passa da largura disponível."
     }
   ],
   "variants": [
@@ -511,7 +529,10 @@
     "NÃO ADOTADO — célula de avatar em círculo verde claro e menu de ações em popover: o Selene já tem tipos de célula próprios; fica como proposta.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "CORRIGIDO (pedido do usuário): o cabeçalho cinza (fundo-secundario) estava com as pontas muito arredondadas (pílula, raio-m). Agora não tem raio próprio: segue o contêiner da tabela (raio-pp, overflow hidden). Só o cinza do cabeçalho muda; linhas, densidades e seleção seguem iguais.",
-    "AJUSTADO a pedido do usuário — o rodapé de paginação passa a ser o componente Pagination, em vez de uma cópia interna."
+    "AJUSTADO a pedido do usuário — o rodapé de paginação passa a ser o componente Pagination, em vez de uma cópia interna.",
+    "AJUSTADO a pedido do usuário — cabeçalho sem caixa alta, com a seta de ordenação junto do nome.",
+    "AJUSTADO a pedido do usuário — rowActions: poucos dados mostram ícones; tabela apertada mostra o menu '…', com as destrutivas separadas em vermelho e navegação por setas.",
+    "Exemplos de célula (avatar com nome, status com ponto, barra de progresso) vivem na demonstração e usam render; o ponto é decorativo, o texto carrega o status."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m/g, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro-forte, texto-g-forte)"

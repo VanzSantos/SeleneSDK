@@ -1,10 +1,11 @@
-import { useId, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import {
   useFloating,
   useClick,
   useDismiss,
   useRole,
   useInteractions,
+  useListNavigation,
   offset,
   flip,
   shift,
@@ -12,7 +13,7 @@ import {
   FloatingPortal,
   FloatingFocusManager,
 } from "@floating-ui/react";
-import { Icon } from "../Icon/Icon";
+import { Icon, type IconName } from "../Icon/Icon";
 import { Button } from "../Button/Button";
 import { Checkbox } from "../Checkbox/Checkbox";
 import { Skeleton } from "../Skeleton/Skeleton";
@@ -60,6 +61,18 @@ export interface DatatableColumn<T> {
   sticky?: "right";
 }
 
+export interface DatatableRowAction {
+  label: string;
+  icon: IconName;
+  onPress: () => void;
+  /** Nome acessível no modo ícone (ex.: "Editar pedido 1001"). Padrão: label. */
+  accessibleLabel?: string;
+  /** Ação destrutiva: no menu fica separada, em vermelho. */
+  destructive?: boolean;
+}
+
+export type DatatableRowActionsDisplay = "auto" | "icons" | "menu";
+
 export interface DatatableFilterValue {
   columnKey: string;
   value: string;
@@ -104,6 +117,11 @@ export interface DatatableProps<T extends Record<string, unknown>> {
   onDisabledRowKeysChange?: (disabledRowKeys: string[]) => void;
   onExport?: (format: DatatableExportFormat, rows: T[]) => void;
 
+  /** Ações de cada linha; a tabela cria a coluna "Ações". */
+  rowActions?: (row: T, helpers: DatatableRowHelpers) => DatatableRowAction[];
+  /** "auto" mostra ícones e troca para o menu "…" quando a tabela fica apertada. */
+  rowActionsDisplay?: DatatableRowActionsDisplay;
+
   loading?: boolean;
   skeletonRowCount?: number;
   emptyStateTitle?: string;
@@ -141,6 +159,68 @@ const EXPORT_FORMATS: { value: DatatableExportFormat; label: string }[] = [
   { value: "xlsx", label: "Exportar XLSX" },
 ];
 
+/** Menu "…" de uma linha: setas percorrem os itens, Esc fecha e o foco volta ao botão. */
+function RowActionsMenu({ actions, label }: { actions: DatatableRowAction[]; label: string }) {
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const items = useRef<(HTMLElement | null)[]>([]);
+  const { refs, floatingStyles, context } = useFloating({
+    open,
+    onOpenChange: setOpen,
+    placement: "bottom-end",
+    whileElementsMounted: autoUpdate,
+    middleware: [offset(4), flip(), shift({ padding: 8 })],
+  });
+  const { getReferenceProps, getFloatingProps, getItemProps } = useInteractions([
+    useClick(context),
+    useDismiss(context),
+    useRole(context, { role: "menu" }),
+    useListNavigation(context, { listRef: items, activeIndex, onNavigate: setActiveIndex, loop: true }),
+  ]);
+  // destrutivas vão para o fim, depois do divisor
+  const ordered = [...actions.filter((a) => !a.destructive), ...actions.filter((a) => a.destructive)];
+  const firstDestructive = ordered.findIndex((a) => a.destructive);
+
+  return (
+    <>
+      <button type="button" ref={refs.setReference} className={styles.menuTrigger} aria-label={label} {...getReferenceProps()}>
+        <Icon name="dots-three" size="medium" color="var(--icone-secundario)" decorative />
+      </button>
+      {open && (
+        <FloatingPortal>
+          <FloatingFocusManager context={context} modal={false}>
+            <div ref={refs.setFloating} style={floatingStyles} className={`${styles.popover} ${styles.popoverWide}`} {...getFloatingProps()}>
+              {ordered.map((action, index) => (
+                <button
+                  key={action.label}
+                  type="button"
+                  role="menuitem"
+                  tabIndex={activeIndex === index ? 0 : -1}
+                  ref={(el) => {
+                    items.current[index] = el;
+                  }}
+                  className={`${styles.menuItem} ${action.destructive ? styles.menuItemDestructive : ""} ${
+                    index === firstDestructive && index > 0 ? styles.menuItemSeparated : ""
+                  }`}
+                  {...getItemProps({
+                    onClick: () => {
+                      setOpen(false);
+                      action.onPress();
+                    },
+                  })}
+                >
+                  <Icon name={action.icon} size="small" color="currentColor" decorative />
+                  {action.label}
+                </button>
+              ))}
+            </div>
+          </FloatingFocusManager>
+        </FloatingPortal>
+      )}
+    </>
+  );
+}
+
 export function Datatable<T extends Record<string, unknown>>({
   columns,
   data,
@@ -174,6 +254,8 @@ export function Datatable<T extends Record<string, unknown>>({
   disabledRowKeys = [],
   onDisabledRowKeysChange,
   onExport,
+  rowActions,
+  rowActionsDisplay = "auto",
   loading = false,
   skeletonRowCount = 5,
   emptyStateTitle = "Nenhum registro encontrado.",
@@ -350,7 +432,55 @@ export function Datatable<T extends Record<string, unknown>>({
     setConfirmation(null);
   }
 
-  const totalColCount = visibleColumns.length + (selectable ? 1 : 0);
+  const totalColCount = visibleColumns.length + (selectable ? 1 : 0) + (rowActions ? 1 : 0);
+
+  // "auto": com ícones, se a tabela passar da largura disponível, guarda quanto ela precisava e troca
+  // para o menu; os ícones voltam só quando couber essa largura (sem ficar alternando).
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const layoutKey = `${visibleColumns.map((c) => c.key).join()}|${currentPageKeys.join()}|${allowDensityToggle ? internalDensity : density}|${loading}`;
+  const [tight, setTight] = useState<{ key: string; width: number } | null>(null);
+  const isTight = tight?.key === layoutKey;
+
+  useLayoutEffect(() => {
+    const area = scrollRef.current;
+    if (!area || !rowActions || rowActionsDisplay !== "auto") return;
+    const measure = () => {
+      if (!isTight) {
+        if (area.scrollWidth > area.clientWidth + 1) setTight({ key: layoutKey, width: area.scrollWidth });
+      } else if (area.clientWidth >= (tight?.width ?? 0)) setTight(null);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(area);
+    return () => observer.disconnect();
+  });
+
+  const asMenu = rowActionsDisplay === "menu" || (rowActionsDisplay === "auto" && isTight);
+
+  function renderRowActions(row: T, key: string, helpers: DatatableRowHelpers) {
+    // em edição, salvar e cancelar ficam sempre à vista
+    const actions: DatatableRowAction[] = helpers.isEditing
+      ? [
+          { label: "Salvar alterações", icon: "check", onPress: helpers.requestSave },
+          { label: "Cancelar edição", icon: "x", onPress: helpers.cancelEdit },
+        ]
+      : rowActions?.(row, helpers) ?? [];
+    if (asMenu && !helpers.isEditing) return <RowActionsMenu actions={actions} label={`Ações da linha ${key}`} />;
+    return (
+      <div className={styles.rowActions}>
+        {actions.map((action) => (
+          <Button
+            key={action.label}
+            variant="link"
+            iconOnly
+            leftIcon={action.icon}
+            accessibleLabel={action.accessibleLabel ?? action.label}
+            onPress={action.onPress}
+          />
+        ))}
+      </div>
+    );
+  }
 
   function handlePageSizeChange(newSize: number) {
     // Troca de pageSize sempre reseta page pra 1 (contratos/datatable.contract.json, decisions).
@@ -493,7 +623,7 @@ export function Datatable<T extends Record<string, unknown>>({
       )}
 
       <div className={styles.wrapper} aria-busy={loading || undefined}>
-        <div className={styles.scrollArea}>
+        <div className={styles.scrollArea} ref={scrollRef}>
           <table className={`${styles.table} ${styles[effectiveDensity]}`} aria-label={accessibleLabel}>
             <thead className={styles.thead}>
               <tr>
@@ -530,7 +660,7 @@ export function Datatable<T extends Record<string, unknown>>({
                       style={{ width: column.width }}
                       aria-sort={ariaSort as React.AriaAttributes["aria-sort"]}
                     >
-                      <div className={styles.thContent}>
+                      <div className={`${styles.thContent} ${column.align === "right" ? styles.thRight : column.align === "center" ? styles.thCenter : ""}`}>
                         <div className={styles.titleArea}>
                           {column.filterable && isFilterOpen ? (
                             <input
@@ -588,6 +718,11 @@ export function Datatable<T extends Record<string, unknown>>({
                     </th>
                   );
                 })}
+                {rowActions && (
+                  <th scope="col" className={`${styles.th} ${styles.thActions} ${styles.stickyRight}`}>
+                    <span className={styles.headerLabel}>Ações</span>
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -604,6 +739,11 @@ export function Datatable<T extends Record<string, unknown>>({
                         <Skeleton shape="text" />
                       </td>
                     ))}
+                    {rowActions && (
+                      <td className={`${styles.td} ${styles.stickyRight}`}>
+                        <Skeleton shape="text" />
+                      </td>
+                    )}
                   </tr>
                 ))
               ) : pageRows.length === 0 ? (
@@ -672,6 +812,9 @@ export function Datatable<T extends Record<string, unknown>>({
                           </td>
                         );
                       })}
+                      {rowActions && (
+                        <td className={`${styles.td} ${styles.tdActions} ${styles.stickyRight}`}>{renderRowActions(row, key, helpers)}</td>
+                      )}
                     </tr>
                   );
                 })
