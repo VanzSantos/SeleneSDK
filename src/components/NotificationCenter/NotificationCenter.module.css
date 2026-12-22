@@ -104,14 +104,26 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espaco-pp);
-  width: var(--espaco-gg);
+  width: var(--botao-altura);
 }
 
 .envelope {
   display: inline-flex;
   justify-content: center;
-  min-height: var(--alvo-minimo);
   align-items: center;
+  width: var(--botao-altura);
+  height: var(--botao-altura);
+}
+
+/* área de clique da mesma altura dos botões de ação; o ícone não muda de tamanho */
+.envelope button {
+  width: var(--botao-altura);
+  height: var(--botao-altura);
+  border-radius: var(--raio-pp);
+}
+
+.envelope button:hover {
+  background: var(--fundo-secundario);
 }
 
 /* o checkbox aparece com o mouse, com o foco do teclado, quando está marcado e enquanto houver

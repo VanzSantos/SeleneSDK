@@ -175,7 +175,8 @@
     "AJUSTADO a pedido do usuário — o título das lidas também fica em negrito e as lidas ganham fundo cinza bem claro; o que separa lida de não lida é o fundo (cinza ou verde), o 'Marcar como lida' e o texto 'Não lida' para leitor de tela.",
     "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
     "AJUSTADO a pedido do usuário — 'Marcar como lida' vira um envelope abaixo do checkbox: fechado na não lida (clicar marca como lida), aberto na lida. Volta para Validação até nova aprovação.",
-    "AJUSTADO a pedido do usuário — o envelope fica no canto inferior direito do item, na mesma vertical do checkbox."
+    "AJUSTADO a pedido do usuário — o envelope fica no canto inferior direito do item, na mesma vertical do checkbox.",
+    "AJUSTADO a pedido do usuário — a área de clique do envelope passa a ter a altura dos botões de ação (botao-altura, 44px); o ícone mantém o tamanho."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"
