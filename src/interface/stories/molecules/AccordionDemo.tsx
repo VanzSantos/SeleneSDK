@@ -16,6 +16,14 @@ export function AccordionDemo() {
     { key: "preferencias", label: "Preferências", subtitle: "Idioma e notificações", icon: "gear" as const, badge: <Badge variant="warning" label="2 pendentes" subtle />, content: <p>Escolha o idioma e como quer receber os avisos.</p> },
   ];
 
+  const [iconOpen, setIconOpen] = useState<string[]>([]);
+
+  const iconItems = [
+    { key: "conta", label: "Minha conta", icon: "user" as const, content: <p>Altere nome, e-mail e senha.</p> },
+    { key: "ajustes", label: "Configurações", icon: "gear" as const, content: <p>Escolha idioma, tema e notificações.</p> },
+    { key: "ajuda", label: "Ajuda", icon: "info" as const, content: <p>Perguntas frequentes e canais de atendimento.</p> },
+  ];
+
   const faqItems = [
     { key: "faq-1", label: "Como funciona o frete grátis?", content: <p>Pedidos acima de R$ 150 têm frete grátis pra todo o Brasil, calculado automaticamente no carrinho.</p> },
     { key: "faq-2", label: "Posso trocar um produto?", content: <p>Sim, até 30 dias após o recebimento, desde que o produto esteja sem uso e com a etiqueta original.</p> },
@@ -40,6 +48,10 @@ export function AccordionDemo() {
 
       <DemoCard title={"mode=\"multiple\""} description="Padrão — vários abertos ao mesmo tempo.">
         <Accordion items={detalhesItems} openKeys={multipleOpen} onChange={setMultipleOpen} />
+      </DemoCard>
+
+      <DemoCard title="Com ícone" description="Linha simples: ícone e título.">
+        <Accordion items={iconItems} openKeys={iconOpen} onChange={setIconOpen} />
       </DemoCard>
 
       <DemoCard title="Ícone, subtítulo e status" description="Opcionais por item.">
