@@ -199,6 +199,10 @@
     ],
     "icon": [
       "semantic.icone-erro"
+    ],
+    "complementares": [
+      "structural.botao-altura",
+      "structural.borda-espessura"
     ]
   },
   "a11y": {
@@ -274,7 +278,8 @@
     "2026-12-22 — TELA ESTREITA — ajuste para caber em 320px (zoom de 400%, WCAG 1.4.10). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
     "2026-12-22 — TECLADO (auditoria 5): o painel fica num portal e o Tab não o alcançava; seta para baixo leva o foco para dentro (hook shared/usePickerKeyboard). Volta para validação até aprovação.",
-    "2026-12-22 — STATUS — Pronto (stable): ajuste de teclado aprovado pelo usuário."
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de teclado aprovado pelo usuário.",
+    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/m, sombra-p), Tipografia Estilo (texto-m)"

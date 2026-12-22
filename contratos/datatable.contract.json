@@ -396,6 +396,17 @@
       "type-style.texto-p",
       "type-style.texto-micro-forte",
       "type-style.texto-g-forte"
+    ],
+    "complementares": [
+      "structural.borda-espessura",
+      "structural.peso-negrito",
+      "structural.foco-deslocamento",
+      "structural.alvo-minimo",
+      "structural.botao-altura",
+      "semantic.fundo-campo",
+      "type-style.texto-m",
+      "semantic.texto-escuro-fixo",
+      "semantic.acao-destrutiva-texto-invertido"
     ]
   },
   "a11y": {
@@ -549,7 +560,8 @@
     "AJUSTADO a pedido do usuário — variant 'plain': sem borda externa e sem o cinza do cabeçalho.",
     "CORRIGIDO (relato do usuário) — ao abrir o filtro, o cabeçalho mantém a largura atual, com mínimo de 96px; enquanto se digita, o campo ocupa também o espaço da seta de ordenação. Antes ficava com poucos pixels.",
     "CORRIGIDO (relato do usuário) — na edição em linha, campo de texto e Select têm a mesma altura (44px), o mesmo fundo e o mesmo tamanho de texto.",
-    "Aprovado pelo usuário — status Pronto."
+    "Aprovado pelo usuário — status Pronto.",
+    "2026-12-22 — CONTRATO (auditoria 6): 9 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m/g, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro-forte, texto-g-forte)"

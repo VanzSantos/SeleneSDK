@@ -79,6 +79,10 @@
     ],
     "spacing": [
       "structural.espaco-xp"
+    ],
+    "complementares": [
+      "structural.controle-compacto",
+      "structural.foco-deslocamento"
     ]
   },
   "a11y": {
@@ -126,7 +130,8 @@
     "AJUSTE (pedido do usuário): ao copiar, abre um Toast de sucesso (intent success, 3s) via useOptionalToast — que devolve null fora do provider em vez de lançar erro, para o CopyButton não quebrar quem não usa ToastProvider. O check e o aria-label 'Copiado!' continuam.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
     "2026-12-22 — STATUS — volta para validação junto com o Toast (dependência), até o teste com leitor de tela.",
-    "2026-12-22 — STATUS — Pronto (stable): teste com VoiceOver aprovado pelo usuário."
+    "2026-12-22 — STATUS — Pronto (stable): teste com VoiceOver aprovado pelo usuário.",
+    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ícones: secundario/sucesso/inativo, Fundos), Estrutural (raio-pp, foco-espessura, espaco-xp, icone-pequeno)"

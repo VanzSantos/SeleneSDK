@@ -32,7 +32,7 @@
         "error"
       ],
       "default": "neutral",
-      "required": true,
+      "required": false,
       "description": "Cor de base do chip (mesmos tokens sólidos do Badge). Independente do estado selected — ver decisions sobre por que seleção não muda por variant."
     },
     {
@@ -136,6 +136,13 @@
     ],
     "typography": [
       "type-style.texto-p-forte"
+    ],
+    "complementares": [
+      "structural.borda-espessura",
+      "structural.alvo-minimo",
+      "structural.foco-espessura",
+      "semantic.borda-foco",
+      "structural.foco-deslocamento"
     ]
   },
   "variantTokenMap": {
@@ -206,7 +213,8 @@
     "NÃO ADOTADO — chips de input e de filtro do AuroraDS (frames 'Chip - V2 - Input' e 'Chip - V2 - Filtro'): o campo de entrada e o filtro com menu são composições (TextField e FilterBar usam Chip), não variações do átomo. O work item cobre o interativo e o informativo.",
     "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — conferido em tela nos dois temas: o chip variant=warning no claro (amarelo borda-aviso) dava 1,9:1 contra a página, a mesma falha do Badge. Ganha borda texto-aviso (5,1:1) no claro; no escuro continua a mesma cor do fundo (11,3:1). Os demais (info, success, error, neutral, selecionado e secundário) passam de 3:1 de forma ou de borda nos dois temas, e o texto passa de 4,5:1.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
+    "2026-12-22 — CONTRATO (auditoria 6): variant é opcional (padrão 'neutral'); 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Fundos, Textos, Sinalização), Estrutural (raio-circular, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-p)"

@@ -66,6 +66,9 @@
     "typography": [
       "type-style.texto-p",
       "type-style.texto-m"
+    ],
+    "complementares": [
+      "structural.borda-espessura"
     ]
   },
   "a11y": {
@@ -111,7 +114,8 @@
     "BUG REAL corrigido em teste no navegador (2ª rodada, mesma causa raiz da anterior) — mesmo com padding numericamente igual nos 4 lados (`padding: espaco-pp`, 8px), o padding vertical (topo/baixo) lia visualmente maior que o horizontal (esquerda/direita). Causa: o line-height das linhas de texto adiciona leading vertical (acima da primeira linha, abaixo da última) que não tem equivalente horizontal — texto não tem 'leading lateral', só o padding puro. Corrigido trocando pra `padding: espaco-pp espaco-p` (8px vertical / 12px horizontal) — o padding horizontal levemente maior compensa a ausência de leading lateral, equilibrando a percepção visual dos 4 lados. Confirmado no navegador que a caixa passou a ler como 'padding uniforme' de verdade, não só nominalmente.",
     "MANTIDO — a página do AuroraDS não traz quadro isolado equivalente para comparação direta; o componente segue os tokens e já respeita os contrastes. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
+    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-p, texto-m)"

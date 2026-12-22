@@ -26,7 +26,7 @@
         "error"
       ],
       "default": "info",
-      "required": true,
+      "required": false,
       "description": "Mesmos 4 intents do Alert. Visual sólido (fundo forte + texto branco), mas num tom mais claro que o Badge — ver decisions."
     },
     {
@@ -59,6 +59,13 @@
       "type": "function",
       "required": true,
       "description": "Assinatura () => void. Chamado quando o timer expira OU o botão de fechar é clicado. Toast não se remove sozinho da árvore — mesmo padrão 100% controlado do Alert; quem gerencia a remoção real é o ToastProvider (ver references sobre a API do sistema completo)."
+    },
+    {
+      "name": "announce",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "false = o aviso é anunciado por outra área (uso interno do ToastProvider)."
     }
   ],
   "variants": [
@@ -113,6 +120,14 @@
     ],
     "shadow": [
       "structural.sombra-m"
+    ],
+    "complementares": [
+      "structural.borda-espessura",
+      "structural.espaco-gg",
+      "structural.espaco-xp",
+      "structural.foco-deslocamento",
+      "structural.controle-compacto",
+      "structural.raio-circular"
     ]
   },
   "variantTokenMap": {
@@ -183,7 +198,8 @@
     "2026-12-17 — aviso em amarelo mais claro (borda-aviso, o mesmo do Badge) com borda texto-aviso; sombra-m no tema claro.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — LEITOR DE TELA (auditoria 5, teste com VoiceOver): info e success não eram lidos (área criada já com texto) e warning/error terminavam em 'fechar'. O ToastProvider passa a anunciar em duas áreas sempre montadas, só com o texto e o nome da ação. Volta para validação até novo teste.",
-    "2026-12-22 — STATUS — Pronto (stable): teste com VoiceOver aprovado pelo usuário."
+    "2026-12-22 — STATUS — Pronto (stable): teste com VoiceOver aprovado pelo usuário.",
+    "2026-12-22 — CONTRATO (auditoria 6): intent é opcional (padrão 'info'); prop announce documentada; 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — mesmos grupos usados em alert.contract.json (Cores Semânticas Sinalização), Estrutural (raio-pp, espaco-pp/m, icone-medio), Tipografia Estilo (texto-m, texto-m-forte, texto-rotulo-botao)"

@@ -137,6 +137,21 @@
       "type-style.texto-p",
       "type-style.texto-m-forte",
       "type-style.texto-micro"
+    ],
+    "complementares": [
+      "type-style.texto-m",
+      "structural.peso-negrito",
+      "structural.borda-espessura",
+      "structural.icone-extra-grande",
+      "structural.espaco-xg",
+      "structural.raio-xp",
+      "structural.foco-espessura",
+      "semantic.borda-foco",
+      "structural.foco-deslocamento",
+      "structural.alvo-minimo",
+      "semantic.acao-link-texto",
+      "semantic.texto-escuro-fixo",
+      "semantic.acao-primaria"
     ]
   },
   "a11y": {
@@ -191,7 +206,8 @@
     "2026-12-17 — conteúdo longo (descrição acima de 140 caracteres ou mais de 2 alterações) fica resumido com 'Ver mais'; nova variant 'accordion', em que o título abre e fecha descrição e alterações.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — ACESSIBILIDADE — \"Ver mais\" com altura mínima alvo-minimo (P17). Volta para Validação.",
-    "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário."
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
+    "2026-12-22 — CONTRATO (auditoria 6): 13 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": [
     "Aurora › Histórico (9369:1158)",

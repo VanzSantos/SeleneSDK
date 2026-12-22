@@ -78,6 +78,9 @@
     ],
     "typography": [
       "type-style.texto-p"
+    ],
+    "complementares": [
+      "structural.borda-espessura"
     ]
   },
   "a11y": {
@@ -125,7 +128,8 @@
     "ADOTADO (aproximação ao AuroraDS, Cards) — cantos maiores (raio-m, 16px; o Aurora usa 24px). StatCard, ActionCard e TicketCard compõem o Card e herdam o raio; o anel do StatCard crítico acompanha.",
     "MANTIDO — contorno borda-base, elevação opcional e preenchimentos por tamanho.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (fundo-superficie, borda-base), Estrutural (raio-pp, espaco-p/g/gg, sombra-pp/p/m — sombra ainda não existe como coleção no Figma, ver decisions)"

@@ -83,6 +83,13 @@
       "structural.icone-extra-grande",
       "structural.espaco-xg",
       "structural.espaco-xgg"
+    ],
+    "complementares": [
+      "structural.borda-espessura",
+      "structural.foco-espessura",
+      "semantic.borda-foco",
+      "structural.foco-deslocamento",
+      "semantic.fundo-invertido"
     ]
   },
   "a11y": {
@@ -126,7 +133,8 @@
     "REVISADO — bug real reportado: a imagem ampliada dentro do Modal não ficava centralizada (grudava na esquerda quando mais estreita que o corpo do Modal). Corrigido com margin: 0 auto na imagem ampliada — display:block já existia, só faltava a margem automática pra centralizar um bloco mais estreito que o pai.",
     "MANTIDO — a página do AuroraDS não traz quadro isolado equivalente para comparação direta; o componente segue os tokens e já respeita os contrastes. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
+    "2026-12-22 — CONTRATO (auditoria 6): 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, texto-invertido), Estrutural (raio-pp, icone-pequeno/grande/extra-grande)"

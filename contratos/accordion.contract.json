@@ -106,6 +106,10 @@
       "type-style.texto-m-forte",
       "type-style.texto-p",
       "type-style.texto-rotulo-botao"
+    ],
+    "complementares": [
+      "structural.borda-espessura",
+      "structural.peso-regular"
     ]
   },
   "a11y": {
@@ -165,7 +169,8 @@
     "REVISÃO (artigo da Muzli e leitura do código), aprovada pelo usuário — correções: painel fechado com visibility: hidden (antes, links e campos fechados recebiam foco e eram lidos); seta cinza no item desabilitado; ids únicos por instância; botão dentro de um título (headingLevel); sem animação com 'reduzir movimento'.",
     "REVISÃO — adicionados hover (fundo-secundario), pressionado (12% de acao-primaria), subtítulo, ícone à esquerda e badge/status antes da seta, todos opcionais por item.",
     "NÃO ADOTADO na revisão — controles dentro do cabeçalho, reordenar por arraste, accordion aninhado, imagem, sombra, texto centralizado, ícone +/−, tamanhos P/M/G e botão de expandir/recolher todos.",
-    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão."
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
+    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (fundo-superficie, borda-base, Textos, ícone-secundario), Estrutural (espaco-p/m, foco-espessura, icone-pequeno), Tipografia Estilo (texto-p, texto-rotulo-botao)"

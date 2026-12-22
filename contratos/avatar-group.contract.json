@@ -86,6 +86,13 @@
       "type-style.texto-p-forte",
       "type-style.texto-m-forte",
       "type-style.texto-g-forte"
+    ],
+    "complementares": [
+      "structural.icone-grande",
+      "structural.icone-extra-grande",
+      "structural.espaco-xg",
+      "structural.espaco-xgg",
+      "semantic.acao-primaria-texto"
     ]
   },
   "a11y": {
@@ -136,7 +143,8 @@
     "REMOVIDO — tom `secondary` (verde claro, que vinha do AuroraDS): dava ~1,2:1 contra cartões e páginas claras e ~1,1:1 no tema escuro, onde o avatar praticamente sumia (visto no catálogo). Um verde claro não chega a 3:1 num fundo escuro sem virar um verde médio, então não há ajuste de cor que o conserte. Decisão do Vanz: ficam só `primary` (padrão, verde sólido) e `neutral` (cinza), que passam nos dois temas. Quem usou `tone=\"secondary\"` (só existiu entre o #20 e este PR) recebe erro de tipo e deve trocar por `primary`.",
     "CORRIGIDO (contraste, WCAG 1.4.11) — conferido nos dois temas: no claro o '+N' em acao-primaria-pressionada passa com folga, mas no escuro dava 1,9:1 contra o fundo e quase sumia. No escuro ele passa a usar acao-primaria (3,7:1, o mesmo dos avatares); a letra clara continua acima de 4,5:1.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
+    "2026-12-22 — CONTRATO (auditoria 6): 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-circular), Tipografia Estilo (texto-micro)"

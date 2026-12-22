@@ -34,7 +34,7 @@
         "dark"
       ],
       "default": "neutral",
-      "required": true,
+      "required": false,
       "description": "info/success/warning/error = os mesmos 4 intents de status do Alert, agora em fundo sólido. critical = um degrau mais grave que error, pra status que precisam se destacar ainda mais dentro de um mesmo domínio já cheio de badges vermelhos (ex.: 'Atrasado' junto de 'Urgente'/'Recusado' já usando error — ver decisions). accent1=kiwi, accent2=roxo, accent3=laranja (cores de categoria, sem status — numeração do Badge não segue a numeração 'apoio-N' do Figma, ver variantTokenMap.note). neutral/white/dark = 3 variantes SEM cor, pra contexto (fundo cinza claro / branco puro / quase preto), sempre com o mesmo tratamento visual entre si (ver decisions)."
     },
     {
@@ -264,7 +264,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
     "2026-12-17 — 'Invertido' passa a se chamar Sutil; a prop inverted foi renomeada para subtle (mesmo visual). Decisões anteriores citam o nome antigo.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — CONTRATO (auditoria 6): variant é opcional (padrão 'neutral'). Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos/Fundos Sinalização incluindo Apoio-1/2/3, Ações/Destrutiva-pressionada, Fundos e Superfícies), Estrutural (raio-circular, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-micro-forte)"

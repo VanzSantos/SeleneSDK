@@ -119,6 +119,16 @@
       "type-style.texto-p",
       "type-style.texto-micro",
       "type-style.texto-rotulo-botao"
+    ],
+    "complementares": [
+      "structural.alvo-minimo",
+      "structural.raio-pp",
+      "structural.foco-deslocamento",
+      "structural.icone-extra-grande",
+      "structural.peso-medio",
+      "structural.peso-negrito",
+      "structural.espaco-m",
+      "type-style.texto-m"
     ]
   },
   "a11y": {
@@ -184,7 +194,8 @@
     "2026-12-22 — ACESSIBILIDADE — passo clicável com altura mínima alvo-minimo (P17). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
     "2026-12-22 — TELA ESTREITA — ajuste para caber em 320px (zoom de 400%, WCAG 1.4.10). Volta para Validação.",
-    "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário."
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
+    "2026-12-22 — CONTRATO (auditoria 6): 8 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária), Estrutural (raio-circular, foco-espessura, espaco-xp/pp/p, icone-pequeno), Tipografia Estilo (texto-p, texto-micro, texto-rotulo-botao)"

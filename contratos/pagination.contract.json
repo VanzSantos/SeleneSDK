@@ -101,6 +101,10 @@
     "typography": [
       "type-style.texto-p",
       "type-style.texto-rotulo-campo"
+    ],
+    "complementares": [
+      "structural.borda-espessura",
+      "structural.foco-deslocamento"
     ]
   },
   "a11y": {
@@ -152,7 +156,8 @@
     "AJUSTE (pedido do usuário): com onPageSizeChange, o seletor 'Itens por página' vem PRIMEIRO, antes do resumo ('1–10 de 120') e dos controles de página. Ordem do DOM e visual iguais, então a leitura por teclado/leitor de tela segue a mesma ordem.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "AJUSTADO a pedido do usuário — o intervalo ('1–5 de 12') vai para a direita, à esquerda da navegação entre páginas. Volta para Validação até nova aprovação.",
-    "Aprovado pelo usuário — status Pronto."
+    "Aprovado pelo usuário — status Pronto.",
+    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Bordas), Estrutural (espaco-xp/pp/m), Tipografia Estilo (texto-p, texto-rotulo-campo)"
