@@ -9,6 +9,11 @@
   margin-bottom: calc(var(--espaco-pp) * -1);
 }
 
+/* com rodapé, ele encosta na base do Card e define o próprio respiro */
+.withFooter {
+  margin-bottom: calc(var(--espaco-g) * -1);
+}
+
 /* BUG REAL corrigido a pedido do usuário — .header era flex com
    align-items:center; como o iconCircle (36px) é mais alto que o texto do
    label (~20px), o label ficava CENTRALIZADO dentro de uma linha de 36px,
@@ -82,8 +87,9 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espaco-pp);
-  margin-top: var(--espaco-p);
-  padding-top: var(--espaco-pp);
+  /* anula o padding lateral do Card: a divisória vai de borda a borda */
+  margin: var(--espaco-p) calc(var(--espaco-g) * -1) 0;
+  padding: var(--espaco-p) var(--espaco-g);
   border-top: 1px solid var(--borda-base);
 }
 
@@ -105,4 +111,8 @@
   color: var(--texto-secundario);
   font-family: var(--texto-micro-family);
   font-size: var(--texto-micro-size);
+}
+
+.footer > svg {
+  flex-shrink: 0;
 }

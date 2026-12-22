@@ -50,11 +50,12 @@ export function StatCard({
   const tone = trendDirection ? (trendTone ?? DEFAULT_TONE[trendDirection]) : undefined;
   const toneColor = tone ? TONE_COLOR_VAR[tone] : "var(--icone-secundario)";
   const resolvedTone = tone ?? "neutral";
+  const hasFooter = Boolean((trendDirection && trendValue) || helperText);
 
   return (
     <div className={critical ? styles.criticalWrapper : undefined}>
       <Card padding="medium" elevation={elevation}>
-        <div className={styles.content}>
+        <div className={hasFooter ? `${styles.content} ${styles.withFooter}` : styles.content}>
           <div className={icon ? `${styles.header} ${styles.headerWithIcon}` : styles.header}>
             <span className={styles.label}>{label}</span>
             {icon && (
@@ -79,7 +80,7 @@ export function StatCard({
               tendência, é só o mesmo affordance 'ver mais' das referências
               visuais anexadas pelo usuário) fecha a linha quando há
               trendValue ou helperText pra mostrar. */}
-          {(trendDirection && trendValue) || helperText ? (
+          {hasFooter ? (
             <div className={styles.footer}>
               <span className={styles.footerText}>
                 {trendDirection && trendValue && (
