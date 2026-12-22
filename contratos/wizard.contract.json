@@ -8,6 +8,7 @@
   "whenNotToUse": "Só mostrar progresso sem navegar de verdade entre telas (isso é Stepper sozinho, sem Wizard — ver stepper.contract.json); etapas que não têm ordem real entre si (isso é Tabs).",
   "anatomy": [
     "Stepper (reaproveitado, ver stepper.contract.json) — indicador de progresso no topo, clicável só pra etapas já concluídas",
+    "Título e subtítulo da etapa, acima do conteúdo (opcionais — steps[].title e steps[].subtitle)",
     "Área de conteúdo — renderiza APENAS o content da etapa atual (steps[currentStep].content), livre",
     "Rodapé de navegação — botão 'Anterior' (some/desabilita na primeira etapa) e botão 'Próxima'/'Concluir' (o label muda sozinho na última etapa)"
   ],
@@ -20,7 +21,7 @@
       "name": "steps",
       "type": "array",
       "required": true,
-      "description": "Array de { label: string, description?: string, icon?: IconName, content: node }. Mesma forma de items do Stepper, mais o content de cada etapa (conteúdo livre — formulário, texto, o que for)."
+      "description": "Array de { label: string, description?: string, icon?: IconName, content: node }. Mesma forma de items do Stepper, mais o content de cada etapa (conteúdo livre — formulário, texto, o que for). title e subtitle são opcionais e aparecem acima do conteúdo; subtitle só aparece junto com title."
     },
     {
       "name": "currentStep",
@@ -88,6 +89,20 @@
       "default": "stacked",
       "required": false,
       "description": "Aparência das etapas, repassada ao Stepper. 'vertical' coloca as etapas numa coluna de 240px à esquerda e o conteúdo + botões à direita. 'minimal' também vai para a coluna lateral."
+    },
+    {
+      "name": "showTitle",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Só com stepperVariant=\"bars\": título (e descrição) da etapa atual abaixo das barras."
+    },
+    {
+      "name": "showCount",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Só com stepperVariant=\"bars\": contagem da etapa atual (ex.: \"2 de 3\")."
     }
   ],
   "variants": [],
@@ -98,13 +113,16 @@
   "tokensAllowed": {
     "spacing": [
       "structural.espaco-m",
-      "structural.espaco-g"
+      "structural.espaco-g",
+      "structural.espaco-xp"
     ],
     "text": [
-      "semantic.texto-primario"
+      "semantic.texto-primario",
+      "semantic.texto-secundario"
     ],
     "typography": [
-      "type-style.texto-p"
+      "type-style.texto-p",
+      "type-style.texto-m"
     ]
   },
   "a11y": {
@@ -156,7 +174,9 @@
     "MANTIDO — compõe Stepper e Modal; herda as mudanças dos dois. Sem mudança própria.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "REVISÃO VISUAL: acompanha o novo Stepper (marcadores preenchidos, conectores contínuos). Novo stepperVariant='vertical' com etapas na lateral, como nas referências de onboarding.",
-    "AJUSTE (pedido do usuário): stepperVariant passa a aceitar também 'compact' (texto só na etapa ativa, para telas estreitas) e 'bars' com título da etapa abaixo das barras (showTitle do Stepper). Só repassa a variante ao Stepper; nenhuma cor nova."
+    "AJUSTE (pedido do usuário): stepperVariant passa a aceitar também 'compact' (texto só na etapa ativa, para telas estreitas) e 'bars' com título da etapa abaixo das barras (showTitle do Stepper). Só repassa a variante ao Stepper; nenhuma cor nova.",
+    "AJUSTADO a pedido do usuário — barras com título e contagem; título e subtítulo opcionais por etapa acima do conteúdo, pensados para as versões verticais.",
+    "AJUSTADO — o foco vai para o conteúdo só quando a etapa muda; antes também ia na montagem e rolava a página até o Wizard."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Estrutural (espaco-m/g) — a maior parte do visual vem dos componentes reaproveitados (Stepper, Button)"

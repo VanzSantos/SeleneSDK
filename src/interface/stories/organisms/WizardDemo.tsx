@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Wizard } from "../../../components/Wizard/Wizard";
+import { Wizard, type WizardProps } from "../../../components/Wizard/Wizard";
 import { TextField } from "../../../components/TextField/TextField";
 import styles from "../Demo.module.css";
 import { DemoCard } from "../DemoCard";
 
-const WIZARD_CODE = `<Wizard
+const STACKED_CODE = `<Wizard
   steps={[
     { label: "Dados pessoais", description: "Nome", content: <TextField label="Nome completo" /> },
     { label: "Contato", description: "E-mail", content: <TextField label="E-mail" /> },
@@ -17,7 +17,71 @@ const WIZARD_CODE = `<Wizard
   accessibleLabel="Etapas do cadastro"
 />`;
 
-export function WizardDemo() {
+const BARS_CODE = `<Wizard
+  steps={[
+    { label: "Dados pessoais", description: "Nome", content: <TextField label="Nome completo" /> },
+    { label: "Contato", description: "E-mail", content: <TextField label="E-mail" /> },
+    { label: "Revisão", content: <Resumo /> },
+  ]}
+  currentStep={passo}
+  onStepChange={setPasso}
+  onComplete={handleComplete}
+  validateStep={validateStep}
+  accessibleLabel="Etapas do cadastro"
+  stepperVariant="bars"
+  showTitle
+  showCount
+/>`;
+
+const VERTICAL_CODE = `<Wizard
+  steps={[
+    {
+      label: "Dados pessoais",
+      title: "Quem é você?",
+      subtitle: "Use o nome que está no documento.", // opcional
+      content: <TextField label="Nome completo" />,
+    },
+    { label: "Contato", title: "Como falamos com você?", content: <TextField label="E-mail" /> },
+    { label: "Revisão", title: "Confira os dados", content: <Resumo /> },
+  ]}
+  currentStep={passo}
+  onStepChange={setPasso}
+  onComplete={handleComplete}
+  validateStep={validateStep}
+  accessibleLabel="Etapas do cadastro"
+  stepperVariant="vertical"
+/>`;
+
+const MINIMAL_CODE = `<Wizard
+  steps={[
+    {
+      label: "Dados pessoais",
+      title: "Quem é você?",
+      subtitle: "Use o nome que está no documento.", // opcional
+      content: <TextField label="Nome completo" />,
+    },
+    { label: "Contato", title: "Como falamos com você?", content: <TextField label="E-mail" /> },
+    { label: "Revisão", title: "Confira os dados", content: <Resumo /> },
+  ]}
+  currentStep={passo}
+  onStepChange={setPasso}
+  onComplete={handleComplete}
+  validateStep={validateStep}
+  accessibleLabel="Etapas do cadastro"
+  stepperVariant="minimal"
+/>`;
+
+interface ExampleProps extends Pick<WizardProps, "stepperVariant" | "showTitle" | "showCount"> {
+  title: string;
+  description: string;
+  code: string;
+  /** Título e subtítulo acima do campo (versões verticais). */
+  headings?: boolean;
+  maxWidth?: number;
+}
+
+/* cada exemplo tem o próprio estado: avançar em um não mexe nos outros */
+function Example({ title, description, code, headings = false, maxWidth = 480, ...wizardProps }: ExampleProps) {
   const [passo, setPasso] = useState(0);
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
@@ -27,32 +91,27 @@ export function WizardDemo() {
     {
       label: "Dados pessoais",
       description: "Nome",
-      content: (
-        <div style={{ maxWidth: 320 }}>
-          <TextField label="Nome completo" value={nome} onChange={setNome} helperText="Obrigatório pra avançar." />
-        </div>
-      ),
+      ...(headings && { title: "Quem é você?", subtitle: "Use o nome que está no documento." }),
+      content: <TextField label="Nome completo" value={nome} onChange={setNome} helperText="Obrigatório pra avançar." />,
     },
     {
       label: "Contato",
       description: "E-mail",
-      content: (
-        <div style={{ maxWidth: 320 }}>
-          <TextField label="E-mail" value={email} onChange={setEmail} helperText="Precisa conter '@' pra avançar." />
-        </div>
-      ),
+      ...(headings && { title: "Como falamos com você?" }),
+      content: <TextField label="E-mail" value={email} onChange={setEmail} helperText="Precisa conter '@' pra avançar." />,
     },
     {
       label: "Revisão",
+      ...(headings && { title: "Confira os dados" }),
       content: (
-        <div style={{ maxWidth: 320 }}>
+        <>
           <p>
             <strong>Nome:</strong> {nome || "(vazio)"}
           </p>
           <p>
             <strong>E-mail:</strong> {email || "(vazio)"}
           </p>
-        </div>
+        </>
       ),
     },
   ];
@@ -63,44 +122,36 @@ export function WizardDemo() {
     return true;
   }
 
-  if (concluido) {
-    return (
-      <div className={styles.cards}>
-        <DemoCard title="Cadastro concluído" code={WIZARD_CODE}>
-          <p>Nome: {nome}, E-mail: {email}</p>
-        </DemoCard>
+  return (
+    <DemoCard title={title} description={description} code={code}>
+      <div style={{ width: "100%", maxWidth }}>
+        {concluido ? (
+          <p>
+            Cadastro concluído. Nome: {nome}, e-mail: {email}
+          </p>
+        ) : (
+          <Wizard
+            {...wizardProps}
+            steps={etapas}
+            currentStep={passo}
+            onStepChange={setPasso}
+            onComplete={() => setConcluido(true)}
+            validateStep={validateStep}
+            accessibleLabel={`Etapas do cadastro (${title})`}
+          />
+        )}
       </div>
-    );
-  }
+    </DemoCard>
+  );
+}
 
+export function WizardDemo() {
   return (
     <div className={styles.cards}>
-      <DemoCard title="Cadastro em 3 etapas" description="Não avança sem passar na validação de cada etapa." code={WIZARD_CODE}>
-        <div style={{ width: "100%", maxWidth: 480 }}>
-          <Wizard
-            steps={etapas}
-            currentStep={passo}
-            onStepChange={setPasso}
-            onComplete={() => setConcluido(true)}
-            validateStep={validateStep}
-            accessibleLabel="Etapas do cadastro"
-          />
-        </div>
-      </DemoCard>
-
-      <DemoCard title={"stepperVariant=\"vertical\""} description="Etapas na lateral, conteúdo e botões à direita.">
-        <div style={{ width: "100%", maxWidth: 720 }}>
-          <Wizard
-            steps={etapas}
-            currentStep={passo}
-            onStepChange={setPasso}
-            onComplete={() => setConcluido(true)}
-            validateStep={validateStep}
-            accessibleLabel="Etapas do cadastro (lateral)"
-            stepperVariant="vertical"
-          />
-        </div>
-      </DemoCard>
+      <Example title="Horizontal" description="Não avança sem passar na validação de cada etapa." code={STACKED_CODE} />
+      <Example title="Barras com título" description="Título da etapa e contagem abaixo das barras." code={BARS_CODE} stepperVariant="bars" showTitle showCount />
+      <Example title="Vertical" description="Etapas na lateral, com título e subtítulo opcionais acima do campo." code={VERTICAL_CODE} stepperVariant="vertical" headings maxWidth={720} />
+      <Example title="Vertical minimal" description="Etapas na lateral sem números." code={MINIMAL_CODE} stepperVariant="minimal" headings maxWidth={720} />
     </div>
   );
 }
