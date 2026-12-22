@@ -3,7 +3,7 @@
   "originalName": "Link",
   "oneLiner": "Âncora semântica (<a href>) para navegação real — diferente do Button variant='link', que é uma ação estilizada como link, não uma URL de verdade.",
   "category": "action",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Navegar de verdade pra uma URL ou rota (interna ou externa) — precisa funcionar com botão direito 'abrir em nova aba', Cmd/Ctrl+clique, pré-visualização de status bar, indexação por crawler e sem JavaScript.",
   "whenNotToUse": "Disparar uma ação que não é navegação (enviar formulário, abrir modal, alternar estado) — isso é Button, mesmo que precise parecer um link (variant='link' do Button existe justamente pra essa fronteira).",
   "anatomy": [
@@ -170,7 +170,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "REVERTIDO (pedido do usuário): volta ao comportamento anterior — duas versões: sem sublinhado em repouso, que aparece só no hover (padrão), e underline=true, sempre sublinhado (o traço engrossa no hover). O 'sempre sublinhado' aplicado antes a todos os Links foi desfeito.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
-    "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Link), Estrutural (foco-espessura, espaco-xp, icone-pequeno)"

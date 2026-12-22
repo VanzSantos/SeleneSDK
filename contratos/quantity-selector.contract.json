@@ -3,7 +3,7 @@
   "originalName": "Incremental",
   "oneLiner": "Valor numérico com botões de incrementar/decrementar (+/-) ao lado, edição por clique, sem digitação livre por padrão.",
   "category": "data-entry",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Quantidade pequena e limitada (ex.: itens de um carrinho, quantidade de convidados) onde os passos são previsíveis e o usuário ajusta clicando, não digitando um número qualquer. Célula de tabela com uma quantidade editável é o caso real que originou este contrato (ver decisions).",
   "whenNotToUse": "Valor pode ser qualquer número grande ou digitado livremente — use um input numérico normal (fora de escopo deste harness ainda); múltiplos passos de tamanhos diferentes não-lineares (ex.: 1, 5, 10, 50) — este contrato só incrementa/decrementa por um step fixo.",
   "anatomy": [
@@ -178,7 +178,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTE (pedido do usuário): duas formas — round (padrão) e square (mais quadrada). Só muda o raio; cores e tamanhos iguais, então o contraste não muda.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
-    "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-p)"

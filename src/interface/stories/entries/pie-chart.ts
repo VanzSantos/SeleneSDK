@@ -5,7 +5,7 @@ const story: StoryMeta = {
   id: "pie-chart",
   title: "PieChart",
   group: "Moléculas",
-  status: "stable",
+  status: "validation",
   category: "data",
   contractFile: "contratos/pie-chart.contract.json",
   dependencies: ["Button", "Skeleton", "Tooltip", "BarChart"],

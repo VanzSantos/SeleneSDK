@@ -3,7 +3,7 @@
   "originalName": "GrupoDeSegmentos",
   "oneLiner": "Grupo de botões de seleção única, lado a lado, pra alternar filtro/visualização — não é navegação (isso é Tabs), é uma escolha exclusiva entre opções sempre visíveis.",
   "category": "action",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Alternar entre um pequeno número de visualizações/filtros do MESMO conteúdo, todos com o mesmo peso visual e sempre visíveis lado a lado (ex.: 'Lista' / 'Grade', 'Dia' / 'Semana' / 'Mês', 'Todos' / 'Ativos' / 'Inativos').",
   "whenNotToUse": "Navegar entre seções de conteúdo diferentes, cada uma com seu próprio painel (isso é Tabs); menos de 2 opções (não faz sentido alternar entre 1 coisa só); mais de ~5 opções (fica apertado visualmente — nesse caso considere Select ou RadioGroup).",
   "anatomy": [
@@ -144,7 +144,8 @@
     "MANTIDO — revisado contra o AuroraDS (Tab - contained): grupo de opções com selecionado em destaque já equivalente; as variantes em pílula do Aurora ficam como proposta. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-rotulo-botao)"

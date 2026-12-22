@@ -2,7 +2,7 @@
   "name": "ChartCard",
   "originalName": "CartaoGrafico",
   "category": "data",
-  "status": "stable",
+  "status": "validation",
   "oneLiner": "Cartão de gráfico: título em negrito, subtítulo cinza e ação à direita, com o gráfico embaixo.",
   "whenToUse": "Envolver um BarChart, LineChart ou PieChart que precisa de título, período dos dados ou uma ação (menu, filtro de período).",
   "whenNotToUse": "Gráfico solto dentro de outro cartão que já tem título (use só o gráfico). Qualquer conteúdo que não seja um gráfico (use Card).",
@@ -106,7 +106,8 @@
     "NÃO ADOTADO — destaque de valor ('Vendas do mês R$ 15.768,00') dentro do cartão de linha do Aurora: já é o StatCard.",
     "STATUS — passa de Rascunho para Validação: componente completo, com contrato; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (texto-primario, texto-secundario), Estrutural (espaco-xp, espaco-m), Tipografia Estilo (texto-m, texto-p)"

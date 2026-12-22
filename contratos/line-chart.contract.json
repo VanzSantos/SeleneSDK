@@ -2,7 +2,7 @@
   "name": "LineChart",
   "originalName": "GraficoLinhas",
   "category": "data",
-  "status": "stable",
+  "status": "validation",
   "oneLiner": "Gráfico de linhas sobre o Nivo, com a mesma paleta de séries do BarChart, pontos com Tooltip do SDK e tabela de dados equivalente.",
   "whenToUse": "Mostrar evolução de valores ao longo de uma sequência (meses, dias, versões). Até 8 séries; passando disso, agrupar o excedente em 'Outros'.",
   "whenNotToUse": "Comparar poucas categorias sem ordem (BarChart) ou parte de um todo (PieChart). Um único número (StatCard).",
@@ -147,7 +147,8 @@
     "2026-12-22 — ACESSIBILIDADE — o gráfico passa de role=\"img\" para role=\"group\" com o mesmo nome, para o leitor de tela alcançar os pontos focáveis (P27). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
     "2026-12-22 — AJUSTE — o balão acompanha o ponteiro (followCursor), a pedido do usuário: preso ao topo da fatia ou barra, ficava mal posicionado.",
-    "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.css — grafico-serie-1..8 (pendente de sync com tokens.json), Tipografia Estilo (texto-p)",

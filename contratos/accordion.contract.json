@@ -3,7 +3,7 @@
   "originalName": "Sanfona",
   "oneLiner": "Cabeçalho clicável que expande/colapsa um painel de conteúdo — um único item (Collapsible) ou vários itens agrupados (Accordion), mesmo componente.",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Conteúdo secundário/opcional que não precisa ficar sempre visível (ex.: FAQ, detalhes avançados de um formulário, seções longas de uma página) — o usuário decide expandir só o que quer ver. Também serve pra um único bloco isolado (ex.: 'Ver detalhes técnicos'), não só grupos.",
   "whenNotToUse": "Navegação entre painéis mutuamente exclusivos sempre visíveis por título (isso é Tabs); passos sequenciais de um fluxo (isso é Stepper/Wizard); conteúdo que o usuário sempre precisa ver de cara (esconder atrás de um clique adiciona fricção desnecessária).",
   "anatomy": [
@@ -170,7 +170,8 @@
     "REVISÃO — adicionados hover (fundo-secundario), pressionado (12% de acao-primaria), subtítulo, ícone à esquerda e badge/status antes da seta, todos opcionais por item.",
     "NÃO ADOTADO na revisão — controles dentro do cabeçalho, reordenar por arraste, accordion aninhado, imagem, sombra, texto centralizado, ícone +/−, tamanhos P/M/G e botão de expandir/recolher todos.",
     "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
-    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (fundo-superficie, borda-base, Textos, ícone-secundario), Estrutural (espaco-p/m, foco-espessura, icone-pequeno), Tipografia Estilo (texto-p, texto-rotulo-botao)"

@@ -3,7 +3,7 @@
   "originalName": "SeletorDeHorario",
   "oneLiner": "Campo de texto que abre um popover com duas colunas roláveis (hora/minuto) — horário único ou intervalo (início/fim, como dois campos independentes, mesmo padrão do DatePicker).",
   "category": "data-entry",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Formulário precisa capturar um horário (ou um intervalo de horários), digitado (com máscara automática) ou selecionado — ex.: horário de um compromisso, janela de atendimento.",
   "whenNotToUse": "Selecionar data (isso é DatePicker); selecionar data E hora juntas (isso é DateTimePicker, que reaproveita DatePicker + TimePicker); granularidade de segundos (fora de escopo desta v1 — ver decisions).",
   "anatomy": [
@@ -278,7 +278,8 @@
     "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
     "2026-12-22 — TECLADO (auditoria 5): o painel fica num portal e o Tab não o alcançava; seta para baixo leva o foco para dentro (hook shared/usePickerKeyboard). Volta para validação até aprovação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de teclado aprovado pelo usuário.",
-    "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-pp, raio-p, raio-circular, foco-espessura, espaco-xp/pp/p/m, sombra-p), Tipografia Estilo (texto-m, texto-p, texto-micro-forte)"

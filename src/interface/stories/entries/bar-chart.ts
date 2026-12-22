@@ -5,7 +5,7 @@ const story: StoryMeta = {
   id: "bar-chart",
   title: "BarChart",
   group: "Moléculas",
-  status: "stable",
+  status: "validation",
   category: "data",
   contractFile: "contratos/bar-chart.contract.json",
   dependencies: ["Button", "Skeleton", "Tooltip"],

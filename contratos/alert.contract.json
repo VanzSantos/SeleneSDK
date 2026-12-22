@@ -3,7 +3,7 @@
   "originalName": "Alerta",
   "oneLiner": "Mensagem de status persistente, de formulário ou de página — diferente do HelperText, que é por campo.",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Comunicar o resultado de uma ação de formulário/página inteira (ex.: 'usuário ou senha inválidos', 'cadastro salvo com sucesso'), um aviso persistente, ou uma informação contextual que precisa de destaque visual.",
   "whenNotToUse": "Mensagem de erro/ajuda de UM campo específico (use HelperText, já associado via aria-describedby); notificação transiente que devia sumir sozinha (isso é Toast, fora deste harness); confirmação que bloqueia o fluxo até o usuário decidir (isso é Modal/Dialog, fora deste harness).",
   "anatomy": [
@@ -205,7 +205,8 @@
     "AJUSTADO a pedido do usuário — a cor forte passa a ser a principal (padrão) e a clara vira 'Sutil'; a prop emphasis dá lugar a subtle. Telas que já usavam o Alert receberam subtle para não mudar de aparência.",
     "AJUSTADO a pedido do usuário — o botão de fechar perde o fundo cinza em repouso; o fundo translúcido aparece só no hover.",
     "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
-    "2026-12-22 — CONTRATO (auditoria 6): intent é opcional (padrão 'info'); 8 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): intent é opcional (padrão 'info'); 8 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos/Sinalização, Bordas/Sinalização, Textos/Sinalização, Ícones/Sinalização), Estrutural (raio-pp, espaco-pp/m, icone-medio), Tipografia Estilo (texto-m, texto-m-forte)"

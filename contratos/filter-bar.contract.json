@@ -3,7 +3,7 @@
   "originalName": "BarraDeFiltros",
   "oneLiner": "Barra de busca + filtros livres + resumo dos filtros ativos (Chips removíveis) — a mesma necessidade que a toolbar da Datatable já resolve, mas pra qualquer lista/grade fora dela.",
   "category": "action",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Topo de uma lista/grade (galeria, cards, resultados de busca) que precisa de busca textual e/ou filtros, fora do contexto de uma Datatable (que já tem sua própria toolbar embutida).",
   "whenNotToUse": "Dentro de uma Datatable — ela já tem toolbar/busca/filtro por coluna embutidos, não deveria compor FilterBar por dentro; um único campo de busca isolado sem mais filtros (nesse caso, um TextField com leftIcon='magnifying-glass' direto já resolve, sem precisar do FilterBar inteiro).",
   "anatomy": [
@@ -143,7 +143,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "APROXIMAÇÃO AO AURORA (Pesquisa parametrizada): MANTIDO como layout. O FilterBar só organiza campo de busca + filtros + chips ativos; o visual do Aurora (select em pílula, botão Pesquisar em pílula, faixa de erro) vem dos átomos que ele compõe (SearchField, Select, Button, Chip), já revisados. Não foi criada moldura de cartão própria para não duplicar o fundo de quem consome (Card/ChartCard). A passagem para Pronto é manual, depois de testar nas interfaces.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — EXCEÇÃO DE ACESSIBILIDADE — campo sem rótulo visível (P23), aceito pelo usuário: o nome acessível existe e o ícone ou botão indica a função."
+    "2026-12-22 — EXCEÇÃO DE ACESSIBILIDADE — campo sem rótulo visível (P23), aceito pelo usuário: o nome acessível existe e o ícone ou botão indica a função.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ação Link), Estrutural (espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-rotulo-botao)"

@@ -2,7 +2,7 @@
   "name": "PieChart",
   "originalName": "GraficoPizza",
   "category": "data",
-  "status": "stable",
+  "status": "validation",
   "oneLiner": "Gráfico de pizza ou rosca sobre o Nivo, com a mesma paleta de séries dos outros gráficos, fatias com Tooltip do SDK (valor e participação) e tabela equivalente.",
   "whenToUse": "Mostrar como um total se divide em poucas partes (até 5 é o ideal; no máximo 8). Use a rosca por padrão; a pizza cheia quando o furo não ajuda.",
   "whenNotToUse": "Comparar valores entre categorias (BarChart), evolução no tempo (LineChart), mais de 8 partes ou partes que não somam um todo.",
@@ -136,7 +136,8 @@
     "2026-12-22 — ACESSIBILIDADE — o gráfico passa de role=\"img\" para role=\"group\" com o mesmo nome, para o leitor de tela alcançar os pontos focáveis (P27). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
     "2026-12-22 — AJUSTE — o balão acompanha o ponteiro (followCursor), a pedido do usuário: preso ao topo da fatia ou barra, ficava mal posicionado.",
-    "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.css — grafico-serie-1..8 (pendente de sync com tokens.json), Tipografia Estilo (texto-p)",

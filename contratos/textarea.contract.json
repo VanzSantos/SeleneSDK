@@ -3,7 +3,7 @@
   "originalName": "AreaTexto",
   "oneLiner": "Campo de texto de formulário multi-linha, com rótulo, mensagem de apoio e estados — mesma família visual do TextField.",
   "category": "data-entry",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Usuário precisa digitar um valor de texto longo, com múltiplas linhas (comentário, descrição, observação).",
   "whenNotToUse": "Texto curto de uma linha (use TextField); escolha entre opções pré-definidas (use Select, a construir); valor booleano (use Checkbox/Radio).",
   "anatomy": [
@@ -221,7 +221,8 @@
     "MANTIDO — borda, foco, erro, desabilitado e contador seguem o TextField e o AuroraDS (Input - multilinha); só o ícone de erro foi acrescentado.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos incluindo texto-erro), Estrutural (raio-pp, foco-espessura, espaco-xp/pp), Tipografia Estilo (texto-m, texto-micro)"

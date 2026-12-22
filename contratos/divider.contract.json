@@ -3,7 +3,7 @@
   "originalName": "Divisor",
   "oneLiner": "Linha estrutural que separa seções ou itens relacionados, com ou sem um rótulo curto no meio.",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Separar visualmente blocos de conteúdo empilhados (horizontal) ou itens lado a lado num mesmo eixo (vertical, ex.: separador entre ações de uma toolbar); opcionalmente com um rótulo curto no meio (ex.: 'ou' entre dois botões de login).",
   "whenNotToUse": "O espaçamento sozinho (margin/gap) já resolve a separação sem precisar de uma linha visível; a 'divisão' na verdade é o limite de um Card (Card já tem borda própria, não aninhar Divider dentro só pra reforçar a borda).",
   "anatomy": [
@@ -92,7 +92,8 @@
     "role=separator com aria-orientation explícito nos dois casos (não só quando vertical, que é quando teria efeito real no default do role) — decisão de sempre declarar explicitamente em vez de confiar no valor implícito do navegador, mesma filosofia de 'não deixar implícito o que pode ser explícito' já usada em outros contratos (ex.: aria-invalid explícito em vez de inferido do estilo).",
     "MANTIDO — divisória de 1px em borda-base (decorativa, sem exigência de 3:1 por não transmitir informação), horizontal, vertical e com rótulo; o AuroraDS tem a página Divisores apenas como apresentação. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Bordas/borda-base, Textos/texto-secundario), Estrutural (espaco-pp), Tipografia Estilo (texto-p)"

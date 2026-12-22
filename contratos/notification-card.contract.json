@@ -3,7 +3,7 @@
   "originalName": "CardDeNotificacao",
   "oneLiner": "Card de uma notificação: título, mensagem, ação, data e o envelope de lida/não lida, com seleção opcional.",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Uma notificação ou mensagem com estado de lida/não lida, no NotificationCenter ou em uma lista de avisos na própria página.",
   "whenNotToUse": "Aviso de uma ação que acabou de acontecer (Toast); mensagem de estado da página (Alert); cartão sem lido/não lido (Card ou ActionCard).",
   "anatomy": [
@@ -165,7 +165,8 @@
     "AJUSTADO a pedido do usuário — as ações principais têm ícone ligado ao rótulo (icon obrigatório em action).",
     "AJUSTADO a pedido do usuário — o respiro de baixo segue a mesma lógica do da direita: o ícone do envelope fica a espaco-m das duas bordas.",
     "STATUS — Pronto, aprovado por Vangelis Santos.",
-    "2026-12-22 — CONTRATO (auditoria 6): 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json"

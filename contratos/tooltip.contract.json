@@ -3,7 +3,7 @@
   "originalName": "BalaoDica",
   "oneLiner": "Sobreposição simples: exibe uma dica curta de texto ancorada a um gatilho externo.",
   "category": "overlay",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Elemento precisa de explicação curta e contextual sob demanda (ícone de info de um FieldLabel, botão só-ícone que precisa esclarecer sua função).",
   "whenNotToUse": "Conteúdo longo, interativo, ou que precise ficar aberto pro usuário agir dentro dele — isso é popover, outro componente. Também não serve a informação essencial que não pode ser perdida.",
   "anatomy": [
@@ -141,7 +141,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
     "2026-12-22 — EXTENSÃO — prop followCursor, para os gráficos: o balão acompanha o ponteiro; no foco por teclado continua preso ao elemento. Contrapartida: com followCursor o ponteiro não entra no balão (WCAG 1.4.13); o mesmo dado está na tabela do gráfico.",
-    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (fundo-invertido, texto-invertido), Estrutural (raio-pp, sombra-p), Tipografia Estilo (texto-p)"

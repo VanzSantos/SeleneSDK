@@ -3,7 +3,7 @@
   "originalName": "Calendario",
   "oneLiner": "Grade de mês com seleção de uma data — navegação simples (mês anterior/próximo) e complexa (pular direto pra outro mês/ano) na mesma interação.",
   "category": "data-entry",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Selecionar uma única data de calendário, seja como campo isolado (ex.: data de um evento) ou como base visual reaproveitada por DatePicker/DateTimePicker (que o abrem dentro de um popover ancorado num campo de texto).",
   "whenNotToUse": "Selecionar um intervalo de datas diretamente (isso é DatePicker com range, que reaproveita este Calendar por dentro, mas decide a lógica de início/fim por fora); selecionar hora (isso é TimePicker); mostrar eventos/compromissos de uma agenda (fora de escopo deste harness — Calendar aqui é só um seletor de data, não uma agenda visual).",
   "anatomy": [
@@ -169,7 +169,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-17 — a data de hoje ganha círculo verde claro (igual ao hover); quando hoje está indisponível, o círculo é cinza claro.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-circular/pp, foco-espessura, espaco-xp/pp/p/m, icone-pequeno), Tipografia Estilo (texto-p, texto-micro, texto-rotulo-botao)"

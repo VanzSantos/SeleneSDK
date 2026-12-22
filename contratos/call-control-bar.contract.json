@@ -3,7 +3,7 @@
   "originalName": "BarraDeControleDeChamada",
   "oneLiner": "Fileira de botões circulares pra controlar uma videochamada — encerrar (sempre vermelho), microfone e câmera (toggle mudo/ligado via troca de ícone, cada um com um chevron adjacente pra escolher o dispositivo) e configurações (alto-falante + desfoque de fundo, opcional).",
   "category": "action",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Tela de videochamada/telemedicina (entrevista qualificada, avaliação de saúde, teleconsulta) precisa de um controle padrão de encerrar/mutar/câmera, normalmente fixado na parte inferior da área de vídeo. Padrão identificado na análise de sistemas legados (analise-sistemas-legados.md, item 1.9) — repetido em pelo menos 4 telas do mesmo fluxo de videochamada.",
   "whenNotToUse": "Qualquer ação isolada fora do contexto de uma chamada em andamento (isso é só Button); controles de mídia que não sejam de uma CHAMADA (ex.: player de vídeo gravado) — semântica diferente, fora deste contrato.",
   "anatomy": [
@@ -219,7 +219,8 @@
     "APROXIMAÇÃO AO AURORA (Vídeo chamada › Barra de controle, Teams): MANTIDO. O Aurora usa botões retangulares com rótulo embaixo e encerrar em retângulo vermelho-escuro; o Selene tem botões circulares, menu de dispositivos por seta e painel de configurações, que o Aurora não cobre. Os dois já compartilham o essencial: fundo escuro, encerrar em vermelho destrutivo e ícones brancos. Variante com rótulos/retângulos fica como proposta, só se o produto pedir.",
     "CORREÇÃO (pedido do usuário): no painel de configurações escuro, o Switch 'Desfoque de fundo' ganhava um fundo CLARO ao passar o mouse (herdava fundo-secundario/acao-sutil-sobreposta do tema claro). Esses dois tokens são redefinidos só no escopo da linha (.settingsRow) com o mesmo véu translúcido dos itens do menu de dispositivos.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Destrutiva, Fundos, Textos), Estrutural (raio-circular, foco-espessura, espaco-pp/p, icone-medio)"

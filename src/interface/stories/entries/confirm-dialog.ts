@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 590,
   title: "ConfirmDialog",
   group: "Organismos",
-  status: "stable",
+  status: "validation",
   category: "overlay",
   contractFile: "contratos/confirm-dialog.contract.json",
   dependencies: ["Modal", "Button"],

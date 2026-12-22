@@ -3,7 +3,7 @@
   "originalName": "Radio",
   "oneLiner": "Controle de formulário para escolher exatamente 1 entre N opções mutuamente exclusivas.",
   "category": "data-entry",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Usuário precisa escolher exatamente uma opção entre um grupo pequeno e visível de alternativas (2 a ~6). Radios do mesmo grupo compartilham o atributo name — é isso que dá a exclusividade mútua e a navegação por seta do teclado nativamente, sem JS extra.",
   "whenNotToUse": "Mais de uma opção pode estar marcada ao mesmo tempo (use Checkbox); lista longa de opções (considerar Select, a construir); só 2 opções onde uma delas é o estado 'desligado' de uma configuração instantânea (considerar Switch, fora deste harness por enquanto).",
   "anatomy": [
@@ -191,7 +191,8 @@
     "EXTENSÃO — helperText e helpText (props novas e opcionais; mudança de API não prevista no WIT 168090, aprovada por Vanz na definição da direção). REVISADO: o Radio passa a depender de HelperText, mas só para descrever a opção; a mensagem de erro continua sendo do grupo, como na decisão original.",
     "AJUSTADO — medidas fixas trocadas por tokens: 44px vira botao-altura, borda de 2px vira 2x borda-espessura e o ponto de 10px vira metade de icone-medio. Nenhum token novo.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos, Textos), Estrutural (raio-circular, foco-espessura, espaco-pp, icone-medio), Tipografia Estilo (texto-m)"

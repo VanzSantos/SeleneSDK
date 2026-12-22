@@ -3,7 +3,7 @@
   "originalName": "Entrada",
   "oneLiner": "Campo de texto de formulário, com rótulo, mensagem de apoio, ícones internos e estados.",
   "category": "data-entry",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Usuário precisa digitar um valor de texto curto (nome, e-mail, etc.).",
   "whenNotToUse": "Texto longo e multilinha (use Textarea, a construir); escolha entre opções pré-definidas (use Select, a construir); valor booleano (use Checkbox/Radio, fora deste harness).",
   "anatomy": [
@@ -258,7 +258,8 @@
     "MANTIDO — borda do campo em borda-campo (4,8:1): o AuroraDS usa um cinza claro (~1,5:1) que não atinge o 3:1 da WCAG 1.4.11. Foco com anel de 30% e erro com borda e anel vermelhos já equivalem ao Aurora.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp, icone-medio), Tipografia Estilo (texto-m)"

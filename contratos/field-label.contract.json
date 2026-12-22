@@ -3,7 +3,7 @@
   "originalName": "RotuloCampo",
   "oneLiner": "Texto que nomeia um campo de formulário, com indicador opcional de obrigatório e de ajuda.",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Todo campo de formulário precisa de um nome visível — caso padrão.",
   "whenNotToUse": "Texto que não nomeia campo (use HelperText); texto dentro de um botão (rótulo interno ao Button).",
   "anatomy": [
@@ -114,7 +114,8 @@
     "MANTIDO — revisado contra o AuroraDS: rótulo em texto-rotulo-campo, asterisco obrigatório e gatilho de informação (24px, com foco visível) já equivalem ao Aurora. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (texto-primario, texto-obrigatorio, icone-secundario), Tipografia Estilo (texto-rotulo-campo), Estrutural (icone-pequeno)"

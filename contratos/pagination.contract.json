@@ -3,7 +3,7 @@
   "originalName": "Paginacao",
   "oneLiner": "Navegação entre páginas de uma lista/coleção qualquer — resumo de itens, seletor opcional de itens por página, anterior/próxima.",
   "category": "action",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Qualquer lista paginada que não seja uma tabela (galeria de imagens, resultados de busca, feed de itens) — a Datatable já tem paginação embutida própria (ver decisions), este componente cobre os outros casos.",
   "whenNotToUse": "Dentro de uma Datatable — ela já tem paginação embutida (paginationEnabled), não deveria compor este componente por dentro (ver decisions); navegação sequencial de ETAPAS de um formulário/fluxo (isso é Stepper, que nomeia cada etapa, não pagina uma coleção de itens).",
   "anatomy": [
@@ -157,7 +157,8 @@
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "AJUSTADO a pedido do usuário — o intervalo ('1–5 de 12') vai para a direita, à esquerda da navegação entre páginas. Volta para Validação até nova aprovação.",
     "Aprovado pelo usuário — status Pronto.",
-    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Bordas), Estrutural (espaco-xp/pp/m), Tipografia Estilo (texto-p, texto-rotulo-campo)"
