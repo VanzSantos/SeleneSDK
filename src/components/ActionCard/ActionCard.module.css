@@ -5,6 +5,8 @@
 }
 
 .header {
+  /* altura dos utilitários, para os títulos alinharem entre cards com e sem eles */
+  min-height: 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
