@@ -51,6 +51,9 @@ export function StatCardDemo() {
       <div style={{ width: 220 }}>
         <StatCard label="Receita recorrente" value="R$ 34,1 mil" trendDirection="up" trendValue="+6,1%" trendPosition="header" />
       </div>
+      <div style={{ width: 220 }}>
+        <StatCard label="Crescimento de usuários" value="11,3%" trendDirection="down" trendValue="-1,2%" trendPosition="header" action={{ label: "Ver mais", href: "#/stat-card/codigo" }} />
+      </div>
 
       {(["none", "low", "medium", "high"] as const).map((elevation) => (
         <div key={elevation} style={{ width: 220 }}>

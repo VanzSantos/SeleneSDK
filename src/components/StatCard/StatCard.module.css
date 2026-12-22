@@ -108,6 +108,13 @@
   flex-wrap: wrap;
 }
 
+.action {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: var(--texto-micro-size);
+  font-weight: 700;
+}
+
 .trend {
   font-family: var(--texto-micro-family);
   font-size: var(--texto-micro-size);

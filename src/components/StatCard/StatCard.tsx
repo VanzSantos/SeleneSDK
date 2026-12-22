@@ -1,5 +1,6 @@
 import { Card, type CardElevation } from "../Card/Card";
 import { Icon, type IconName } from "../Icon/Icon";
+import { Link } from "../Link/Link";
 import styles from "./StatCard.module.css";
 
 export type StatCardTrendDirection = "up" | "down" | "neutral";
@@ -15,6 +16,8 @@ export interface StatCardProps {
   /** "header" leva a variação para o topo, ao lado do rótulo. Com icon ela fica no rodapé. */
   trendPosition?: "footer" | "header";
   helperText?: string;
+  /** Link no rodapé, à direita (ex.: "Ver mais"). Substitui a seta decorativa. */
+  action?: { label: string; href: string; onPress?: () => void };
   elevation?: CardElevation;
   /** true = borda do card fica vermelha (acao-destrutiva). Opt-in, não derivado automaticamente de trendTone — nem todo card com tendência de erro é "crítico" a ponto de precisar de borda. */
   critical?: boolean;
@@ -47,6 +50,7 @@ export function StatCard({
   trendTone,
   trendPosition = "footer",
   helperText,
+  action,
   elevation = "none",
   critical = false,
 }: StatCardProps) {
@@ -61,7 +65,7 @@ export function StatCard({
     ) : null;
   const trendInHeader = trendPosition === "header" && !icon;
   const footerTrend = trendInHeader ? null : trend;
-  const hasFooter = Boolean(footerTrend || helperText);
+  const hasFooter = Boolean(footerTrend || helperText || action);
 
   return (
     <div className={critical ? styles.criticalWrapper : undefined}>
@@ -98,7 +102,13 @@ export function StatCard({
                 {footerTrend}
                 {helperText && <span className={styles.helperText}>{helperText}</span>}
               </span>
-              <Icon name="arrow-right" size="small" color="var(--icone-secundario)" decorative />
+              {action ? (
+                <span className={styles.action}>
+                  <Link href={action.href} label={action.label} rightIcon="arrow-right" onPress={action.onPress} />
+                </span>
+              ) : (
+                <Icon name="arrow-right" size="small" color="var(--icone-secundario)" decorative />
+              )}
             </div>
           ) : null}
         </div>

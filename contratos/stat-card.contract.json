@@ -12,7 +12,8 @@
   ],
   "dependencies": [
     "Card",
-    "Icon"
+    "Icon",
+    "Link"
   ],
   "props": [
     {
@@ -92,6 +93,12 @@
       "type": "enum (\"footer\" | \"header\")",
       "required": false,
       "description": "Onde fica a variação. header = no topo, à direita do rótulo; com icon ela permanece no rodapé. Padrão: footer."
+    },
+    {
+      "name": "action",
+      "type": "{ label: string, href: string, onPress?: function }",
+      "required": false,
+      "description": "Link no rodapé, à direita; substitui a seta decorativa. Use um rótulo que faça sentido fora do card quando houver vários."
     }
   ],
   "variants": [],
@@ -160,7 +167,8 @@
   "composition": {
     "canContain": [
       "Card",
-      "Icon"
+      "Icon",
+      "Link"
     ],
     "canBeContainedBy": [
       "templates de dashboard",
@@ -197,7 +205,8 @@
     "ADOTADO — herda os cantos maiores do Card (raio-m); o anel de estado crítico (borda-erro) foi ajustado para o mesmo raio.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTADO a pedido do usuário — a divisória do rodapé vai de borda a borda do card e o rodapé tem o mesmo respiro em cima e embaixo (espaco-p).",
-    "AJUSTADO a pedido do usuário (referências visuais) — variação opcional no topo (trendPosition='header')."
+    "AJUSTADO a pedido do usuário (referências visuais) — variação opcional no topo (trendPosition='header').",
+    "AJUSTADO a pedido do usuário — ação opcional 'Ver mais' clicável no rodapé (Link). O card em si continua sem onClick."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos e Ícones de Sinalização), Estrutural (raio-pp, espaco-xp/pp/p, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro, texto-g-forte)"
