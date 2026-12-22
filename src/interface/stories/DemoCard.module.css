@@ -49,3 +49,9 @@
   top: var(--espaco-pp);
   right: var(--espaco-pp);
 }
+
+@media (max-width: 480px) {
+  .stage {
+    padding: var(--espaco-pp);
+  }
+}

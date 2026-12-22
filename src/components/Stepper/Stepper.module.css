@@ -28,6 +28,7 @@
 
 .list.listInline {
   gap: var(--espaco-g);
+  flex-wrap: wrap;
 }
 
 /* vertical: coluna; marcador à esquerda, texto à direita, conector descendo do marcador. */
@@ -143,6 +144,7 @@ button.step:hover .label {
   flex-direction: column;
   gap: var(--espaco-xp);
   min-width: 0;
+  overflow-wrap: anywhere;
   /* alinha a 1ª linha do texto com o centro do marcador (32px) */
   padding-top: 4px;
 }

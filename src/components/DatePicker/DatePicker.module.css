@@ -7,11 +7,13 @@
 
 .rangeWrapper {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--espaco-m);
 }
 
 .rangeWrapper .field {
-  flex: 1;
+  /* em telas estreitas os dois campos empilham */
+  flex: 1 1 200px;
 }
 
 .trigger {
