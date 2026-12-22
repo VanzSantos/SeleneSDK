@@ -3,7 +3,7 @@
   "originalName": "BalaoDeConteudo",
   "oneLiner": "Painel flutuante genérico, ancorado num gatilho clicável — a peça de posicionamento/dismiss (@floating-ui) reaproveitável que Select/Tooltip/Datatable/Breadcrumb/DatePicker/TimePicker já reimplementam cada um por conta própria.",
   "category": "overlay",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Construir um NOVO componente que precisa de um painel flutuante ancorado a um gatilho (menu de ações, filtro extra, mini-formulário) sem reimplementar posicionamento/flip/shift/dismiss/foco do zero — reaproveitar este átomo por baixo.",
   "whenNotToUse": "Tooltip (texto curto só-informativo acionado por hover, já tem seu próprio contrato/componente); um <select>/Select real de opções (use o próprio Select, não um Popover com uma lista dentro); confirmação de ação destrutiva (isso é Modal, que bloqueia a página inteira, não flutua ancorado a um gatilho).",
   "anatomy": [
@@ -153,7 +153,8 @@
     "MANTIDO — revisado contra o AuroraDS: balão com contorno, raio-pp e sombra-p já equivalem; sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas), Estrutural (raio-pp, sombra-p, espaco-pp)"

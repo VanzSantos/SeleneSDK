@@ -44,6 +44,9 @@
 
 /* "Dar feedback": na ponta direita da coluna, acima do menu "Nesta página". */
 .feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-pp);
   margin-bottom: var(--espaco-m);
 }
 

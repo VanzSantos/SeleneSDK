@@ -27,7 +27,7 @@ export function feedbackUrl(componentTitle: string, storyId: string, theme: Them
 export function FeedbackButton({ title, storyId, theme }: { title: string; storyId: string; theme: Theme }) {
   return (
     <Button
-      variant="primary"
+      variant="neutral"
       fullWidth
       label="Dar feedback"
       leftIcon="chat-circle-text"

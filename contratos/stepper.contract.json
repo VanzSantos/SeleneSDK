@@ -3,7 +3,7 @@
   "originalName": "PassoAPasso",
   "oneLiner": "Indicador horizontal de progresso por etapas nomeadas (ex.: 'Dados pessoais → Endereço → Pagamento → Revisão') — cada etapa com indicador numérico ou ícone, texto principal e texto secundário.",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Formulário ou fluxo dividido em etapas sequenciais e nomeadas, onde o usuário se beneficia de ver quantas etapas existem, em qual está agora, e quais já completou. Progress Bar já existente no harness cobre 'X% concluído' sem nomear as partes — Stepper é o oposto: nomeia cada parte, sem necessariamente comunicar uma % contínua.",
   "whenNotToUse": "Progresso contínuo sem etapas nomeadas (isso é Progress Bar); navegação entre painéis de conteúdo não-sequenciais (isso é Tabs); a orquestração real de avançar/voltar entre as telas de cada etapa — Stepper só MOSTRA o progresso, não move o usuário entre telas (isso é o organismo Wizard, que reaproveita Stepper como indicador).",
   "anatomy": [
@@ -195,7 +195,8 @@
     "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
     "2026-12-22 — TELA ESTREITA — ajuste para caber em 320px (zoom de 400%, WCAG 1.4.10). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
-    "2026-12-22 — CONTRATO (auditoria 6): 8 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 8 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária), Estrutural (raio-circular, foco-espessura, espaco-xp/pp/p, icone-pequeno), Tipografia Estilo (texto-p, texto-micro, texto-rotulo-botao)"

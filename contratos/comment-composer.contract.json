@@ -3,7 +3,7 @@
   "originalName": "CompositorDeComentario",
   "oneLiner": "Campo de texto multi-linha (reaproveita Textarea) + barra de utilitários opcionais + botão de publicar, desabilitado até haver texto. Pensado pra notas/observações/comentários em painéis operacionais.",
   "category": "data-entry",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Coletar uma nota/observação/comentário curto de um usuário operacional dentro de um painel (ex.: notas de atendimento numa videochamada, observações de auditoria, comentário num ticket) — sempre com um botão de confirmação explícito (nunca salva a cada tecla). Padrão identificado na análise de sistemas legados (analise-sistemas-legados.md, item 1.8).",
   "whenNotToUse": "Campo de texto de formulário comum sem o padrão 'digitar + publicar' (isso é só Textarea/TextField direto); chat em tempo real com envio por Enter (fora de escopo — este componente sempre exige clicar Publicar, nunca submete no Enter); comentário que precisa de formatação rica (negrito, links, listas) — isso é um editor rich-text, fora deste harness nesta v1.",
   "anatomy": [
@@ -187,7 +187,8 @@
     "2026-12-17 — botões de anexar e marcar usam o Button secondary (só ícone); mensagem enviada passa a mostrar nome, data e hora pela peça CommentNote.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — EXCEÇÃO DE ACESSIBILIDADE — campo sem rótulo visível (P23), aceito pelo usuário: o nome acessível existe e o ícone ou botão indica a função.",
-    "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ícones), Estrutural (raio-xp, foco-espessura, espaco-xp/pp/p)"

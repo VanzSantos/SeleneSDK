@@ -3,7 +3,7 @@
   "originalName": "CaixaSelecao",
   "oneLiner": "Controle de formulário booleano — marcado, desmarcado ou indeterminado.",
   "category": "data-entry",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Usuário precisa marcar/desmarcar uma opção independente (ex.: aceitar termos, 'lembrar-me'), ou uma de uma lista onde mais de uma pode estar marcada ao mesmo tempo.",
   "whenNotToUse": "Escolher exatamente 1 entre N opções mutuamente exclusivas (use Radio); valor precisa de mais de 2 estados reais além do indeterminado; alternar uma configuração que aplica na hora, sem precisar de submit (considerar Switch, fora deste harness por enquanto).",
   "anatomy": [
@@ -213,7 +213,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
     "2026-12-17 — desabilitado: subtexto usa a mesma cor do rótulo (texto-inativo).",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos, Textos), Estrutural (raio-xp, foco-espessura, espaco-pp, icone-pequeno/medio), Tipografia Estilo (texto-m)"

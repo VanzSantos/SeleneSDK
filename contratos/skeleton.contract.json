@@ -3,7 +3,7 @@
   "originalName": "Esqueleto de Carregamento",
   "oneLiner": "Placeholder visual do FORMATO do conteúdo que ainda está carregando — diferente do Spinner, que indica 'algo está acontecendo' sem sugerir o formato do resultado.",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "O layout final do conteúdo já é conhecido (ex.: uma lista de cards, um parágrafo de texto, um avatar) e mostrar a silhueta reduz a sensação de espera/layout shift quando o conteúdo real chega.",
   "whenNotToUse": "Carregamento sem forma conhecida de conteúdo, ou de uma ação pontual (isso é Spinner); operação com progresso mensurável (isso é ProgressBar); conteúdo que falhou ou está vazio depois de carregar (isso é Empty State, próximo da fila).",
   "anatomy": [
@@ -90,7 +90,8 @@
     "width/height sem valor padrão pra width (sempre explícito pelo consumidor) — Skeleton não tem como adivinhar a largura do texto/imagem real que vai substituí-lo; só a altura tem um padrão razoável por shape.",
     "MANTIDO — o Aurora tem só o quadro 'Skeleton' sem variações; o Selene mantém formas texto/círculo/retângulo com pulso suave e respeito a prefers-reduced-motion. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Universais/acao-inativa), Estrutural (raio-xp, raio-pp, raio-circular)"

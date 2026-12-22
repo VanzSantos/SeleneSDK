@@ -3,7 +3,7 @@
   "originalName": "ControleDeslizante",
   "oneLiner": "Seleção numérica por arraste sobre um <input type='range'> nativo — valor único ou intervalo (dois cabos/thumbs, min e max).",
   "category": "data-entry",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Escolher um número (ou um intervalo de dois números) dentro de um intervalo conhecido, onde a posição relativa importa mais que digitar o valor exato (ex.: faixa de preço num filtro, volume, brilho).",
   "whenNotToUse": "Precisão exata é obrigatória e o usuário provavelmente sabe o número de cabeça (isso é TextField type numérico); a escala tem só um punhado de opções nomeadas (isso é SegmentedControl/RadioGroup); progresso não-editável (isso é Progress Bar).",
   "anatomy": [
@@ -190,7 +190,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTE (pedido do usuário): em qualquer versão (valor único e intervalo, um balão por polegar) aparece um tooltip com o valor acima do polegar enquanto ele é arrastado ou mexido pelo teclado; some ao soltar/sair do foco. Balão aria-hidden (o valor já é anunciado pelo input). Desabilitado não mostra. Mesmo estilo do Tooltip (fundo-invertido; no escuro, contorno borda-campo); pares no check:contrast.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Bordas, Ação Primária, Fundos, Textos), Estrutural (raio-circular/pp, foco-espessura, espaco-xp/pp), Tipografia Estilo (texto-p)"

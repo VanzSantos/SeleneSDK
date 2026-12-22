@@ -3,7 +3,7 @@
   "originalName": "MenuLateral",
   "oneLiner": "Menu de navegação vertical persistente, lateral — um nível só ou uma árvore de até 4 níveis (grupos expansíveis, indentados); colapsa num Drawer abaixo de 768px; opcionalmente um trilho recolhido de só ícones que expande sobre o conteúdo ao passar o mouse.",
   "category": "action",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Navegação lateral persistente de um produto com várias seções (típico de admin/dashboard/settings) — sempre visível ao lado do conteúdo, com ou sem hierarquia real entre as seções (algumas seções podem ter subseções, até 4 níveis).",
   "whenNotToUse": "Navegação de topo, horizontal (isso é NavBar); hierarquia de onde o usuário está DENTRO de uma página (isso é Breadcrumb); passos de um fluxo sequencial (isso é Stepper/Wizard); um menu de opções contextual de um item específico, não persistente (isso é Popover).",
   "anatomy": [
@@ -275,7 +275,8 @@
     "2026-12-22 — CELULAR — abaixo de 768px, no modo não controlado, vira barra fixa no topo (logo à esquerda, menu à direita) e o menu abre em tela cheia, fechando ao escolher um link. Pedido do usuário. O logo usa header, ou headerCollapsed. Volta para Validação.",
     "2026-12-22 — CELULAR — prop mobileLogo: a barra do celular mostra só o logo quando header tem mais conteúdo (a busca do próprio site estourava a barra).",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
-    "2026-12-22 — CONTRATO (auditoria 6): 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-pp/p, espaco-xp/pp/p/m/g, sombra-p), Tipografia Estilo (texto-p, texto-rotulo-botao)"

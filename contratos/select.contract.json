@@ -3,7 +3,7 @@
   "originalName": "CampoSelecao",
   "oneLiner": "Campo de formulário para escolher 1 ou mais opções de uma lista, via combobox customizado (não é um <select> nativo).",
   "category": "data-entry",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Escolher entre um conjunto de opções pré-definidas, quando TextField/Textarea não servem (valor livre) e Radio não serve (lista longa ou some do layout quando fechada).",
   "whenNotToUse": "Só 2-6 opções sempre visíveis de uma vez (prefira Radio, sem exigir um clique a mais pra ver as alternativas); valor booleano (Checkbox); texto livre (TextField).",
   "anatomy": [
@@ -240,7 +240,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTE (pedido do usuário): nova prop menuWidth='field' — o cartão de opções tem a mesma largura do campo (middleware size do floating-ui, recalculado a cada reposicionamento/resize). Padrão 'content' mantém o comportamento anterior. Sem cor nova: sem impacto no contraste.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno/medio), Tipografia Estilo (texto-m)"

@@ -3,7 +3,7 @@
   "originalName": "QuadroKanban",
   "oneLiner": "Grade de colunas de mesma altura (ex.: Novos/Em andamento/Concluídos), cada uma com contador no cabeçalho e uma lista vertical de TicketCard arrastável — dentro da coluna e entre colunas.",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Visualizar uma fila de trabalho organizada por estágio/status, com um TicketCard por item, opcionalmente reordenável por drag-and-drop — ex.: módulo de Tickets do Credenciamento (analise-sistemas-legados.md, item 1.5). Colunas são definidas por quem consome (não um enum fixo do harness), porque o vocabulário de estágios varia por domínio (Novos/Em andamento/Concluídos num sistema, Aberto/Triagem/Resolvido em outro).",
   "whenNotToUse": "Lista simples sem noção de estágio/coluna (isso é só uma lista de TicketCard, sem KanbanBoard por cima).",
   "anatomy": [
@@ -153,7 +153,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTE (pedido do usuário): quando onMoveTicket existe, cada card mostra botões de mover. Mover por botão faz a mesma operação do arrastar: atualiza o quadro local, dispara onMoveTicket com {ticketId, fromColumnId, toColumnId, toIndex} e anuncia 'Ticket X movido para a coluna Y, posição N de M' numa região aria-live. Entre colunas o card entra na mesma posição (limitada ao tamanho da coluna destino). O foco volta ao mesmo botão após o card remontar. Com filtros ativos, a posição é relativa à lista visível.",
     "AJUSTE (pedido do usuário): as ações de mover por botão agora ficam no menu '...' do card (não mais numa fileira de botões). Mesma operação, aviso aria-live e onMoveTicket; depois de mover, o foco vai para o '...' do card.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, espaco-xp/p), Tipografia Estilo (texto-m-forte, texto-p)"

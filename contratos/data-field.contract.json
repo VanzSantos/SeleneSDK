@@ -3,7 +3,7 @@
   "originalName": "CampoDeDados",
   "oneLiner": "Par rótulo (linha fina, em cima) + valor (linha forte, embaixo, com ícone opcional), dentro de uma caixa com borda leve — pra exibir um dado só-leitura de forma rotulada.",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Mostrar um dado individual já resolvido (não editável nesta tela) com seu rótulo, dentro de uma grade de campos — ex.: 'CPF: 000.000.000-00', 'Matrícula: 000000', num painel de detalhe de um registro (beneficiário, ticket, empresa, prestador). Padrão identificado como o mais repetido em telas de detalhe de sistemas internos (ver analise-sistemas-legados.md, item 1.1).",
   "whenNotToUse": "Campo que o usuário PODE editar nesta tela (isso é TextField/Select, não DataField); duas linhas de texto sem rótulo/valor com hierarquia diferente, tipo nome+e-mail dentro de uma célula de tabela (isso é StackedText — ver decisions pra diferença exata); título+descrição de um bloco maior de conteúdo (Card, EmptyState).",
   "anatomy": [
@@ -115,7 +115,8 @@
     "MANTIDO — a página do AuroraDS não traz quadro isolado equivalente para comparação direta; o componente segue os tokens e já respeita os contrastes. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
-    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-p, texto-m)"

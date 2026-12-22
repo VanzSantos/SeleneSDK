@@ -3,7 +3,7 @@
   "originalName": "BotaoDeCopiar",
   "oneLiner": "Botão pequeno que copia um texto pra área de transferência, com confirmação visual transiente — ex.: ao lado de uma API key, um link de compartilhamento, um código.",
   "category": "action",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Qualquer texto curto (chave, link, código, ID) que o usuário provavelmente vai querer copiar exatamente como está, sem selecionar manualmente.",
   "whenNotToUse": "Copiar um bloco de texto longo/formatado onde a seleção manual já é natural (ex.: parágrafo de um artigo); a ação de 'copiar' já faz parte de um fluxo maior com outros botões — nesse caso, um Button comum com leftIcon='copy-simple' e a lógica de clipboard implementada ali é suficiente, não precisa deste átomo dedicado.",
   "anatomy": [
@@ -131,7 +131,8 @@
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
     "2026-12-22 — STATUS — volta para validação junto com o Toast (dependência), até o teste com leitor de tela.",
     "2026-12-22 — STATUS — Pronto (stable): teste com VoiceOver aprovado pelo usuário.",
-    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ícones: secundario/sucesso/inativo, Fundos), Estrutural (raio-pp, foco-espessura, espaco-xp, icone-pequeno)"

@@ -3,7 +3,7 @@
   "originalName": "Chip/Tag",
   "oneLiner": "Elemento pequeno e interativo — selecionável (toggle, tipo filtro) e/ou removível (tag com X) — diferente do Badge, que é só exibição, nunca interativo.",
   "category": "action",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Filtro clicável que liga/desliga (ex.: 'Ativos', 'Pendentes' numa lista), ou tag removível (ex.: item selecionado num multi-select, mostrado como chip com X pra remover).",
   "whenNotToUse": "Rótulo/contador sem interação nenhuma (isso é Badge); ação primária de uma tela (isso é Button); grupo de abas mutuamente exclusivas navegáveis (isso é Tabs, mais estruturado que um grupo de Chips selecionáveis).",
   "anatomy": [
@@ -214,7 +214,8 @@
     "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — conferido em tela nos dois temas: o chip variant=warning no claro (amarelo borda-aviso) dava 1,9:1 contra a página, a mesma falha do Badge. Ganha borda texto-aviso (5,1:1) no claro; no escuro continua a mesma cor do fundo (11,3:1). Os demais (info, success, error, neutral, selecionado e secundário) passam de 3:1 de forma ou de borda nos dois temas, e o texto passa de 4,5:1.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
-    "2026-12-22 — CONTRATO (auditoria 6): variant é opcional (padrão 'neutral'); 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): variant é opcional (padrão 'neutral'); 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Fundos, Textos, Sinalização), Estrutural (raio-circular, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-p)"

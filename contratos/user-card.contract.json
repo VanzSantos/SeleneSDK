@@ -3,7 +3,7 @@
   "originalName": "CartaoDeUsuario",
   "oneLiner": "Gatilho de identificação do usuário — Avatar + nome/e-mail (StackedText) + caret — pensado pro rodapé do SideNav, sem popover/menu embutido: só o cartão, o consumidor decide o que abre.",
   "category": "action",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Identificar o usuário logado num ponto fixo da interface que também funciona como gatilho de um menu de conta (ex.: rodapé do SideNav, mesma composição já usada em SideNavDemo/BackofficeTemplate antes de virar componente) — sempre acompanhado de um Popover por fora, com o menu de conta como content.",
   "whenNotToUse": "Exibir o usuário só como informação, sem nenhuma ação/menu (isso é só Avatar+StackedText direto, sem UserCard); avatar sozinho sem nome/e-mail (isso é Avatar puro — ex.: footerCollapsed do SideNav).",
   "anatomy": [
@@ -127,7 +127,8 @@
     "MANTIDO — a linha do usuário (raio-p, fundo-secundario) é um item interno e não um cartão independente; o avatar em verde escuro foi tratado antes (contraste). Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos), Estrutural (raio-p, foco-espessura, espaco-pp)"

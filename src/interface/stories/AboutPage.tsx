@@ -151,8 +151,8 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
               </thead>
               <tbody>
                 <tr><td>Rascunho</td><td><span className={`${styles.mark} ${styles.markRing}`} role="img" aria-label="Bolinha vazada" /></td><td>Em definição. Pode ficar assim por um bom tempo, e tudo bem.</td><td>Não</td></tr>
-                <tr><td>Validação</td><td><span className={`${styles.mark} ${styles.markDot}`} role="img" aria-label="Bolinha cheia" /></td><td>Revisado e quase pronto; falta testar nas interfaces. É o melhor momento para dar feedback, e deve durar pouco.</td><td>Não</td></tr>
-                <tr><td>Pronto</td><td><span className={styles.markNone} role="img" aria-label="Sem marca">—</span></td><td>Revisado e testado. É o estado esperado de todo componente, por isso não tem marca.</td><td><strong>Sim</strong></td></tr>
+                <tr><td>Validação</td><td><span className={`${styles.mark} ${styles.markDot}`} role="img" aria-label="Bolinha cheia" /></td><td>Concluído pelo time do SeleneSDK, aguardando a aprovação de CX e Engenharia. É o momento de testar e dar feedback.</td><td>Não</td></tr>
+                <tr><td>Pronto</td><td><span className={styles.markNone} role="img" aria-label="Sem marca">—</span></td><td>Aprovado por CX e Engenharia. É o estado esperado de todo componente, por isso não tem marca.</td><td><strong>Sim</strong></td></tr>
                 <tr><td>Obsoleto</td><td><span className={`${styles.mark} ${styles.markX}`} role="img" aria-label="X" /></td><td>Descontinuado. Sai do SDK quando nenhuma tela usar mais.</td><td>Não em uso novo</td></tr>
               </tbody>
             </table>
@@ -168,9 +168,10 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
               <strong>Rascunho não aparece no site publicado:</strong> o item surge aqui quando entra em Validação.
             </p>
             <p className={styles.p}>
-              O caminho é <strong>Rascunho → Validação → Pronto</strong>. A passagem para Pronto é feita à mão, depois dos testes nas
-              interfaces, e fica registrada no contrato. Se um componente pronto é ajustado, ele volta para Validação até ser
-              aprovado de novo.
+              O caminho é <strong>Rascunho → Validação → Pronto</strong>. Em Validação, quem aprova por CX e por Engenharia usa o botão{" "}
+              <strong>Validar</strong>, na página do componente; pedidos de ajuste vão pelo <strong>Dar feedback</strong>. Com as duas
+              aprovações, ele passa a Pronto e o registro fica no contrato. Se um componente pronto muda no visual ou no
+              comportamento, ele volta para Validação.
             </p>
           </div>
         </SectionCard>

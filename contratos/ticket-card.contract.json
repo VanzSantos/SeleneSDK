@@ -3,7 +3,7 @@
   "originalName": "CartaoDeTicket",
   "oneLiner": "Cartão de item de fila/atendimento — badge de prioridade com bandeira, prazo com ampulheta, título, linhas de metadado (rótulo + valor) e responsável (avatar + nome). Pensado pra viver dentro de um Kanban Board, mas reaproveitável isolado.",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Representar um item de trabalho com SLA (chamado, ticket, protocolo, tarefa) numa lista ou board — quando prioridade/prazo/responsável são informações centrais de decisão de quem está triando a fila. Visto no módulo de Tickets do Credenciamento (analise-sistemas-legados.md, item 1.5).",
   "whenNotToUse": "Ação administrativa isolada sem noção de fila/SLA (isso é ActionCard); cartão de seleção de plano/produto (isso é SelectableCard); qualquer conteúdo sem prioridade/prazo — nesses casos, Card genérico já resolve.",
   "anatomy": [
@@ -254,7 +254,8 @@
     "AJUSTE (pedido do usuário): (1) o botão '...' ficou bem mais visível — 32px, com borda e fundo de superfície e ícone medium na cor primária (antes 28px, sem fundo, ícone secundário). (2) Botões de mover (cima/baixo e coluna anterior/seguinte) numa fileira no rodapé do card, alternativa por clique ao arrastar. Cada botão só existe se o callback for dado; as pontas ficam desabilitadas. A fileira para o evento de ponteiro e de teclado, para o botão não iniciar o arraste do Kanban (que escuta o card inteiro). Nome acessível por botão e grupo 'Mover <título>'. Contraste: ícone sobre fundo-secundario e sobre fundo-superficie no check:contrast.",
     "AJUSTE (pedido do usuário): os botões de mover (cima, baixo, coluna anterior, próxima coluna) saíram do rodapé e foram para DENTRO do menu '...', depois das ações existentes e separados por um divisor. Cada item só existe se o callback for dado; nas pontas o item fica desabilitado (canMove*). O menu aparece mesmo só com ações de mover. Pointerdown e Enter/Espaço no menu não sobem até o arraste do Kanban (o menu é um portal e os eventos do React sobem pela árvore).",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 7 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 7 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Ícones, Fundos), Estrutural (raio-pp/xp, foco-espessura, espaco-xp/p), Tipografia Estilo (texto-m-forte, texto-p, texto-micro)"

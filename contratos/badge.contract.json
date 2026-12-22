@@ -3,7 +3,7 @@
   "originalName": "Selo",
   "oneLiner": "Rótulo curto ou contador numérico, destacando status, categoria ou quantidade de algo — fundo sólido e texto branco, exceto nas 3 variantes sem cor (neutral/white/dark).",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Marcar o status de um item numa lista/tabela (ex.: 'Pendente', 'Ativo'), categorizar algo sem status real (ex.: 'Beta', 'Novo'), mostrar uma contagem pequena (ex.: notificações não lidas), ou aplicar um rótulo neutro/de contexto (variantes neutral/white/dark) sobre superfícies claras, cinzas ou escuras.",
   "whenNotToUse": "Mensagem de página/formulário inteiro com uma ação associada (isso é Alert); elemento clicável/removível (isso seria um Chip, fora deste harness ainda); texto longo (Badge é rótulo curto, não frase).",
   "anatomy": [
@@ -265,7 +265,8 @@
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
     "2026-12-17 — 'Invertido' passa a se chamar Sutil; a prop inverted foi renomeada para subtle (mesmo visual). Decisões anteriores citam o nome antigo.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): variant é opcional (padrão 'neutral'). Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): variant é opcional (padrão 'neutral'). Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos/Fundos Sinalização incluindo Apoio-1/2/3, Ações/Destrutiva-pressionada, Fundos e Superfícies), Estrutural (raio-circular, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-micro-forte)"

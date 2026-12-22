@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 220,
   title: "CopyButton",
   group: "Átomos",
-  status: "stable",
+  status: "validation",
   category: "action",
   contractFile: "contratos/copy-button.contract.json",
   dependencies: ["Icon", "Toast"],

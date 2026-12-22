@@ -3,7 +3,7 @@
   "originalName": "ListaDeProgresso",
   "oneLiner": "Lista de barras de progresso rotuladas, cada uma com um rótulo em cima e a barra + contagem numérica ao lado embaixo — pra listar categorias de prioridade/status comparáveis lado a lado (ex.: 'No prazo — 50', 'Atrasado — 25').",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Mostrar várias categorias comparáveis (prioridade, status, tipo de atendimento) cada uma com um valor proporcional e uma contagem, dentro de um painel de indicadores/dashboard — ex.: 'Prioridade' (No prazo/Atenção/Urgente/Atrasado) ou 'Rede de atendimento' num dashboard. Padrão identificado na análise de sistemas legados (analise-sistemas-legados.md, item 1.7), repetido em múltiplos blocos do mesmo dashboard.",
   "whenNotToUse": "Uma única barra de progresso isolada (isso é ProgressBar direto, sem a lista); gráfico com proporção relativa entre categorias que precisa somar 100% visualmente (isso seria um gráfico de pizza/rosca, explicitamente fora de escopo do harness — ver ROADMAP.md); lista de itens sem noção de progresso/proporção (isso é uma lista comum).",
   "anatomy": [
@@ -87,7 +87,8 @@
     "MANTIDO — a página Resumos do AuroraDS não traz um quadro isolado equivalente à lista de progresso; usa Spinner/ProgressBar já revisados. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos), Estrutural (espaco-xp/pp/p), Tipografia Estilo (texto-p)"

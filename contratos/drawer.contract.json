@@ -3,7 +3,7 @@
   "originalName": "Painel Lateral",
   "oneLiner": "Painel que desliza da borda direita da tela — reaproveita a base do Modal (<dialog> nativo), mas pode bloquear a página (modal=true, padrão) ou ficar aberto ao lado do conteúdo (modal=false, persistente).",
   "category": "overlay",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Editar/ver detalhe de um item sem sair do contexto da lista atrás (modal=true, o caso mais comum); ou um painel de referência que fica aberto enquanto a pessoa continua interagindo com o resto da tela (modal=false, ex.: filtros avançados, painel de anotações).",
   "whenNotToUse": "Confirmação centralizada que não precisa de contexto lateral (isso é Modal); menos conteúdo do que justificaria um painel inteiro (Tooltip/Popover cabem melhor); navegação principal do produto (isso é NavBar, fora do harness ainda).",
   "anatomy": [
@@ -213,7 +213,8 @@
     "MANTIDO — revisado contra o AuroraDS (Drawers): painel lateral com contorno em borda-base, título e fechar. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
+    "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — mesmos grupos usados em modal.contract.json (Fundos, Bordas, Textos, raio-pp, espaco-p/g/gg/m, icone-pequeno, texto-m-forte)"

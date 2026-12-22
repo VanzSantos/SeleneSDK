@@ -7,7 +7,7 @@ const story: StoryMeta = {
   order: 70,
   title: "Checkbox",
   group: "Átomos",
-  status: "stable",
+  status: "validation",
   category: "data-entry",
   contractFile: "contratos/checkbox.contract.json",
   dependencies: ["Icon", "HelperText", "Tooltip"],
