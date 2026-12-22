@@ -220,15 +220,18 @@ export function SideNav({
           desenhar/posicionar o próprio gatilho (ex.: dentro do header da
           página) — SideNav continua dono só do Drawer/árvore de navegação. */}
       {!mobileControlled && (
-        <button
-          type="button"
-          className={styles.hamburger}
-          aria-label="Abrir menu de navegação"
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen(true)}
-        >
-          <Icon name="list" size="medium" color="var(--icone-secundario)" decorative />
-        </button>
+        <div className={styles.mobileBar}>
+          <div className={styles.mobileLogo}>{header ?? headerCollapsed}</div>
+          <button
+            type="button"
+            className={styles.hamburger}
+            aria-label="Abrir menu de navegação"
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen(true)}
+          >
+            <Icon name="list" size="medium" color="var(--icone-secundario)" decorative />
+          </button>
+        </div>
       )}
 
       {/* AJUSTADO a pedido do usuário — padding menor no Drawer mobile
@@ -236,6 +239,13 @@ export function SideNav({
           afeta o menu mobile, o painel expandido/overlay usa o padding
           próprio de .header/.body/.footer em SideNav.module.css,
           intocado. */}
+      {/* o menu abre em tela cheia e fecha ao escolher um link */}
+      <div
+        className={styles.mobilePanel}
+        onClick={(event) => {
+          if ((event.target as Element).closest("a[href]")) setMobileOpen(false);
+        }}
+      >
       <Drawer open={mobileOpen} onClose={() => setMobileOpen(false)} accessibleLabel={accessibleLabel} size="small" padding="small">
         {footerMobile ? (
           <>
@@ -251,6 +261,7 @@ export function SideNav({
           </>
         )}
       </Drawer>
+      </div>
     </>
   );
 

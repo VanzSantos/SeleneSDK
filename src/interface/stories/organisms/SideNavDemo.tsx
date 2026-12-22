@@ -139,7 +139,7 @@ export function SideNavDemo() {
   return (
     <div className={styles.cards}>
       <DemoCard title="Um nível só" description="flat. com Icon por item.">
-        <div style={{ height: 280, border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)", overflow: "hidden", display: "flex" }}>
+        <div style={{ height: 280, border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
           <SideNav
             items={flatItems}
             header={<strong style={{ fontSize: 16 }}>SeleneSDK</strong>}
@@ -157,7 +157,7 @@ export function SideNavDemo() {
       </DemoCard>
 
       <DemoCard title="Multi-nível" description="Até 4. árvore expansível indentada; header/footer compostos com Avatar+StackedText+Popover, estética inspirada nas referências (workspace no topo, cartão de perfil com menu no rodapé).">
-        <div style={{ height: 480, border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)", overflow: "hidden", display: "flex" }}>
+        <div style={{ height: 480, border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
           <SideNav
             items={treeItems}
             openKeys={openKeys}
@@ -173,7 +173,7 @@ export function SideNavDemo() {
       </DemoCard>
 
       <DemoCard title="Recolhido" description="collapsed. trilho só de ícones; passe o mouse por cima pra ver o painel completo (mesmo header/footer compostos acima) abrir sobre o conteúdo, sem empurrar o layout.">
-        <div style={{ height: 480, border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)", overflow: "hidden", display: "flex", position: "relative" }}>
+        <div style={{ height: 480, border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
           <SideNav
             items={treeItems}
             openKeys={openKeys}
@@ -193,7 +193,7 @@ export function SideNavDemo() {
       </DemoCard>
 
       <DemoCard title={"width=\"small\""} description="200px, mesma escala small/medium/large do Drawer.">
-        <div style={{ height: 280, border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)", overflow: "hidden", display: "flex" }}>
+        <div style={{ height: 280, border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
           <SideNav
             items={flatItems}
             width="small"
