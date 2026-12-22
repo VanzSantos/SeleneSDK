@@ -215,7 +215,7 @@
     "AJUSTADO a pedido do usuário — valor maior (titulo-p) e mesmo respiro nos quatro lados (o do Card); substitui o padding vertical reduzido.",
     "AJUSTADO a pedido do usuário — o respiro de 24px em cima e embaixo ficou grande; volta para 16px, com 24px nas laterais. O valor maior permanece.",
     "AJUSTADO a pedido do usuário — laterais também com 16px, para o mesmo respiro nos quatro lados.",
-    "TESTE a pedido do usuário — ícone sem o círculo colorido ao redor; o ícone mantém a cor do indicador de tendência."
+    "APROVADO pelo usuário depois de teste — ícone sem o círculo colorido ao redor; o ícone mantém a cor do indicador de tendência."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos e Ícones de Sinalização), Estrutural (raio-pp, espaco-xp/pp/p, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro, texto-g-forte)"
