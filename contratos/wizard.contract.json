@@ -3,7 +3,7 @@
   "originalName": "AssistenteMultiEtapas",
   "oneLiner": "Orquestra a navegação (Anterior/Próxima/Concluir) e validação entre telas de um fluxo multi-etapa, reaproveitando o Stepper como indicador visual de progresso.",
   "category": "data-entry",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Fluxo real onde o usuário avança por telas sequenciais até completar uma tarefa (ex.: cadastro em múltiplas etapas, checkout), com a possibilidade de voltar pra etapas já concluídas e cada etapa podendo bloquear o avanço até estar válida.",
   "whenNotToUse": "Só mostrar progresso sem navegar de verdade entre telas (isso é Stepper sozinho, sem Wizard — ver stepper.contract.json); etapas que não têm ordem real entre si (isso é Tabs).",
   "anatomy": [
@@ -176,7 +176,8 @@
     "REVISÃO VISUAL: acompanha o novo Stepper (marcadores preenchidos, conectores contínuos). Novo stepperVariant='vertical' com etapas na lateral, como nas referências de onboarding.",
     "AJUSTE (pedido do usuário): stepperVariant passa a aceitar também 'compact' (texto só na etapa ativa, para telas estreitas) e 'bars' com título da etapa abaixo das barras (showTitle do Stepper). Só repassa a variante ao Stepper; nenhuma cor nova.",
     "AJUSTADO a pedido do usuário — barras com título e contagem; título e subtítulo opcionais por etapa acima do conteúdo, pensados para as versões verticais.",
-    "AJUSTADO — o foco vai para o conteúdo só quando a etapa muda; antes também ia na montagem e rolava a página até o Wizard."
+    "AJUSTADO — o foco vai para o conteúdo só quando a etapa muda; antes também ia na montagem e rolava a página até o Wizard.",
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Estrutural (espaco-m/g) — a maior parte do visual vem dos componentes reaproveitados (Stepper, Button)"
