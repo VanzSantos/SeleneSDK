@@ -5,8 +5,8 @@
 }
 
 .content {
-  margin-top: calc(var(--espaco-pp) * -1);
-  margin-bottom: calc(var(--espaco-pp) * -1);
+  /* o respiro é o do Card: 24px nos quatro lados */
+  margin: 0;
 }
 
 /* com rodapé, ele encosta na base do Card e define o próprio respiro */
@@ -78,10 +78,10 @@
 
 .value {
   color: var(--texto-primario);
-  font-family: var(--texto-g-forte-family);
-  font-size: var(--texto-g-forte-size);
-  font-weight: var(--texto-g-forte-weight);
-  line-height: var(--texto-g-forte-line-height);
+  font-family: var(--titulo-p-family);
+  font-size: var(--titulo-p-size);
+  font-weight: var(--titulo-p-weight);
+  line-height: var(--titulo-p-line-height);
 }
 
 /* AJUSTADO a pedido do usuário — rodapé com o indicador de tendência

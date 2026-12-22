@@ -153,7 +153,7 @@
     "typography": [
       "type-style.texto-p",
       "type-style.texto-micro",
-      "type-style.texto-g-forte"
+      "type-style.titulo-p"
     ]
   },
   "a11y": {
@@ -213,7 +213,8 @@
     "AJUSTADO a pedido do usuário — a divisória do rodapé vai de borda a borda do card e o rodapé tem o mesmo respiro em cima e embaixo (espaco-p).",
     "AJUSTADO a pedido do usuário (referências visuais) — variação opcional no topo (trendPosition='header').",
     "AJUSTADO a pedido do usuário — ação opcional 'Ver mais' clicável no rodapé (Link). O card em si continua sem onClick.",
-    "AJUSTADO a pedido do usuário (referências visuais) — versão sem divisória (divider=false)."
+    "AJUSTADO a pedido do usuário (referências visuais) — versão sem divisória (divider=false).",
+    "AJUSTADO a pedido do usuário — valor maior (titulo-p) e mesmo respiro nos quatro lados (o do Card); substitui o padding vertical reduzido."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos e Ícones de Sinalização), Estrutural (raio-pp, espaco-xp/pp/p, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro, texto-g-forte)"
