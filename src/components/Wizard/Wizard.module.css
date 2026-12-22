@@ -16,6 +16,26 @@
   min-height: 120px;
 }
 
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xp);
+  margin-bottom: var(--espaco-m);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--texto-m-size);
+  font-weight: 700;
+  line-height: var(--texto-m-line-height);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--texto-secundario);
+  line-height: var(--texto-p-line-height);
+}
+
 .footer {
   display: flex;
   justify-content: space-between;

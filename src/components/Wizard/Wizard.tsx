@@ -6,6 +6,10 @@ import styles from "./Wizard.module.css";
 
 export interface WizardStep extends StepperItem {
   content: ReactNode;
+  /** Título acima do conteúdo da etapa (opcional). */
+  title?: string;
+  /** Subtítulo abaixo do título; só aparece junto com title. */
+  subtitle?: string;
 }
 
 export interface WizardProps {
@@ -20,6 +24,10 @@ export interface WizardProps {
   completeLabel?: string;
   /** Como as etapas aparecem. "vertical" põe as etapas numa coluna à esquerda do conteúdo. Padrão: "stacked". */
   stepperVariant?: StepperVariant;
+  /** Só com stepperVariant="bars": título da etapa atual abaixo das barras. */
+  showTitle?: boolean;
+  /** Só com stepperVariant="bars": contagem da etapa atual (ex.: "2 de 3"). */
+  showCount?: boolean;
 }
 
 export function Wizard({
@@ -33,12 +41,18 @@ export function Wizard({
   nextLabel = "Próxima etapa",
   completeLabel = "Concluir",
   stepperVariant = "stacked",
+  showTitle = false,
+  showCount = false,
 }: WizardProps) {
   const [validating, setValidating] = useState(false);
   const isLastStep = currentStep === steps.length - 1;
   const contentRef = useRef<HTMLDivElement>(null);
 
+  // foco só quando a etapa muda: na montagem ele roubaria o foco e rolaria a página até o Wizard
+  const previousStep = useRef(currentStep);
   useEffect(() => {
+    if (previousStep.current === currentStep) return;
+    previousStep.current = currentStep;
     contentRef.current?.focus();
   }, [currentStep]);
 
@@ -67,13 +81,23 @@ export function Wizard({
       accessibleLabel={accessibleLabel}
       onStepClick={onStepChange}
       variant={stepperVariant}
+      showTitle={showTitle}
+      showCount={showCount}
     />
   );
+
+  const { title, subtitle, content } = steps[currentStep];
 
   const main = (
     <>
       <div className={styles.content} ref={contentRef} tabIndex={-1}>
-        {steps[currentStep].content}
+        {title && (
+          <div className={styles.heading}>
+            <h3 className={styles.title}>{title}</h3>
+            {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+          </div>
+        )}
+        {content}
       </div>
 
       <div className={styles.footer}>
