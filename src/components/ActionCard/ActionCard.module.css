@@ -116,3 +116,37 @@
   margin-top: auto;
   padding-top: var(--espaco-m);
 }
+
+/* Variação ilustrada: texto à esquerda, desenho à direita */
+.illustrated {
+  container-type: inline-size;
+  display: flex;
+  align-items: stretch;
+  gap: var(--espaco-g);
+  height: 100%;
+}
+
+.illustrated .content {
+  flex: 1;
+  min-width: 0;
+}
+
+.illustration {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40%;
+}
+
+.illustration > * {
+  max-width: 100%;
+  height: auto;
+}
+
+/* sem largura para os dois, o desenho (decorativo) sai */
+@container (max-width: 360px) {
+  .illustration {
+    display: none;
+  }
+}

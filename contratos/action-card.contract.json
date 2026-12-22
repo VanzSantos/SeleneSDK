@@ -12,7 +12,8 @@
     "Título (negrito)",
     "Descrição (texto secundário)",
     "Status opcional — bolinha colorida (ativo/inativo) + rótulo",
-    "Ação(ões) — botão principal (obrigatório) + botão secundário opcional (variant configurável — secondary por padrão, sem modificador de contorno, ver decisions), sempre ancoradas no FIM do card (margin-top: auto — ver decisions)"
+    "Ação(ões) — botão principal (obrigatório) + botão secundário opcional (variant configurável — secondary por padrão, sem modificador de contorno, ver decisions), sempre ancoradas no FIM do card (margin-top: auto — ver decisions)",
+    "Variação ilustrada — Card com padding='large': título, descrição, status e ações à esquerda; ilustração decorativa à direita; sem ícones"
   ],
   "dependencies": [
     "Card",
@@ -23,8 +24,14 @@
     {
       "name": "icon",
       "type": "IconName",
-      "required": true,
-      "description": "Ícone principal do cartão, size='large'/weight='bold', dentro de um círculo de fundo translúcido na mesma cor (ver decisions)."
+      "required": false,
+      "description": "Ícone principal do cartão, size='large'/weight='bold', dentro de um círculo de fundo translúcido na mesma cor (ver decisions). Obrigatório quando não há illustration."
+    },
+    {
+      "name": "illustration",
+      "type": "node",
+      "required": false,
+      "description": "Ilustração decorativa à direita (aria-hidden). Com ela o card não mostra ícone nem utilitários; some quando o card fica estreito (até 360px)."
     },
     {
       "name": "iconTone",
@@ -71,7 +78,7 @@
       "type": "ButtonVariant",
       "default": "primary",
       "required": false,
-      "description": "Reaproveita o enum já definido em button.contract.json, sem redefinir aqui. Deixa o consumidor escolher 'destructive' pra ações de risco, 'neutral' pra ações administrativas neutras, etc — ActionCard não força uma cor de botão fixa por iconTone (ver decisions)."
+      "description": "Reaproveita o enum já definido em button.contract.json, sem redefinir aqui. Deixa o consumidor escolher 'destructive' pra ações de risco, 'neutral' pra ações administrativas neutras, etc — ActionCard não força uma cor de botão fixa por iconTone (ver decisions). Com illustration, o padrão é secondary."
     },
     {
       "name": "secondaryLabel",
@@ -104,7 +111,9 @@
       "description": "Assinatura () => void. Mesmo racional de onInfo, pro ícone de engrenagem (configuração)."
     }
   ],
-  "variants": [],
+  "variants": [
+    "ilustrado"
+  ],
   "states": [
     "default",
     "static"
@@ -139,7 +148,8 @@
     "spacing": [
       "structural.espaco-xp",
       "structural.espaco-p",
-      "structural.espaco-m"
+      "structural.espaco-m",
+      "structural.espaco-g"
     ],
     "typography": [
       "type-style.texto-m-forte",
@@ -182,7 +192,9 @@
     "omitir primaryLabel/onPrimaryAction — todo ActionCard tem pelo menos 1 ação, não existe um modo 'só informativo' (isso é Card genérico ou StatCard)",
     "reimplementar Card, Icon ou Button inline em vez de reaproveitar os átomos",
     "cor fora da whitelist de tokensAllowed",
-    "onInfo/onSettings abrindo algo diretamente dentro do próprio ActionCard (ex.: um popover hardcoded) — ActionCard só expõe o gatilho (onClick), o que abre é responsabilidade de quem consome"
+    "onInfo/onSettings abrindo algo diretamente dentro do próprio ActionCard (ex.: um popover hardcoded) — ActionCard só expõe o gatilho (onClick), o que abre é responsabilidade de quem consome",
+    "icon, onInfo ou onSettings junto de illustration — a variação ilustrada não tem ícones",
+    "ilustração com informação que não esteja também no texto — ela é decorativa e some em telas estreitas"
   ],
   "decisions": [
     "Nasceu da análise de sistemas legados (analise-sistemas-legados.md, item 1.4) — grade 3×3 de cartões de ação no 'Painel de supervisão' de um sistema de corretor, cada um com ícone colorido, 2 ícones utilitários, título, descrição, status opcional e 1-2 botões.",
@@ -201,7 +213,8 @@
     "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
     "ATUALIZAÇÃO DOCUMENTAL — a matriz atual do Button tem 135 combinações por tema (120 preenchidas: quatro variantes, seis formatos e cinco estados; 15 de link: cinco formatos e três estados), 270 no total. Contagens anteriores de 150/300 nas decisões permanecem apenas como histórico. Variantes atuais: primary, secondary cinza, neutral, destructive e link; link não aceita count, pressed ou loading. Sem mudança de comportamento deste componente.",
     "ADOTADO — herda os cantos maiores do Card (raio-m). MANTIDO — ações e estados.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "AJUSTADO a pedido do usuário, a partir de referência visual — variação ilustrada: desenho à direita, sem ícones, botão secundário por padrão."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primária, Ações/Destrutiva incluindo variantes -transparente, Fundos, Textos, Ícones), Estrutural (raio-xp/circular, foco-espessura, espaco-xp/p/m, icone-pequeno/grande), Tipografia Estilo (texto-m-forte, texto-p)"

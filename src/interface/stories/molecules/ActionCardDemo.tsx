@@ -1,5 +1,6 @@
 import { ActionCard } from "../../../components/ActionCard/ActionCard";
 import styles from "../Demo.module.css";
+import { ContactsIllustration, ReportIllustration, SignatureIllustration } from "./ActionCardIllustrations";
 import { DemoCard } from "../DemoCard";
 
 export function ActionCardDemo() {
@@ -43,6 +44,32 @@ export function ActionCardDemo() {
             status={{ label: "Vendas ativas", active: true }}
             primaryLabel="Suspender temporariamente"
             primaryVariant="neutral"
+            onPrimaryAction={() => {}}
+          />
+        </div>
+      </DemoCard>
+
+      <DemoCard title="Com ilustração" description="Desenho à direita, sem ícones.">
+        <div style={{ display: "grid", gap: 12, width: "100%", maxWidth: 560 }}>
+          <ActionCard
+            illustration={<ContactsIllustration />}
+            title="Contatos de suporte"
+            description="Cadastre quem responde por cada região."
+            primaryLabel="Gerenciar contatos"
+            onPrimaryAction={() => {}}
+          />
+          <ActionCard
+            illustration={<SignatureIllustration />}
+            title="Assinaturas"
+            description="Verifique as assinaturas das propostas."
+            primaryLabel="Verificar assinaturas"
+            onPrimaryAction={() => {}}
+          />
+          <ActionCard
+            illustration={<ReportIllustration />}
+            title="Novo relatório"
+            description="Reúna os indicadores em uma única visão."
+            primaryLabel="Criar relatório"
             onPrimaryAction={() => {}}
           />
         </div>
