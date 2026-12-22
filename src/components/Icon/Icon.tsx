@@ -1,5 +1,8 @@
 import {
   Info,
+  Crown,
+  Infinity as InfinityIcon,
+  SealPercent,
   ArrowRight,
   ArrowLeft,
   Eye,
@@ -119,6 +122,9 @@ const REGISTRY: Record<string, PhosphorIcon> = {
   clock: Clock,
   bell: Bell,
   "pencil-ruler": PencilRuler,
+  crown: Crown,
+  infinity: InfinityIcon,
+  "seal-percent": SealPercent,
 };
 
 export type IconName = keyof typeof REGISTRY;

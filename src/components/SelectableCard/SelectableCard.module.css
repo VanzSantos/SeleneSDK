@@ -5,10 +5,10 @@
   gap: var(--espaco-xp);
   width: 100%;
   box-sizing: border-box;
-  padding: var(--espaco-p);
+  padding: var(--espaco-m);
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-campo);
-  border-radius: var(--raio-pp);
+  border: 1px solid var(--borda-base);
+  border-radius: var(--raio-m);
   cursor: pointer;
 }
 
@@ -33,8 +33,12 @@
 
 .input:focus-visible ~ .header,
 .input:focus-visible ~ .title {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  margin-top: var(--espaco-pp);
+  color: var(--texto-primario);
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-p-size);
+  font-weight: 700;
+  line-height: var(--texto-p-line-height);
 }
 
 .header {
@@ -68,11 +72,12 @@
 }
 
 .title {
+  margin-top: var(--espaco-pp);
   color: var(--texto-primario);
-  font-family: var(--texto-m-forte-family);
-  font-size: var(--texto-m-forte-size);
-  font-weight: var(--texto-m-forte-weight);
-  line-height: var(--texto-m-forte-line-height);
+  font-family: var(--texto-p-family);
+  font-size: var(--texto-p-size);
+  font-weight: 700;
+  line-height: var(--texto-p-line-height);
 }
 
 .description {
@@ -91,60 +96,134 @@
   line-height: var(--texto-g-forte-line-height);
 }
 
-/* Selecionado — fundo sólido, cor escolhida via selectedTone (ver decisions). O texto/
-   círculo usam currentColor (herdado do `color` de cada .tone*), então só o bloco de tons
-   abaixo precisa saber a cor de texto certa por tom — título/preço/círculo não repetem a
-   cor em cada tom. */
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espaco-pp);
+  margin-top: var(--espaco-pp);
+}
+
+.oldPrice {
+  color: var(--texto-secundario);
+  font-family: var(--texto-micro-family);
+  font-size: var(--texto-micro-size);
+}
+
+.seals {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espaco-pp);
+  margin-left: auto;
+}
+
+.seal {
+  display: inline-flex;
+}
+
+.card:not(.disabled):hover {
+  border-color: var(--acao-primaria);
+}
+
+/* Selecionado: o plano define o fundo */
 .checked {
   border-color: transparent;
-  color: var(--texto-invertido);
 }
 
-.checked .circle {
+.padrao {
+  background: color-mix(in srgb, var(--acao-primaria) 8%, var(--fundo-superficie));
+}
+
+.padrao .title,
+.padrao .price {
+  color: var(--acao-link-texto);
+}
+
+.promocional,
+.black,
+.infinite {
+  color: var(--plano-texto);
+}
+
+.promocional {
+  background: linear-gradient(135deg, var(--plano-promocional-inicio), var(--plano-promocional-fim));
+}
+
+.black {
+  background: linear-gradient(135deg, var(--plano-black-inicio), var(--plano-black-fim));
+}
+
+/* as duas elipses imitam as ondas do cartão Infinite no AuroraDS */
+.infinite {
+  background:
+    radial-gradient(70% 45% at 85% 115%, var(--plano-infinite-fim) 98%, transparent 100%),
+    radial-gradient(110% 90% at 0% -20%, transparent 68%, #ffffff14 69%, transparent 100%),
+    linear-gradient(160deg, var(--plano-infinite-inicio), var(--plano-infinite-fim));
+}
+
+.promocional .title,
+.promocional .price,
+.black .title,
+.black .price,
+.infinite .title,
+.infinite .price {
+  color: var(--plano-texto);
+}
+
+.promocional .description,
+.promocional .oldPrice,
+.black .description,
+.black .oldPrice,
+.infinite .description,
+.infinite .oldPrice {
+  color: var(--plano-texto-secundario);
+}
+
+.promocional .circle,
+.black .circle,
+.infinite .circle {
   background: transparent;
-  border-color: currentColor;
+  border-color: var(--plano-texto);
 }
 
-.checked .dot {
-  background: currentColor;
+.promocional .dot,
+.black .dot,
+.infinite .dot {
+  background: var(--plano-texto);
 }
 
-.checked .title,
-.checked .price {
-  color: currentColor;
+/* Selos: ajustam a cor do Badge ao plano, sem criar variantes novas no átomo */
+.card .sealPromocional > span {
+  background: var(--fundo-sucesso);
+  border-color: var(--fundo-sucesso);
+  color: var(--texto-sucesso);
 }
 
-.checked .description {
-  color: currentColor;
-  opacity: 0.8;
-}
-
-.toneDark {
-  background: var(--fundo-invertido);
+.card.promocional:not(.discounted) .sealPromocional > span {
+  background: var(--fundo-sucesso-forte);
+  border-color: var(--fundo-sucesso-forte);
   color: var(--texto-invertido);
 }
 
-.tonePrimary {
-  background: var(--acao-primaria);
-  color: var(--acao-primaria-texto);
+.card .sealBlack > span {
+  background: var(--plano-black-fim);
+  border-color: var(--plano-black-fim);
+  color: var(--plano-texto);
 }
 
-.toneAccent1 {
-  background: var(--borda-apoio-3);
-  color: var(--texto-escuro-fixo);
+.sealBlack svg {
+  fill: var(--plano-black-destaque);
 }
 
-.toneAccent2 {
-  background: var(--fundo-apoio-1-forte);
-  color: var(--texto-invertido);
+.card .sealInfinite > span {
+  background: var(--plano-infinite-selo);
+  border-color: var(--plano-infinite-selo);
+  color: var(--plano-texto);
 }
 
-.toneAccent3 {
-  background: var(--fundo-apoio-2-forte);
-  color: var(--texto-invertido);
-}
-
-.toneInfo {
-  background: var(--fundo-info-forte);
-  color: var(--texto-invertido);
+.card.infinite:not(.discounted) .sealInfinite > span {
+  background: var(--plano-texto);
+  border-color: var(--plano-texto);
+  color: var(--plano-infinite-selo);
 }
