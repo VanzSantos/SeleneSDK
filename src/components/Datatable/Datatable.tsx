@@ -156,6 +156,9 @@ function useDropdown() {
   return { open, setOpen, refs, floatingStyles, context, getReferenceProps, getFloatingProps };
 }
 
+/** Largura mínima do cabeçalho com o campo de filtro aberto. */
+const FILTER_MIN_WIDTH = 96;
+
 const EXPORT_FORMATS: { value: DatatableExportFormat; label: string }[] = [
   { value: "csv", label: "Exportar CSV" },
   { value: "pdf", label: "Exportar PDF" },
@@ -300,7 +303,12 @@ export function Datatable<T extends Record<string, unknown>>({
   const filterValueFor = (columnKey: string) =>
     filterValues.find((entry) => entry.columnKey === columnKey)?.value ?? "";
 
+  // largura do cabeçalho no momento em que o filtro abre: a coluna não encolhe ao virar campo
+  const [filterWidth, setFilterWidth] = useState(0);
+
   function toggleFilter(columnKey: string) {
+    const content = filterTriggerRefs.current[columnKey]?.closest<HTMLElement>(`.${styles.thContent}`);
+    setFilterWidth(Math.max(content?.offsetWidth ?? 0, FILTER_MIN_WIDTH));
     setOpenFilterColumnKey((current) => (current === columnKey ? null : columnKey));
   }
 
@@ -677,8 +685,8 @@ export function Datatable<T extends Record<string, unknown>>({
                       style={{ width: column.width }}
                       aria-sort={ariaSort as React.AriaAttributes["aria-sort"]}
                     >
-                      <div className={`${styles.thContent} ${column.align === "right" ? styles.thRight : column.align === "center" ? styles.thCenter : ""}`}>
-                        <div className={styles.titleArea}>
+                      <div className={`${styles.thContent} ${column.align === "right" ? styles.thRight : column.align === "center" ? styles.thCenter : ""}`} style={column.filterable && isFilterOpen ? { minWidth: filterWidth } : undefined}>
+                        <div className={`${styles.titleArea} ${column.filterable && isFilterOpen ? styles.titleAreaFiltering : ""}`}>
                           {column.filterable && isFilterOpen ? (
                             <input
                               id={filterInputId}

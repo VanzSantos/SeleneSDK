@@ -546,7 +546,8 @@
     "Exemplos de célula (avatar com nome, status com ponto, barra de progresso) vivem na demonstração e usam render; o ponto é decorativo, o texto carrega o status.",
     "Cabeçalhos ficam em caixa alta (o usuário testou sem e voltou).",
     "AJUSTADO a pedido do usuário — a divisória à esquerda da coluna fixa só aparece quando há rolagem horizontal.",
-    "AJUSTADO a pedido do usuário — variant 'plain': sem borda externa e sem o cinza do cabeçalho."
+    "AJUSTADO a pedido do usuário — variant 'plain': sem borda externa e sem o cinza do cabeçalho.",
+    "CORRIGIDO (relato do usuário) — ao abrir o filtro, o cabeçalho mantém a largura atual, com mínimo de 96px; enquanto se digita, o campo ocupa também o espaço da seta de ordenação. Antes ficava com poucos pixels."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m/g, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro-forte, texto-g-forte)"

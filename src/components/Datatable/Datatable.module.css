@@ -182,6 +182,15 @@
   letter-spacing: 0.02em;
 }
 
+.titleAreaFiltering {
+  flex: 1;
+}
+
+/* enquanto se digita, o campo usa também o espaço da seta, sem alargar a coluna */
+.thContent:has(input:focus) .sortButton {
+  display: none;
+}
+
 /* headerControl é a caixa compartilhada entre o botão-título e o input de
    filtro — mesmo padding/borda/altura nos dois, só a cor da borda muda
    (transparente vs borda-base), pra trocar um pelo outro nunca deslocar a
