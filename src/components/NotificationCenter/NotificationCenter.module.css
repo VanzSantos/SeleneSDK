@@ -81,8 +81,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--espaco-p);
-  /* a folga da direita é o lugar do checkbox */
-  padding: var(--espaco-m) calc(var(--espaco-gg) + var(--espaco-m)) var(--espaco-m) var(--espaco-m);
+  padding: var(--espaco-m) var(--espaco-pp) var(--espaco-m) var(--espaco-m);
   border-radius: var(--raio-pp);
 }
 
@@ -96,17 +95,31 @@
   background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
 }
 
-/* checkbox no canto superior direito: aparece com o mouse, com o foco do teclado, quando está
-   marcado e enquanto houver alguma seleção; em tela de toque (sem hover) fica sempre visível */
+/* coluna da direita: checkbox em cima, envelope logo abaixo, os dois centrados na mesma vertical */
+.aside {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--espaco-pp);
+  width: var(--espaco-gg);
+}
+
+.envelope {
+  display: inline-flex;
+  justify-content: center;
+  min-height: var(--alvo-minimo);
+  align-items: center;
+}
+
+/* o checkbox aparece com o mouse, com o foco do teclado, quando está marcado e enquanto houver
+   alguma seleção; em tela de toque (sem hover) fica sempre visível */
 .itemCheckbox {
-  position: absolute;
-  top: var(--espaco-pp);
-  right: var(--espaco-pp);
   opacity: 0;
 }
 
 .item:hover .itemCheckbox,
-.item:focus-within .itemCheckbox,
+.item:has(:focus-visible) .itemCheckbox,
 .itemSelecting .itemCheckbox {
   opacity: 1;
 }
@@ -146,10 +159,6 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--espaco-pp);
-  margin-left: auto;
-}
-
-.markRead {
   margin-left: auto;
 }
 

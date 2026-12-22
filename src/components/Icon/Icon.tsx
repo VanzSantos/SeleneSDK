@@ -58,6 +58,8 @@ import {
   Clock,
   Bell,
   PencilRuler,
+  EnvelopeSimple,
+  EnvelopeSimpleOpen,
 } from "@phosphor-icons/react";
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 
@@ -125,6 +127,8 @@ const REGISTRY: Record<string, PhosphorIcon> = {
   crown: Crown,
   infinity: InfinityIcon,
   "seal-percent": SealPercent,
+  "envelope-simple": EnvelopeSimple,
+  "envelope-simple-open": EnvelopeSimpleOpen,
 };
 
 export type IconName = keyof typeof REGISTRY;

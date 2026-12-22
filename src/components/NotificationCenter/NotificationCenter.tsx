@@ -6,6 +6,7 @@ import { Checkbox } from "../Checkbox/Checkbox";
 import { EmptyState } from "../EmptyState/EmptyState";
 import { ConfirmDialog } from "../ConfirmDialog/ConfirmDialog";
 import { Link } from "../Link/Link";
+import { Icon } from "../Icon/Icon";
 import { Tabs } from "../Tabs/Tabs";
 import { TabPanel } from "../Tabs/TabPanel";
 import styles from "./NotificationCenter.module.css";
@@ -86,6 +87,12 @@ export function NotificationCenter({
     setSelected(allVisibleSelected ? new Set() : new Set(visible.map((item) => item.id)));
   }
 
+  function markAsRead(id: string) {
+    // o botão some ao marcar: o foco vai para o checkbox do item, para o teclado não se perder
+    document.getElementById(`${uid}item-${id}`)?.querySelector("input")?.focus();
+    onMarkAsRead(id);
+  }
+
   function markSelectedAsRead() {
     selected.forEach((id) => onMarkAsRead(id));
     setSelected(new Set());
@@ -115,7 +122,7 @@ export function NotificationCenter({
           {group.title && <h3 className={styles.groupTitle}>{group.title}</h3>}
           <ul className={styles.list}>
             {group.items.map((item) => (
-              <li key={item.id} className={`${styles.item} ${item.read ? "" : styles.itemUnread} ${selected.size > 0 ? styles.itemSelecting : ""}`}>
+              <li key={item.id} id={`${uid}item-${item.id}`} className={`${styles.item} ${item.read ? "" : styles.itemUnread} ${selected.size > 0 ? styles.itemSelecting : ""}`}>
                 <div className={styles.content}>
                   <span className={item.read ? styles.titleRead : styles.titleUnread}>
                     {!item.read && <span className={styles.srOnly}>Não lida: </span>}
@@ -123,38 +130,43 @@ export function NotificationCenter({
                   </span>
                   {item.description && <div className={styles.description}>{item.description}</div>}
                   {item.timestamp && <span className={styles.timestamp}>{item.timestamp}</span>}
-                  {(item.action || !item.read) && (
+                  {item.action && (
                     <div className={styles.itemActions}>
-                      {item.action &&
-                        (item.action.href ? (
+                      {item.action.href ? (
                           <span className={styles.actionLink}>
                             <Link href={item.action.href} label={item.action.label} external={item.action.external} underline onPress={item.action.onPress} />
                           </span>
                         ) : (
                           <Button variant="secondary" label={item.action.label} onPress={item.action.onPress} />
-                        ))}
-                      {!item.read && (
-                        <span className={styles.markRead}>
-                          <Button
-                            variant="link"
-                            label="Marcar como lida"
-                            accessibleLabel={`Marcar como lida: ${item.title}`}
-                            onPress={() => onMarkAsRead(item.id)}
-                          />
-                        </span>
-                      )}
+                        )}
                     </div>
                   )}
                 </div>
 
-                <span className={styles.itemCheckbox}>
-                  <Checkbox
-                    checked={selected.has(item.id)}
-                    onChange={(checked) => toggleSelected(item.id, checked)}
-                    label={`Selecionar "${item.title}"`}
-                    hideLabel
-                  />
-                </span>
+                {/* coluna da direita: checkbox e, na mesma vertical, o envelope (fechado = não lida) */}
+                <div className={styles.aside}>
+                  <span className={styles.itemCheckbox}>
+                    <Checkbox
+                      checked={selected.has(item.id)}
+                      onChange={(checked) => toggleSelected(item.id, checked)}
+                      label={`Selecionar "${item.title}"`}
+                      hideLabel
+                    />
+                  </span>
+                  <span className={styles.envelope}>
+                    {item.read ? (
+                      <Icon name="envelope-simple-open" size="medium" color="var(--icone-secundario)" decorative={false} accessibleLabel="Lida" />
+                    ) : (
+                      <Button
+                        variant="link"
+                        iconOnly
+                        leftIcon="envelope-simple"
+                        accessibleLabel={`Marcar como lida: ${item.title}`}
+                        onPress={() => markAsRead(item.id)}
+                      />
+                    )}
+                  </span>
+                </div>
               </li>
             ))}
           </ul>

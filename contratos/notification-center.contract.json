@@ -3,15 +3,15 @@
   "originalName": "CentralDeNotificacoes",
   "oneLiner": "Sino com contador de não lidas que abre um Drawer largo na direita com as abas Todas as mensagens e Somente não lidas, lista agrupada por data, ação por item, seleção para exclusão em lote e rodapé fixo.",
   "category": "overlay",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Ponto central de notificações/mensagens do usuário, tipicamente no header/topbar de um backoffice — quando é preciso mais que um Popover simples porque a lista pode crescer, precisa de filtro (só não lidas) e ações em lote (selecionar + excluir várias de uma vez).",
   "whenNotToUse": "Alerta pontual de uma ação que acabou de acontecer (isso é Toast); lista genérica de itens sem o conceito de lido/não lido (isso é só uma lista comum, ou Datatable se tiver colunas/ordenação).",
   "anatomy": [
     "Gatilho — Button variant='link' iconOnly leftIcon='bell' dentro de um wrapper com área de clique fixa (40x40); o Badge (variant='error', count=quantidade de não lidas, position='top-right') fica ancorado num segundo wrapper do TAMANHO DO ÍCONE (não do wrapper de clique inteiro), pra sobrepor o sino de verdade em vez de flutuar solto num canto; Badge só aparece quando há pelo menos 1 não lida",
     "Drawer reaproveitado, à direita, title='Notificações', size='large'",
     "Abas — 'Todas as mensagens' e 'Somente não lidas' (com a quantidade de não lidas)",
-    "Lista agrupada por group — título sempre em negrito; fundo verde claro se não lida, cinza bem claro se lida, texto, data; ação à esquerda e 'Marcar como lida' à direita",
-    "Checkbox no canto superior direito de cada item — aparece no hover, no foco do teclado, com alguma seleção e sempre em tela de toque",
+    "Lista agrupada por group — título sempre em negrito; fundo verde claro se não lida, cinza bem claro se lida, texto, data; ação à esquerda",
+    "Coluna da direita: envelope abaixo do checkbox (fechado = não lida, e clicar marca como lida; aberto = lida). Checkbox no canto superior direito de cada item — aparece no hover, no foco do teclado, com alguma seleção e sempre em tela de toque",
     "Rodapé fixo — 'Selecionar todas'/'Desmarcar todas'; sem seleção, 'Marcar todas como lidas'; com seleção, 'Apagar' com contador e 'Marcar como lidas'",
     "Lista vazia (sem notificações, ou filtro 'apenas não lidas' sem nenhum resultado) — EmptyState (ícone 'bell', título/descrição variam conforme o motivo de estar vazia)",
     "ConfirmDialog (componente já existente, reaproveitado) — sempre aparece antes de excluir as selecionadas, confirmVariant='destructive', descrição sempre deixa claro que a ação não pode ser desfeita"
@@ -24,7 +24,8 @@
     "EmptyState",
     "ConfirmDialog",
     "Tabs",
-    "Link"
+    "Link",
+    "Icon"
   ],
   "props": [
     {
@@ -37,7 +38,7 @@
       "name": "onMarkAsRead",
       "type": "function",
       "required": true,
-      "description": "(id) => void. Chamado pelo 'Marcar como lida' do item e, em loop, por 'Marcar como lidas' da seleção."
+      "description": "(id) => void. Chamado pelo envelope fechado do item e, em loop, por 'Marcar como lidas' da seleção."
     },
     {
       "name": "onMarkAllAsRead",
@@ -125,7 +126,8 @@
       "EmptyState",
       "ConfirmDialog",
       "Tabs",
-      "Link"
+      "Link",
+      "Icon"
     ],
     "canBeContainedBy": [
       "header/topbar de qualquer template de backoffice (ex.: BackofficeTemplate)"
@@ -147,7 +149,7 @@
     "ação de item dentro do texto: a ação principal usa action, sempre na mesma posição",
     "botão de apagar sem nenhuma notificação selecionada",
     "checkbox visível só no hover (precisa aparecer também no foco do teclado e em tela de toque)",
-    "ícone nos itens da lista"
+    "ícone decorativo à esquerda dos itens"
   ],
   "decisions": [
     "Criado a pedido do usuário — 'um elemento na direita [do header], que precisa funcionar como um alerta para mensagens... botão do tipo link, apenas com ícone (sino)... contador de mensagens não lidas... popover ou drawer na direita... apenas não lidas... marcar como não lida... apagar uma a uma, em lote, todas... sempre confirmação antes de apagar'. Pedido explícito: 'Isso deve ser criado como um componente à parte, com contrato específico'.",
@@ -171,7 +173,8 @@
     "AJUSTADO a pedido do usuário — o botão vira 'Apagar' com o contador de itens selecionados, para os três botões do rodapé caberem com folga.",
     "AJUSTADO a pedido do usuário — os rótulos das abas passam a ser 'Todas as mensagens' e 'Somente não lidas'.",
     "AJUSTADO a pedido do usuário — o título das lidas também fica em negrito e as lidas ganham fundo cinza bem claro; o que separa lida de não lida é o fundo (cinza ou verde), o 'Marcar como lida' e o texto 'Não lida' para leitor de tela.",
-    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão."
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
+    "AJUSTADO a pedido do usuário — 'Marcar como lida' vira um envelope abaixo do checkbox: fechado na não lida (clicar marca como lida), aberto na lida. Volta para Validação até nova aprovação."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"
