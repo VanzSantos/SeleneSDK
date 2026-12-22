@@ -169,6 +169,10 @@ export function AppShell({ embedded = false, activeNavKey, breadcrumbItems, layo
     setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
   }
 
+  function markAsUnread(id: string) {
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: false } : n)));
+  }
+
   function markAllAsRead() {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
   }
@@ -209,6 +213,7 @@ export function AppShell({ embedded = false, activeNavKey, breadcrumbItems, layo
               <NotificationCenter
                 notifications={notifications}
                 onMarkAsRead={markAsRead}
+                onMarkAsUnread={markAsUnread}
                 onMarkAllAsRead={markAllAsRead}
                 onDeleteMany={deleteMany}
               />

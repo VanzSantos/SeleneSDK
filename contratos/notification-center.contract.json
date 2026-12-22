@@ -1,19 +1,18 @@
 {
   "name": "NotificationCenter",
   "originalName": "CentralDeNotificacoes",
-  "oneLiner": "Botão-gatilho (ícone de sino, Badge de contagem de não lidas sobreposto ao ícone) que abre um Drawer na direita com a lista completa de notificações — filtro 'apenas não lidas', marcar como lidas (todas ou só as selecionadas) e exclusão em lote, sempre com confirmação antes de excluir.",
+  "oneLiner": "Sino com contador de não lidas que abre um Drawer largo na direita com as abas Todas as mensagens e Somente não lidas, lista agrupada por data, ação por item, seleção para exclusão em lote e rodapé fixo.",
   "category": "overlay",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Ponto central de notificações/mensagens do usuário, tipicamente no header/topbar de um backoffice — quando é preciso mais que um Popover simples porque a lista pode crescer, precisa de filtro (só não lidas) e ações em lote (selecionar + excluir várias de uma vez).",
   "whenNotToUse": "Alerta pontual de uma ação que acabou de acontecer (isso é Toast); lista genérica de itens sem o conceito de lido/não lido (isso é só uma lista comum, ou Datatable se tiver colunas/ordenação).",
   "anatomy": [
     "Gatilho — Button variant='link' iconOnly leftIcon='bell' dentro de um wrapper com área de clique fixa (40x40); o Badge (variant='error', count=quantidade de não lidas, position='top-right') fica ancorado num segundo wrapper do TAMANHO DO ÍCONE (não do wrapper de clique inteiro), pra sobrepor o sino de verdade em vez de flutuar solto num canto; Badge só aparece quando há pelo menos 1 não lida",
-    "Drawer (componente já existente, reaproveitado — nunca reimplementado) ancorado na borda direita da tela, title='Notificações', size='medium'",
-    "Linha 1 — Switch pequeno (size='small') 'Exibir apenas não lidas' (filtra a lista, não afeta os dados) — SEMPRE visível, independente de haver seleção ou não",
-    "Linha 2, SEM seleção ativa — só 'Marcar todas como lidas' (Button variant='link'), e só quando há pelo menos 1 não lida",
-    "Linha 2, COM 1+ notificações selecionadas — troca pra 'Selecionar todos'/'Desmarcar todos' (toggle, conforme todos os itens VISÍVEIS já estarem selecionados ou não) + 'Marcar como lidas' (aplica só às selecionadas)",
-    "Barra de seleção — aparece só quando 1+ notificações estão selecionadas: UM botão destrutivo só, 'Apagar N selecionada(s)' (N = quantidade selecionada, embutido no próprio label)",
-    "Lista de notificações — cada item: Checkbox de seleção (rótulo oculto visualmente, ainda lido por leitor de tela) + título (negrito se não lida, peso normal se lida, único indicador visual de status) + descrição/timestamp opcionais — SEM nenhum ícone, SEM nenhum botão de ação por item",
+    "Drawer reaproveitado, à direita, title='Notificações', size='large'",
+    "Abas — 'Todas as mensagens' e 'Somente não lidas' (com a quantidade de não lidas)",
+    "Lista agrupada por group — título sempre em negrito; fundo verde claro se não lida, cinza bem claro se lida, texto; rodapé do card com a ação à esquerda e a data e hora à direita",
+    "Coluna da direita: checkbox no canto superior e envelope no canto inferior (fechado = não lida, e clicar marca como lida; aberto = lida, e clicar volta para não lida). Checkbox no canto superior direito de cada item — aparece no hover, no foco do teclado, com alguma seleção e sempre em tela de toque",
+    "Rodapé fixo — 'Selecionar todas'/'Desmarcar todas'; sem seleção, 'Marcar todas como lidas'; com seleção, 'Apagar' com contador e 'Marcar como lidas'",
     "Lista vazia (sem notificações, ou filtro 'apenas não lidas' sem nenhum resultado) — EmptyState (ícone 'bell', título/descrição variam conforme o motivo de estar vazia)",
     "ConfirmDialog (componente já existente, reaproveitado) — sempre aparece antes de excluir as selecionadas, confirmVariant='destructive', descrição sempre deixa claro que a ação não pode ser desfeita"
   ],
@@ -21,23 +20,31 @@
     "Button",
     "Badge",
     "Drawer",
-    "Switch",
     "Checkbox",
     "EmptyState",
-    "ConfirmDialog"
+    "ConfirmDialog",
+    "Tabs",
+    "Link",
+    "Icon"
   ],
   "props": [
     {
       "name": "notifications",
       "type": "array",
       "required": true,
-      "description": "Array de { id: string, title: string, description?: string, timestamp?: string, read: boolean }. Fonte da verdade fica 100% com o consumidor — NotificationCenter nunca muta esse array diretamente, só chama os callbacks abaixo."
+      "description": "Array de { id, title, description?: node (aceita Link), timestamp?, read, group?: string, action?: { label, href?, external?, onPress? } }. O consumidor é a fonte da verdade."
     },
     {
       "name": "onMarkAsRead",
       "type": "function",
       "required": true,
-      "description": "Assinatura (id: string) => void. Chamado uma vez por item, em loop, quando 'Marcar como lidas' (linha 2, com seleção ativa) é clicado — cobre marcar 1 ou várias selecionadas como lidas (o loop roda dentro de um único handler, React já agrupa as atualizações num só re-render)."
+      "description": "(id) => void. Chamado pelo envelope fechado do item e, em loop, por 'Marcar como lidas' da seleção."
+    },
+    {
+      "name": "onMarkAsUnread",
+      "type": "function",
+      "required": false,
+      "description": "(id) => void. Quando existe, o envelope aberto vira botão e volta a mensagem para não lida. Só individual, sem ação em lote."
     },
     {
       "name": "onMarkAllAsRead",
@@ -64,32 +71,42 @@
     "default",
     "empty",
     "filtered-empty",
-    "selection"
+    "selecting"
   ],
   "tokensAllowed": {
     "background": [
       "semantic.fundo-secundario",
-      "semantic.fundo-superficie"
+      "semantic.fundo-superficie",
+      "semantic.acao-primaria"
     ],
     "text": [
       "semantic.texto-primario",
-      "semantic.texto-secundario"
+      "semantic.texto-secundario",
+      "semantic.icone-secundario"
     ],
     "focusRing": [
       "structural.foco-espessura"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.raio-pp",
+      "structural.raio-circular"
     ],
     "spacing": [
       "structural.espaco-xp",
       "structural.espaco-pp",
       "structural.espaco-p",
-      "structural.espaco-m"
+      "structural.espaco-m",
+      "structural.espaco-g"
     ],
     "typography": [
       "type-style.texto-p",
-      "type-style.texto-micro"
+      "type-style.texto-micro",
+      "type-style.titulo-pp",
+      "type-style.texto-m"
+    ],
+    "border": [
+      "semantic.borda-base",
+      "structural.borda-espessura"
     ]
   },
   "a11y": {
@@ -99,7 +116,7 @@
       "Checkbox de seleção usa label (não aria-label solto) com hideLabel=true — reaproveita o próprio suporte de rótulo oculto do átomo Checkbox, em vez de um aria-label paralelo"
     ],
     "keyboard": [
-      "Tab percorre: gatilho → (dentro do Drawer aberto) Switch → linha 2 (conforme seleção) → por item: Checkbox → (se selecionado, botão 'Apagar N selecionada(s)')",
+      "Tab percorre: fechar → abas (setas trocam) → itens (links, ações e checkbox, que aparece ao receber foco) → rodapé",
       "Drawer já trata Esc/foco-preso/devolução de foco sozinho (drawer.contract.json) — NotificationCenter não duplica nada disso",
       "ConfirmDialog já trata Esc/foco sozinho (confirm-dialog.contract.json) — mesma lógica, reaproveitada sem alteração"
     ],
@@ -113,10 +130,12 @@
       "Button",
       "Badge",
       "Drawer",
-      "Switch",
       "Checkbox",
       "EmptyState",
-      "ConfirmDialog"
+      "ConfirmDialog",
+      "Tabs",
+      "Link",
+      "Icon"
     ],
     "canBeContainedBy": [
       "header/topbar de qualquer template de backoffice (ex.: BackofficeTemplate)"
@@ -128,16 +147,18 @@
   },
   "forbidden": [
     "excluir notificações selecionadas sem passar pelo ConfirmDialog primeiro — pedido explícito do usuário: 'sempre antes de apagar é necessário uma confirmação, lembrando que esta ação não poderá ser desfeita'",
-    "reimplementar Drawer, ConfirmDialog, Checkbox, Switch, Badge ou Button inline em vez de reaproveitar os componentes existentes",
     "NotificationCenter mutando notifications diretamente (ex.: filter/splice no próprio array recebido) — toda mutação passa pelos callbacks (onMarkAsRead/onMarkAllAsRead/onDeleteMany), a fonte da verdade é sempre do consumidor",
     "Badge aparecendo com count=0 — só renderiza quando unreadCount > 0",
     "Badge posicionado relativo à área de clique inteira (40x40) em vez de relativo ao tamanho do próprio ícone — precisa sobrepor o sino, não flutuar solto no canto da hit-box (pedido explícito do usuário)",
-    "ícone em qualquer item da lista — pedido explícito do usuário: 'as mensagens não precisam de ícone de envelope'; status é só peso de fonte (negrito=não lida)",
-    "botão de ação (marcar lida/não lida, excluir) em cada item da lista — pedido explícito do usuário: 'na listagem de mensagens, não devem aparecer os botões link Marcar como lida e Marcar como não lida', e 'não precisa do botão/ícone de apagar individual'; toda ação passa pela seleção (Checkbox) + barra/linha de ações",
-    "'Apagar N selecionada(s)' aparecendo sem nenhuma notificação selecionada — só existe com selected.size > 0 (pedido explícito do usuário: 'o botão apagar só deve aparecer quando algum item estiver selecionado')",
     "contador de seleção isolado ao lado do botão de exclusão — o número já vem embutido no label do próprio botão",
-    "Checkbox no lugar do Switch pro filtro 'apenas não lidas' — REVERTIDO a pedido do usuário ('o checkbox ficou ruim'), volta a ser Switch, tamanho pequeno",
-    "cor fora da whitelist de tokensAllowed"
+    "cor fora da whitelist de tokensAllowed",
+    "manter itens selecionados depois de trocar de aba",
+    "reimplementar Drawer, ConfirmDialog, Checkbox, Badge, Button, Tabs ou Link em vez de reaproveitar",
+    "ação de item dentro do texto: a ação principal usa action, sempre na mesma posição",
+    "botão de apagar sem nenhuma notificação selecionada",
+    "checkbox visível só no hover (precisa aparecer também no foco do teclado e em tela de toque)",
+    "ícone decorativo à esquerda dos itens",
+    "marcar como não lida em lote"
   ],
   "decisions": [
     "Criado a pedido do usuário — 'um elemento na direita [do header], que precisa funcionar como um alerta para mensagens... botão do tipo link, apenas com ícone (sino)... contador de mensagens não lidas... popover ou drawer na direita... apenas não lidas... marcar como não lida... apagar uma a uma, em lote, todas... sempre confirmação antes de apagar'. Pedido explícito: 'Isso deve ser criado como um componente à parte, com contrato específico'.",
@@ -154,7 +175,23 @@
     "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
     "ADOTADO (aproximação ao AuroraDS, Notificação) — item não lido com tom verde claro (12% de acao-primaria sobre a superfície) além do título em negrito; lidas ficam sem tom. Texto secundário sobre o tom com contraste acima de 4,5:1.",
     "NÃO ADOTADO — indicador textual 'Não lida' em verde e ícone 'Visualizada' por item: o Selene resume o total de não lidas no Badge e permite filtrar; fica como proposta.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "AJUSTADO a pedido do usuário — Drawer largo (560px), abas por categoria, agrupamento por data, links no texto, ícone por item com ponto de não lida, ação e 'Marcar como lida' por item e rodapé fixo. Reverte as decisões anteriores de não ter ícone nem botões por item. A exclusão em lote continua, agora atrás de 'Selecionar', para a lista ficar limpa.",
+    "AJUSTADO a pedido do usuário — abas só 'Todas' e 'Não lidas' (sai o Switch e as categorias); 'Configurações' sai do rodapé e 'Selecionar' vai para lá; no modo seleção o checkbox substitui o ícone; ações do tipo Revisar, Baixar e Ver conversa sempre na mesma posição. Textos seguem os tokens: título e mensagem em texto-p (14px), data em texto-micro (12px), botões em 16px.",
+    "AJUSTADO a pedido do usuário — sai o ícone dos itens; o checkbox aparece no canto superior direito ao passar o mouse (sem modo de seleção); o rodapé tem 'Selecionar todas' e, com seleção, 'Apagar selecionada(s)' em vermelho e 'Marcar como lidas'.",
+    "AJUSTADO a pedido do usuário — o botão vira 'Apagar' com o contador de itens selecionados, para os três botões do rodapé caberem com folga.",
+    "AJUSTADO a pedido do usuário — os rótulos das abas passam a ser 'Todas as mensagens' e 'Somente não lidas'.",
+    "AJUSTADO a pedido do usuário — o título das lidas também fica em negrito e as lidas ganham fundo cinza bem claro; o que separa lida de não lida é o fundo (cinza ou verde), o 'Marcar como lida' e o texto 'Não lida' para leitor de tela.",
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
+    "AJUSTADO a pedido do usuário — 'Marcar como lida' vira um envelope abaixo do checkbox: fechado na não lida (clicar marca como lida), aberto na lida. Volta para Validação até nova aprovação.",
+    "AJUSTADO a pedido do usuário — o envelope fica no canto inferior direito do item, na mesma vertical do checkbox.",
+    "AJUSTADO a pedido do usuário — a área de clique do envelope passa a ter a altura dos botões de ação (botao-altura, 44px); o ícone mantém o tamanho.",
+    "AJUSTADO a pedido do usuário — o envelope aberto também é clicável e marca como não lida, uma por vez (sem ação em lote); o respiro da direita do card passa a igualar o da esquerda.",
+    "AJUSTADO a pedido do usuário — o título 'Notificações' passa a titulo-pp (20px), só neste componente; o Drawer não muda.",
+    "AJUSTADO a pedido do usuário — data e hora vão para o rodapé do card, alinhadas à direita, ao lado do envelope.",
+    "AJUSTADO a pedido do usuário — título e mensagem passam de 14px (texto-p) para 16px (texto-m), o mesmo tamanho dos botões; a data segue em texto-micro (12px).",
+    "AJUSTADO a pedido do usuário — só o título fica em 16px (texto-m); a mensagem volta para 14px (texto-p).",
+    "STATUS — volta a Pronto, aprovado por Vangelis Santos depois dos ajustes."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"
