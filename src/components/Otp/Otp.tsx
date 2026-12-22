@@ -41,7 +41,14 @@ export function Otp({
   }
 
   function handleChange(index: number, raw: string) {
-    const digit = raw.replace(/\D/g, "").slice(-1);
+    const digits = raw.replace(/\D/g, "");
+    // código preenchido automaticamente (SMS, e-mail) chega inteiro no primeiro campo
+    if (index === 0 && digits.length > 2) {
+      applyValue(digits);
+      inputsRef.current[Math.min(digits.length, length) - 1]?.focus();
+      return;
+    }
+    const digit = digits.slice(-1);
     const chars = value.split("");
     chars[index] = digit;
     const next = chars.join("").slice(0, length);
@@ -100,7 +107,8 @@ export function Otp({
             type="text"
             inputMode="numeric"
             pattern="[0-9]*"
-            maxLength={1}
+            maxLength={index === 0 ? length : 1}
+            autoComplete={index === 0 ? "one-time-code" : "off"}
             className={`${styles.box} ${styles[state]}`}
             value={value[index] ?? ""}
             disabled={disabled}

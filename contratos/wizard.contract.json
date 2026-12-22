@@ -177,7 +177,9 @@
     "AJUSTE (pedido do usuário): stepperVariant passa a aceitar também 'compact' (texto só na etapa ativa, para telas estreitas) e 'bars' com título da etapa abaixo das barras (showTitle do Stepper). Só repassa a variante ao Stepper; nenhuma cor nova.",
     "AJUSTADO a pedido do usuário — barras com título e contagem; título e subtítulo opcionais por etapa acima do conteúdo, pensados para as versões verticais.",
     "AJUSTADO — o foco vai para o conteúdo só quando a etapa muda; antes também ia na montagem e rolava a página até o Wizard.",
-    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão."
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
+    "2026-12-22 — STATUS — volta para Validação junto com o Stepper, de que depende (ajuste de alvo mínimo no passo clicável).",
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Estrutural (espaco-m/g) — a maior parte do visual vem dos componentes reaproveitados (Stepper, Button)"

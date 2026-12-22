@@ -65,7 +65,7 @@ export default function BarChartImpl({ data, indexBy, keys, accessibleLabel, gro
         enableLabel={false}
         axisBottom={{ tickSize: 0, tickPadding: 8 }}
         axisLeft={{ tickSize: 0, tickPadding: 8 }}
-        role="img"
+        role="group"
         ariaLabel={accessibleLabel}
       />
     </div>

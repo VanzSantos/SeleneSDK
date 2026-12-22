@@ -76,6 +76,11 @@
   font: inherit;
 }
 
+/* alvo mínimo do passo clicável */
+button.step {
+  min-height: var(--alvo-minimo);
+}
+
 .stepInline {
   flex-direction: row;
   align-items: flex-start;

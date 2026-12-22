@@ -189,7 +189,9 @@
     "Paginação fica de fora: só o gancho onLoadMore ('Carregar mais'), porque a fonte dos dados (API, cursor) é de quem usa.",
     "Status em validação: os dois visuais dependem de aprovação do usuário.",
     "2026-12-17 — conteúdo longo (descrição acima de 140 caracteres ou mais de 2 alterações) fica resumido com 'Ver mais'; nova variant 'accordion', em que o título abre e fecha descrição e alterações.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — ACESSIBILIDADE — \"Ver mais\" com altura mínima alvo-minimo (P17). Volta para Validação.",
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário."
   ],
   "references": [
     "Aurora › Histórico (9369:1158)",
