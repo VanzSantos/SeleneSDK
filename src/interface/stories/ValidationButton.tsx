@@ -17,7 +17,7 @@ export function validationUrl(componentTitle: string): string {
 export function ValidationButton({ title }: { title: string }) {
   return (
     <Button
-      variant="secondary"
+      variant="primary"
       fullWidth
       label="Validar"
       leftIcon="check-circle"

@@ -192,8 +192,8 @@ export function StoryDetail({ story, theme, initialSection }: { story: StoryMeta
       </div>
       <aside className={story.previewSections?.length ? `${styles.toc} ${styles.tocExpanded}` : styles.toc}>
         <div className={styles.feedback}>
-          <FeedbackButton title={story.title} storyId={story.id} theme={theme} />
           {story.status === "validation" && <ValidationButton title={story.title} />}
+          <FeedbackButton title={story.title} storyId={story.id} theme={theme} />
         </div>
         <OnThisPage storyId={story.id} items={tocItems} keepActiveVisible={Boolean(story.previewSections?.length)} />
       </aside>
