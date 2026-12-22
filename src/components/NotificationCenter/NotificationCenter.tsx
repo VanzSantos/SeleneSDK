@@ -192,7 +192,8 @@ export function NotificationCenter({
                   <>
                     <Button
                       variant="destructive"
-                      label={selected.size > 1 ? "Apagar selecionadas" : "Apagar selecionada"}
+                      label="Apagar"
+                      count={selected.size}
                       onPress={() => setConfirmDelete(true)}
                     />
                     <Button variant="secondary" label="Marcar como lidas" onPress={markSelectedAsRead} />
