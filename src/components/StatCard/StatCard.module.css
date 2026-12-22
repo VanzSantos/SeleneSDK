@@ -33,7 +33,7 @@
    posicionado, evitando que o texto do label fique embaixo dele. Sem icon,
    .header não precisa desse padding (deixaria espaço vazio à toa). */
 .headerWithIcon {
-  padding-right: 44px;
+  padding-right: 28px;
 }
 
 .headerWithTrend {
@@ -43,17 +43,11 @@
   gap: var(--espaco-pp);
 }
 
-.iconCircle {
+.icon {
   position: absolute;
   top: 0;
   right: 0;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--raio-circular);
 }
 
 .label {

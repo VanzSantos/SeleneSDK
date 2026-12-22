@@ -7,7 +7,7 @@
   "whenToUse": "Destacar um número/métrica isolada (KPI) no topo de um dashboard ou painel de resumo, com ou sem comparação de tendência.",
   "whenNotToUse": "Vários números relacionados que fazem mais sentido numa tabela (isso é Datatable); o valor não é uma métrica isolada mas parte de um formulário/dado editável (isso é TextField/outro campo).",
   "anatomy": [
-    "Card (reaproveitado como superfície — padding='medium', elevation='none' por padrão, borda vermelha opcional via critical) contendo: rótulo pequeno no topo, círculo colorido com ícone (opcional, só quando icon é fornecido) no canto oposto ao rótulo — cor do ícone sempre igual à cor do indicador de tendência —, valor grande em destaque sozinho numa linha",
+    "Card (reaproveitado como superfície — padding='medium', elevation='none' por padrão, borda vermelha opcional via critical) contendo: rótulo pequeno no topo, ícone sem fundo (opcional, só quando icon é fornecido) no canto oposto ao rótulo — cor do ícone sempre igual à cor do indicador de tendência —, valor grande em destaque sozinho numa linha",
     "Rodapé — separado do valor por uma linha divisória (borda-base) — com trendValue (colorido por tone, SEM seta) e helperText na MESMA linha, um ao lado do outro (trendValue primeiro/à esquerda), e uma seta decorativa (arrow-right, sempre neutra — não faz parte do indicador de tendência) alinhada à direita. Rodapé só aparece quando há trendValue OU helperText pra mostrar."
   ],
   "dependencies": [
@@ -32,7 +32,7 @@
       "name": "icon",
       "type": "string",
       "required": false,
-      "description": "IconName decorativo opcional — quando presente, renderiza dentro de um círculo colorido (36px), posicionado no canto superior direito do card via position:absolute (não participa do layout flex do cabeçalho — ver decisions, era a causa de um bug real de gap inconsistente). A cor do PRÓPRIO ícone é sempre igual à cor do indicador de tendência (mesma var de TONE_COLOR_VAR) — não configurável separadamente. O fundo do círculo é só um tint (tint da mesma família de tom), o ícone em si é sempre a cor exata do trend."
+      "description": "IconName decorativo opcional, sem fundo, no canto superior direito (position:absolute, não interfere na altura do cabeçalho). A cor é sempre a mesma do indicador de tendência."
     },
     {
       "name": "trendDirection",
@@ -114,9 +114,7 @@
   "tokensAllowed": {
     "background": [
       "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.acao-primaria-transparente",
-      "semantic.acao-destrutiva-transparente"
+      "semantic.fundo-secundario"
     ],
     "border": [
       "semantic.borda-base",
@@ -141,7 +139,6 @@
     ],
     "radius": [
       "structural.raio-pp",
-      "structural.raio-circular",
       "structural.raio-m"
     ],
     "spacing": [
@@ -217,7 +214,8 @@
     "AJUSTADO a pedido do usuário (referências visuais) — versão sem divisória (divider=false).",
     "AJUSTADO a pedido do usuário — valor maior (titulo-p) e mesmo respiro nos quatro lados (o do Card); substitui o padding vertical reduzido.",
     "AJUSTADO a pedido do usuário — o respiro de 24px em cima e embaixo ficou grande; volta para 16px, com 24px nas laterais. O valor maior permanece.",
-    "AJUSTADO a pedido do usuário — laterais também com 16px, para o mesmo respiro nos quatro lados."
+    "AJUSTADO a pedido do usuário — laterais também com 16px, para o mesmo respiro nos quatro lados.",
+    "TESTE a pedido do usuário — ícone sem o círculo colorido ao redor; o ícone mantém a cor do indicador de tendência."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos e Ícones de Sinalização), Estrutural (raio-pp, espaco-xp/pp/p, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro, texto-g-forte)"

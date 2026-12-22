@@ -37,12 +37,6 @@ const TONE_COLOR_VAR: Record<StatCardTrendTone, string> = {
   neutral: "var(--texto-secundario)",
 };
 
-const ICON_CIRCLE_BG_VAR: Record<StatCardTrendTone, string> = {
-  success: "var(--acao-primaria-transparente)",
-  error: "var(--acao-destrutiva-transparente)",
-  neutral: "var(--fundo-secundario)",
-};
-
 export function StatCard({
   label,
   value,
@@ -59,7 +53,6 @@ export function StatCard({
 }: StatCardProps) {
   const tone = trendDirection ? (trendTone ?? DEFAULT_TONE[trendDirection]) : undefined;
   const toneColor = tone ? TONE_COLOR_VAR[tone] : "var(--icone-secundario)";
-  const resolvedTone = tone ?? "neutral";
   const trend =
     trendDirection && trendValue ? (
       <span className={styles.trend} style={{ color: toneColor }}>
@@ -78,10 +71,7 @@ export function StatCard({
             <span className={styles.label}>{label}</span>
             {trendInHeader && trend}
             {icon && (
-              <span
-                className={styles.iconCircle}
-                style={{ background: ICON_CIRCLE_BG_VAR[resolvedTone] }}
-              >
+              <span className={styles.icon}>
                 <Icon name={icon} size="medium" color={toneColor} decorative />
               </span>
             )}
