@@ -8,7 +8,7 @@
   "whenNotToUse": "Ação simples sem contexto/descrição (isso é só um Button); card de dado read-only sem ação nenhuma (isso é StatCard ou um Card genérico); item de uma lista longa e repetitiva (isso é uma linha de Datatable, não um cartão individual).",
   "anatomy": [
     "Card (reaproveita o átomo Card, padding='medium', elevation='none') envolvendo um wrapper de conteúdo em flex column, height:100% (ver decisions, alinhamento das ações ao fim do card)",
-    "Cabeçalho — ícone principal dentro de um círculo de fundo BEM CLARO na mesma cor do ícone (esquerda) + utilitários opcionais de info/configuração (direita, ícones pequenos, só quando onInfo/onSettings são fornecidos)",
+    "Cabeçalho — ícone principal sem fundo (esquerda) + utilitários opcionais de info/configuração (direita, ícones pequenos, só quando onInfo/onSettings são fornecidos)",
     "Título (negrito)",
     "Descrição (texto secundário)",
     "Status opcional — bolinha colorida (ativo/inativo) + rótulo",
@@ -25,7 +25,7 @@
       "name": "icon",
       "type": "IconName",
       "required": false,
-      "description": "Ícone principal do cartão, size='large'/weight='bold', dentro de um círculo de fundo translúcido na mesma cor (ver decisions). Obrigatório quando não há illustration."
+      "description": "Ícone principal do cartão, size='large'/weight='bold', sem fundo. Obrigatório quando não há illustration."
     },
     {
       "name": "illustration",
@@ -43,17 +43,19 @@
       ],
       "default": "default",
       "required": false,
-      "description": "Cor do ícone principal (e do círculo de fundo translúcido ao redor). default = acao-primaria (verde, ação normal/segura), fundo acao-primaria-transparente. destructive = acao-destrutiva (vermelho, ação de risco — ex.: 'Cancelar contratos em lote', 'Suspender vendas'), fundo acao-destrutiva-transparente. neutral = icone-secundario (cinza, sem carga semântica de risco/segurança), fundo fundo-secundario."
+      "description": "Cor do ícone principal. default = acao-primaria (verde, ação normal/segura). destructive = acao-destrutiva (vermelho, ação de risco — ex.: 'Cancelar contratos em lote', 'Suspender vendas'). neutral = icone-secundario (cinza, sem carga semântica de risco/segurança)."
     },
     {
       "name": "title",
       "type": "string",
-      "required": true
+      "required": true,
+      "description": ""
     },
     {
       "name": "description",
       "type": "string",
-      "required": true
+      "required": true,
+      "description": ""
     },
     {
       "name": "status",
@@ -89,7 +91,8 @@
     {
       "name": "onSecondaryAction",
       "type": "function",
-      "required": false
+      "required": false,
+      "description": ""
     },
     {
       "name": "secondaryVariant",
@@ -120,8 +123,6 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.acao-primaria-transparente",
-      "semantic.acao-destrutiva-transparente",
       "semantic.icone-inativo",
       "semantic.fundo-secundario"
     ],
@@ -214,7 +215,8 @@
     "ATUALIZAÇÃO DOCUMENTAL — a matriz atual do Button tem 135 combinações por tema (120 preenchidas: quatro variantes, seis formatos e cinco estados; 15 de link: cinco formatos e três estados), 270 no total. Contagens anteriores de 150/300 nas decisões permanecem apenas como histórico. Variantes atuais: primary, secondary cinza, neutral, destructive e link; link não aceita count, pressed ou loading. Sem mudança de comportamento deste componente.",
     "ADOTADO — herda os cantos maiores do Card (raio-m). MANTIDO — ações e estados.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "AJUSTADO a pedido do usuário, a partir de referência visual — variação ilustrada: desenho à direita, sem ícones, botão secundário por padrão."
+    "AJUSTADO a pedido do usuário, a partir de referência visual — variação ilustrada: desenho à direita, sem ícones, botão secundário por padrão.",
+    "AJUSTADO a pedido do usuário — o ícone perde o círculo de fundo; a cor continua indicando o tom (iconTone)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primária, Ações/Destrutiva incluindo variantes -transparente, Fundos, Textos, Ícones), Estrutural (raio-xp/circular, foco-espessura, espaco-xp/p/m, icone-pequeno/grande), Tipografia Estilo (texto-m-forte, texto-p)"

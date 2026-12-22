@@ -17,12 +17,6 @@ const ICON_TONE_COLOR: Record<ActionCardIconTone, string> = {
   neutral: "var(--icone-secundario)",
 };
 
-const ICON_TONE_CLASS: Record<ActionCardIconTone, string> = {
-  default: styles.iconCircleDefault,
-  destructive: styles.iconCircleDestructive,
-  neutral: styles.iconCircleNeutral,
-};
-
 export interface ActionCardProps {
   /** Obrigatório quando não há illustration. */
   icon?: IconName;
@@ -104,7 +98,7 @@ export function ActionCard({
     <Card padding="medium">
       <div className={styles.content}>
         <div className={styles.header}>
-          <span className={`${styles.iconCircle} ${ICON_TONE_CLASS[iconTone]}`}>
+          <span className={styles.icon}>
             <Icon name={icon!} size="large" weight="bold" color={ICON_TONE_COLOR[iconTone]} decorative />
           </span>
           <div className={styles.utilities}>
