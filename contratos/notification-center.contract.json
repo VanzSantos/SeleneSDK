@@ -100,7 +100,8 @@
     ],
     "typography": [
       "type-style.texto-p",
-      "type-style.texto-micro"
+      "type-style.texto-micro",
+      "type-style.titulo-pp"
     ],
     "border": [
       "semantic.borda-base",
@@ -184,7 +185,8 @@
     "AJUSTADO a pedido do usuário — 'Marcar como lida' vira um envelope abaixo do checkbox: fechado na não lida (clicar marca como lida), aberto na lida. Volta para Validação até nova aprovação.",
     "AJUSTADO a pedido do usuário — o envelope fica no canto inferior direito do item, na mesma vertical do checkbox.",
     "AJUSTADO a pedido do usuário — a área de clique do envelope passa a ter a altura dos botões de ação (botao-altura, 44px); o ícone mantém o tamanho.",
-    "AJUSTADO a pedido do usuário — o envelope aberto também é clicável e marca como não lida, uma por vez (sem ação em lote); o respiro da direita do card passa a igualar o da esquerda."
+    "AJUSTADO a pedido do usuário — o envelope aberto também é clicável e marca como não lida, uma por vez (sem ação em lote); o respiro da direita do card passa a igualar o da esquerda.",
+    "AJUSTADO a pedido do usuário — o título 'Notificações' passa a titulo-pp (20px), só neste componente; o Drawer não muda."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"

@@ -186,40 +186,42 @@ export function NotificationCenter({
         </span>
       </span>
 
-      <Drawer open={open} onClose={closeDrawer} title="Notificações" accessibleLabel={accessibleLabel} size="large">
-        <div className={styles.panel}>
-          <Tabs items={tabItems} value={`${uid}${tab}`} onChange={changeTab} accessibleLabel="Filtrar notificações" />
-
-          <div className={styles.scroll}>
-            {tabItems.map((item) => (
-              <TabPanel key={item.value} value={item.value} hidden={item.value !== `${uid}${tab}`}>
-                {item.value === `${uid}${tab}` && list}
-              </TabPanel>
-            ))}
-          </div>
-
-          {notifications.length > 0 && (
-            <div className={styles.footer}>
-              <Button variant="link" label={allVisibleSelected ? "Desmarcar todas" : "Selecionar todas"} onPress={toggleSelectAllVisible} />
-              <div className={styles.footerActions}>
-                {selected.size > 0 ? (
-                  <>
-                    <Button
-                      variant="destructive"
-                      label="Apagar"
-                      count={selected.size}
-                      onPress={() => setConfirmDelete(true)}
-                    />
-                    <Button variant="secondary" label="Marcar como lidas" onPress={markSelectedAsRead} />
-                  </>
-                ) : (
-                  unreadCount > 0 && <Button variant="secondary" label="Marcar todas como lidas" onPress={onMarkAllAsRead} />
-                )}
-              </div>
+      <div className={styles.drawerHost}>
+        <Drawer open={open} onClose={closeDrawer} title="Notificações" accessibleLabel={accessibleLabel} size="large">
+          <div className={styles.panel}>
+            <Tabs items={tabItems} value={`${uid}${tab}`} onChange={changeTab} accessibleLabel="Filtrar notificações" />
+  
+            <div className={styles.scroll}>
+              {tabItems.map((item) => (
+                <TabPanel key={item.value} value={item.value} hidden={item.value !== `${uid}${tab}`}>
+                  {item.value === `${uid}${tab}` && list}
+                </TabPanel>
+              ))}
             </div>
-          )}
-        </div>
-      </Drawer>
+  
+            {notifications.length > 0 && (
+              <div className={styles.footer}>
+                <Button variant="link" label={allVisibleSelected ? "Desmarcar todas" : "Selecionar todas"} onPress={toggleSelectAllVisible} />
+                <div className={styles.footerActions}>
+                  {selected.size > 0 ? (
+                    <>
+                      <Button
+                        variant="destructive"
+                        label="Apagar"
+                        count={selected.size}
+                        onPress={() => setConfirmDelete(true)}
+                      />
+                      <Button variant="secondary" label="Marcar como lidas" onPress={markSelectedAsRead} />
+                    </>
+                  ) : (
+                    unreadCount > 0 && <Button variant="secondary" label="Marcar todas como lidas" onPress={onMarkAllAsRead} />
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </Drawer>
+      </div>
 
       <ConfirmDialog
         open={confirmDelete}
