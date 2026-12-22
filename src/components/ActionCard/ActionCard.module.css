@@ -5,32 +5,17 @@
 }
 
 .header {
+  /* altura dos utilitários, para os títulos alinharem entre cards com e sem eles */
+  min-height: 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: var(--espaco-p);
 }
 
-.iconCircle {
+.icon {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--raio-circular);
-}
-
-.iconCircleDefault {
-  background: var(--acao-primaria-transparente);
-}
-
-.iconCircleDestructive {
-  background: var(--acao-destrutiva-transparente);
-}
-
-.iconCircleNeutral {
-  background: var(--fundo-secundario);
 }
 
 .utilities {
@@ -115,4 +100,38 @@
      texto e o(s) botão(ões) em vez de deixá-lo sobrar embaixo dos botões. */
   margin-top: auto;
   padding-top: var(--espaco-m);
+}
+
+/* Variação ilustrada: texto à esquerda, desenho à direita */
+.illustrated {
+  container-type: inline-size;
+  display: flex;
+  align-items: stretch;
+  gap: var(--espaco-g);
+  height: 100%;
+}
+
+.illustrated .content {
+  flex: 1;
+  min-width: 0;
+}
+
+.illustration {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40%;
+}
+
+.illustration > * {
+  max-width: 100%;
+  height: auto;
+}
+
+/* sem largura para os dois, o desenho (decorativo) sai */
+@container (max-width: 360px) {
+  .illustration {
+    display: none;
+  }
 }
