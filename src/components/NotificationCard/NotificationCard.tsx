@@ -18,7 +18,7 @@ export interface NotificationCardProps {
   description?: ReactNode;
   timestamp?: string;
   read: boolean;
-  /** Ação principal; aparece sempre no mesmo lugar. Com href vira link, sem href vira botão. */
+  /** Ação principal; aparece sempre no mesmo lugar, com aparência de link. Com href navega; sem href chama onPress. */
   action?: NotificationAction;
   /** Quando existe, o envelope fechado vira botão. */
   onMarkAsRead?: () => void;
@@ -64,7 +64,9 @@ export function NotificationCard({
                   <Link href={action.href} label={action.label} external={action.external} underline onPress={action.onPress} />
                 </span>
               ) : (
-                <Button variant="secondary" label={action.label} onPress={action.onPress} />
+                <span className={styles.actionLink}>
+                  <Button variant="link" label={action.label} onPress={action.onPress} />
+                </span>
               ))}
             {timestamp && <span className={styles.timestamp}>{timestamp}</span>}
           </div>
