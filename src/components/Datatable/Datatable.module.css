@@ -178,6 +178,8 @@
   font-weight: var(--texto-micro-forte-weight);
   line-height: var(--texto-micro-forte-line-height);
   color: var(--texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 /* headerControl é a caixa compartilhada entre o botão-título e o input de
@@ -198,7 +200,9 @@
   font-size: var(--texto-micro-forte-size);
   font-weight: var(--texto-micro-forte-weight);
   line-height: var(--texto-micro-forte-line-height);
+  letter-spacing: 0.02em;
   color: var(--texto-secundario);
+  text-transform: uppercase;
 }
 
 .headerNameButton {
@@ -242,6 +246,8 @@ input.headerControl {
   border-color: var(--borda-campo);
   background: var(--fundo-superficie);
   color: var(--texto-primario);
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 input.headerControl::placeholder {
@@ -335,8 +341,12 @@ input.headerControl:disabled {
   right: 0;
   z-index: 1;
   background: var(--fundo-superficie);
-  border-left: 1px solid var(--borda-base);
-  box-shadow: -4px 0 6px -4px rgba(17, 24, 39, 0.15);
+}
+
+/* divisória só com rolagem horizontal. É sombra interna, não border: com border-collapse a borda
+   fica na grade da tabela e não acompanha a célula fixa. */
+.scrolls .stickyRight {
+  box-shadow: inset 1px 0 0 var(--borda-base), -4px 0 6px -4px rgba(17, 24, 39, 0.15);
 }
 
 .thead .stickyRight {
@@ -477,4 +487,16 @@ input.headerControl:disabled {
   margin-top: var(--espaco-xp);
   border-top: 1px solid var(--borda-base);
   border-radius: 0 0 var(--raio-xp) var(--raio-xp);
+}
+
+.plain {
+  border: none;
+  border-radius: 0;
+}
+
+/* o cabeçalho segue opaco (é sticky), na cor da superfície */
+.plain .thead,
+.plain .th,
+.plain .thead .stickyRight {
+  background: var(--fundo-superficie);
 }

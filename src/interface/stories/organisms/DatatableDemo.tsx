@@ -73,7 +73,7 @@ const statusCell = (status: Pedido["status"]) => (
 
 const ENTREGA: Record<Pedido["status"], number> = { pago: 100, pendente: 45, cancelado: 0 };
 
-function SimpleExample() {
+function SimpleExample({ variant }: { variant?: "bordered" | "plain" }) {
   const columns: DatatableColumn<Pedido>[] = [
     { key: "id", header: "Pedido" },
     {
@@ -99,7 +99,8 @@ function SimpleExample() {
       columns={columns}
       data={PEDIDOS_INICIAIS.slice(0, 5)}
       rowKey="id"
-      accessibleLabel="Lista simples de pedidos"
+      accessibleLabel={variant === "plain" ? "Lista de pedidos sem bordas" : "Lista simples de pedidos"}
+      variant={variant}
       rowActions={(row) => [
         { label: "Ver", accessibleLabel: `Ver pedido ${row.id}`, icon: "eye", onPress: () => window.alert(`Ver pedido ${row.id}`) },
         { label: "Editar", accessibleLabel: `Editar pedido ${row.id}`, icon: "pencil-simple", onPress: () => window.alert(`Editar pedido ${row.id}`) },
@@ -485,12 +486,26 @@ const WIDE_CODE = `<Datatable
   rowActions={acoesDoProduto} // com pouco espaço viram o menu "…"
 />`;
 
+const PLAIN_CODE = `<Datatable
+  variant="plain"
+  columns={columns}
+  data={pedidos}
+  rowKey="id"
+  accessibleLabel="Lista de pedidos sem bordas"
+  rowActions={acoesDoPedido}
+/>`;
+
 export function DatatableDemo() {
   return (
     <div className={styles.cards}>
       <DemoCard title="Simples" code={SIMPLE_CODE} description="Poucas colunas: as ações aparecem como ícones. Sem sort, filtro, seleção ou paginação.">
         <div style={{ width: "100%" }}>
           <SimpleExample />
+        </div>
+      </DemoCard>
+      <DemoCard title="Sem bordas" code={PLAIN_CODE} description="Sem borda externa e sem o cinza do cabeçalho, para tabelas dentro de um card ou painel.">
+        <div style={{ width: "100%" }}>
+          <SimpleExample variant="plain" />
         </div>
       </DemoCard>
       <DemoCard title="Completo" code={COMPLETE_CODE} description="Toolbar (título, densidade, colunas, exportação), filtro oculto (clique no título da coluna), sort separado, seleção, paginação, edição de linha (Cliente/Status viram inputs, salvar pede confirmação), habilitar/desabilitar, excluir, loading e vazio. Células com avatar, status com ponto e barra de progresso. As ações viram o menu “…” quando a tabela fica apertada.">

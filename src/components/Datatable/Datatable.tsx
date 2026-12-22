@@ -25,6 +25,8 @@ import { Pagination } from "../Pagination/Pagination";
 import { normalizeForSearch } from "../shared/normalizeForSearch";
 import styles from "./Datatable.module.css";
 
+/** "plain": sem borda externa e sem o cinza do cabeçalho. */
+export type DatatableVariant = "bordered" | "plain";
 export type DatatableDensity = "comfortable" | "compact" | "condensed";
 export type DatatableSortDirection = "asc" | "desc";
 export type DatatableMode = "client" | "server";
@@ -86,6 +88,7 @@ export interface DatatableProps<T extends Record<string, unknown>> {
   title?: string;
   toolbarActions?: React.ReactNode;
   bulkActions?: (selectedRowKeys: string[]) => React.ReactNode;
+  variant?: DatatableVariant;
   density?: DatatableDensity;
   allowDensityToggle?: boolean;
   columnVisibilityEnabled?: boolean;
@@ -229,6 +232,7 @@ export function Datatable<T extends Record<string, unknown>>({
   title,
   toolbarActions,
   bulkActions,
+  variant = "bordered",
   density = "compact",
   allowDensityToggle = false,
   columnVisibilityEnabled = false,
@@ -455,6 +459,19 @@ export function Datatable<T extends Record<string, unknown>>({
     return () => observer.disconnect();
   });
 
+  // a divisória da coluna fixa só aparece quando há rolagem horizontal
+  const [hasScrollX, setHasScrollX] = useState(false);
+  useLayoutEffect(() => {
+    const area = scrollRef.current;
+    if (!area) return;
+    const measure = () => setHasScrollX(area.scrollWidth > area.clientWidth + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(area);
+    if (area.firstElementChild) observer.observe(area.firstElementChild);
+    return () => observer.disconnect();
+  });
+
   const asMenu = rowActionsDisplay === "menu" || (rowActionsDisplay === "auto" && isTight);
 
   function renderRowActions(row: T, key: string, helpers: DatatableRowHelpers) {
@@ -622,8 +639,8 @@ export function Datatable<T extends Record<string, unknown>>({
         </div>
       )}
 
-      <div className={styles.wrapper} aria-busy={loading || undefined}>
-        <div className={styles.scrollArea} ref={scrollRef}>
+      <div className={`${styles.wrapper} ${variant === "plain" ? styles.plain : ""}`} aria-busy={loading || undefined}>
+        <div className={`${styles.scrollArea} ${hasScrollX ? styles.scrolls : ""}`} ref={scrollRef}>
           <table className={`${styles.table} ${styles[effectiveDensity]}`} aria-label={accessibleLabel}>
             <thead className={styles.thead}>
               <tr>
