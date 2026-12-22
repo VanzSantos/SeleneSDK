@@ -212,8 +212,10 @@
     ],
     "keyboard": [
       "digitar no campo aplica a máscara automaticamente; focar o campo já abre o popover (useFocus do floating-ui, além de useClick)",
-      "Esc fecha o popover sem alterar value (useDismiss do floating-ui, mesmo padrão de Select/ComboBox/Breadcrumb)",
-      "dentro do popover aberto, a navegação segue as regras do próprio Calendar (Tab entre os dias, sem roving/setas nesta v1 — ver calendar.contract.json)"
+      "seta para baixo no campo abre o painel e leva o foco para dentro (item selecionado; senão hoje, ou o primeiro disponível)",
+      "Esc fecha o popover sem alterar value (useDismiss do floating-ui, mesmo padrão de Select/ComboBox/Breadcrumb); com o foco no painel, devolve o foco ao campo",
+      "dentro do popover aberto, a navegação segue as regras do próprio Calendar (Tab entre os dias, sem roving/setas nesta v1 — ver calendar.contract.json)",
+      "Tab depois do último item fecha o painel e segue para o próximo da página; Shift+Tab antes do primeiro volta ao campo"
     ],
     "contrastMin": "AA pro texto do campo, mesma régua de TextField/Select.",
     "notes": "Selecionar uma data no modo único fecha o popover automaticamente e devolve o foco pro campo (mesmo padrão de Select fechar ao confirmar). No modo range, selecionar a data de um campo fecha só o popover daquele campo — o outro campo continua independente. Digitar uma data incompleta ou inválida e sair do campo (blur) reverte o texto pro último value válido — nunca fica um texto 'quebrado' visível."
@@ -270,7 +272,9 @@
     "2026-12-17 — estado de erro mostra o ícone de erro à direita do campo, à esquerda do caret.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — TELA ESTREITA — ajuste para caber em 320px (zoom de 400%, WCAG 1.4.10). Volta para Validação.",
-    "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário."
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
+    "2026-12-22 — TECLADO (auditoria 5): o painel fica num portal e o Tab não o alcançava; seta para baixo leva o foco para dentro (hook shared/usePickerKeyboard). Volta para validação até aprovação.",
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de teclado aprovado pelo usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/m, sombra-p), Tipografia Estilo (texto-m)"

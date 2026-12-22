@@ -17,6 +17,7 @@ import { FieldLabel } from "../FieldLabel/FieldLabel";
 import { HelperText } from "../HelperText/HelperText";
 import { Icon } from "../Icon/Icon";
 import { maskTimeDigits, parseMaskedTime } from "../shared/dateTimeMask";
+import { usePickerKeyboard } from "../shared/usePickerKeyboard";
 import styles from "./TimePicker.module.css";
 
 export type TimePickerState = "default" | "error" | "disabled";
@@ -114,14 +115,23 @@ function TimePickerField({
 
   const [selectedHour, selectedMinute] = value ? value.split(":").map(Number) : [null, null];
 
-  const { refs, floatingStyles, context } = useFloating({
+  const { refs, floatingStyles, context, isPositioned } = useFloating({
     open: open && !disabled,
     onOpenChange: (nextOpen) => {
+      if (nextOpen && returning.current) return;
       if (!disabled) setOpen(nextOpen);
     },
     placement: "bottom-start",
     whileElementsMounted: autoUpdate,
     middleware: [offset(4), flip({ padding: 8 }), shift({ padding: 8 })],
+  });
+
+  const { returning, handleInputKeyDown, handlePanelKeyDown } = usePickerKeyboard({
+    open,
+    setOpen,
+    isPositioned,
+    inputRef: triggerRef,
+    panelRef: refs.floating,
   });
 
   const click = useClick(context, { enabled: showPicker });
@@ -212,6 +222,7 @@ function TimePickerField({
           {...getReferenceProps({
             onChange: handleInputChange,
             onBlur: handleBlur,
+            onKeyDown: showPicker && !disabled ? handleInputKeyDown : undefined,
           })}
         />
         {error && (
@@ -230,7 +241,7 @@ function TimePickerField({
             style={floatingStyles}
             className={styles.popover}
             aria-label={label ?? placeholder}
-            {...getFloatingProps()}
+            {...getFloatingProps({ onKeyDown: handlePanelKeyDown })}
           >
             <div className={styles.columns}>
               <div className={styles.column} aria-label="Hora">

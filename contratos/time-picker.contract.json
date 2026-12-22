@@ -213,8 +213,10 @@
     ],
     "keyboard": [
       "digitar no campo aplica a máscara automaticamente; focar o campo já abre o popover (useFocus, além de useClick)",
-      "Esc fecha sem alterar value (useDismiss, mesmo padrão de DatePicker/Select)",
-      "Tab navega pelas opções de hora e minuto na ordem normal do DOM — sem roving tabindex nesta v1 (mesma classe de simplificação já usada em Accordion/Calendar/Stepper)"
+      "seta para baixo no campo abre o painel e leva o foco para dentro (item selecionado; senão hoje, ou o primeiro disponível)",
+      "Esc fecha sem alterar value (useDismiss, mesmo padrão de DatePicker/Select); com o foco no painel, devolve o foco ao campo",
+      "Tab navega pelas opções de hora e minuto na ordem normal do DOM — sem roving tabindex nesta v1 (mesma classe de simplificação já usada em Accordion/Calendar/Stepper)",
+      "Tab depois do último item fecha o painel e segue para o próximo da página; Shift+Tab antes do primeiro volta ao campo"
     ],
     "contrastMin": "AA pro texto do gatilho e das opções, mesma régua de TextField/Select/DatePicker.",
     "notes": "Diferente do DatePicker (que fecha ao selecionar o único valor possível — um dia), o popover do TimePicker só fecha por dismiss (clique fora/Esc) — hora e minuto são duas escolhas separadas, fechar automaticamente na primeira (ex.: só a hora) obrigaria reabrir pra escolher o minuto."
@@ -265,7 +267,9 @@
     "2026-12-17 — estado de erro mostra o ícone de erro à direita do campo, à esquerda do caret.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — TELA ESTREITA — ajuste para caber em 320px (zoom de 400%, WCAG 1.4.10). Volta para Validação.",
-    "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário."
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
+    "2026-12-22 — TECLADO (auditoria 5): o painel fica num portal e o Tab não o alcançava; seta para baixo leva o foco para dentro (hook shared/usePickerKeyboard). Volta para validação até aprovação.",
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de teclado aprovado pelo usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-pp, raio-p, raio-circular, foco-espessura, espaco-xp/pp/p/m, sombra-p), Tipografia Estilo (texto-m, texto-p, texto-micro-forte)"

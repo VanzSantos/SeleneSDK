@@ -18,6 +18,7 @@ import { HelperText } from "../HelperText/HelperText";
 import { Icon } from "../Icon/Icon";
 import { Calendar } from "../Calendar/Calendar";
 import { maskDateDigits, parseMaskedDate } from "../shared/dateTimeMask";
+import { usePickerKeyboard } from "../shared/usePickerKeyboard";
 import styles from "./DatePicker.module.css";
 
 export type DatePickerState = "default" | "error" | "disabled";
@@ -115,14 +116,23 @@ function DatePickerField({
     setInputText(formatDisplay(value));
   }, [value]);
 
-  const { refs, floatingStyles, context } = useFloating({
+  const { refs, floatingStyles, context, isPositioned } = useFloating({
     open: open && !disabled,
     onOpenChange: (nextOpen) => {
+      if (nextOpen && returning.current) return;
       if (!disabled) setOpen(nextOpen);
     },
     placement: "bottom-start",
     whileElementsMounted: autoUpdate,
     middleware: [offset(4), flip({ padding: 8 }), shift({ padding: 8 })],
+  });
+
+  const { returning, returnToInput, handleInputKeyDown, handlePanelKeyDown } = usePickerKeyboard({
+    open,
+    setOpen,
+    isPositioned,
+    inputRef: triggerRef,
+    panelRef: refs.floating,
   });
 
   const click = useClick(context, { enabled: showPicker });
@@ -181,6 +191,7 @@ function DatePickerField({
           {...getReferenceProps({
             onChange: handleInputChange,
             onBlur: handleBlur,
+            onKeyDown: showPicker && !disabled ? handleInputKeyDown : undefined,
           })}
         />
         {error && (
@@ -199,14 +210,13 @@ function DatePickerField({
             style={floatingStyles}
             className={styles.popover}
             aria-label={label ?? placeholder}
-            {...getFloatingProps()}
+            {...getFloatingProps({ onKeyDown: handlePanelKeyDown })}
           >
             <Calendar
               value={value}
               onChange={(iso) => {
                 onChange(iso);
-                setOpen(false);
-                triggerRef.current?.focus();
+                returnToInput();
               }}
               minDate={minDate}
               maxDate={maxDate}
