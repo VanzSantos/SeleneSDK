@@ -3,7 +3,7 @@
   "originalName": "TabelaDeDados",
   "oneLiner": "Tabela de dados tabulares — um único componente que cobre a listagem simples (colunas + linhas) e o caso avançado (toolbar com título/densidade/colunas/exportação, ordenação, filtro por coluna, seleção, paginação, edição de linha, habilitar/desabilitar registro, coluna fixa), via recursos opt-in por prop/coluna.",
   "category": "display",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Exibir uma coleção de registros com a mesma forma (mesmas colunas) em linhas, quando o usuário precisa comparar valores entre registros lado a lado. Recursos avançados (sort/filtro/seleção/paginação/edição/habilitar-desabilitar) entram só quando o volume ou a necessidade real de manipular os dados justificar — a versão simples é só usar Datatable sem ativar nenhum deles.",
   "whenNotToUse": "Menos de 2 colunas ou dado que não é tabular por natureza (isso é uma lista, considerar outro padrão de layout); um único registro com muitos campos (isso é um formulário ou Card, não uma tabela); cartões visuais ricos por item (imagem grande, layout livre) — isso é um grid de Card, não Datatable; edição com muitos campos por registro ou validação complexa (um formulário/Modal de edição dedicado serve melhor que transformar a linha inteira em inputs).",
   "anatomy": [
@@ -34,7 +34,8 @@
     "Modal",
     "Select",
     "Alert",
-    "Chip"
+    "Chip",
+    "Pagination"
   ],
   "props": [
     {
@@ -300,6 +301,35 @@
       "name": "emptyStateDescription",
       "type": "string",
       "required": false
+    },
+    {
+      "name": "rowActions",
+      "type": "function",
+      "required": false,
+      "description": "(row, helpers) => Array de { label, icon, onPress, accessibleLabel?, destructive? }. A tabela cria a coluna fixa 'Ações'; em edição mostra Salvar e Cancelar."
+    },
+    {
+      "name": "rowActionsDisplay",
+      "type": "enum",
+      "enum": [
+        "auto",
+        "icons",
+        "menu"
+      ],
+      "default": "auto",
+      "required": false,
+      "description": "'auto' mostra ícones e troca para o menu '…' quando a tabela passa da largura disponível."
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "enum": [
+        "bordered",
+        "plain"
+      ],
+      "default": "bordered",
+      "required": false,
+      "description": "'plain' remove a borda externa e o cinza do cabeçalho."
     }
   ],
   "variants": [
@@ -410,7 +440,8 @@
       "Chip",
       "StackedText (em column.render, pra células de texto principal+secundário)",
       "QuantitySelector (em column.render, pra células de quantidade editável)",
-      "ImageThumbnail (em column.render, pra células de imagem)"
+      "ImageThumbnail (em column.render, pra células de imagem)",
+      "Pagination"
     ],
     "canBeContainedBy": [
       "páginas",
@@ -508,7 +539,17 @@
     "ADOTADO (aproximação ao AuroraDS, Tabela) — cabeçalho em pílula cinza, com as pontas arredondadas (raio-m) sobre fundo-secundario; linhas, densidades e seleção seguem iguais.",
     "NÃO ADOTADO — célula de avatar em círculo verde claro e menu de ações em popover: o Selene já tem tipos de célula próprios; fica como proposta.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "CORRIGIDO (pedido do usuário): o cabeçalho cinza (fundo-secundario) estava com as pontas muito arredondadas (pílula, raio-m). Agora não tem raio próprio: segue o contêiner da tabela (raio-pp, overflow hidden). Só o cinza do cabeçalho muda; linhas, densidades e seleção seguem iguais."
+    "CORRIGIDO (pedido do usuário): o cabeçalho cinza (fundo-secundario) estava com as pontas muito arredondadas (pílula, raio-m). Agora não tem raio próprio: segue o contêiner da tabela (raio-pp, overflow hidden). Só o cinza do cabeçalho muda; linhas, densidades e seleção seguem iguais.",
+    "AJUSTADO a pedido do usuário — o rodapé de paginação passa a ser o componente Pagination, em vez de uma cópia interna.",
+    "AJUSTADO a pedido do usuário — cabeçalho com a seta de ordenação junto do nome.",
+    "AJUSTADO a pedido do usuário — rowActions: poucos dados mostram ícones; tabela apertada mostra o menu '…', com as destrutivas separadas em vermelho e navegação por setas.",
+    "Exemplos de célula (avatar com nome, status com ponto, barra de progresso) vivem na demonstração e usam render; o ponto é decorativo, o texto carrega o status.",
+    "Cabeçalhos ficam em caixa alta (o usuário testou sem e voltou).",
+    "AJUSTADO a pedido do usuário — a divisória à esquerda da coluna fixa só aparece quando há rolagem horizontal.",
+    "AJUSTADO a pedido do usuário — variant 'plain': sem borda externa e sem o cinza do cabeçalho.",
+    "CORRIGIDO (relato do usuário) — ao abrir o filtro, o cabeçalho mantém a largura atual, com mínimo de 96px; enquanto se digita, o campo ocupa também o espaço da seta de ordenação. Antes ficava com poucos pixels.",
+    "CORRIGIDO (relato do usuário) — na edição em linha, campo de texto e Select têm a mesma altura (44px), o mesmo fundo e o mesmo tamanho de texto.",
+    "Aprovado pelo usuário — status Pronto."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m/g, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro-forte, texto-g-forte)"

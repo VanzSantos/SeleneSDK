@@ -1,9 +1,14 @@
 .pagination {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: var(--espaco-p);
+}
+
+/* seletor à esquerda; o intervalo ("1–5 de 12") fica à direita, junto da navegação */
+.pageSizeLabel {
+  margin-right: auto;
 }
 
 .summary {

@@ -1,0 +1,30 @@
+.person,
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-pp);
+}
+
+.dot {
+  width: var(--espaco-pp);
+  height: var(--espaco-pp);
+  flex-shrink: 0;
+  border-radius: var(--raio-circular);
+}
+
+.pago {
+  background: var(--borda-sucesso);
+}
+
+.pendente {
+  background: var(--icone-aviso);
+}
+
+.cancelado {
+  background: var(--borda-erro);
+}
+
+.progress {
+  display: block;
+  min-width: 120px;
+}

@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Datatable, type DatatableColumn } from "../../../components/Datatable/Datatable";
+import { Avatar } from "../../../components/Avatar/Avatar";
+import { ProgressBar } from "../../../components/ProgressBar/ProgressBar";
 import { Badge } from "../../../components/Badge/Badge";
 import { Button } from "../../../components/Button/Button";
 import { StackedText } from "../../../components/StackedText/StackedText";
@@ -7,6 +9,7 @@ import { QuantitySelector } from "../../../components/QuantitySelector/QuantityS
 import { ImageThumbnail } from "../../../components/ImageThumbnail/ImageThumbnail";
 import { Modal } from "../../../components/Modal/Modal";
 import styles from "../Demo.module.css";
+import cells from "./DatatableDemo.module.css";
 import { DemoCard } from "../DemoCard";
 
 const PLACEHOLDER =
@@ -47,35 +50,41 @@ const STATUS_LABEL: Record<Pedido["status"], string> = {
   cancelado: "Cancelado",
 };
 
-const STATUS_VARIANT: Record<Pedido["status"], "success" | "warning" | "error"> = {
-  pago: "success",
-  pendente: "warning",
-  cancelado: "error",
-};
-
 const STATUS_OPTIONS = [
   { value: "pago", label: "Pago" },
   { value: "pendente", label: "Pendente" },
   { value: "cancelado", label: "Cancelado" },
 ];
 
-function SimpleExample() {
+/* exemplos de célula: avatar com nome, status com ponto e barra de progresso */
+const clienteCell = (row: Pedido) => (
+  <span className={cells.person}>
+    <Avatar name={row.cliente} size="small" tone="neutral" />
+    <StackedText primaryText={row.cliente} secondaryText={row.email} />
+  </span>
+);
+
+const statusCell = (status: Pedido["status"]) => (
+  <span className={cells.status}>
+    <span className={`${cells.dot} ${cells[status]}`} aria-hidden="true" />
+    {STATUS_LABEL[status]}
+  </span>
+);
+
+const ENTREGA: Record<Pedido["status"], number> = { pago: 100, pendente: 45, cancelado: 0 };
+
+function SimpleExample({ variant }: { variant?: "bordered" | "plain" }) {
   const columns: DatatableColumn<Pedido>[] = [
     { key: "id", header: "Pedido" },
     {
       key: "cliente",
       header: "Cliente",
-      render: (_value, row) => <StackedText primaryText={row.cliente} secondaryText={row.email} />,
+      render: (_value, row) => clienteCell(row),
     },
     {
       key: "status",
       header: "Status",
-      render: (value) => (
-        <Badge
-          variant={STATUS_VARIANT[value as Pedido["status"]]}
-          label={STATUS_LABEL[value as Pedido["status"]]}
-        />
-      ),
+      render: (value) => statusCell(value as Pedido["status"]),
     },
     {
       key: "valor",
@@ -90,7 +99,12 @@ function SimpleExample() {
       columns={columns}
       data={PEDIDOS_INICIAIS.slice(0, 5)}
       rowKey="id"
-      accessibleLabel="Lista simples de pedidos"
+      accessibleLabel={variant === "plain" ? "Lista de pedidos sem bordas" : "Lista simples de pedidos"}
+      variant={variant}
+      rowActions={(row) => [
+        { label: "Ver", accessibleLabel: `Ver pedido ${row.id}`, icon: "eye", onPress: () => window.alert(`Ver pedido ${row.id}`) },
+        { label: "Editar", accessibleLabel: `Editar pedido ${row.id}`, icon: "pencil-simple", onPress: () => window.alert(`Editar pedido ${row.id}`) },
+      ]}
     />
   );
 }
@@ -116,7 +130,7 @@ function CompleteExample() {
       filterable: true,
       editable: true,
       editControl: { type: "text" },
-      render: (_value, row) => <StackedText primaryText={row.cliente} secondaryText={row.email} />,
+      render: (_value, row) => clienteCell(row),
     },
     {
       key: "status",
@@ -125,10 +139,17 @@ function CompleteExample() {
       filterable: true,
       editable: true,
       editControl: { type: "select", options: STATUS_OPTIONS },
-      render: (value) => {
-        const status = value as Pedido["status"];
-        return <Badge variant={STATUS_VARIANT[status]} label={STATUS_LABEL[status]} />;
-      },
+      render: (value) => statusCell(value as Pedido["status"]),
+    },
+    {
+      key: "entrega",
+      header: "Entrega",
+      accessor: (row) => ENTREGA[row.status],
+      render: (value, row) => (
+        <span className={cells.progress}>
+          <ProgressBar value={value as number} showValue accessibleLabel={`Entrega do pedido ${row.id}`} />
+        </span>
+      ),
     },
     {
       key: "valor",
@@ -136,50 +157,6 @@ function CompleteExample() {
       align: "right",
       sortable: true,
       render: (value) => formatBRL(value as number),
-    },
-    {
-      key: "acoes",
-      header: "Ações",
-      align: "right",
-      render: (_value, row, helpers) => (
-        <div className={styles.row} style={{ justifyContent: "flex-end", alignItems: "center", gap: 4, flexWrap: "nowrap" }}>
-          {helpers.isEditing ? (
-            <>
-              <Button
-                variant="link"
-                iconOnly
-                accessibleLabel="Salvar alterações"
-                leftIcon="check"
-                onPress={helpers.requestSave}
-              />
-              <Button
-                variant="link"
-                iconOnly
-                accessibleLabel="Cancelar edição"
-                leftIcon="x"
-                onPress={helpers.cancelEdit}
-              />
-            </>
-          ) : (
-            <>
-              <Button
-                variant="link"
-                iconOnly
-                accessibleLabel={`Editar pedido ${row.id}`}
-                leftIcon="pencil-simple"
-                onPress={helpers.startEdit}
-              />
-              <Button
-                variant="link"
-                iconOnly
-                accessibleLabel={helpers.isDisabled ? `Ativar pedido ${row.id}` : `Desativar pedido ${row.id}`}
-                leftIcon={helpers.isDisabled ? "eye-slash" : "eye"}
-                onPress={helpers.requestToggleDisabled}
-              />
-            </>
-          )}
-        </div>
-      ),
     },
   ];
 
@@ -243,6 +220,25 @@ function CompleteExample() {
         data={pedidos}
         rowKey="id"
         accessibleLabel="Lista completa de pedidos"
+        rowActions={(row, helpers) => [
+          { label: "Editar", accessibleLabel: `Editar pedido ${row.id}`, icon: "pencil-simple", onPress: helpers.startEdit },
+          {
+            label: helpers.isDisabled ? "Ativar" : "Desativar",
+            accessibleLabel: `${helpers.isDisabled ? "Ativar" : "Desativar"} pedido ${row.id}`,
+            icon: helpers.isDisabled ? "eye-slash" : "eye",
+            onPress: helpers.requestToggleDisabled,
+          },
+          {
+            label: "Excluir",
+            accessibleLabel: `Excluir pedido ${row.id}`,
+            icon: "trash",
+            destructive: true,
+            onPress: () => {
+              setSelectedRowKeys([row.id]);
+              setBulkConfirm("delete");
+            },
+          },
+        ]}
         selectable
         selectedRowKeys={selectedRowKeys}
         onSelectionChange={setSelectedRowKeys}
@@ -420,23 +416,6 @@ function WideExample() {
         />
       ),
     },
-    {
-      key: "acoes",
-      header: "Ações",
-      align: "right",
-      width: "200px",
-      sticky: "right",
-      hideable: false,
-      render: (_value, row) => (
-        <div className={styles.row} style={{ justifyContent: "flex-end", alignItems: "center", gap: 4, flexWrap: "nowrap" }}>
-          <Button variant="link" iconOnly accessibleLabel={`Mover ${row.nome} para cima`} leftIcon="caret-up" onPress={() => move(row.id, -1)} />
-          <Button variant="link" iconOnly accessibleLabel={`Mover ${row.nome} para baixo`} leftIcon="caret-down" onPress={() => move(row.id, 1)} />
-          <Button variant="link" iconOnly accessibleLabel={`Ver ${row.nome}`} leftIcon="eye" onPress={() => window.alert(`Ver ${row.nome}`)} />
-          <Button variant="link" iconOnly accessibleLabel={`Editar ${row.nome}`} leftIcon="pencil-simple" onPress={() => window.alert(`Editar ${row.nome}`)} />
-          <Button variant="link" iconOnly accessibleLabel={`Excluir ${row.nome}`} leftIcon="trash" onPress={() => window.alert(`Excluir ${row.nome}`)} />
-        </div>
-      ),
-    },
   ];
 
   return (
@@ -449,6 +428,13 @@ function WideExample() {
         rowKey="id"
         accessibleLabel="Lista de produtos com muitas colunas"
         density="compact"
+        rowActions={(row) => [
+          { label: "Mover para cima", accessibleLabel: `Mover ${row.nome} para cima`, icon: "caret-up", onPress: () => move(row.id, -1) },
+          { label: "Mover para baixo", accessibleLabel: `Mover ${row.nome} para baixo`, icon: "caret-down", onPress: () => move(row.id, 1) },
+          { label: "Ver", accessibleLabel: `Ver ${row.nome}`, icon: "eye", onPress: () => window.alert(`Ver ${row.nome}`) },
+          { label: "Editar", accessibleLabel: `Editar ${row.nome}`, icon: "pencil-simple", onPress: () => window.alert(`Editar ${row.nome}`) },
+          { label: "Excluir", accessibleLabel: `Excluir ${row.nome}`, icon: "trash", destructive: true, onPress: () => window.alert(`Excluir ${row.nome}`) },
+        ]}
       />
     </div>
   );
@@ -459,6 +445,10 @@ const SIMPLE_CODE = `<Datatable
   data={pedidos}
   rowKey="id"
   accessibleLabel="Lista simples de pedidos"
+  rowActions={(row) => [
+    { label: "Ver", icon: "eye", onPress: () => ver(row.id) },
+    { label: "Editar", icon: "pencil-simple", onPress: () => editar(row.id) },
+  ]}
 />`;
 
 const COMPLETE_CODE = `<Datatable
@@ -480,31 +470,50 @@ const COMPLETE_CODE = `<Datatable
   onPageChange={setPage}
   onRowSave={handleRowSave}
   onExport={handleExport}
+  rowActions={(row, helpers) => [
+    { label: "Editar", icon: "pencil-simple", onPress: helpers.startEdit },
+    { label: "Excluir", icon: "trash", destructive: true, onPress: () => excluir(row.id) },
+  ]}
 />`;
 
 const WIDE_CODE = `<Datatable
   title="Produtos"
-  columns={columns} // inclui a coluna "Ações" com sticky: "right"
+  columns={columns}
   data={produtos}
   rowKey="id"
   accessibleLabel="Lista de produtos com muitas colunas"
   density="compact"
+  rowActions={acoesDoProduto} // com pouco espaço viram o menu "…"
+/>`;
+
+const PLAIN_CODE = `<Datatable
+  variant="plain"
+  columns={columns}
+  data={pedidos}
+  rowKey="id"
+  accessibleLabel="Lista de pedidos sem bordas"
+  rowActions={acoesDoPedido}
 />`;
 
 export function DatatableDemo() {
   return (
     <div className={styles.cards}>
-      <DemoCard title="Simples" code={SIMPLE_CODE} description="Sem sort/filtro/seleção/paginação, célula de 2 linhas (StackedText).">
+      <DemoCard title="Simples" code={SIMPLE_CODE} description="Poucas colunas: as ações aparecem como ícones. Sem sort, filtro, seleção ou paginação.">
         <div style={{ width: "100%" }}>
           <SimpleExample />
         </div>
       </DemoCard>
-      <DemoCard title="Completo" code={COMPLETE_CODE} description="Toolbar (título, densidade, colunas, exportação), filtro oculto (clique no título da coluna), sort separado, seleção, paginação, edição de linha (Cliente/Status viram inputs, salvar pede confirmação), habilitar/desabilitar (ícone de olho, também pede confirmação), loading e vazio.">
+      <DemoCard title="Sem bordas" code={PLAIN_CODE} description="Sem borda externa e sem o cinza do cabeçalho, para tabelas dentro de um card ou painel.">
+        <div style={{ width: "100%" }}>
+          <SimpleExample variant="plain" />
+        </div>
+      </DemoCard>
+      <DemoCard title="Completo" code={COMPLETE_CODE} description="Toolbar (título, densidade, colunas, exportação), filtro oculto (clique no título da coluna), sort separado, seleção, paginação, edição de linha (Cliente/Status viram inputs, salvar pede confirmação), habilitar/desabilitar, excluir, loading e vazio. Células com avatar, status com ponto e barra de progresso. As ações viram o menu “…” quando a tabela fica apertada.">
         <div style={{ width: "100%" }}>
           <CompleteExample />
         </div>
       </DemoCard>
-      <DemoCard title="Muitas colunas" code={WIDE_CODE} description="Scroll horizontal com coluna de Ações fixa (sticky), imagem clicável, status com múltiplos badges, quantidade via QuantitySelector, mover linha pra cima/baixo.">
+      <DemoCard title="Muitas colunas" code={WIDE_CODE} description="Com muitas colunas, as ações vão para o menu “…”, numa coluna fixa. Imagem clicável, badges e quantidade via QuantitySelector.">
         <div style={{ width: "100%" }}>
           <WideExample />
         </div>

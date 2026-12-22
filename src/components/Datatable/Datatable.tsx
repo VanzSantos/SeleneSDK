@@ -1,10 +1,11 @@
-import { useId, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import {
   useFloating,
   useClick,
   useDismiss,
   useRole,
   useInteractions,
+  useListNavigation,
   offset,
   flip,
   shift,
@@ -12,7 +13,7 @@ import {
   FloatingPortal,
   FloatingFocusManager,
 } from "@floating-ui/react";
-import { Icon } from "../Icon/Icon";
+import { Icon, type IconName } from "../Icon/Icon";
 import { Button } from "../Button/Button";
 import { Checkbox } from "../Checkbox/Checkbox";
 import { Skeleton } from "../Skeleton/Skeleton";
@@ -20,9 +21,12 @@ import { Modal } from "../Modal/Modal";
 import { Select, type SelectOption } from "../Select/Select";
 import { Alert } from "../Alert/Alert";
 import { Chip } from "../Chip/Chip";
+import { Pagination } from "../Pagination/Pagination";
 import { normalizeForSearch } from "../shared/normalizeForSearch";
 import styles from "./Datatable.module.css";
 
+/** "plain": sem borda externa e sem o cinza do cabeçalho. */
+export type DatatableVariant = "bordered" | "plain";
 export type DatatableDensity = "comfortable" | "compact" | "condensed";
 export type DatatableSortDirection = "asc" | "desc";
 export type DatatableMode = "client" | "server";
@@ -59,6 +63,18 @@ export interface DatatableColumn<T> {
   sticky?: "right";
 }
 
+export interface DatatableRowAction {
+  label: string;
+  icon: IconName;
+  onPress: () => void;
+  /** Nome acessível no modo ícone (ex.: "Editar pedido 1001"). Padrão: label. */
+  accessibleLabel?: string;
+  /** Ação destrutiva: no menu fica separada, em vermelho. */
+  destructive?: boolean;
+}
+
+export type DatatableRowActionsDisplay = "auto" | "icons" | "menu";
+
 export interface DatatableFilterValue {
   columnKey: string;
   value: string;
@@ -72,6 +88,7 @@ export interface DatatableProps<T extends Record<string, unknown>> {
   title?: string;
   toolbarActions?: React.ReactNode;
   bulkActions?: (selectedRowKeys: string[]) => React.ReactNode;
+  variant?: DatatableVariant;
   density?: DatatableDensity;
   allowDensityToggle?: boolean;
   columnVisibilityEnabled?: boolean;
@@ -102,6 +119,11 @@ export interface DatatableProps<T extends Record<string, unknown>> {
   disabledRowKeys?: string[];
   onDisabledRowKeysChange?: (disabledRowKeys: string[]) => void;
   onExport?: (format: DatatableExportFormat, rows: T[]) => void;
+
+  /** Ações de cada linha; a tabela cria a coluna "Ações". */
+  rowActions?: (row: T, helpers: DatatableRowHelpers) => DatatableRowAction[];
+  /** "auto" mostra ícones e troca para o menu "…" quando a tabela fica apertada. */
+  rowActionsDisplay?: DatatableRowActionsDisplay;
 
   loading?: boolean;
   skeletonRowCount?: number;
@@ -134,11 +156,76 @@ function useDropdown() {
   return { open, setOpen, refs, floatingStyles, context, getReferenceProps, getFloatingProps };
 }
 
+/** Largura mínima do cabeçalho com o campo de filtro aberto. */
+const FILTER_MIN_WIDTH = 96;
+
 const EXPORT_FORMATS: { value: DatatableExportFormat; label: string }[] = [
   { value: "csv", label: "Exportar CSV" },
   { value: "pdf", label: "Exportar PDF" },
   { value: "xlsx", label: "Exportar XLSX" },
 ];
+
+/** Menu "…" de uma linha: setas percorrem os itens, Esc fecha e o foco volta ao botão. */
+function RowActionsMenu({ actions, label }: { actions: DatatableRowAction[]; label: string }) {
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const items = useRef<(HTMLElement | null)[]>([]);
+  const { refs, floatingStyles, context } = useFloating({
+    open,
+    onOpenChange: setOpen,
+    placement: "bottom-end",
+    whileElementsMounted: autoUpdate,
+    middleware: [offset(4), flip(), shift({ padding: 8 })],
+  });
+  const { getReferenceProps, getFloatingProps, getItemProps } = useInteractions([
+    useClick(context),
+    useDismiss(context),
+    useRole(context, { role: "menu" }),
+    useListNavigation(context, { listRef: items, activeIndex, onNavigate: setActiveIndex, loop: true }),
+  ]);
+  // destrutivas vão para o fim, depois do divisor
+  const ordered = [...actions.filter((a) => !a.destructive), ...actions.filter((a) => a.destructive)];
+  const firstDestructive = ordered.findIndex((a) => a.destructive);
+
+  return (
+    <>
+      <button type="button" ref={refs.setReference} className={styles.menuTrigger} aria-label={label} {...getReferenceProps()}>
+        <Icon name="dots-three" size="medium" color="var(--icone-secundario)" decorative />
+      </button>
+      {open && (
+        <FloatingPortal>
+          <FloatingFocusManager context={context} modal={false}>
+            <div ref={refs.setFloating} style={floatingStyles} className={`${styles.popover} ${styles.popoverWide}`} {...getFloatingProps()}>
+              {ordered.map((action, index) => (
+                <button
+                  key={action.label}
+                  type="button"
+                  role="menuitem"
+                  tabIndex={activeIndex === index ? 0 : -1}
+                  ref={(el) => {
+                    items.current[index] = el;
+                  }}
+                  className={`${styles.menuItem} ${action.destructive ? styles.menuItemDestructive : ""} ${
+                    index === firstDestructive && index > 0 ? styles.menuItemSeparated : ""
+                  }`}
+                  {...getItemProps({
+                    onClick: () => {
+                      setOpen(false);
+                      action.onPress();
+                    },
+                  })}
+                >
+                  <Icon name={action.icon} size="small" color="currentColor" decorative />
+                  {action.label}
+                </button>
+              ))}
+            </div>
+          </FloatingFocusManager>
+        </FloatingPortal>
+      )}
+    </>
+  );
+}
 
 export function Datatable<T extends Record<string, unknown>>({
   columns,
@@ -148,6 +235,7 @@ export function Datatable<T extends Record<string, unknown>>({
   title,
   toolbarActions,
   bulkActions,
+  variant = "bordered",
   density = "compact",
   allowDensityToggle = false,
   columnVisibilityEnabled = false,
@@ -173,6 +261,8 @@ export function Datatable<T extends Record<string, unknown>>({
   disabledRowKeys = [],
   onDisabledRowKeysChange,
   onExport,
+  rowActions,
+  rowActionsDisplay = "auto",
   loading = false,
   skeletonRowCount = 5,
   emptyStateTitle = "Nenhum registro encontrado.",
@@ -213,7 +303,12 @@ export function Datatable<T extends Record<string, unknown>>({
   const filterValueFor = (columnKey: string) =>
     filterValues.find((entry) => entry.columnKey === columnKey)?.value ?? "";
 
+  // largura do cabeçalho no momento em que o filtro abre: a coluna não encolhe ao virar campo
+  const [filterWidth, setFilterWidth] = useState(0);
+
   function toggleFilter(columnKey: string) {
+    const content = filterTriggerRefs.current[columnKey]?.closest<HTMLElement>(`.${styles.thContent}`);
+    setFilterWidth(Math.max(content?.offsetWidth ?? 0, FILTER_MIN_WIDTH));
     setOpenFilterColumnKey((current) => (current === columnKey ? null : columnKey));
   }
 
@@ -349,10 +444,68 @@ export function Datatable<T extends Record<string, unknown>>({
     setConfirmation(null);
   }
 
-  const totalPages = Math.max(1, Math.ceil(totalRowsComputed / pageSize));
-  const rangeStart = totalRowsComputed === 0 ? 0 : (page - 1) * pageSize + 1;
-  const rangeEnd = Math.min(page * pageSize, totalRowsComputed);
-  const totalColCount = visibleColumns.length + (selectable ? 1 : 0);
+  const totalColCount = visibleColumns.length + (selectable ? 1 : 0) + (rowActions ? 1 : 0);
+
+  // "auto": com ícones, se a tabela passar da largura disponível, guarda quanto ela precisava e troca
+  // para o menu; os ícones voltam só quando couber essa largura (sem ficar alternando).
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const layoutKey = `${visibleColumns.map((c) => c.key).join()}|${currentPageKeys.join()}|${allowDensityToggle ? internalDensity : density}|${loading}`;
+  const [tight, setTight] = useState<{ key: string; width: number } | null>(null);
+  const isTight = tight?.key === layoutKey;
+
+  useLayoutEffect(() => {
+    const area = scrollRef.current;
+    if (!area || !rowActions || rowActionsDisplay !== "auto") return;
+    const measure = () => {
+      if (!isTight) {
+        if (area.scrollWidth > area.clientWidth + 1) setTight({ key: layoutKey, width: area.scrollWidth });
+      } else if (area.clientWidth >= (tight?.width ?? 0)) setTight(null);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(area);
+    return () => observer.disconnect();
+  });
+
+  // a divisória da coluna fixa só aparece quando há rolagem horizontal
+  const [hasScrollX, setHasScrollX] = useState(false);
+  useLayoutEffect(() => {
+    const area = scrollRef.current;
+    if (!area) return;
+    const measure = () => setHasScrollX(area.scrollWidth > area.clientWidth + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(area);
+    if (area.firstElementChild) observer.observe(area.firstElementChild);
+    return () => observer.disconnect();
+  });
+
+  const asMenu = rowActionsDisplay === "menu" || (rowActionsDisplay === "auto" && isTight);
+
+  function renderRowActions(row: T, key: string, helpers: DatatableRowHelpers) {
+    // em edição, salvar e cancelar ficam sempre à vista
+    const actions: DatatableRowAction[] = helpers.isEditing
+      ? [
+          { label: "Salvar alterações", icon: "check", onPress: helpers.requestSave },
+          { label: "Cancelar edição", icon: "x", onPress: helpers.cancelEdit },
+        ]
+      : rowActions?.(row, helpers) ?? [];
+    if (asMenu && !helpers.isEditing) return <RowActionsMenu actions={actions} label={`Ações da linha ${key}`} />;
+    return (
+      <div className={styles.rowActions}>
+        {actions.map((action) => (
+          <Button
+            key={action.label}
+            variant="link"
+            iconOnly
+            leftIcon={action.icon}
+            accessibleLabel={action.accessibleLabel ?? action.label}
+            onPress={action.onPress}
+          />
+        ))}
+      </div>
+    );
+  }
 
   function handlePageSizeChange(newSize: number) {
     // Troca de pageSize sempre reseta page pra 1 (contratos/datatable.contract.json, decisions).
@@ -494,8 +647,8 @@ export function Datatable<T extends Record<string, unknown>>({
         </div>
       )}
 
-      <div className={styles.wrapper} aria-busy={loading || undefined}>
-        <div className={styles.scrollArea}>
+      <div className={`${styles.wrapper} ${variant === "plain" ? styles.plain : ""}`} aria-busy={loading || undefined}>
+        <div className={`${styles.scrollArea} ${hasScrollX ? styles.scrolls : ""}`} ref={scrollRef}>
           <table className={`${styles.table} ${styles[effectiveDensity]}`} aria-label={accessibleLabel}>
             <thead className={styles.thead}>
               <tr>
@@ -532,8 +685,8 @@ export function Datatable<T extends Record<string, unknown>>({
                       style={{ width: column.width }}
                       aria-sort={ariaSort as React.AriaAttributes["aria-sort"]}
                     >
-                      <div className={styles.thContent}>
-                        <div className={styles.titleArea}>
+                      <div className={`${styles.thContent} ${column.align === "right" ? styles.thRight : column.align === "center" ? styles.thCenter : ""}`} style={column.filterable && isFilterOpen ? { minWidth: filterWidth } : undefined}>
+                        <div className={`${styles.titleArea} ${column.filterable && isFilterOpen ? styles.titleAreaFiltering : ""}`}>
                           {column.filterable && isFilterOpen ? (
                             <input
                               id={filterInputId}
@@ -590,6 +743,11 @@ export function Datatable<T extends Record<string, unknown>>({
                     </th>
                   );
                 })}
+                {rowActions && (
+                  <th scope="col" className={`${styles.th} ${styles.thActions} ${styles.stickyRight}`}>
+                    <span className={styles.headerLabel}>Ações</span>
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -606,6 +764,11 @@ export function Datatable<T extends Record<string, unknown>>({
                         <Skeleton shape="text" />
                       </td>
                     ))}
+                    {rowActions && (
+                      <td className={`${styles.td} ${styles.stickyRight}`}>
+                        <Skeleton shape="text" />
+                      </td>
+                    )}
                   </tr>
                 ))
               ) : pageRows.length === 0 ? (
@@ -674,6 +837,9 @@ export function Datatable<T extends Record<string, unknown>>({
                           </td>
                         );
                       })}
+                      {rowActions && (
+                        <td className={`${styles.td} ${styles.tdActions} ${styles.stickyRight}`}>{renderRowActions(row, key, helpers)}</td>
+                      )}
                     </tr>
                   );
                 })
@@ -684,47 +850,16 @@ export function Datatable<T extends Record<string, unknown>>({
 
         {paginationEnabled && (
           <div className={styles.pagination}>
-            <div className={styles.paginationSummary}>
-              {totalRowsComputed === 0
-                ? "0 registros"
-                : `${rangeStart}–${rangeEnd} de ${totalRowsComputed}`}
-            </div>
-            <div className={styles.paginationControls}>
-              <label className={styles.pageSizeLabel}>
-                Itens por página
-                <select
-                  className={styles.pageSizeSelect}
-                  value={pageSize}
-                  onChange={(event) => handlePageSizeChange(Number(event.target.value))}
-                  disabled={loading}
-                >
-                  {pageSizeOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <Button
-                variant="link"
-                iconOnly
-                accessibleLabel="Página anterior"
-                leftIcon="caret-left"
-                onPress={() => onPageChange?.(page - 1)}
-                state={page <= 1 || loading ? "disabled" : "default"}
-              />
-              <span className={styles.pageIndicator}>
-                {page} de {totalPages}
-              </span>
-              <Button
-                variant="link"
-                iconOnly
-                accessibleLabel="Próxima página"
-                leftIcon="caret-right"
-                onPress={() => onPageChange?.(page + 1)}
-                state={page >= totalPages || loading ? "disabled" : "default"}
-              />
-            </div>
+            <Pagination
+              page={page}
+              onPageChange={(next) => onPageChange?.(next)}
+              totalItems={totalRowsComputed}
+              pageSize={pageSize}
+              pageSizeOptions={pageSizeOptions}
+              onPageSizeChange={handlePageSizeChange}
+              disabled={loading}
+              accessibleLabel={`Paginação: ${accessibleLabel}`}
+            />
           </div>
         )}
       </div>
