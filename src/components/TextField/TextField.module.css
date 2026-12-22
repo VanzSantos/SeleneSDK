@@ -13,7 +13,7 @@
   min-height: var(--botao-altura);
   padding: 0 var(--espaco-pp);
   background: var(--fundo-campo);
-  border: 1px solid var(--borda-campo);
+  border: var(--borda-espessura) solid var(--borda-campo);
   border-radius: var(--raio-pp);
   box-sizing: border-box;
 }
@@ -73,7 +73,7 @@
 .ddi {
   flex-shrink: 0;
   padding-right: var(--espaco-xp);
-  border-right: 1px solid var(--borda-base);
+  border-right: var(--borda-espessura) solid var(--borda-base);
   color: var(--texto-secundario);
   font-family: var(--texto-m-family);
   font-size: var(--texto-m-size);
@@ -89,8 +89,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
-  min-height: 24px;
+  min-width: var(--alvo-minimo);
+  min-height: var(--alvo-minimo);
   flex-shrink: 0;
   background: none;
   border: none;
@@ -105,5 +105,5 @@
 
 .iconButton:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }

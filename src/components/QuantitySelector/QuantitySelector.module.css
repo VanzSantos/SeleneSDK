@@ -1,7 +1,7 @@
 .group {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--borda-campo);
+  border: var(--borda-espessura) solid var(--borda-campo);
   padding: var(--espaco-xp);
   gap: var(--espaco-xp);
   border-radius: var(--raio-circular);
@@ -12,8 +12,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: var(--controle-compacto);
+  height: var(--controle-compacto);
   padding: 0;
   border: none;
   border-radius: var(--raio-circular);
@@ -32,11 +32,11 @@
 
 .button:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .value {
-  min-width: 28px;
+  min-width: var(--controle-compacto);
   padding: 0 var(--espaco-xp);
   text-align: center;
   font-family: var(--texto-p-family);

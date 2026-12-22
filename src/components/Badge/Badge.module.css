@@ -7,7 +7,7 @@
   box-sizing: border-box;
   min-width: calc(var(--icone-pequeno) + var(--espaco-xp));
   padding: var(--espaco-xp) var(--espaco-pp);
-  border: 1px solid transparent;
+  border: var(--borda-espessura) solid transparent;
   border-radius: var(--raio-circular);
   white-space: nowrap;
   font-family: var(--texto-micro-forte-family);

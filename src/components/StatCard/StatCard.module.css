@@ -54,7 +54,7 @@
   color: var(--texto-secundario);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 400;
+  font-weight: var(--peso-regular);
 }
 
 /* AJUSTADO a pedido do usuário — menos espaço entre o rótulo (topo) e o
@@ -91,7 +91,7 @@
   /* anula o padding lateral do Card: a divisória vai de borda a borda */
   margin: var(--espaco-p) calc(var(--espaco-m) * -1) 0;
   padding: var(--espaco-p) var(--espaco-m);
-  border-top: 1px solid var(--borda-base);
+  border-top: var(--borda-espessura) solid var(--borda-base);
 }
 
 .plainFooter {
@@ -114,13 +114,13 @@
   flex-shrink: 0;
   margin-left: auto;
   font-size: var(--texto-micro-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }
 
 .trend {
   font-family: var(--texto-micro-family);
   font-size: var(--texto-micro-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }
 
 .helperText {

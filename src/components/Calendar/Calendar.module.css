@@ -4,7 +4,7 @@
   gap: var(--espaco-p);
   width: 280px;
   padding: var(--espaco-p);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-pp);
   background: var(--fundo-superficie);
 }
@@ -15,15 +15,15 @@
   justify-content: space-between;
   /* divisor sob o cabeçalho, como no AuroraDS */
   padding-bottom: var(--espaco-pp);
-  border-bottom: 1px solid var(--borda-base);
+  border-bottom: var(--borda-espessura) solid var(--borda-base);
 }
 
 .navButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: var(--controle-compacto);
+  height: var(--controle-compacto);
   background: none;
   border: none;
   border-radius: var(--raio-pp);
@@ -36,7 +36,7 @@
 
 .navButton:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .monthLabel {
@@ -57,7 +57,7 @@
 
 .monthLabel:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .weekdays {
@@ -69,11 +69,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
+  height: var(--controle-compacto);
   color: var(--texto-secundario);
   font-family: var(--texto-micro-family);
   font-size: var(--texto-micro-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }
 
 .daysGrid {
@@ -105,7 +105,7 @@
 
 .day:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .day:disabled {
@@ -122,13 +122,13 @@
 
 .dayToday:not(.daySelected) {
   color: var(--acao-link-texto);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }
 
 .daySelected {
   background: var(--acao-primaria);
   color: var(--acao-primaria-texto);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }
 
 .monthPicker {
@@ -174,13 +174,13 @@
 
 .monthOption:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .monthOptionSelected {
   background: var(--acao-primaria);
   color: var(--acao-primaria-texto);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }
 
 /* hoje: círculo verde claro (o mesmo do hover); hoje indisponível: círculo cinza claro */

@@ -24,7 +24,7 @@
 
 /* alvo mínimo de 24px de altura pros links (WCAG 2.5.8) */
 .item a {
-  min-height: 24px;
+  min-height: var(--alvo-minimo);
   border-radius: var(--raio-circular);
   padding: 0 var(--espaco-xp);
 }
@@ -46,8 +46,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: var(--alvo-minimo);
+  height: var(--alvo-minimo);
   padding: 0;
   background: none;
   border: none;
@@ -61,7 +61,7 @@
 
 .ellipsisButton:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 /* font-family/size/weight/line-height explícitos aqui — bug real reportado:
@@ -75,7 +75,7 @@
   gap: var(--espaco-xp);
   padding: var(--espaco-pp);
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-pp);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);

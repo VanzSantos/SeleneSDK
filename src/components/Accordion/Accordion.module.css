@@ -1,7 +1,7 @@
 .accordion {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   /* cantos maiores, como os cartões; seta em verde, como no AuroraDS */
   border-radius: var(--raio-m);
   background: var(--fundo-superficie);
@@ -9,7 +9,7 @@
 }
 
 .item + .item {
-  border-top: 1px solid var(--borda-base);
+  border-top: var(--borda-espessura) solid var(--borda-base);
 }
 
 .heading {
@@ -62,7 +62,7 @@
   color: var(--texto-secundario);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 400;
+  font-weight: var(--peso-regular);
   line-height: var(--texto-p-line-height);
 }
 

@@ -1,7 +1,7 @@
 .rating {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
+  min-height: var(--alvo-minimo);
   gap: var(--espaco-xp);
 }
 
@@ -11,7 +11,7 @@
 
 .rating[role="slider"]:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
   border-radius: var(--raio-xp);
 }
 

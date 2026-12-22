@@ -2,8 +2,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: var(--controle-compacto);
+  height: var(--controle-compacto);
   background: none;
   border: none;
   border-radius: var(--raio-pp);
@@ -16,7 +16,7 @@
 
 .button:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .button:disabled {

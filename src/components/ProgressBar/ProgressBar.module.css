@@ -7,7 +7,7 @@
 
 .track {
   flex: 1;
-  height: 8px;
+  height: var(--espaco-pp);
   border-radius: var(--raio-circular);
   background: var(--fundo-secundario);
   overflow: hidden;

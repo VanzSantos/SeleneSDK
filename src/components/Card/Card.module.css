@@ -7,7 +7,7 @@
    mais usado do harness — precisa declarar a própria fonte, não só herdar. */
 .card {
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   /* cantos maiores, como no AuroraDS (que usa 24px); StatCard, ActionCard e
      TicketCard compõem o Card e herdam este raio */
   border-radius: var(--raio-m);

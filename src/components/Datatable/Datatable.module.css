@@ -64,7 +64,7 @@
   gap: var(--espaco-xp);
   padding: var(--espaco-pp);
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-pp);
   z-index: 10;
 }
@@ -83,7 +83,7 @@
   color: var(--texto-primario);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
   white-space: nowrap;
 }
 
@@ -91,7 +91,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--espaco-m);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-pp);
   overflow: hidden;
   box-sizing: border-box;
@@ -119,7 +119,7 @@
 
 .th {
   vertical-align: middle;
-  border-bottom: 1px solid var(--borda-base);
+  border-bottom: var(--borda-espessura) solid var(--borda-base);
   white-space: nowrap;
   background: var(--fundo-secundario);
 }
@@ -203,7 +203,7 @@
   box-sizing: border-box;
   height: 26px;
   padding: 2px var(--espaco-xp);
-  border: 1px solid transparent;
+  border: var(--borda-espessura) solid transparent;
   border-radius: var(--raio-xp);
   font-family: var(--texto-micro-forte-family);
   font-size: var(--texto-micro-forte-size);
@@ -248,7 +248,7 @@
 .headerNameButton:focus-visible,
 .sortButton:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 input.headerControl {
@@ -265,7 +265,7 @@ input.headerControl::placeholder {
 
 input.headerControl:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 input.headerControl:disabled {
@@ -277,8 +277,8 @@ input.headerControl:disabled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
-  min-height: 24px;
+  min-width: var(--alvo-minimo);
+  min-height: var(--alvo-minimo);
   flex-shrink: 0;
   background: none;
   border: none;
@@ -295,10 +295,10 @@ input.headerControl:disabled {
 .editInput {
   display: block;
   width: 100%;
-  height: 44px;
+  height: var(--botao-altura);
   box-sizing: border-box;
   padding: 0 var(--espaco-pp);
-  border: 1px solid var(--borda-campo);
+  border: var(--borda-espessura) solid var(--borda-campo);
   border-radius: var(--raio-pp);
   background: var(--fundo-campo);
   color: var(--texto-primario);
@@ -310,7 +310,7 @@ input.headerControl:disabled {
 
 .editInput:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .thSelect {
@@ -319,7 +319,7 @@ input.headerControl:disabled {
 
 .td {
   vertical-align: middle;
-  border-bottom: 1px solid var(--borda-base);
+  border-bottom: var(--borda-espessura) solid var(--borda-base);
   white-space: nowrap;
 }
 
@@ -358,7 +358,7 @@ input.headerControl:disabled {
 /* divisória só com rolagem horizontal. É sombra interna, não border: com border-collapse a borda
    fica na grade da tabela e não acompanha a célula fixa. */
 .scrolls .stickyRight {
-  box-shadow: inset 1px 0 0 var(--borda-base), -4px 0 6px -4px rgba(17, 24, 39, 0.15);
+  box-shadow: inset var(--borda-espessura) 0 0 var(--borda-base), -4px 0 6px -4px color-mix(in srgb, var(--texto-escuro-fixo) 15%, transparent);
 }
 
 .thead .stickyRight {
@@ -390,7 +390,7 @@ input.headerControl:disabled {
   color: var(--texto-primario);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }
 
 .emptyDescription {
@@ -497,7 +497,7 @@ input.headerControl:disabled {
 
 .menuItemSeparated {
   margin-top: var(--espaco-xp);
-  border-top: 1px solid var(--borda-base);
+  border-top: var(--borda-espessura) solid var(--borda-base);
   border-radius: 0 0 var(--raio-xp) var(--raio-xp);
 }
 

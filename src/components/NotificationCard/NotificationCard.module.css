@@ -106,7 +106,7 @@
 .title {
   font-family: var(--texto-m-family);
   font-size: var(--texto-m-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
   color: var(--texto-primario);
 }
 

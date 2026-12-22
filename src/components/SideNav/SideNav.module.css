@@ -209,15 +209,15 @@
 
 .hamburger:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .collapseToggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: var(--controle-compacto);
+  height: var(--controle-compacto);
   background: none;
   border: none;
   border-radius: var(--raio-pp);
@@ -230,7 +230,7 @@
 
 .collapseToggle:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 /* Trilho recolhido — só ícones, 64px fixo. Reserva espaço real no layout da
@@ -276,8 +276,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--controle-medio);
+  height: var(--controle-medio);
   border-radius: var(--raio-p);
   text-decoration: none;
   border: none;

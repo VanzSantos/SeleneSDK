@@ -347,6 +347,9 @@
   --borda-espessura: 1px;
   --foco-deslocamento: 2px;
   --alvo-minimo: 24px;
+  /* Tamanhos de controle: botões pequenos (fechar, copiar, navegar) e alvos de ícone ou horário. */
+  --controle-compacto: 28px;
+  --controle-medio: 40px;
   --raio-nenhum: 0px;
   --raio-xp: 4px;
   --raio-pp: 8px;

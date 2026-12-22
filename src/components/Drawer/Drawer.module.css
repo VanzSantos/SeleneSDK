@@ -24,7 +24,7 @@
   padding: 0;
   box-sizing: border-box;
   border: none;
-  border-left: 1px solid var(--borda-base);
+  border-left: var(--borda-espessura) solid var(--borda-base);
   border-radius: 0;
   z-index: 1000;
   background: var(--fundo-superficie);
@@ -155,8 +155,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: var(--controle-compacto);
+  height: var(--controle-compacto);
   background: none;
   border: none;
   border-radius: var(--raio-xp);
@@ -169,7 +169,7 @@
 
 .closeButton:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .body {

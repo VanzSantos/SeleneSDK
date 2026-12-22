@@ -22,15 +22,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: var(--icone-grande);
+  height: var(--icone-grande);
   border-radius: var(--raio-circular);
   flex-shrink: 0;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
+  width: var(--espaco-pp);
+  height: var(--espaco-pp);
   border-radius: var(--raio-circular);
   background: var(--texto-invertido);
 }
@@ -62,7 +62,7 @@
   color: var(--texto-primario);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
   line-height: var(--texto-p-line-height);
 }
 
@@ -87,7 +87,7 @@
   border-radius: var(--raio-xp);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
   line-height: var(--texto-p-line-height);
 }
 
@@ -107,15 +107,15 @@
 .card {
   padding: var(--espaco-p) var(--espaco-m);
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-m);
   box-sizing: border-box;
   align-items: flex-start;
 }
 
 .card .marker {
-  width: 48px;
-  height: 48px;
+  width: var(--espaco-xg);
+  height: var(--espaco-xg);
 }
 
 .card .content {
@@ -131,7 +131,7 @@
 .card .timestamp {
   flex-shrink: 0;
   color: var(--texto-primario);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }
 
 .author {
@@ -141,6 +141,6 @@
 }
 
 .author strong {
-  font-weight: 400;
+  font-weight: var(--peso-regular);
   text-decoration: underline;
 }

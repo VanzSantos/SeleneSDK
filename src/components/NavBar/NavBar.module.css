@@ -9,7 +9,7 @@
   gap: var(--espaco-g);
   padding: var(--espaco-p) var(--espaco-g);
   background: var(--fundo-superficie);
-  border-bottom: 1px solid var(--borda-base);
+  border-bottom: var(--borda-espessura) solid var(--borda-base);
   box-sizing: border-box;
   color: var(--texto-primario);
   font-family: var(--texto-p-family);
@@ -56,7 +56,7 @@
   background: none;
   border: none;
   padding: 0;
-  min-height: 24px;
+  min-height: var(--alvo-minimo);
   cursor: pointer;
   color: var(--texto-primario);
   font-family: var(--texto-rotulo-botao-family);
@@ -70,7 +70,7 @@
 
 .itemButton:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 /* AJUSTADO a pedido do usuário — item de navegação em repouso usa
@@ -89,7 +89,7 @@
 .mobileList a {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
+  min-height: var(--alvo-minimo);
   color: var(--texto-primario);
 }
 
@@ -107,7 +107,7 @@
 
 .dropdown {
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-pp);
   box-shadow: var(--sombra-p);
   padding: var(--espaco-pp);
@@ -165,7 +165,7 @@
 
 .hamburger:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .actions {
@@ -180,8 +180,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--controle-medio);
+  height: var(--controle-medio);
   padding: 0;
   background: none;
   border: none;
@@ -196,7 +196,7 @@
 
 .searchTrigger:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .search {

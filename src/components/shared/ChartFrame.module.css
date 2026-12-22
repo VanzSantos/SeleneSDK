@@ -74,8 +74,8 @@
 
 /* Bolinha, como na legenda do AuroraDS (lá com 6px; 8px mantém a cor legível). */
 .swatch {
-  width: 8px;
-  height: 8px;
+  width: var(--espaco-pp);
+  height: var(--espaco-pp);
   flex-shrink: 0;
   box-sizing: border-box;
   border-radius: var(--raio-circular);
