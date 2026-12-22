@@ -129,7 +129,8 @@
     "ADOTADO (pedido do usuário: cores fortes e conflitantes) — paleta harmonizada com as famílias que o SDK já usa em outros componentes (verde Medsênior, azul de info, kiwi, roxo, âmbar de aviso, cinza), sem o laranja e o amarelo vivos, que brigavam com os estados de erro/aviso. Claro: #006631 #1c63d9 #6c9013 #9471d1 #b07a0a #0d8f4f #2f80ed #6b7280. Escuro: #22ab65 #3a97f7 #95c11f #b095d8 #ebb612 #78d6a6 #92d1fe #9ca3af (todos primitivos da escala). Continua com 3:1 contra fundo-superficie e fundo-secundario nos dois temas (check:contrast 208/208); a ordem das séries segue sendo escolhida para vizinhas contrastarem. Atualizado também em tokens.json.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — ACESSIBILIDADE — o gráfico passa de role=\"img\" para role=\"group\" com o mesmo nome, para o leitor de tela alcançar os pontos focáveis (P27). Volta para Validação.",
-    "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário."
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
+    "2026-12-22 — AJUSTE — o balão acompanha o ponteiro (followCursor), a pedido do usuário: preso ao topo da fatia ou barra, ficava mal posicionado."
   ],
   "references": {
     "tokensFile": "tokens/tokens.css — grafico-serie-1..8 (pendente de sync com tokens.json), Tipografia Estilo (texto-p)",

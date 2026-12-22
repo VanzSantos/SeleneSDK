@@ -16,7 +16,7 @@ function makePoints(surface: string) {
         {points.map((point) => {
           const label = `${point.data.xFormatted}, ${point.seriesId}: ${point.data.yFormatted}`;
           return (
-            <Tooltip key={point.id} text={label} placement="top">
+            <Tooltip key={point.id} text={label} placement="top" followCursor>
               <circle
                 className={styles.point}
                 cx={point.x}

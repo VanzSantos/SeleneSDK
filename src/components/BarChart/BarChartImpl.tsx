@@ -22,7 +22,7 @@ function makeBar(keys: string[], stacked: boolean, surface: string, radius: numb
     const topKey = [...keys].reverse().find((key) => Number(datum[key]) > 0);
     const r = !stacked || topKey === id ? radius : 0;
     return (
-      <Tooltip text={`${indexValue}, ${id}: ${value}`} placement="top">
+      <Tooltip text={`${indexValue}, ${id}: ${value}`} placement="top" followCursor>
         <g transform={`translate(${bar.x},${bar.y})`}>
           <path
             className={styles.bar}

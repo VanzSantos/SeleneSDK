@@ -19,7 +19,7 @@ function makeSlices(surface: string, total: number) {
           const percent = total > 0 ? Math.round((slice.value / total) * 100) : 0;
           const label = `${slice.label}: ${slice.value} (${percent}%)`;
           return (
-            <Tooltip key={slice.id} text={label} placement="top">
+            <Tooltip key={slice.id} text={label} placement="top" followCursor>
               <path
                 className={styles.slice}
                 d={arcGenerator(slice.arc) ?? ""}
