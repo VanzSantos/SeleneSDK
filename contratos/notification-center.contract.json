@@ -3,7 +3,7 @@
   "originalName": "CentralDeNotificacoes",
   "oneLiner": "Sino com contador de não lidas que abre um Drawer largo na direita com as abas Todas as mensagens e Somente não lidas, lista agrupada por data, ação por item, seleção para exclusão em lote e rodapé fixo.",
   "category": "overlay",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Ponto central de notificações/mensagens do usuário, tipicamente no header/topbar de um backoffice — quando é preciso mais que um Popover simples porque a lista pode crescer, precisa de filtro (só não lidas) e ações em lote (selecionar + excluir várias de uma vez).",
   "whenNotToUse": "Alerta pontual de uma ação que acabou de acontecer (isso é Toast); lista genérica de itens sem o conceito de lido/não lido (isso é só uma lista comum, ou Datatable se tiver colunas/ordenação).",
   "anatomy": [
@@ -188,7 +188,8 @@
     "AJUSTADO a pedido do usuário — só o título fica em 16px (texto-m); a mensagem volta para 14px (texto-p).",
     "STATUS — volta a Pronto, aprovado por Vangelis Santos depois dos ajustes.",
     "AJUSTADO a pedido do usuário — o card vira o componente NotificationCard, usado aqui. Volta para Validação até nova aprovação.",
-    "AJUSTADO a pedido do usuário — as ações principais têm ícone ligado ao rótulo (icon obrigatório em action)."
+    "AJUSTADO a pedido do usuário — as ações principais têm ícone ligado ao rótulo (icon obrigatório em action).",
+    "STATUS — Pronto, aprovado por Vangelis Santos."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"

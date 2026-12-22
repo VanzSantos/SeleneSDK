@@ -6,7 +6,7 @@ const story: StoryMeta = {
   order: 385,
   title: "NotificationCard",
   group: "Moléculas",
-  status: "validation",
+  status: "stable",
   category: "display",
   contractFile: "contratos/notification-card.contract.json",
   dependencies: ["Button", "Checkbox", "Link", "Icon"],
