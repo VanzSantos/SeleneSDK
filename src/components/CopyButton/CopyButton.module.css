@@ -16,7 +16,7 @@
 
 .button:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .button:disabled {

@@ -20,13 +20,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
-  min-height: 24px;
+  min-width: var(--alvo-minimo);
+  min-height: var(--alvo-minimo);
   cursor: help;
   border-radius: var(--raio-pp);
 }
 
 .infoTrigger:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }

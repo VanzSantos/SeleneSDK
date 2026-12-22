@@ -9,12 +9,12 @@
   color: var(--texto-primario);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }
 
 .trackWrapper {
   position: relative;
-  height: 24px;
+  height: var(--alvo-minimo);
   display: flex;
   align-items: center;
 }
@@ -23,14 +23,14 @@
   position: absolute;
   left: 0;
   right: 0;
-  height: 4px;
+  height: var(--espaco-xp);
   border-radius: var(--raio-circular);
   background: var(--borda-campo);
 }
 
 .trackFill {
   position: absolute;
-  height: 4px;
+  height: var(--espaco-xp);
   border-radius: var(--raio-circular);
   background: var(--acao-primaria);
 }
@@ -50,20 +50,20 @@
 
 .rangeInput::-webkit-slider-runnable-track {
   background: transparent;
-  height: 4px;
+  height: var(--espaco-xp);
 }
 
 .rangeInput::-moz-range-track {
   background: transparent;
-  height: 4px;
+  height: var(--espaco-xp);
 }
 
 .rangeInput::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
   pointer-events: auto;
-  width: 24px;
-  height: 24px;
+  width: var(--alvo-minimo);
+  height: var(--alvo-minimo);
   border-radius: var(--raio-circular);
   background: var(--acao-primaria);
   border: 2px solid var(--fundo-superficie);
@@ -75,8 +75,8 @@
 
 .rangeInput::-moz-range-thumb {
   pointer-events: auto;
-  width: 24px;
-  height: 24px;
+  width: var(--alvo-minimo);
+  height: var(--alvo-minimo);
   border-radius: var(--raio-circular);
   background: var(--acao-primaria);
   border: 2px solid var(--fundo-superficie);
@@ -86,12 +86,12 @@
 
 .rangeInput:focus-visible::-webkit-slider-thumb {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .rangeInput:focus-visible::-moz-range-thumb {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .rangeInput:disabled::-webkit-slider-thumb {
@@ -129,7 +129,7 @@
   color: var(--texto-invertido);
   font-family: var(--texto-micro-family);
   font-size: var(--texto-micro-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
   line-height: var(--texto-micro-line-height);
   white-space: nowrap;
   pointer-events: none;

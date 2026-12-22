@@ -19,7 +19,7 @@
   width: 32px;
   height: 32px;
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-pp);
   cursor: pointer;
 }
@@ -30,7 +30,7 @@
 
 .overflowButton:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .menu {
@@ -109,7 +109,7 @@
 
 .metadataValue {
   color: var(--texto-primario);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }
 
 .footer {
@@ -131,7 +131,7 @@
 
 .menuItemSeparated {
   margin-top: var(--espaco-xp);
-  border-top: 1px solid var(--borda-base);
+  border-top: var(--borda-espessura) solid var(--borda-base);
   border-radius: 0 0 var(--raio-xp) var(--raio-xp);
 }
 

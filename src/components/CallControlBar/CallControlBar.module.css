@@ -13,7 +13,7 @@
   justify-content: center;
   flex-shrink: 0;
   width: 44px;
-  height: 44px;
+  height: var(--botao-altura);
   background: color-mix(in srgb, var(--texto-invertido) 15%, transparent);
   border: none;
   border-radius: var(--raio-circular);
@@ -27,7 +27,7 @@
 
 .control:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .hangUp {
@@ -54,7 +54,7 @@
   justify-content: center;
   flex-shrink: 0;
   width: 28px;
-  height: 44px;
+  height: var(--botao-altura);
   background: color-mix(in srgb, var(--texto-invertido) 15%, transparent);
   border: none;
   border-radius: 0 var(--raio-circular) var(--raio-circular) 0;
@@ -68,7 +68,7 @@
 
 .chevron:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .deviceMenu {
@@ -131,5 +131,5 @@
   color: color-mix(in srgb, var(--texto-invertido) 70%, transparent);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }

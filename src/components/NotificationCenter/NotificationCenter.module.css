@@ -26,8 +26,8 @@
 .iconBox {
   position: relative;
   display: inline-flex;
-  width: 24px;
-  height: 24px;
+  width: var(--icone-grande);
+  height: var(--icone-grande);
   align-items: center;
   justify-content: center;
 }
@@ -64,7 +64,7 @@
   color: var(--texto-secundario);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }
 
 .list {

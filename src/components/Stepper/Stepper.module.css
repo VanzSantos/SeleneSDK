@@ -102,7 +102,7 @@ button.step:hover .label {
 
 .step:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 /* Marcador preenchido (referência Material UI): pendente = cinza, atual = verde com halo,
@@ -112,8 +112,8 @@ button.step:hover .label {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: var(--icone-extra-grande);
+  height: var(--icone-extra-grande);
   border-radius: var(--raio-circular);
   background: var(--fundo-secundario);
   color: var(--texto-secundario);
@@ -151,7 +151,7 @@ button.step:hover .label {
 .label {
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 500;
+  font-weight: var(--peso-medio);
   line-height: var(--texto-p-line-height);
   color: var(--texto-secundario);
 }
@@ -162,7 +162,7 @@ button.step:hover .label {
 }
 
 .step[aria-current="step"] .label {
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
 }
 
 .description {
@@ -290,7 +290,7 @@ button.step:hover .label {
 
 .connectorCompact {
   flex: 1 1 16px;
-  min-width: 16px;
+  min-width: var(--espaco-m);
   height: 2px;
   margin: 0 var(--espaco-pp);
   border-radius: var(--raio-circular);
@@ -310,7 +310,7 @@ button.step:hover .label {
   color: var(--texto-primario);
   font-family: var(--texto-p-family);
   font-size: var(--texto-m-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
   line-height: var(--texto-m-line-height);
 }
 

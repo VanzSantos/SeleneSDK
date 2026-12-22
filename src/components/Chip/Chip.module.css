@@ -48,7 +48,7 @@ button.label {
   align-self: stretch;
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
+  min-height: var(--alvo-minimo);
 }
 
 /* O foco do rótulo selecionável circunda o chip todo (pílula), não só o texto. */
@@ -66,8 +66,8 @@ button.label:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: var(--alvo-minimo);
+  height: var(--alvo-minimo);
   background: none;
   border: none;
   border-radius: var(--raio-circular);
@@ -80,7 +80,7 @@ button.label:focus-visible {
 
 .removeButton:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .removeButton:disabled,

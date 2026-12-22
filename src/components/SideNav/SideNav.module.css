@@ -209,7 +209,7 @@
 
 .hamburger:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .collapseToggle {
@@ -230,7 +230,7 @@
 
 .collapseToggle:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 /* Trilho recolhido — só ícones, 64px fixo. Reserva espaço real no layout da

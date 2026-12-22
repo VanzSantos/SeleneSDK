@@ -13,10 +13,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espaco-m);
-  min-height: 44px;
+  min-height: var(--botao-altura);
   padding: var(--espaco-pp);
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-campo);
+  border: var(--borda-espessura) solid var(--borda-campo);
   border-radius: var(--raio-pp);
   box-sizing: border-box;
 }
@@ -71,7 +71,7 @@
 
 .dropzone:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .dropzone.dragOver {

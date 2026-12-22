@@ -4,7 +4,7 @@
   gap: 0;
   padding: var(--espaco-pp) var(--espaco-p);
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-pp);
   box-sizing: border-box;
 }

@@ -11,7 +11,7 @@
 .popover {
   z-index: 1000;
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-pp);
   box-shadow: var(--sombra-p);
   padding: var(--espaco-pp);

@@ -9,10 +9,10 @@
   display: flex;
   align-items: center;
   gap: var(--espaco-xp);
-  height: 44px;
+  height: var(--botao-altura);
   padding: 0 var(--espaco-pp);
   background: var(--fundo-campo);
-  border: 1px solid var(--borda-campo);
+  border: var(--borda-espessura) solid var(--borda-campo);
   border-radius: var(--raio-pp);
   box-sizing: border-box;
 }
@@ -63,8 +63,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: var(--alvo-minimo);
+  height: var(--alvo-minimo);
   background: none;
   border: none;
   border-radius: var(--raio-xp);
@@ -77,7 +77,7 @@
 
 .clearButton:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .listbox {
@@ -85,7 +85,7 @@
   max-height: 240px;
   overflow-y: auto;
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-pp);
   box-sizing: border-box;
   padding: var(--espaco-xp);

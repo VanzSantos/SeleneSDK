@@ -8,7 +8,7 @@
    o ProtoTable). Precisa de font-family explícito aqui, não só color. */
 .dialog {
   padding: 0;
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   /* cantos e sombra mais generosos, como no AuroraDS (que usa 24px); o contorno
      fica para a separação do fundo no tema escuro */
   border-radius: var(--raio-m);
@@ -117,7 +117,7 @@
 
 .closeButton:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 .body {

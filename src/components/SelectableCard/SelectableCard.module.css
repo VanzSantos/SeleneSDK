@@ -7,7 +7,7 @@
   box-sizing: border-box;
   padding: var(--espaco-m);
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-m);
   cursor: pointer;
 }
@@ -37,7 +37,7 @@
   color: var(--texto-primario);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
   line-height: var(--texto-p-line-height);
 }
 
@@ -76,7 +76,7 @@
   color: var(--texto-primario);
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 700;
+  font-weight: var(--peso-negrito);
   line-height: var(--texto-p-line-height);
 }
 

@@ -3,7 +3,7 @@
   align-items: flex-start;
   gap: var(--espaco-pp);
   padding: var(--espaco-m);
-  border: 1px solid transparent;
+  border: var(--borda-espessura) solid transparent;
   border-radius: var(--raio-pp);
   box-sizing: border-box;
 }
@@ -55,7 +55,7 @@
 
 .action:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 2px;
+  outline-offset: var(--foco-deslocamento);
   border-radius: var(--raio-xp);
 }
 
@@ -79,7 +79,7 @@
 
 .dismissButton:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: 1px;
+  outline-offset: var(--foco-deslocamento);
 }
 
 /* Contorno suavizado via color-mix (mistura a cor forte da borda com o

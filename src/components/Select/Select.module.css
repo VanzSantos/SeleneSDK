@@ -11,10 +11,10 @@
   justify-content: space-between;
   gap: var(--espaco-xp);
   width: 100%;
-  height: 44px;
+  height: var(--botao-altura);
   padding: 0 var(--espaco-pp);
   background: var(--fundo-campo);
-  border: 1px solid var(--borda-campo);
+  border: var(--borda-espessura) solid var(--borda-campo);
   border-radius: var(--raio-pp);
   box-sizing: border-box;
   font-family: var(--texto-m-family);
@@ -65,7 +65,7 @@
   max-height: 240px;
   overflow-y: auto;
   background: var(--fundo-superficie);
-  border: 1px solid var(--borda-base);
+  border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-pp);
   box-sizing: border-box;
   padding: var(--espaco-xp);
