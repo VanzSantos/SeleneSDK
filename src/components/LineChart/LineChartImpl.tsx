@@ -67,7 +67,7 @@ export default function LineChartImpl({ data, indexBy, keys, accessibleLabel, cu
         axisBottom={{ tickSize: 0, tickPadding: 8 }}
         axisLeft={{ tickSize: 0, tickPadding: 8 }}
         layers={["grid", "axes", "lines", Points]}
-        role="img"
+        role="group"
         ariaLabel={accessibleLabel}
       />
     </div>

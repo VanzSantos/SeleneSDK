@@ -242,6 +242,7 @@
 
 .seeMore {
   align-self: flex-start;
+  min-height: var(--alvo-minimo);
   padding: 0;
   background: none;
   border: none;

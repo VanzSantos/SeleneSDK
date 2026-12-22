@@ -142,7 +142,8 @@
     "MANTIDO — a página do AuroraDS não traz quadro isolado equivalente para comparação direta; o componente segue os tokens e já respeita os contrastes. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "APROXIMAÇÃO AO AURORA (Pesquisa parametrizada): MANTIDO como layout. O FilterBar só organiza campo de busca + filtros + chips ativos; o visual do Aurora (select em pílula, botão Pesquisar em pílula, faixa de erro) vem dos átomos que ele compõe (SearchField, Select, Button, Chip), já revisados. Não foi criada moldura de cartão própria para não duplicar o fundo de quem consome (Card/ChartCard). A passagem para Pronto é manual, depois de testar nas interfaces.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — EXCEÇÃO DE ACESSIBILIDADE — campo sem rótulo visível (P23), aceito pelo usuário: o nome acessível existe e o ícone ou botão indica a função."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ação Link), Estrutural (espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-rotulo-botao)"

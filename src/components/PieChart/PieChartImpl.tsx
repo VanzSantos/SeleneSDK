@@ -43,9 +43,10 @@ export default function PieChartImpl({ data, accessibleLabel, variant = "donut",
   const items = useMemo<Datum[]>(() => data.map((item) => ({ id: item.label, label: item.label, value: item.value })), [data]);
   const Slices = useMemo(() => makeSlices(t.surface, total), [t.surface, total]);
   return (
-    <div style={{ height }} role="img" aria-label={accessibleLabel}>
+    <div style={{ height }} role="group" aria-label={accessibleLabel}>
       <ResponsivePie
         data={items}
+        role="group"
         margin={{ top: 16, right: 16, bottom: 16, left: 16 }}
         innerRadius={variant === "donut" ? 0.6 : 0}
         padAngle={0}

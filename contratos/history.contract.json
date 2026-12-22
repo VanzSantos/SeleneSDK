@@ -3,7 +3,7 @@
   "originalName": "Historico",
   "oneLiner": "Histórico de eventos de uma tela ou registro, agrupado por dia — versão simples (linhas compactas) e detalhada (cartões com autor, alterações campo a campo e filtro por tipo).",
   "category": "display",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Mostrar o que já aconteceu com um registro (cadastro, usuário, solicitação): quem fez, o quê e quando. 'simple' cabe no rodapé de uma tela ou num Drawer; 'detailed' é para a aba/página de histórico, quando importa ver o que mudou e filtrar por tipo.",
   "whenNotToUse": "Progresso de um fluxo em andamento (Stepper); sequência curta e puramente ilustrativa sem autor nem agrupamento por dia (Timeline); notificações para o usuário agir (NotificationCenter); logs técnicos com milhares de linhas (Datatable).",
   "anatomy": [
@@ -189,7 +189,8 @@
     "Paginação fica de fora: só o gancho onLoadMore ('Carregar mais'), porque a fonte dos dados (API, cursor) é de quem usa.",
     "Status em validação: os dois visuais dependem de aprovação do usuário.",
     "2026-12-17 — conteúdo longo (descrição acima de 140 caracteres ou mais de 2 alterações) fica resumido com 'Ver mais'; nova variant 'accordion', em que o título abre e fecha descrição e alterações.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — ACESSIBILIDADE — \"Ver mais\" com altura mínima alvo-minimo (P17). Volta para Validação."
   ],
   "references": [
     "Aurora › Histórico (9369:1158)",
