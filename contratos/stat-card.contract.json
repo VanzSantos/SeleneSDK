@@ -3,7 +3,7 @@
   "originalName": "CartaoDeIndicador",
   "oneLiner": "Número grande + rótulo + indicador de tendência opcional (sem seta — o sinal +/- já indica direção), dentro de um Card — ex.: 'Receita: R$ 42.300, +12% vs. mês anterior'.",
   "category": "display",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Destacar um número/métrica isolada (KPI) no topo de um dashboard ou painel de resumo, com ou sem comparação de tendência.",
   "whenNotToUse": "Vários números relacionados que fazem mais sentido numa tabela (isso é Datatable); o valor não é uma métrica isolada mas parte de um formulário/dado editável (isso é TextField/outro campo).",
   "anatomy": [
@@ -215,7 +215,8 @@
     "AJUSTADO a pedido do usuário — valor maior (titulo-p) e mesmo respiro nos quatro lados (o do Card); substitui o padding vertical reduzido.",
     "AJUSTADO a pedido do usuário — o respiro de 24px em cima e embaixo ficou grande; volta para 16px, com 24px nas laterais. O valor maior permanece.",
     "AJUSTADO a pedido do usuário — laterais também com 16px, para o mesmo respiro nos quatro lados.",
-    "APROVADO pelo usuário depois de teste — ícone sem o círculo colorido ao redor; o ícone mantém a cor do indicador de tendência."
+    "APROVADO pelo usuário depois de teste — ícone sem o círculo colorido ao redor; o ícone mantém a cor do indicador de tendência.",
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos e Ícones de Sinalização), Estrutural (raio-pp, espaco-xp/pp/p, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro, texto-g-forte)"
