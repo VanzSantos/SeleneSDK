@@ -18,6 +18,8 @@ export interface StatCardProps {
   helperText?: string;
   /** Link no rodapé, à direita (ex.: "Ver mais"). Substitui a seta decorativa. */
   action?: { label: string; href: string; onPress?: () => void };
+  /** false = sem divisória nem seta: o apoio fica solto abaixo do valor. */
+  divider?: boolean;
   elevation?: CardElevation;
   /** true = borda do card fica vermelha (acao-destrutiva). Opt-in, não derivado automaticamente de trendTone — nem todo card com tendência de erro é "crítico" a ponto de precisar de borda. */
   critical?: boolean;
@@ -51,6 +53,7 @@ export function StatCard({
   trendPosition = "footer",
   helperText,
   action,
+  divider = true,
   elevation = "none",
   critical = false,
 }: StatCardProps) {
@@ -70,7 +73,7 @@ export function StatCard({
   return (
     <div className={critical ? styles.criticalWrapper : undefined}>
       <Card padding="medium" elevation={elevation}>
-        <div className={hasFooter ? `${styles.content} ${styles.withFooter}` : styles.content}>
+        <div className={hasFooter && divider ? `${styles.content} ${styles.withFooter}` : styles.content}>
           <div className={[styles.header, icon ? styles.headerWithIcon : "", trendInHeader ? styles.headerWithTrend : ""].filter(Boolean).join(" ")}>
             <span className={styles.label}>{label}</span>
             {trendInHeader && trend}
@@ -97,7 +100,7 @@ export function StatCard({
               visuais anexadas pelo usuário) fecha a linha quando há
               trendValue ou helperText pra mostrar. */}
           {hasFooter ? (
-            <div className={styles.footer}>
+            <div className={divider ? styles.footer : styles.plainFooter}>
               <span className={styles.footerText}>
                 {footerTrend}
                 {helperText && <span className={styles.helperText}>{helperText}</span>}
@@ -106,9 +109,9 @@ export function StatCard({
                 <span className={styles.action}>
                   <Link href={action.href} label={action.label} rightIcon="arrow-right" onPress={action.onPress} />
                 </span>
-              ) : (
+              ) : divider ? (
                 <Icon name="arrow-right" size="small" color="var(--icone-secundario)" decorative />
-              )}
+              ) : null}
             </div>
           ) : null}
         </div>

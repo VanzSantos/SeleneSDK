@@ -100,6 +100,14 @@
   border-top: 1px solid var(--borda-base);
 }
 
+.plainFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-pp);
+  margin-top: var(--espaco-pp);
+}
+
 .footerText {
   display: flex;
   align-items: baseline;
