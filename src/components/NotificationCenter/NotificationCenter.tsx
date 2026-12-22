@@ -31,7 +31,7 @@ export interface NotificationCenterProps {
   accessibleLabel?: string;
 }
 
-/** Botão-gatilho (sino + contador de não lidas) + Drawer largo na direita com abas Todas e Não lidas,
+/** Botão-gatilho (sino + contador de não lidas) + Drawer largo na direita com abas "Todas as mensagens" e "Somente não lidas",
     lista agrupada e rodapé fixo. Estado de UI é interno; dados e mutações vêm de fora.
     Ver contratos/notification-center.contract.json. */
 export function NotificationCenter({
@@ -63,8 +63,8 @@ export function NotificationCenter({
   }
 
   const tabItems = [
-    { value: `${uid}todas`, label: "Todas" },
-    { value: `${uid}nao-lidas`, label: "Não lidas", ...(unreadCount > 0 && { count: unreadCount }) },
+    { value: `${uid}todas`, label: "Todas as mensagens" },
+    { value: `${uid}nao-lidas`, label: "Somente não lidas", ...(unreadCount > 0 && { count: unreadCount }) },
   ];
 
   // trocar de aba limpa a seleção: nada escondido pode ser apagado por engano
