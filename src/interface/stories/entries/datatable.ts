@@ -30,7 +30,7 @@ const story: StoryMeta = {
   sortDirection={sortDirection}
   onSortChange={(key, dir) => { setSortColumnKey(key); setSortDirection(dir); }}
   filterValues={filterValues}
-  onFilterChange={(key, value) => setFilterValues(...)}
+  onFilterChange={(key, value) => atualizarFiltro(key, value)}
   selectable
   selectedRowKeys={selectedRowKeys}
   onSelectionChange={setSelectedRowKeys}
