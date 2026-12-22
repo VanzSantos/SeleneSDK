@@ -32,6 +32,8 @@ const darkStart = css.indexOf(':root[data-theme="dark"]');
 const readVars = (text) => {
   const vars = {};
   for (const m of text.matchAll(/--([\w-]+)\s*:\s*(#[0-9a-fA-F]{6})(?:[0-9a-fA-F]{2})?\s*;/g)) vars[m[1]] = m[2].toLowerCase();
+  // tokens que apontam para outro token: --a: var(--b);
+  for (const m of text.matchAll(/--([\w-]+)\s*:\s*var\(--([\w-]+)\)\s*;/g)) vars[m[1]] = { ref: m[2] };
   return vars;
 };
 const light = readVars(css.slice(0, darkStart));
@@ -61,6 +63,7 @@ function resolve(spec, theme) {
     return toHex(a.map((v, i) => v * p + b[i] * (1 - p)));
   }
   const v = THEMES[theme][spec];
+  if (v?.ref) return resolve(v.ref, theme);
   if (!v) throw new Error(`token "${spec}" não encontrado em tokens.css (tema ${theme})`);
   return v;
 }

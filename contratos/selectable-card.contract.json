@@ -200,7 +200,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTADO a pedido do usuário, a partir da referência do AuroraDS (Portal dos corretores) — variações Padrão, Promocional, Black e Infinite, com e sem desconto, em repouso, hover e selecionado. A prop plan substitui selectedTone, badgeLabel e badgeVariant (os tons roxo, laranja, kiwi e azul saem, por não existirem na referência).",
     "A borda em repouso passa de borda-campo para borda-base, como na referência; o controle continua identificável pelo círculo, que mantém borda-campo (3:1).",
-    "Os selos reaproveitam o Badge e só trocam as cores por plano no CSS do cartão, para não criar variantes novas no átomo."
+    "Os selos reaproveitam o Badge e só trocam as cores por plano no CSS do cartão, para não criar variantes novas no átomo.",
+    "AJUSTADO a pedido do usuário — os fundos dos planos usam as cores dos nossos tokens (verde, neutro, azul e amarelo), sem precisar copiar as cores do anexo."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos incluindo Apoio-1/2/3, Bordas, Textos incluindo Info, Ações/Primária), Estrutural (raio-pp/circular, foco-espessura, espaco-xp/p, icone-medio), Tipografia Estilo (texto-m-forte, texto-p, texto-g-forte)"

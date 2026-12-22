@@ -510,17 +510,17 @@
   --entrelinha-140: 1.4;
   --entrelinha-150: 1.5;
 
-  /* Planos (SelectableCard): cores de marca, iguais nos dois temas; referência AuroraDS */
-  --plano-texto: #ffffff;
-  --plano-texto-secundario: #e5e7eb;
-  --plano-promocional-inicio: #35652f;
-  --plano-promocional-fim: #0f3a1e;
-  --plano-black-inicio: #2b2b2b;
-  --plano-black-fim: #111111;
-  --plano-black-destaque: #f6db4e;
-  --plano-infinite-inicio: #44657f;
-  --plano-infinite-fim: #0f3350;
-  --plano-infinite-selo: #172c54;
+  /* Planos (SelectableCard): apontam para as cores dos tokens; iguais nos dois temas */
+  --plano-texto: var(--branco);
+  --plano-texto-secundario: var(--cinza-200);
+  --plano-promocional-inicio: var(--verde-700);
+  --plano-promocional-fim: var(--verde-900);
+  --plano-black-inicio: var(--fundo-invertido);
+  --plano-black-fim: var(--preto);
+  --plano-black-destaque: var(--amarelo-300);
+  --plano-infinite-inicio: var(--azul-900);
+  --plano-infinite-fim: var(--azul-950);
+  --plano-infinite-selo: var(--azul-950);
 }
 
 /*
