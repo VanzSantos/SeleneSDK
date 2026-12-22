@@ -5,7 +5,6 @@ import { Drawer } from "../Drawer/Drawer";
 import { Checkbox } from "../Checkbox/Checkbox";
 import { EmptyState } from "../EmptyState/EmptyState";
 import { ConfirmDialog } from "../ConfirmDialog/ConfirmDialog";
-import { Icon, type IconName } from "../Icon/Icon";
 import { Link } from "../Link/Link";
 import { Tabs } from "../Tabs/Tabs";
 import { TabPanel } from "../Tabs/TabPanel";
@@ -18,8 +17,6 @@ export interface NotificationItem {
   description?: ReactNode;
   timestamp?: string;
   read: boolean;
-  /** Ícone do tipo de notificação. Padrão: "bell". */
-  icon?: IconName;
   /** Título de agrupamento (ex.: "Hoje", "15 de abril"); itens seguidos com o mesmo valor ficam juntos. */
   group?: string;
   /** Ação principal; aparece sempre no mesmo lugar. Com href vira link, sem href vira botão. */
@@ -46,7 +43,6 @@ export function NotificationCenter({
 }: NotificationCenterProps) {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"todas" | "nao-lidas">("todas");
-  const [selecting, setSelecting] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [confirmDelete, setConfirmDelete] = useState(false);
   // ids das abas precisam ser únicos quando há mais de um NotificationCenter na página
@@ -77,11 +73,6 @@ export function NotificationCenter({
     setSelected(new Set());
   }
 
-  function toggleSelecting() {
-    setSelecting((value) => !value);
-    setSelected(new Set());
-  }
-
   function toggleSelected(id: string, checked: boolean) {
     setSelected((prev) => {
       const next = new Set(prev);
@@ -97,11 +88,11 @@ export function NotificationCenter({
 
   function markSelectedAsRead() {
     selected.forEach((id) => onMarkAsRead(id));
+    setSelected(new Set());
   }
 
   function closeDrawer() {
     setOpen(false);
-    setSelecting(false);
     setSelected(new Set());
   }
 
@@ -124,23 +115,7 @@ export function NotificationCenter({
           {group.title && <h3 className={styles.groupTitle}>{group.title}</h3>}
           <ul className={styles.list}>
             {group.items.map((item) => (
-              <li key={item.id} className={`${styles.item} ${item.read ? "" : styles.itemUnread}`}>
-                <span className={styles.itemIcon}>
-                  {selecting ? (
-                    <Checkbox
-                      checked={selected.has(item.id)}
-                      onChange={(checked) => toggleSelected(item.id, checked)}
-                      label={`Selecionar "${item.title}"`}
-                      hideLabel
-                    />
-                  ) : (
-                    <>
-                      <Icon name={item.icon ?? "bell"} size="medium" color="var(--icone-secundario)" decorative />
-                      {!item.read && <span className={styles.dot} aria-hidden="true" />}
-                    </>
-                  )}
-                </span>
-
+              <li key={item.id} className={`${styles.item} ${item.read ? "" : styles.itemUnread} ${selected.size > 0 ? styles.itemSelecting : ""}`}>
                 <div className={styles.content}>
                   <span className={item.read ? styles.titleRead : styles.titleUnread}>
                     {!item.read && <span className={styles.srOnly}>Não lida: </span>}
@@ -148,7 +123,7 @@ export function NotificationCenter({
                   </span>
                   {item.description && <div className={styles.description}>{item.description}</div>}
                   {item.timestamp && <span className={styles.timestamp}>{item.timestamp}</span>}
-                  {!selecting && (item.action || !item.read) && (
+                  {(item.action || !item.read) && (
                     <div className={styles.itemActions}>
                       {item.action &&
                         (item.action.href ? (
@@ -171,6 +146,15 @@ export function NotificationCenter({
                     </div>
                   )}
                 </div>
+
+                <span className={styles.itemCheckbox}>
+                  <Checkbox
+                    checked={selected.has(item.id)}
+                    onChange={(checked) => toggleSelected(item.id, checked)}
+                    label={`Selecionar "${item.title}"`}
+                    hideLabel
+                  />
+                </span>
               </li>
             ))}
           </ul>
@@ -192,22 +176,6 @@ export function NotificationCenter({
         <div className={styles.panel}>
           <Tabs items={tabItems} value={`${uid}${tab}`} onChange={changeTab} accessibleLabel="Filtrar notificações" />
 
-          {selecting && (
-            <div className={styles.toolbar}>
-              <Button variant="link" label={allVisibleSelected ? "Desmarcar todos" : "Selecionar todos"} onPress={toggleSelectAllVisible} />
-              {selected.size > 0 && (
-                <>
-                  <Button variant="link" label="Marcar como lidas" onPress={markSelectedAsRead} />
-                  <Button
-                    variant="destructive"
-                    label={`Apagar ${selected.size} selecionada${selected.size > 1 ? "s" : ""}`}
-                    onPress={() => setConfirmDelete(true)}
-                  />
-                </>
-              )}
-            </div>
-          )}
-
           <div className={styles.scroll}>
             {tabItems.map((item) => (
               <TabPanel key={item.value} value={item.value} hidden={item.value !== `${uid}${tab}`}>
@@ -218,8 +186,21 @@ export function NotificationCenter({
 
           {notifications.length > 0 && (
             <div className={styles.footer}>
-              <Button variant="link" label={selecting ? "Cancelar seleção" : "Selecionar"} onPress={toggleSelecting} />
-              {!selecting && unreadCount > 0 && <Button variant="secondary" label="Marcar todas como lidas" onPress={onMarkAllAsRead} />}
+              <Button variant="link" label={allVisibleSelected ? "Desmarcar todas" : "Selecionar todas"} onPress={toggleSelectAllVisible} />
+              <div className={styles.footerActions}>
+                {selected.size > 0 ? (
+                  <>
+                    <Button
+                      variant="destructive"
+                      label={selected.size > 1 ? "Apagar selecionadas" : "Apagar selecionada"}
+                      onPress={() => setConfirmDelete(true)}
+                    />
+                    <Button variant="secondary" label="Marcar como lidas" onPress={markSelectedAsRead} />
+                  </>
+                ) : (
+                  unreadCount > 0 && <Button variant="secondary" label="Marcar todas como lidas" onPress={onMarkAllAsRead} />
+                )}
+              </div>
             </div>
           )}
         </div>

@@ -8,7 +8,6 @@ const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
   {
     id: "n1",
     group: "Hoje",
-    icon: "pencil-simple",
     title: "Assine o novo contrato",
     description: "O contrato de prestação de serviços de Ana Souza está pronto. Revise as cláusulas de prazo e reajuste antes de assinar.",
     timestamp: "Hoje • há 13 minutos",
@@ -18,7 +17,6 @@ const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
   {
     id: "n2",
     group: "Hoje",
-    icon: "info",
     title: "Nova política de senhas",
     description: (
       <>
@@ -32,7 +30,6 @@ const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
   {
     id: "n3",
     group: "Ontem",
-    icon: "chat-circle-text",
     title: "Novo comentário no contrato #4521",
     description: "Bruno Lima comentou: “o anexo veio sem a página de assinaturas, consegue reenviar?”.",
     timestamp: "Ontem • 17h08",
@@ -42,7 +39,6 @@ const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
   {
     id: "n4",
     group: "Ontem",
-    icon: "download-simple",
     title: "Relatório de agosto disponível",
     description: "O relatório mensal já pode ser baixado. Ele fica disponível por 30 dias.",
     timestamp: "Ontem • 09h30",
@@ -52,7 +48,6 @@ const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
   {
     id: "n5",
     group: "15 de abril",
-    icon: "calendar",
     title: "Manutenção agendada",
     description: "O sistema ficará indisponível no domingo, das 02h às 04h.",
     timestamp: "15 de abril • 16h58",
@@ -66,7 +61,6 @@ const TRIGGER_CODE = `<NotificationCenter
     {
       id: "n2",
       group: "Hoje",
-      icon: "info",
       title: "Nova política de senhas",
       description: <>Veja também as <Link href="/dicas" label="dicas de segurança" external underline />.</>,
       timestamp: "Hoje • há 2 horas",
@@ -100,7 +94,7 @@ export function NotificationCenterDemo() {
         </div>
       </DemoCard>
 
-      <DemoCard title={"Estado \"filtered-empty\""} description={"Todas já lidas; abra a aba Não lidas pra ver a lista vazia."}>
+      <DemoCard title={"Estado \"filtered-empty\""} code={TRIGGER_CODE} description={"Todas já lidas; abra a aba Não lidas pra ver a lista vazia."}>
         <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--fundo-secundario)", borderRadius: "var(--raio-pp)" }}>
           <NotificationCenter
             notifications={allRead}
@@ -114,7 +108,7 @@ export function NotificationCenterDemo() {
         </div>
       </DemoCard>
 
-      <DemoCard title={"Estado \"empty\""} description="Lista de notificações vazia desde o início.">
+      <DemoCard title={"Estado \"empty\""} code={TRIGGER_CODE} description="Lista de notificações vazia desde o início.">
         <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--fundo-secundario)", borderRadius: "var(--raio-pp)" }}>
           <NotificationCenter
             notifications={empty}

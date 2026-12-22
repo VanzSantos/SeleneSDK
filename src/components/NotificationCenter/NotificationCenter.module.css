@@ -39,15 +39,6 @@
   height: 100%;
 }
 
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espaco-m);
-  flex-shrink: 0;
-}
-
 .scroll {
   flex: 1;
   min-height: 0;
@@ -57,9 +48,11 @@
 .footer {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   min-height: var(--botao-altura);
-  gap: var(--espaco-g);
+  /* os três botões cabem numa linha nos 560px; em tela estreita, quebram */
+  gap: var(--espaco-pp);
   flex-shrink: 0;
   padding-top: var(--espaco-m);
   border-top: var(--borda-espessura) solid var(--borda-base);
@@ -84,35 +77,39 @@
 }
 
 .item {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: var(--espaco-p);
-  padding: var(--espaco-m) var(--espaco-p);
+  /* a folga da direita é o lugar do checkbox */
+  padding: var(--espaco-m) calc(var(--espaco-gg) + var(--espaco-m)) var(--espaco-m) var(--espaco-m);
   border-radius: var(--raio-pp);
 }
 
-/* não lida: tom verde claro, ponto no ícone e título em negrito */
+/* não lida: tom verde claro e título em negrito */
 .itemUnread {
   background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
 }
 
-/* mesma largura para o ícone e o checkbox: o texto não se mexe ao selecionar */
-.itemIcon {
-  position: relative;
-  display: inline-flex;
-  justify-content: center;
-  width: var(--icone-grande);
-  flex-shrink: 0;
+/* checkbox no canto superior direito: aparece com o mouse, com o foco do teclado, quando está
+   marcado e enquanto houver alguma seleção; em tela de toque (sem hover) fica sempre visível */
+.itemCheckbox {
+  position: absolute;
+  top: var(--espaco-pp);
+  right: var(--espaco-pp);
+  opacity: 0;
 }
 
-.dot {
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  width: var(--espaco-pp);
-  height: var(--espaco-pp);
-  border-radius: var(--raio-circular);
-  background: var(--acao-primaria);
+.item:hover .itemCheckbox,
+.item:focus-within .itemCheckbox,
+.itemSelecting .itemCheckbox {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .itemCheckbox {
+    opacity: 1;
+  }
 }
 
 .content {
@@ -137,6 +134,14 @@
   align-items: center;
   min-height: var(--botao-altura);
   font-size: var(--texto-rotulo-botao-size);
+}
+
+.footerActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espaco-pp);
+  margin-left: auto;
 }
 
 .markRead {

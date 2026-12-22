@@ -9,7 +9,7 @@ const story: StoryMeta = {
   status: "validation",
   category: "overlay",
   contractFile: "contratos/notification-center.contract.json",
-  dependencies: ["Button", "Badge", "Drawer", "Checkbox", "EmptyState", "ConfirmDialog", "Icon", "Tabs", "Link"],
+  dependencies: ["Button", "Badge", "Drawer", "Checkbox", "EmptyState", "ConfirmDialog", "Tabs", "Link"],
   tokensSummary: ["semantic.fundo-superficie/acao-primaria/borda-base", "structural.raio-pp/espaco-xp/pp/p/m/g"],
   description: "Sino com contador de não lidas que abre um Drawer largo na direita: abas Todas e Não lidas, lista agrupada por data, texto com links, ação por item, seleção para exclusão em lote (com confirmação) e rodapé fixo. Dados e mutações vêm sempre de fora.",
   code: `<NotificationCenter
@@ -17,7 +17,6 @@ const story: StoryMeta = {
     {
       id: "n1",
       group: "Hoje",
-      icon: "pencil-simple",
       title: "Assine o novo contrato",
       description: <>Revise antes de assinar. <Link href="/contratos/1" label="Ver contrato" underline /></>,
       timestamp: "Hoje • há 13 minutos",

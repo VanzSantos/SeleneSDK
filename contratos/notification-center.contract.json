@@ -10,9 +10,9 @@
     "Gatilho — Button variant='link' iconOnly leftIcon='bell' dentro de um wrapper com área de clique fixa (40x40); o Badge (variant='error', count=quantidade de não lidas, position='top-right') fica ancorado num segundo wrapper do TAMANHO DO ÍCONE (não do wrapper de clique inteiro), pra sobrepor o sino de verdade em vez de flutuar solto num canto; Badge só aparece quando há pelo menos 1 não lida",
     "Drawer reaproveitado, à direita, title='Notificações', size='large'",
     "Abas — 'Todas' e 'Não lidas' (com a quantidade de não lidas)",
-    "Modo de seleção — 'Selecionar todos'/'Desmarcar todos'; com 1+ selecionadas, 'Marcar como lidas' e 'Apagar N selecionada(s)'; o checkbox ocupa o lugar do ícone",
-    "Lista agrupada por group — ícone com ponto quando não lida, título (negrito se não lida), texto, data; ação à esquerda e 'Marcar como lida' à direita",
-    "Rodapé fixo — 'Selecionar' / 'Cancelar seleção' à esquerda e 'Marcar todas como lidas' à direita",
+    "Lista agrupada por group — título (negrito e tom verde claro se não lida), texto, data; ação à esquerda e 'Marcar como lida' à direita",
+    "Checkbox no canto superior direito de cada item — aparece no hover, no foco do teclado, com alguma seleção e sempre em tela de toque",
+    "Rodapé fixo — 'Selecionar todas'/'Desmarcar todas'; sem seleção, 'Marcar todas como lidas'; com seleção, 'Apagar selecionada(s)' e 'Marcar como lidas'",
     "Lista vazia (sem notificações, ou filtro 'apenas não lidas' sem nenhum resultado) — EmptyState (ícone 'bell', título/descrição variam conforme o motivo de estar vazia)",
     "ConfirmDialog (componente já existente, reaproveitado) — sempre aparece antes de excluir as selecionadas, confirmVariant='destructive', descrição sempre deixa claro que a ação não pode ser desfeita"
   ],
@@ -23,7 +23,6 @@
     "Checkbox",
     "EmptyState",
     "ConfirmDialog",
-    "Icon",
     "Tabs",
     "Link"
   ],
@@ -32,7 +31,7 @@
       "name": "notifications",
       "type": "array",
       "required": true,
-      "description": "Array de { id, title, description?: node (aceita Link), timestamp?, read, icon?: IconName, group?: string, action?: { label, href?, external?, onPress? } }. O consumidor é a fonte da verdade."
+      "description": "Array de { id, title, description?: node (aceita Link), timestamp?, read, group?: string, action?: { label, href?, external?, onPress? } }. O consumidor é a fonte da verdade."
     },
     {
       "name": "onMarkAsRead",
@@ -108,7 +107,7 @@
       "Checkbox de seleção usa label (não aria-label solto) com hideLabel=true — reaproveita o próprio suporte de rótulo oculto do átomo Checkbox, em vez de um aria-label paralelo"
     ],
     "keyboard": [
-      "Tab percorre: fechar → abas (setas trocam) → itens (checkbox no modo seleção; links e ações) → rodapé",
+      "Tab percorre: fechar → abas (setas trocam) → itens (links, ações e checkbox, que aparece ao receber foco) → rodapé",
       "Drawer já trata Esc/foco-preso/devolução de foco sozinho (drawer.contract.json) — NotificationCenter não duplica nada disso",
       "ConfirmDialog já trata Esc/foco sozinho (confirm-dialog.contract.json) — mesma lógica, reaproveitada sem alteração"
     ],
@@ -125,7 +124,6 @@
       "Checkbox",
       "EmptyState",
       "ConfirmDialog",
-      "Icon",
       "Tabs",
       "Link"
     ],
@@ -144,10 +142,12 @@
     "Badge posicionado relativo à área de clique inteira (40x40) em vez de relativo ao tamanho do próprio ícone — precisa sobrepor o sino, não flutuar solto no canto da hit-box (pedido explícito do usuário)",
     "contador de seleção isolado ao lado do botão de exclusão — o número já vem embutido no label do próprio botão",
     "cor fora da whitelist de tokensAllowed",
-    "'Apagar N selecionada(s)' sem nenhuma notificação selecionada",
     "manter itens selecionados depois de trocar de aba",
     "reimplementar Drawer, ConfirmDialog, Checkbox, Badge, Button, Tabs ou Link em vez de reaproveitar",
-    "ação de item dentro do texto: a ação principal usa action, sempre na mesma posição"
+    "ação de item dentro do texto: a ação principal usa action, sempre na mesma posição",
+    "botão de apagar sem nenhuma notificação selecionada",
+    "checkbox visível só no hover (precisa aparecer também no foco do teclado e em tela de toque)",
+    "ícone nos itens da lista"
   ],
   "decisions": [
     "Criado a pedido do usuário — 'um elemento na direita [do header], que precisa funcionar como um alerta para mensagens... botão do tipo link, apenas com ícone (sino)... contador de mensagens não lidas... popover ou drawer na direita... apenas não lidas... marcar como não lida... apagar uma a uma, em lote, todas... sempre confirmação antes de apagar'. Pedido explícito: 'Isso deve ser criado como um componente à parte, com contrato específico'.",
@@ -166,7 +166,8 @@
     "NÃO ADOTADO — indicador textual 'Não lida' em verde e ícone 'Visualizada' por item: o Selene resume o total de não lidas no Badge e permite filtrar; fica como proposta.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTADO a pedido do usuário — Drawer largo (560px), abas por categoria, agrupamento por data, links no texto, ícone por item com ponto de não lida, ação e 'Marcar como lida' por item e rodapé fixo. Reverte as decisões anteriores de não ter ícone nem botões por item. A exclusão em lote continua, agora atrás de 'Selecionar', para a lista ficar limpa.",
-    "AJUSTADO a pedido do usuário — abas só 'Todas' e 'Não lidas' (sai o Switch e as categorias); 'Configurações' sai do rodapé e 'Selecionar' vai para lá; no modo seleção o checkbox substitui o ícone; ações do tipo Revisar, Baixar e Ver conversa sempre na mesma posição. Textos seguem os tokens: título e mensagem em texto-p (14px), data em texto-micro (12px), botões em 16px."
+    "AJUSTADO a pedido do usuário — abas só 'Todas' e 'Não lidas' (sai o Switch e as categorias); 'Configurações' sai do rodapé e 'Selecionar' vai para lá; no modo seleção o checkbox substitui o ícone; ações do tipo Revisar, Baixar e Ver conversa sempre na mesma posição. Textos seguem os tokens: título e mensagem em texto-p (14px), data em texto-micro (12px), botões em 16px.",
+    "AJUSTADO a pedido do usuário — sai o ícone dos itens; o checkbox aparece no canto superior direito ao passar o mouse (sem modo de seleção); o rodapé tem 'Selecionar todas' e, com seleção, 'Apagar selecionada(s)' em vermelho e 'Marcar como lidas'."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"
