@@ -6,14 +6,14 @@ const story: StoryMeta = {
   order: 540,
   title: "Alert",
   group: "Moléculas",
-  status: "validation",
+  status: "stable",
   category: "display",
   contractFile: "contratos/alert.contract.json",
   dependencies: ["Icon"],
   tokensSummary: ["semantic.fundo-*/borda-*/texto-*/icone-* (Sinalização)", "type-style.texto-m-forte"],
   description: "Mensagem de status de formulário/página — diferente do HelperText, que é por campo. Ícone nunca é opcional.",
   code: `<Alert intent="error" description="Usuário ou senha inválidos." />
-<Alert intent="error" emphasis="strong" description="Usuário ou senha inválidos." />
+<Alert intent="error" subtle description="Usuário ou senha inválidos." />
 <Alert intent="success" title="Tudo certo" description="Cadastro salvo." />
 <Alert intent="info" description="..." dismissible onDismiss={() => setVisivel(false)} />`,
   previewAsCards: true,

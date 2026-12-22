@@ -54,7 +54,7 @@ export function LoginScreen({ embedded = false }: LoginScreenProps) {
           </div>
 
           {loginFailed && (
-            <Alert
+            <Alert subtle
               intent="error"
               description="CPF ou senha inválidos."
               dismissible

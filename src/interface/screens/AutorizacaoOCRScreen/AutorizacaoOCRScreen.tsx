@@ -253,7 +253,7 @@ export function AutorizacaoOCRScreen({ embedded = false }: AutorizacaoOCRScreenP
 
       <div className={styles.body}>
         <div className={styles.column}>
-          <Alert
+          <Alert subtle
             intent="info"
             title="Solicitação em seu próprio nome"
             description={`Esta solicitação será vinculada ao beneficiário autenticado (${BENEFICIARIO_NOME}). Não é possível solicitar autorização em nome de terceiros.`}

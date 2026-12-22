@@ -123,8 +123,8 @@ export function SignUpScreen({ embedded = false }: SignUpScreenProps) {
 
           <h1 className={styles.title}>Criar conta</h1>
 
-          {erro && <Alert intent="error" description={erro} dismissible onDismiss={() => setErro(null)} />}
-          {sucesso && <Alert intent="success" description="Conta criada com sucesso." />}
+          {erro && <Alert subtle intent="error" description={erro} dismissible onDismiss={() => setErro(null)} />}
+          {sucesso && <Alert subtle intent="success" description="Conta criada com sucesso." />}
 
           <Wizard
             steps={etapas}

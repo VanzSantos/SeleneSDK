@@ -469,7 +469,7 @@ export function Datatable<T extends Record<string, unknown>>({
       )}
 
       {hiddenColumnKeys.length > 0 && (
-        <Alert
+        <Alert subtle
           intent="warning"
           description={`Atenção: você tem ${hiddenColumnKeys.length} coluna${hiddenColumnKeys.length > 1 ? "s" : ""} com visualização oculta.`}
           action={{ label: "Restaurar", onAction: restoreAllColumns }}

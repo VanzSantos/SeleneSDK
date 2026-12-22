@@ -34,7 +34,7 @@ export function ForgotPasswordScreen({ embedded = false }: ForgotPasswordScreenP
           </div>
 
           {sent && (
-            <Alert
+            <Alert subtle
               intent="success"
               description="Se esse e-mail existir na nossa base, enviamos um link de recuperação."
               dismissible
