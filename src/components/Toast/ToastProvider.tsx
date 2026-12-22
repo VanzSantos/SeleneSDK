@@ -39,14 +39,28 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   const visible = queue.slice(0, MAX_VISIBLE);
 
+  // As duas áreas ficam sempre montadas: leitor de tela ignora área que já nasce
+  // com texto. Só o texto entra nelas (sem o botão "Fechar").
+  const announcements = (urgent: boolean) =>
+    visible
+      .filter((item) => (item.intent === "warning" || item.intent === "error") === urgent)
+      .map((item) => <p key={item.id}>{item.actionLabel && item.onAction ? `${item.message} Ação: ${item.actionLabel}` : item.message}</p>);
+
   return (
     <ToastContext.Provider value={{ toast, dismiss }}>
       {children}
       {createPortal(
         <div className={styles.container}>
+          <div className={styles.announcer} role="status" aria-atomic="false">
+            {announcements(false)}
+          </div>
+          <div className={styles.announcer} role="alert" aria-atomic="false">
+            {announcements(true)}
+          </div>
           {visible.map((item) => (
             <Toast
               key={item.id}
+              announce={false}
               intent={item.intent}
               message={item.message}
               actionLabel={item.actionLabel}

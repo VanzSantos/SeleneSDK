@@ -181,7 +181,9 @@
     "MANTIDO — fundo sólido por intenção, como o Snackbar do Aurora; texto escuro fixo no aviso para manter o contraste.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-17 — aviso em amarelo mais claro (borda-aviso, o mesmo do Badge) com borda texto-aviso; sombra-m no tema claro.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — LEITOR DE TELA (auditoria 5, teste com VoiceOver): info e success não eram lidos (área criada já com texto) e warning/error terminavam em 'fechar'. O ToastProvider passa a anunciar em duas áreas sempre montadas, só com o texto e o nome da ação. Volta para validação até novo teste.",
+    "2026-12-22 — STATUS — Pronto (stable): teste com VoiceOver aprovado pelo usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — mesmos grupos usados em alert.contract.json (Cores Semânticas Sinalização), Estrutural (raio-pp, espaco-pp/m, icone-medio), Tipografia Estilo (texto-m, texto-m-forte, texto-rotulo-botao)"

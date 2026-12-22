@@ -11,6 +11,8 @@ export interface ToastProps {
   onAction?: () => void;
   duration?: number;
   onDismiss: () => void;
+  /** false = o aviso é anunciado por outra área (o ToastProvider usa a própria). */
+  announce?: boolean;
 }
 
 const INTENT_ICON: Record<ToastIntent, IconName> = {
@@ -27,6 +29,7 @@ export function Toast({
   onAction,
   duration = 5000,
   onDismiss,
+  announce = true,
 }: ToastProps) {
   const remainingRef = useRef(duration);
   const startedAtRef = useRef<number | null>(null);
@@ -73,7 +76,7 @@ export function Toast({
   return (
     <div
       className={`${styles.toast} ${styles[intent]}`}
-      role={role}
+      role={announce ? role : undefined}
       onMouseEnter={pause}
       onMouseLeave={resume}
       onFocus={pause}
