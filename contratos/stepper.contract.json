@@ -182,7 +182,9 @@
     "2026-12-17 — nova showCount: em bars, mostra a contagem da etapa ('2 de 4'), junto do título ou sozinha.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — ACESSIBILIDADE — passo clicável com altura mínima alvo-minimo (P17). Volta para Validação.",
-    "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário."
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
+    "2026-12-22 — TELA ESTREITA — ajuste para caber em 320px (zoom de 400%, WCAG 1.4.10). Volta para Validação.",
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária), Estrutural (raio-circular, foco-espessura, espaco-xp/pp/p, icone-pequeno), Tipografia Estilo (texto-p, texto-micro, texto-rotulo-botao)"

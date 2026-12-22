@@ -186,7 +186,9 @@
     "AJUSTADO a pedido do usuário — busca em popover: campo, botão Buscar e botão de fechar.",
     "Para as notificações, a barra usa o NotificationCenter com minimal no slot actions (sino com bolinha, sem número).",
     "CORRIGIDO — as cores de link da barra valem só para a marca e os itens; antes recoloriam links de qualquer conteúdo em actions, como os das notificações.",
-    "STATUS — Pronto, aprovado por Vangelis Santos."
+    "STATUS — Pronto, aprovado por Vangelis Santos.",
+    "2026-12-22 — TELA ESTREITA — ajuste para caber em 320px (zoom de 400%, WCAG 1.4.10). Volta para Validação.",
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Ações/Link, Textos, Ícones), Estrutural (raio-pp, espaco-xp/pp/p/m/g, sombra-p), Tipografia Estilo (texto-rotulo-botao, texto-p)"

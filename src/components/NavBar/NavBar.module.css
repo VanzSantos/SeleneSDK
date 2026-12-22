@@ -270,3 +270,16 @@
     display: inline-flex;
   }
 }
+
+@media (max-width: 360px) {
+  .nav {
+    /* se ainda faltar espaço, as ações descem para a linha de baixo */
+    flex-wrap: wrap;
+    gap: var(--espaco-pp);
+    padding-inline: var(--espaco-p);
+  }
+
+  .actions {
+    gap: var(--espaco-pp);
+  }
+}

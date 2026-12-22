@@ -11,7 +11,11 @@
 }
 
 .box {
-  width: 44px;
+  /* 44px; encolhe em telas estreitas sem passar do alvo mínimo */
+  flex: 0 1 44px;
+  width: 100%;
+  min-width: var(--alvo-minimo);
+  padding: 0;
   height: 52px;
   text-align: center;
   background: var(--fundo-campo);

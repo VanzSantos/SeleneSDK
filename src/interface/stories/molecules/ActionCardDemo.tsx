@@ -7,7 +7,7 @@ export function ActionCardDemo() {
   return (
     <div className={styles.cards}>
       <DemoCard title="Grade de ações administrativas">
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))", gap: 12, width: "100%", maxWidth: 560 }}>
           <ActionCard
             icon="user"
             title="Contatos de suporte"

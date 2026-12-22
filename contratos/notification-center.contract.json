@@ -198,7 +198,9 @@
     "AJUSTADO a pedido do usuário — as ações principais têm ícone ligado ao rótulo (icon obrigatório em action).",
     "STATUS — Pronto, aprovado por Vangelis Santos.",
     "AJUSTADO a pedido do usuário — versão minimal do gatilho (bolinha sem número) para a NavBar; o nome do botão informa a quantidade de não lidas ao leitor de tela. Volta para Validação até nova aprovação.",
-    "STATUS — Pronto, aprovado por Vangelis Santos."
+    "STATUS — Pronto, aprovado por Vangelis Santos.",
+    "2026-12-22 — STATUS — volta para Validação junto com o Tabs, de que depende (ajuste de tela estreita).",
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"

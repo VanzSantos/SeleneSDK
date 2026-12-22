@@ -32,3 +32,9 @@
   gap: var(--espaco-pp);
   min-width: 0;
 }
+
+@media (max-width: 480px) {
+  .section > div {
+    padding: var(--espaco-p);
+  }
+}
