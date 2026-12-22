@@ -3,7 +3,7 @@
   "originalName": "CentralDeNotificacoes",
   "oneLiner": "Sino com contador de não lidas que abre um Drawer largo na direita com as abas Todas as mensagens e Somente não lidas, lista agrupada por data, ação por item, seleção para exclusão em lote e rodapé fixo.",
   "category": "overlay",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Ponto central de notificações/mensagens do usuário, tipicamente no header/topbar de um backoffice — quando é preciso mais que um Popover simples porque a lista pode crescer, precisa de filtro (só não lidas) e ações em lote (selecionar + excluir várias de uma vez).",
   "whenNotToUse": "Alerta pontual de uma ação que acabou de acontecer (isso é Toast); lista genérica de itens sem o conceito de lido/não lido (isso é só uma lista comum, ou Datatable se tiver colunas/ordenação).",
   "anatomy": [
@@ -170,7 +170,8 @@
     "AJUSTADO a pedido do usuário — sai o ícone dos itens; o checkbox aparece no canto superior direito ao passar o mouse (sem modo de seleção); o rodapé tem 'Selecionar todas' e, com seleção, 'Apagar selecionada(s)' em vermelho e 'Marcar como lidas'.",
     "AJUSTADO a pedido do usuário — o botão vira 'Apagar' com o contador de itens selecionados, para os três botões do rodapé caberem com folga.",
     "AJUSTADO a pedido do usuário — os rótulos das abas passam a ser 'Todas as mensagens' e 'Somente não lidas'.",
-    "AJUSTADO a pedido do usuário — o título das lidas também fica em negrito e as lidas ganham fundo cinza bem claro; o que separa lida de não lida é o fundo (cinza ou verde), o 'Marcar como lida' e o texto 'Não lida' para leitor de tela."
+    "AJUSTADO a pedido do usuário — o título das lidas também fica em negrito e as lidas ganham fundo cinza bem claro; o que separa lida de não lida é o fundo (cinza ou verde), o 'Marcar como lida' e o texto 'Não lida' para leitor de tela.",
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"
