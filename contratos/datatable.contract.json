@@ -3,7 +3,7 @@
   "originalName": "TabelaDeDados",
   "oneLiner": "Tabela de dados tabulares — um único componente que cobre a listagem simples (colunas + linhas) e o caso avançado (toolbar com título/densidade/colunas/exportação, ordenação, filtro por coluna, seleção, paginação, edição de linha, habilitar/desabilitar registro, coluna fixa), via recursos opt-in por prop/coluna.",
   "category": "display",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Exibir uma coleção de registros com a mesma forma (mesmas colunas) em linhas, quando o usuário precisa comparar valores entre registros lado a lado. Recursos avançados (sort/filtro/seleção/paginação/edição/habilitar-desabilitar) entram só quando o volume ou a necessidade real de manipular os dados justificar — a versão simples é só usar Datatable sem ativar nenhum deles.",
   "whenNotToUse": "Menos de 2 colunas ou dado que não é tabular por natureza (isso é uma lista, considerar outro padrão de layout); um único registro com muitos campos (isso é um formulário ou Card, não uma tabela); cartões visuais ricos por item (imagem grande, layout livre) — isso é um grid de Card, não Datatable; edição com muitos campos por registro ou validação complexa (um formulário/Modal de edição dedicado serve melhor que transformar a linha inteira em inputs).",
   "anatomy": [
@@ -548,7 +548,8 @@
     "AJUSTADO a pedido do usuário — a divisória à esquerda da coluna fixa só aparece quando há rolagem horizontal.",
     "AJUSTADO a pedido do usuário — variant 'plain': sem borda externa e sem o cinza do cabeçalho.",
     "CORRIGIDO (relato do usuário) — ao abrir o filtro, o cabeçalho mantém a largura atual, com mínimo de 96px; enquanto se digita, o campo ocupa também o espaço da seta de ordenação. Antes ficava com poucos pixels.",
-    "CORRIGIDO (relato do usuário) — na edição em linha, campo de texto e Select têm a mesma altura (44px), o mesmo fundo e o mesmo tamanho de texto."
+    "CORRIGIDO (relato do usuário) — na edição em linha, campo de texto e Select têm a mesma altura (44px), o mesmo fundo e o mesmo tamanho de texto.",
+    "Aprovado pelo usuário — status Pronto."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m/g, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro-forte, texto-g-forte)"
