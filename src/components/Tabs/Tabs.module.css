@@ -1,17 +1,19 @@
 .tablist {
   display: flex;
   gap: var(--espaco-xp);
-  border-bottom: var(--borda-espessura) solid var(--borda-base);
+  /* linha por sombra interna: com rolagem horizontal, uma borda criaria rolagem vertical */
+  box-shadow: inset 0 calc(-1 * var(--borda-espessura)) 0 var(--borda-base);
+  overflow-x: auto;
 }
 
 .tab {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: var(--espaco-xp);
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
   padding: var(--espaco-pp);
   border-radius: var(--raio-pp) var(--raio-pp) 0 0;
   cursor: pointer;
@@ -41,7 +43,8 @@
 
 .tab:focus-visible {
   outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  /* por dentro, para a rolagem não cortar o anel */
+  outline-offset: calc(-1 * var(--foco-espessura));
 }
 
 .panel {

@@ -3,7 +3,7 @@
   "originalName": "BarraDeNavegacao",
   "oneLiner": "Barra de navegação principal do produto — marca à esquerda, links de navegação primária no meio (com até 4 níveis de submenu em dropdown), ações livres à direita; colapsa num Drawer abaixo de 768px.",
   "category": "action",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Navegação de topo entre as áreas principais do produto (ex.: 'Início', 'Pedidos', 'Relatórios'), presente em praticamente toda página logada — inclusive quando algumas dessas áreas têm subseções (submenu em dropdown, até 4 níveis).",
   "whenNotToUse": "Hierarquia de onde o usuário está dentro de uma página (isso é Breadcrumb); alternância entre painéis de conteúdo dentro da MESMA página (isso é Tabs); menu lateral persistente (isso é SideNav — ver side-nav.contract.json); menu de opções contextual de um item específico (isso é um Menu/Popover, fora de escopo aqui).",
   "anatomy": [
@@ -186,7 +186,8 @@
     "AJUSTADO a pedido do usuário — busca em popover: campo, botão Buscar e botão de fechar.",
     "Para as notificações, a barra usa o NotificationCenter com minimal no slot actions (sino com bolinha, sem número).",
     "CORRIGIDO — as cores de link da barra valem só para a marca e os itens; antes recoloriam links de qualquer conteúdo em actions, como os das notificações.",
-    "STATUS — Pronto, aprovado por Vangelis Santos."
+    "STATUS — Pronto, aprovado por Vangelis Santos.",
+    "2026-12-22 — TELA ESTREITA — ajuste para caber em 320px (zoom de 400%, WCAG 1.4.10). Volta para Validação."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Ações/Link, Textos, Ícones), Estrutural (raio-pp, espaco-xp/pp/p/m/g, sombra-p), Tipografia Estilo (texto-rotulo-botao, texto-p)"

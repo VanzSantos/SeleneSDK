@@ -201,3 +201,11 @@
   font-family: var(--texto-m-family);
   color: var(--texto-primario);
 }
+
+/* Celular ou zoom alto: menos margem, para o exemplo ter largura. */
+@media (max-width: 480px) {
+  .wrapper,
+  .layout {
+    padding: var(--espaco-m) var(--espaco-pp);
+  }
+}
