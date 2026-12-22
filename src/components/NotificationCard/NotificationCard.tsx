@@ -2,11 +2,13 @@ import type { ReactNode } from "react";
 import { Button } from "../Button/Button";
 import { Checkbox } from "../Checkbox/Checkbox";
 import { Link } from "../Link/Link";
-import { Icon } from "../Icon/Icon";
+import { Icon, type IconName } from "../Icon/Icon";
 import styles from "./NotificationCard.module.css";
 
 export interface NotificationAction {
   label: string;
+  /** Ícone ligado ao verbo do rótulo (ex.: "download-simple" para Baixar). */
+  icon: IconName;
   href?: string;
   external?: boolean;
   onPress?: () => void;
@@ -61,11 +63,11 @@ export function NotificationCard({
             {action &&
               (action.href ? (
                 <span className={styles.actionLink}>
-                  <Link href={action.href} label={action.label} external={action.external} underline onPress={action.onPress} />
+                  <Link href={action.href} label={action.label} leftIcon={action.icon} external={action.external} underline onPress={action.onPress} />
                 </span>
               ) : (
                 <span className={styles.actionLink}>
-                  <Button variant="link" label={action.label} onPress={action.onPress} />
+                  <Button variant="link" label={action.label} leftIcon={action.icon} onPress={action.onPress} />
                 </span>
               ))}
             {timestamp && <span className={styles.timestamp}>{timestamp}</span>}

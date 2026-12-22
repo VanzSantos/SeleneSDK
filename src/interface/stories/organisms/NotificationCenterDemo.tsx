@@ -12,7 +12,7 @@ const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
     description: "O contrato de prestação de serviços de Ana Souza está pronto. Revise as cláusulas de prazo e reajuste antes de assinar.",
     timestamp: "Hoje • há 13 minutos",
     read: false,
-    action: { label: "Revisar", onPress: () => {} },
+    action: { label: "Revisar", icon: "eye", onPress: () => {} },
   },
   {
     id: "n2",
@@ -25,7 +25,7 @@ const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
     ),
     timestamp: "Hoje • há 2 horas",
     read: false,
-    action: { label: "Ler política", href: "https://example.com/politica", external: true },
+    action: { label: "Ler política", icon: "book-open", href: "https://example.com/politica", external: true },
   },
   {
     id: "n3",
@@ -34,7 +34,7 @@ const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
     description: "Bruno Lima comentou: “o anexo veio sem a página de assinaturas, consegue reenviar?”.",
     timestamp: "Ontem • 17h08",
     read: false,
-    action: { label: "Ver conversa", href: "#/notification-center/codigo" },
+    action: { label: "Ver conversa", icon: "chat-circle-text", href: "#/notification-center/codigo" },
   },
   {
     id: "n4",
@@ -43,7 +43,7 @@ const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
     description: "O relatório mensal já pode ser baixado. Ele fica disponível por 30 dias.",
     timestamp: "Ontem • 09h30",
     read: true,
-    action: { label: "Baixar", onPress: () => {} },
+    action: { label: "Baixar", icon: "download-simple", onPress: () => {} },
   },
   {
     id: "n5",
@@ -65,7 +65,7 @@ const TRIGGER_CODE = `<NotificationCenter
       description: <>Veja também as <Link href="/dicas" label="dicas de segurança" external underline />.</>,
       timestamp: "Hoje • há 2 horas",
       read: false,
-      action: { label: "Ler política", href: "/politica", external: true },
+      action: { label: "Ler política", icon: "book-open", href: "/politica", external: true },
     },
   ]}
   onMarkAsRead={marcarComoLida}

@@ -21,7 +21,7 @@ const story: StoryMeta = {
       description: <>Revise antes de assinar. <Link href="/contratos/1" label="Ver contrato" underline /></>,
       timestamp: "Hoje • há 13 minutos",
       read: false,
-      action: { label: "Revisar", onPress: abrirContrato },
+      action: { label: "Revisar", icon: "eye", onPress: abrirContrato },
     },
   ]}
   onMarkAsRead={(id) => marcarComoLida(id)}

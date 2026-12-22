@@ -48,7 +48,7 @@
       "name": "action",
       "type": "object",
       "required": false,
-      "description": "{ label, href?, external?, onPress? }."
+      "description": "{ label, icon, href?, external?, onPress? }."
     },
     {
       "name": "onMarkAsRead",
@@ -147,13 +147,15 @@
     "checkbox visível só no hover (precisa aparecer no foco do teclado e em tela de toque)",
     "ação principal dentro do texto",
     "cor fora da whitelist de tokensAllowed",
-    "ação do card como botão preenchido ou secundário"
+    "ação do card como botão preenchido ou secundário",
+    "ação sem ícone, ou com ícone sem relação com o rótulo"
   ],
   "decisions": [
     "Extraído do NotificationCenter a pedido do usuário — 'o card deve virar um componente separado'. Visual e comportamento são os mesmos já aprovados lá.",
     "Sem onSelectedChange não há checkbox, e sem o callback do estado atual o envelope é só um ícone: assim o card também serve fora do NotificationCenter.",
     "AJUSTADO a pedido do usuário — o envelope fica sempre no rodapé, também quando não há checkbox.",
-    "AJUSTADO a pedido do usuário — as ações (Revisar, Baixar e afins) são sempre do tipo link."
+    "AJUSTADO a pedido do usuário — as ações (Revisar, Baixar e afins) são sempre do tipo link.",
+    "AJUSTADO a pedido do usuário — as ações principais têm ícone ligado ao rótulo (icon obrigatório em action)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json"

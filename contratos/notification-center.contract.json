@@ -29,7 +29,7 @@
       "name": "notifications",
       "type": "array",
       "required": true,
-      "description": "Array de { id, title, description?: node (aceita Link), timestamp?, read, group?: string, action?: { label, href?, external?, onPress? } }. O consumidor é a fonte da verdade."
+      "description": "Array de { id, title, description?: node (aceita Link), timestamp?, read, group?: string, action?: { label, icon, href?, external?, onPress? } }. O consumidor é a fonte da verdade."
     },
     {
       "name": "onMarkAsRead",
@@ -187,7 +187,8 @@
     "AJUSTADO a pedido do usuário — título e mensagem passam de 14px (texto-p) para 16px (texto-m), o mesmo tamanho dos botões; a data segue em texto-micro (12px).",
     "AJUSTADO a pedido do usuário — só o título fica em 16px (texto-m); a mensagem volta para 14px (texto-p).",
     "STATUS — volta a Pronto, aprovado por Vangelis Santos depois dos ajustes.",
-    "AJUSTADO a pedido do usuário — o card vira o componente NotificationCard, usado aqui. Volta para Validação até nova aprovação."
+    "AJUSTADO a pedido do usuário — o card vira o componente NotificationCard, usado aqui. Volta para Validação até nova aprovação.",
+    "AJUSTADO a pedido do usuário — as ações principais têm ícone ligado ao rótulo (icon obrigatório em action)."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"

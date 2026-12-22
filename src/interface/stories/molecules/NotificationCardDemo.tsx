@@ -8,7 +8,7 @@ const BASICO_CODE = `<NotificationCard
   description="Revise as cláusulas antes de assinar."
   timestamp="Hoje • há 13 minutos"
   read={lida}
-  action={{ label: "Revisar", onPress: abrirContrato }}
+  action={{ label: "Revisar", icon: "eye", onPress: abrirContrato }}
   onMarkAsRead={() => setLida(true)}
   onMarkAsUnread={() => setLida(false)}
 />`;
@@ -18,7 +18,7 @@ const SELECAO_CODE = `<NotificationCard
   description="O relatório fica disponível por 30 dias."
   timestamp="Ontem • 09h30"
   read
-  action={{ label: "Baixar", onPress: baixar }}
+  action={{ label: "Baixar", icon: "download-simple", onPress: baixar }}
   selected={selecionado}
   onSelectedChange={setSelecionado}
 />`;
@@ -28,7 +28,7 @@ const LINK_CODE = `<NotificationCard
   description="O sistema ficará indisponível no domingo, das 02h às 04h."
   timestamp="15 de abril • 16h58"
   read={false}
-  action={{ label: "Ler aviso", href: "/avisos/1" }}
+  action={{ label: "Ler aviso", icon: "book-open", href: "/avisos/1" }}
 />`;
 
 export function NotificationCardDemo() {
@@ -44,7 +44,7 @@ export function NotificationCardDemo() {
             description="Revise as cláusulas antes de assinar."
             timestamp="Hoje • há 13 minutos"
             read={read}
-            action={{ label: "Revisar", onPress: () => {} }}
+            action={{ label: "Revisar", icon: "eye", onPress: () => {} }}
             onMarkAsRead={() => setRead(true)}
             onMarkAsUnread={() => setRead(false)}
           />
@@ -58,7 +58,7 @@ export function NotificationCardDemo() {
             description="O relatório fica disponível por 30 dias."
             timestamp="Ontem • 09h30"
             read
-            action={{ label: "Baixar", onPress: () => {} }}
+            action={{ label: "Baixar", icon: "download-simple", onPress: () => {} }}
             selected={selected}
             onSelectedChange={setSelected}
           />
@@ -72,7 +72,7 @@ export function NotificationCardDemo() {
             description="O sistema ficará indisponível no domingo, das 02h às 04h."
             timestamp="15 de abril • 16h58"
             read={false}
-            action={{ label: "Ler aviso", href: "#/notification-card/codigo" }}
+            action={{ label: "Ler aviso", icon: "book-open", href: "#/notification-card/codigo" }}
           />
         </div>
       </DemoCard>

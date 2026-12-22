@@ -17,7 +17,7 @@ const story: StoryMeta = {
   description="Revise as cláusulas antes de assinar."
   timestamp="Hoje • há 13 minutos"
   read={lida}
-  action={{ label: "Revisar", onPress: abrirContrato }}
+  action={{ label: "Revisar", icon: "eye", onPress: abrirContrato }}
   onMarkAsRead={() => setLida(true)}
   onMarkAsUnread={() => setLida(false)}
 />`,
