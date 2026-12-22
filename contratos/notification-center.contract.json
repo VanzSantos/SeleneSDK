@@ -61,6 +61,13 @@
       "default": "Notificações",
       "required": false,
       "description": "aria-label do botão-gatilho E título acessível do Drawer (repassado pros dois — são a mesma funcionalidade, não faz sentido nomes diferentes)."
+    },
+    {
+      "name": "minimal",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Sino com só uma bolinha vermelha quando há não lidas, sem número."
     }
   ],
   "variants": [],
@@ -189,6 +196,8 @@
     "STATUS — volta a Pronto, aprovado por Vangelis Santos depois dos ajustes.",
     "AJUSTADO a pedido do usuário — o card vira o componente NotificationCard, usado aqui. Volta para Validação até nova aprovação.",
     "AJUSTADO a pedido do usuário — as ações principais têm ícone ligado ao rótulo (icon obrigatório em action).",
+    "STATUS — Pronto, aprovado por Vangelis Santos.",
+    "AJUSTADO a pedido do usuário — versão minimal do gatilho (bolinha sem número) para a NavBar; o nome do botão informa a quantidade de não lidas ao leitor de tela. Volta para Validação até nova aprovação.",
     "STATUS — Pronto, aprovado por Vangelis Santos."
   ],
   "references": {
