@@ -3,7 +3,7 @@
   "originalName": "CartaoDeAcao",
   "oneLiner": "Cartão de ação administrativa — ícone simples (colorido ou não) + título + descrição + status opcional + botão(ões) de ação, com utilitários de info/configuração opcionais no canto. Pensado pra grades de ações num painel de supervisão/administração.",
   "category": "display",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Listar ações administrativas/operacionais disponíveis num painel (ex.: 'Cancelar contratos em lote', 'Suspender vendas', 'Verificar assinaturas'), cada uma com contexto suficiente (descrição, status atual) pra o operador decidir se/quando acionar. Padrão identificado na análise de sistemas legados (analise-sistemas-legados.md, item 1.4) — grade 3×3 de ações num 'Painel de supervisão'.",
   "whenNotToUse": "Ação simples sem contexto/descrição (isso é só um Button); card de dado read-only sem ação nenhuma (isso é StatCard ou um Card genérico); item de uma lista longa e repetitiva (isso é uma linha de Datatable, não um cartão individual).",
   "anatomy": [
@@ -216,7 +216,8 @@
     "ADOTADO — herda os cantos maiores do Card (raio-m). MANTIDO — ações e estados.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTADO a pedido do usuário, a partir de referência visual — variação ilustrada: desenho à direita, sem ícones, botão secundário por padrão.",
-    "AJUSTADO a pedido do usuário — o ícone perde o círculo de fundo; a cor continua indicando o tom (iconTone)."
+    "AJUSTADO a pedido do usuário — o ícone perde o círculo de fundo; a cor continua indicando o tom (iconTone).",
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primária, Ações/Destrutiva incluindo variantes -transparente, Fundos, Textos, Ícones), Estrutural (raio-xp/circular, foco-espessura, espaco-xp/p/m, icone-pequeno/grande), Tipografia Estilo (texto-m-forte, texto-p)"
