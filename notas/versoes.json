@@ -1,5 +1,55 @@
 [
   {
+    "versao": "0.2.0",
+    "data": "2026-12-22",
+    "novidades": [
+      "O Accordion agora aceita ícone, subtítulo e um selo de status em cada item, e o cabeçalho reage ao passar o mouse e ao clicar.",
+      "Accordion mais acessível: o conteúdo fechado não recebe mais foco nem é lido pelo leitor de tela, a seta do item desabilitado fica cinza e a animação respeita \"reduzir movimento\".",
+      "Accordion passa a ter o status Pronto e já pode ser usado em produtos.",
+      "O ActionCard ganhou uma variação com ilustração à direita, sem ícones.",
+      "Os ícones do ActionCard agora aparecem sem o círculo de fundo.",
+      "ActionCard passa a ter o status Pronto e já pode ser usado em produtos.",
+      "Datatable passa a Pronto, com ações por linha (ícones ou menu \"…\" quando a tabela fica apertada) e uma versão sem bordas.",
+      "Datatable usa o componente Pagination no rodapé, e o intervalo (\"1–5 de 12\") fica junto da navegação entre páginas.",
+      "No Datatable, o filtro mantém a largura da coluna, os campos da edição em linha têm a mesma altura e a divisória das ações só aparece com rolagem horizontal.",
+      "NavBar ganha busca: o ícone de lupa abre um campo com botão Buscar e botão de fechar.",
+      "NotificationCenter ganha a versão minimal: sino com uma bolinha vermelha, sem número.",
+      "Notas de versão: menu \"Nesta página\" organizado por ano e mês, que abrem e fecham, com a nota mais recente no topo.",
+      "NotificationCard: o card de notificação vira um componente próprio, usado pelo NotificationCenter e disponível para listas de avisos em páginas.",
+      "O NotificationCenter ganhou painel mais largo, abas Todas as mensagens e Somente não lidas, mensagens agrupadas por data, links no texto e ações por mensagem.",
+      "Um envelope em cada mensagem mostra se ela foi lida; clicar no envelope marca como lida ou volta para não lida.",
+      "A seleção passa a ser feita pelo checkbox que aparece em cada mensagem, com Selecionar todas, Apagar e Marcar como lidas no rodapé.",
+      "NotificationCenter passa a ter o status Pronto e já pode ser usado em produtos.",
+      "No celular, o SideNav vira uma barra no topo e o menu abre em tela cheia.",
+      "O site publicado passa a mostrar apenas componentes em Validação, Prontos ou Obsoletos; rascunhos (incluindo os modelos de tela) aparecem quando entrarem em Validação.",
+      "O StatCard ganhou três opções: variação no topo do card, link \"Ver mais\" no rodapé e versão sem linha divisória.",
+      "Visual do StatCard atualizado: número maior, menos espaço interno, ícone sem círculo e divisória de ponta a ponta.",
+      "StatCard passa a ter o status Pronto e já pode ser usado em produtos.",
+      "O Wizard ganhou as versões com barras e título e vertical minimal.",
+      "Cada etapa do Wizard pode ter título e subtítulo acima do campo.",
+      "O Wizard não puxa mais o foco nem rola a página ao abrir.",
+      "Wizard passa a ter o status Pronto e já pode ser usado em produtos."
+    ],
+    "correcoes": [
+      "Gráficos, History, Stepper e OTP com acessibilidade melhorada.",
+      "Os códigos de exemplo mostram os nomes e o conteúdo corretos.",
+      "Nos gráficos, o balão com o valor passa a acompanhar o mouse.",
+      "DatePicker e TimePicker: agora dá para usar o calendário e a lista de horários pelo teclado, com a seta para baixo.",
+      "DatePicker, TimePicker, Tabs, Stepper, Wizard, OTP e NavBar cabem em telas estreitas e com zoom alto.",
+      "Toast: o leitor de tela agora lê os quatro tipos de aviso, só com o texto e o nome da ação.",
+      "Tamanhos, bordas e pesos de fonte passam a usar tokens; dois novos: controle-compacto e controle-medio."
+    ],
+    "quebras": [
+      "O Alert agora tem as versões Principal (cor forte, o padrão) e Sutil (subtle, fundo claro).",
+      "Quem usava o Alert sem emphasis precisa acrescentar subtle para manter o fundo claro; quem usava emphasis=\"strong\" pode apenas removê-lo.",
+      "O botão de fechar do Alert não tem mais fundo cinza.",
+      "Alert passa a ter o status Pronto e já pode ser usado em produtos.",
+      "O SelectableCard tem quatro aparências (tone: default, primary, dark e info), com preço anterior riscado, selo \"Com desconto\" e destaque ao passar o mouse.",
+      "Quem usava selectedTone ou badgeVariant precisa trocar por tone.",
+      "SelectableCard passa a ter o status Pronto e já pode ser usado em produtos."
+    ]
+  },
+  {
     "versao": "0.1.0",
     "data": "2026-12-21",
     "novidades": [
