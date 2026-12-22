@@ -6,10 +6,10 @@ const story: StoryMeta = {
   order: 660,
   title: "NotificationCenter",
   group: "Organismos",
-  status: "stable",
+  status: "validation",
   category: "overlay",
   contractFile: "contratos/notification-center.contract.json",
-  dependencies: ["Button", "Badge", "Drawer", "Checkbox", "EmptyState", "ConfirmDialog", "Tabs", "Link", "Icon"],
+  dependencies: ["Button", "Badge", "Drawer", "EmptyState", "ConfirmDialog", "Tabs", "NotificationCard"],
   tokensSummary: ["semantic.fundo-superficie/acao-primaria/borda-base", "structural.raio-pp/espaco-xp/pp/p/m/g"],
   description: "Sino com contador de não lidas que abre um Drawer largo na direita: abas Todas as mensagens e Somente não lidas, lista agrupada por data, texto com links, ação por item, seleção para exclusão em lote (com confirmação) e rodapé fixo. Dados e mutações vêm sempre de fora.",
   code: `<NotificationCenter

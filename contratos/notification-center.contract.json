@@ -3,15 +3,14 @@
   "originalName": "CentralDeNotificacoes",
   "oneLiner": "Sino com contador de não lidas que abre um Drawer largo na direita com as abas Todas as mensagens e Somente não lidas, lista agrupada por data, ação por item, seleção para exclusão em lote e rodapé fixo.",
   "category": "overlay",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Ponto central de notificações/mensagens do usuário, tipicamente no header/topbar de um backoffice — quando é preciso mais que um Popover simples porque a lista pode crescer, precisa de filtro (só não lidas) e ações em lote (selecionar + excluir várias de uma vez).",
   "whenNotToUse": "Alerta pontual de uma ação que acabou de acontecer (isso é Toast); lista genérica de itens sem o conceito de lido/não lido (isso é só uma lista comum, ou Datatable se tiver colunas/ordenação).",
   "anatomy": [
     "Gatilho — Button variant='link' iconOnly leftIcon='bell' dentro de um wrapper com área de clique fixa (40x40); o Badge (variant='error', count=quantidade de não lidas, position='top-right') fica ancorado num segundo wrapper do TAMANHO DO ÍCONE (não do wrapper de clique inteiro), pra sobrepor o sino de verdade em vez de flutuar solto num canto; Badge só aparece quando há pelo menos 1 não lida",
     "Drawer reaproveitado, à direita, title='Notificações', size='large'",
     "Abas — 'Todas as mensagens' e 'Somente não lidas' (com a quantidade de não lidas)",
-    "Lista agrupada por group — título sempre em negrito; fundo verde claro se não lida, cinza bem claro se lida, texto; rodapé do card com a ação à esquerda e a data e hora à direita",
-    "Coluna da direita: checkbox no canto superior e envelope no canto inferior (fechado = não lida, e clicar marca como lida; aberto = lida, e clicar volta para não lida). Checkbox no canto superior direito de cada item — aparece no hover, no foco do teclado, com alguma seleção e sempre em tela de toque",
+    "Lista agrupada por group — cada item é um NotificationCard (ver notification-card.contract.json)",
     "Rodapé fixo — 'Selecionar todas'/'Desmarcar todas'; sem seleção, 'Marcar todas como lidas'; com seleção, 'Apagar' com contador e 'Marcar como lidas'",
     "Lista vazia (sem notificações, ou filtro 'apenas não lidas' sem nenhum resultado) — EmptyState (ícone 'bell', título/descrição variam conforme o motivo de estar vazia)",
     "ConfirmDialog (componente já existente, reaproveitado) — sempre aparece antes de excluir as selecionadas, confirmVariant='destructive', descrição sempre deixa claro que a ação não pode ser desfeita"
@@ -20,12 +19,10 @@
     "Button",
     "Badge",
     "Drawer",
-    "Checkbox",
     "EmptyState",
     "ConfirmDialog",
     "Tabs",
-    "Link",
-    "Icon"
+    "NotificationCard"
   ],
   "props": [
     {
@@ -130,12 +127,10 @@
       "Button",
       "Badge",
       "Drawer",
-      "Checkbox",
       "EmptyState",
       "ConfirmDialog",
       "Tabs",
-      "Link",
-      "Icon"
+      "NotificationCard"
     ],
     "canBeContainedBy": [
       "header/topbar de qualquer template de backoffice (ex.: BackofficeTemplate)"
@@ -191,7 +186,8 @@
     "AJUSTADO a pedido do usuário — data e hora vão para o rodapé do card, alinhadas à direita, ao lado do envelope.",
     "AJUSTADO a pedido do usuário — título e mensagem passam de 14px (texto-p) para 16px (texto-m), o mesmo tamanho dos botões; a data segue em texto-micro (12px).",
     "AJUSTADO a pedido do usuário — só o título fica em 16px (texto-m); a mensagem volta para 14px (texto-p).",
-    "STATUS — volta a Pronto, aprovado por Vangelis Santos depois dos ajustes."
+    "STATUS — volta a Pronto, aprovado por Vangelis Santos depois dos ajustes.",
+    "AJUSTADO a pedido do usuário — o card vira o componente NotificationCard, usado aqui. Volta para Validação até nova aprovação."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"
