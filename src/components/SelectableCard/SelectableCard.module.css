@@ -126,104 +126,104 @@
   border-color: var(--acao-primaria);
 }
 
-/* Selecionado: o plano define o fundo */
+/* Selecionado: o tom define o fundo */
 .checked {
   border-color: transparent;
 }
 
-.padrao {
+.toneDefault {
   background: color-mix(in srgb, var(--acao-primaria) 8%, var(--fundo-superficie));
 }
 
-.padrao .title,
-.padrao .price {
+.toneDefault .title,
+.toneDefault .price {
   color: var(--acao-link-texto);
 }
 
-.promocional,
-.black,
-.infinite {
-  color: var(--plano-texto);
+.tonePrimary,
+.toneDark,
+.toneInfo {
+  color: var(--cartao-texto);
 }
 
-.promocional {
-  background: linear-gradient(135deg, var(--plano-promocional-inicio), var(--plano-promocional-fim));
+.tonePrimary {
+  background: linear-gradient(135deg, var(--cartao-primario-inicio), var(--cartao-primario-fim));
 }
 
-.black {
-  background: linear-gradient(135deg, var(--plano-black-inicio), var(--plano-black-fim));
+.toneDark {
+  background: linear-gradient(135deg, var(--cartao-escuro-inicio), var(--cartao-escuro-fim));
 }
 
-/* as duas elipses imitam as ondas do cartão Infinite no AuroraDS */
-.infinite {
+/* as duas elipses imitam as ondas do cartão azul do AuroraDS */
+.toneInfo {
   background:
-    radial-gradient(70% 45% at 85% 115%, var(--plano-infinite-fim) 98%, transparent 100%),
+    radial-gradient(70% 45% at 85% 115%, var(--cartao-azul-fim) 98%, transparent 100%),
     radial-gradient(110% 90% at 0% -20%, transparent 68%, #ffffff14 69%, transparent 100%),
-    linear-gradient(160deg, var(--plano-infinite-inicio), var(--plano-infinite-fim));
+    linear-gradient(160deg, var(--cartao-azul-inicio), var(--cartao-azul-fim));
 }
 
-.promocional .title,
-.promocional .price,
-.black .title,
-.black .price,
-.infinite .title,
-.infinite .price {
-  color: var(--plano-texto);
+.tonePrimary .title,
+.tonePrimary .price,
+.toneDark .title,
+.toneDark .price,
+.toneInfo .title,
+.toneInfo .price {
+  color: var(--cartao-texto);
 }
 
-.promocional .description,
-.promocional .oldPrice,
-.black .description,
-.black .oldPrice,
-.infinite .description,
-.infinite .oldPrice {
-  color: var(--plano-texto-secundario);
+.tonePrimary .description,
+.tonePrimary .oldPrice,
+.toneDark .description,
+.toneDark .oldPrice,
+.toneInfo .description,
+.toneInfo .oldPrice {
+  color: var(--cartao-texto-secundario);
 }
 
-.promocional .circle,
-.black .circle,
-.infinite .circle {
+.tonePrimary .circle,
+.toneDark .circle,
+.toneInfo .circle {
   background: transparent;
-  border-color: var(--plano-texto);
+  border-color: var(--cartao-texto);
 }
 
-.promocional .dot,
-.black .dot,
-.infinite .dot {
-  background: var(--plano-texto);
+.tonePrimary .dot,
+.toneDark .dot,
+.toneInfo .dot {
+  background: var(--cartao-texto);
 }
 
-/* Selos: ajustam a cor do Badge ao plano, sem criar variantes novas no átomo */
-.card .sealPromocional > span {
+/* Selos: ajustam a cor do Badge ao tom, sem criar variantes novas no átomo */
+.card .sealPrimary > span {
   background: var(--fundo-sucesso);
   border-color: var(--fundo-sucesso);
   color: var(--texto-sucesso);
 }
 
-.card.promocional:not(.discounted) .sealPromocional > span {
+.card.tonePrimary:not(.discounted) .sealPrimary > span {
   background: var(--fundo-sucesso-forte);
   border-color: var(--fundo-sucesso-forte);
   color: var(--texto-invertido);
 }
 
-.card .sealBlack > span {
-  background: var(--plano-black-fim);
-  border-color: var(--plano-black-fim);
-  color: var(--plano-texto);
+.card .sealDark > span {
+  background: var(--cartao-escuro-fim);
+  border-color: var(--cartao-escuro-fim);
+  color: var(--cartao-texto);
 }
 
-.sealBlack svg {
-  fill: var(--plano-black-destaque);
+.sealDark svg {
+  fill: var(--cartao-escuro-destaque);
 }
 
-.card .sealInfinite > span {
-  background: var(--plano-infinite-selo);
-  border-color: var(--plano-infinite-selo);
-  color: var(--plano-texto);
+.card .sealInfo > span {
+  background: var(--cartao-azul-selo);
+  border-color: var(--cartao-azul-selo);
+  color: var(--cartao-texto);
 }
 
-.card.infinite:not(.discounted) .sealInfinite > span {
-  background: var(--plano-texto);
-  border-color: var(--plano-texto);
-  color: var(--plano-infinite-selo);
+.card.toneInfo:not(.discounted) .sealInfo > span {
+  background: var(--cartao-texto);
+  border-color: var(--cartao-texto);
+  color: var(--cartao-azul-selo);
 }

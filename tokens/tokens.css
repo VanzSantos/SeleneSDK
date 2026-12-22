@@ -510,17 +510,17 @@
   --entrelinha-140: 1.4;
   --entrelinha-150: 1.5;
 
-  /* Planos (SelectableCard): apontam para as cores dos tokens; iguais nos dois temas */
-  --plano-texto: var(--branco);
-  --plano-texto-secundario: var(--cinza-200);
-  --plano-promocional-inicio: var(--verde-700);
-  --plano-promocional-fim: var(--verde-900);
-  --plano-black-inicio: var(--fundo-invertido);
-  --plano-black-fim: var(--preto);
-  --plano-black-destaque: var(--amarelo-300);
-  --plano-infinite-inicio: var(--azul-900);
-  --plano-infinite-fim: var(--azul-950);
-  --plano-infinite-selo: var(--azul-950);
+  /* Cartão selecionável (SelectableCard): apontam para as cores dos tokens; iguais nos dois temas */
+  --cartao-texto: var(--branco);
+  --cartao-texto-secundario: var(--cinza-200);
+  --cartao-primario-inicio: var(--verde-700);
+  --cartao-primario-fim: var(--verde-900);
+  --cartao-escuro-inicio: var(--fundo-invertido);
+  --cartao-escuro-fim: var(--preto);
+  --cartao-escuro-destaque: var(--amarelo-300);
+  --cartao-azul-inicio: var(--azul-900);
+  --cartao-azul-fim: var(--azul-950);
+  --cartao-azul-selo: var(--azul-950);
 }
 
 /*

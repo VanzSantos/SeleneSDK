@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { SelectableCard, type SelectableCardPlan } from "../../../components/SelectableCard/SelectableCard";
+import { SelectableCard, type SelectableCardTone } from "../../../components/SelectableCard/SelectableCard";
+import type { IconName } from "../../../components/Icon/Icon";
 import styles from "../Demo.module.css";
 import { DemoCard } from "../DemoCard";
 
-const PLANS: { plan: SelectableCardPlan; title: string }[] = [
-  { plan: "padrao", title: "Padrão" },
-  { plan: "promocional", title: "Promocional" },
-  { plan: "black", title: "Black" },
-  { plan: "infinite", title: "Infinite" },
+const TONES: { tone: SelectableCardTone; title: string; badge: string; icon?: IconName }[] = [
+  { tone: "default", title: "Tom default", badge: "Padrão" },
+  { tone: "primary", title: "Tom primary", badge: "Oferta", icon: "seal-percent" },
+  { tone: "dark", title: "Tom dark", badge: "Premium", icon: "crown" },
+  { tone: "info", title: "Tom info", badge: "Exclusivo", icon: "infinity" },
 ];
 
 const GRID = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 12, width: "100%" };
@@ -17,23 +18,25 @@ export function SelectableCardDemo() {
 
   return (
     <div className={styles.cards}>
-      {PLANS.map(({ plan, title }) => (
-        <DemoCard key={plan} title={title} description="Sem e com desconto. Passe o mouse e selecione.">
+      {TONES.map(({ tone, title, badge, icon }) => (
+        <DemoCard key={tone} title={title} description="Sem e com desconto. Passe o mouse e selecione.">
           <div style={GRID}>
             {[undefined, "000,00"].map((oldPrice) => {
               const value = oldPrice ? "desconto" : "cheio";
               return (
                 <SelectableCard
                   key={value}
-                  name={plan}
+                  name={tone}
                   value={value}
-                  plan={plan}
-                  title="Topázio Enfermaria"
-                  description="Ambulatorial e hospitalar, sem obstetrícia - ANS N 479.504/17-1"
+                  tone={tone}
+                  badgeLabel={badge}
+                  badgeIcon={icon}
+                  title="Nome da opção"
+                  description="Uma ou duas linhas descrevendo o que a opção inclui."
                   price="R$ 000,00"
                   oldPrice={oldPrice}
-                  checked={(selected[plan] ?? "cheio") === value}
-                  onChange={(v) => setSelected((s) => ({ ...s, [plan]: v }))}
+                  checked={(selected[tone] ?? "cheio") === value}
+                  onChange={(v) => setSelected((s) => ({ ...s, [tone]: v }))}
                 />
               );
             })}
@@ -41,7 +44,7 @@ export function SelectableCardDemo() {
         </DemoCard>
       ))}
 
-      <DemoCard title="Sem plano" description="Props opcionais.">
+      <DemoCard title="Sem selo" description="Props opcionais.">
         <div style={GRID}>
           <SelectableCard name="simples" value="a" title="Opção A" checked={false} onChange={() => {}} />
           <SelectableCard name="simples" value="b" title="Opção B" checked onChange={() => {}} />
