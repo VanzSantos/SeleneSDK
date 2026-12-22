@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { EmptyState } from "../components/EmptyState/EmptyState";
 import { Sidebar, ICON_LIBRARY_ID, ABOUT_ID, NOTES_ID } from "./nav/Sidebar";
-import { STORIES } from "./stories/registry";
+import { ALL_STORIES, HIDDEN_IDS, STORIES } from "./stories/registry";
 import { StoryDetail } from "./stories/StoryDetail";
 import { TokensPage } from "./stories/tokens/TokensPage";
 import { IconLibrary } from "./stories/IconLibrary";
@@ -68,14 +69,14 @@ export function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  const standaloneStory = standaloneId ? STORIES.find((item) => item.id === standaloneId) : undefined;
+  const standaloneStory = standaloneId ? ALL_STORIES.find((item) => item.id === standaloneId) : undefined;
   const story = STORIES.find((item) => item.id === selectedId);
 
   // Título da aba por tela (WCAG 2.4.2) — antes era "SeleneSDK" fixo em todas.
   useEffect(() => {
     if (standaloneId) return;
     const screen =
-      mode === "prototable" ? "ProtoTable" : selectedId === ICON_LIBRARY_ID ? "Ícones (Phosphor)" : selectedId === ABOUT_ID ? "Boas-vindas" : selectedId === NOTES_ID ? "Notas de versão" : story?.title;
+      mode === "prototable" ? "ProtoTable" : selectedId === ICON_LIBRARY_ID ? "Ícones (Phosphor)" : selectedId === ABOUT_ID ? "Boas-vindas" : selectedId === NOTES_ID ? "Notas de versão" : HIDDEN_IDS.has(selectedId) ? "Disponível em breve" : story?.title;
     document.title = screen ? `${screen} · SeleneSDK` : "SeleneSDK";
   }, [standaloneId, mode, selectedId, story?.title]);
   /* Protótipos ProtoTable-only (sem entrada em stories/registry.ts — pedido
@@ -143,6 +144,14 @@ export function App() {
               <TokensPage key={story.id} story={story} theme={theme} initialSection={route.section} />
             ) : story ? (
               <StoryDetail key={story.id} story={story} theme={theme} initialSection={route.section} />
+            ) : HIDDEN_IDS.has(selectedId) ? (
+              <div className={styles.soon}>
+                <EmptyState
+                  icon="hourglass"
+                  title="Disponível em breve"
+                  description="Este item ainda está em rascunho. Ele aparece aqui quando entrar em validação."
+                />
+              </div>
             ) : null}
           </main>
         </>
