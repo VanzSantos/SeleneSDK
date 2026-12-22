@@ -3,7 +3,7 @@
   "originalName": "CartaoSelecionavel",
   "oneLiner": "Cartão radio-selecionável de plano — selo, título, descrição, preço e preço anterior; o cartão inteiro é o alvo de seleção.",
   "category": "data-entry",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Escolher 1 entre N opções ricas e comparáveis, cada uma com informação suficiente (nome, descrição, preço) pra justificar um cartão inteiro em vez de uma linha de Radio simples — ex.: seleção de plano/produto num fluxo de venda, onde comparar preço/benefício lado a lado importa. Padrão identificado na análise de sistemas legados (analise-sistemas-legados.md, item 1.2).",
   "whenNotToUse": "Lista de opções só com texto curto, sem preço/descrição rica (isso é RadioGroup, mais compacto); mais de uma opção pode ficar marcada ao mesmo tempo (isso é Checkbox/Chip selecionável, não um grupo radio); a opção não precisa de comparação visual lado a lado (um Select já resolve com menos espaço).",
   "anatomy": [
@@ -215,7 +215,8 @@
     "A borda em repouso passa de borda-campo para borda-base, como na referência; o controle continua identificável pelo círculo, que mantém borda-campo (3:1).",
     "Os selos reaproveitam o Badge e só trocam as cores por tom no CSS do cartão, para não criar variantes novas no átomo.",
     "AJUSTADO a pedido do usuário — os fundos dos tons usam as cores dos nossos tokens (verde, neutro, azul e amarelo), sem precisar copiar as cores do anexo.",
-    "AJUSTADO a pedido do usuário — os nomes das variantes são genéricos; nomes comerciais entram só pelo conteúdo que quem consome passa (title, badgeLabel)."
+    "AJUSTADO a pedido do usuário — os nomes das variantes são genéricos; nomes comerciais entram só pelo conteúdo que quem consome passa (title, badgeLabel).",
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos incluindo Apoio-1/2/3, Bordas, Textos incluindo Info, Ações/Primária), Estrutural (raio-pp/circular, foco-espessura, espaco-xp/p, icone-medio), Tipografia Estilo (texto-m-forte, texto-p, texto-g-forte)"
