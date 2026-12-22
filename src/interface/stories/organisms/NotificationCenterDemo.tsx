@@ -96,6 +96,19 @@ export function NotificationCenterDemo() {
         </div>
       </DemoCard>
 
+      <DemoCard title="Gatilho minimal" code={`<NotificationCenter minimal notifications={notificacoes} {...acoes} />`} description="Só a bolinha vermelha, sem número. Para barras com pouco espaço, como a NavBar.">
+        <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--fundo-secundario)", borderRadius: "var(--raio-pp)" }}>
+          <NotificationCenter
+            minimal
+            notifications={notifications}
+            onMarkAsRead={(id) => setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))}
+            onMarkAsUnread={(id) => setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: false } : n)))}
+            onMarkAllAsRead={() => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))}
+            onDeleteMany={(ids) => setNotifications((prev) => prev.filter((n) => !ids.includes(n.id)))}
+          />
+        </div>
+      </DemoCard>
+
       <DemoCard title={"Estado \"filtered-empty\""} code={TRIGGER_CODE} description={"Todas já lidas; abra a aba Somente não lidas pra ver a lista vazia."}>
         <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--fundo-secundario)", borderRadius: "var(--raio-pp)" }}>
           <NotificationCenter

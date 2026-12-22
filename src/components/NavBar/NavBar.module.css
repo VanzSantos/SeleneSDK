@@ -79,23 +79,29 @@
    claro) em vez das cores de Link (acao-link-texto/-sobreposto); ativo usa
    acao-primaria (verde) — mesma cor nos dois temas. Os itens que são Link de
    verdade (sem filhos) têm essa cor sobrescrita via seletor de maior
-   especificidade abaixo (`.nav a`), sem alterar o átomo Link em si — Link
+   especificidade abaixo (`.desktopList a`), sem alterar o átomo Link em si — Link
    continua 100% intacto (href, foco, aria-current, hover nativo), só a COR
    visual é reaplicada pelo contexto do NavBar (mesmo racional já usado no
    ajuste de fonte do popover do Breadcrumb: o contexto ao redor pode
    precisar reafirmar um estilo que o átomo não assume sozinho). */
-.nav a {
+.brand a,
+.desktopList a,
+.mobileList a {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
   color: var(--texto-primario);
 }
 
-.nav a:hover {
+.brand a:hover,
+.desktopList a:hover,
+.mobileList a:hover {
   color: var(--acao-link-texto);
 }
 
-.nav a[aria-current="page"] {
+.brand a[aria-current="page"],
+.desktopList a[aria-current="page"],
+.mobileList a[aria-current="page"] {
   color: var(--acao-link-texto);
 }
 
@@ -168,6 +174,41 @@
   gap: var(--espaco-p);
   flex-shrink: 0;
   margin-left: auto;
+}
+
+.searchTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--raio-pp);
+  cursor: pointer;
+}
+
+.searchTrigger:hover,
+.searchTrigger[aria-expanded="true"] {
+  background: var(--fundo-secundario);
+}
+
+.searchTrigger:focus-visible {
+  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline-offset: 2px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-pp);
+  width: min(400px, calc(100vw - 2 * var(--espaco-m)));
+}
+
+.searchField {
+  flex: 1;
+  min-width: 0;
 }
 
 /* Árvore vertical dentro do Drawer mobile — mesmo padrão do SideNav (grupo

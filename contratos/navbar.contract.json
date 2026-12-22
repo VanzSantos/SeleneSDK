@@ -12,12 +12,16 @@
     "Lista de links de navegação primária (centro/esquerda, depois da marca) — átomo Link real para cada item sem filhos, item ativo com aria-current=page",
     "Item COM filhos (item.children) vira um <button> (não um Link) com aria-haspopup=\"menu\" + aria-expanded — clicar abre um dropdown ancorado (@floating-ui/react, FloatingPortal) listando os filhos; um filho que também tem filhos abre um SEGUNDO dropdown em cascata, ancorado à direita do primeiro (placement right-start), até o 4º nível",
     "Slot de ações (à direita) — conteúdo livre do consumidor (ex.: busca, notificações, Avatar do usuário), sempre visível mesmo no modo mobile",
-    "Abaixo de 768px de viewport: a lista de itens (com todos os níveis) some da barra e um botão de hambúrguer aparece no lugar — clicar abre o Drawer (componente já existente do harness, reaproveitado) com a MESMA árvore de itens, renderizada verticalmente com os níveis 2-4 em formato de árvore expansível (mesmo padrão visual do SideNav, ver side-nav.contract.json) em vez de dropdown — dropdown em cascata não faz sentido dentro de um painel estreito"
+    "Abaixo de 768px de viewport: a lista de itens (com todos os níveis) some da barra e um botão de hambúrguer aparece no lugar — clicar abre o Drawer (componente já existente do harness, reaproveitado) com a MESMA árvore de itens, renderizada verticalmente com os níveis 2-4 em formato de árvore expansível (mesmo padrão visual do SideNav, ver side-nav.contract.json) em vez de dropdown — dropdown em cascata não faz sentido dentro de um painel estreito",
+    "Busca opcional (onSearch) — ícone de lupa antes das ações; abre um Popover com TextField, Button 'Buscar' e fechar (X). O foco vai para o campo e volta à lupa ao fechar"
   ],
   "dependencies": [
     "Link",
     "Icon",
-    "Drawer"
+    "Drawer",
+    "Popover",
+    "TextField",
+    "Button"
   ],
   "props": [
     {
@@ -51,6 +55,19 @@
       "default": false,
       "required": false,
       "description": "true = position:sticky no topo do container de scroll mais próximo. NavBar não sabe nada sobre o resto do layout da página além disso (mesmo racional de layout='push' em drawer.contract.json)."
+    },
+    {
+      "name": "onSearch",
+      "type": "function",
+      "required": false,
+      "description": "(termo) => void. Quando existe, a barra ganha o ícone de busca, que abre um popover com campo, botão Buscar e botão de fechar. Enter ou Buscar envia e fecha; termo vazio não envia."
+    },
+    {
+      "name": "searchPlaceholder",
+      "type": "string",
+      "default": "O que você procura?",
+      "required": false,
+      "description": "Texto de apoio do campo de busca."
     }
   ],
   "variants": [],
@@ -58,7 +75,8 @@
     "default",
     "item-active",
     "submenu-open",
-    "mobile-menu-open"
+    "mobile-menu-open",
+    "search-open"
   ],
   "tokensAllowed": {
     "background": [
@@ -123,7 +141,10 @@
       "Link",
       "Icon",
       "Drawer (internamente, só no modo mobile)",
-      "qualquer conteúdo livre em brand/actions — Icon, Avatar, Badge, Button etc., escolha do consumidor"
+      "qualquer conteúdo livre em brand/actions — Icon, Avatar, Badge, Button etc., escolha do consumidor",
+      "Popover",
+      "TextField",
+      "Button"
     ],
     "canBeContainedBy": [
       "topo de layout de página, fora da área de scroll do conteúdo"
@@ -161,7 +182,10 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto que usava acao-primaria como COR (estado ativo/hover/atual) ficava com 3,68:1 no modo escuro (#16814a sobre #161616; mínimo 4,5:1). Passou a usar acao-link-texto (#006631 no claro, #3ecf82 no escuro — 7,13:1 e 9,01:1). Bordas e fundos continuam em acao-primaria; só a cor do TEXTO mudou.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.5.8 — alvo mínimo de 24×24 px): os links e itens-botão da barra tinham 19–20px de altura; ganharam min-height de 24px.",
     "MANTIDO — a página de Menu do AuroraDS só traz uma visão geral que não permite isolar o quadro da barra de navegação para comparação; a barra segue o sistema de tokens e já foi validada em contraste. Sem mudança visual; recomendada revisão visual lado a lado com o Figma.",
-    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes."
+    "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
+    "AJUSTADO a pedido do usuário — busca em popover: campo, botão Buscar e botão de fechar.",
+    "Para as notificações, a barra usa o NotificationCenter com minimal no slot actions (sino com bolinha, sem número).",
+    "CORRIGIDO — as cores de link da barra valem só para a marca e os itens; antes recoloriam links de qualquer conteúdo em actions, como os das notificações."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Ações/Link, Textos, Ícones), Estrutural (raio-pp, espaco-xp/pp/p/m/g, sombra-p), Tipografia Estilo (texto-rotulo-botao, texto-p)"

@@ -9,7 +9,7 @@ const story: StoryMeta = {
   status: "validation",
   category: "action",
   contractFile: "contratos/navbar.contract.json",
-  dependencies: ["Link", "Icon", "Drawer"],
+  dependencies: ["Link", "Icon", "Drawer", "Popover", "TextField", "Button"],
   tokensSummary: ["semantic.fundo-superficie", "semantic.borda-base", "structural.espaco-p/g/m", "semantic.acao-link-texto (via Link)", "structural.sombra-p (dropdown)"],
   description: "Barra de navegação de topo — marca, links de navegação primária (item ativo controlado de fora, agnóstico de roteador) e slot de ações livre à direita. Item com children vira dropdown em cascata (até 4 níveis); abaixo de 768px a lista de itens colapsa num Drawer (mesma árvore, formato expansível).",
   code: `<NavBar

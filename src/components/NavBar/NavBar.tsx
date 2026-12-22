@@ -15,6 +15,9 @@ import {
 import { Link } from "../Link/Link";
 import { Icon } from "../Icon/Icon";
 import { Drawer } from "../Drawer/Drawer";
+import { Popover } from "../Popover/Popover";
+import { TextField } from "../TextField/TextField";
+import { Button } from "../Button/Button";
 import styles from "./NavBar.module.css";
 
 export interface NavBarItem {
@@ -30,6 +33,9 @@ export interface NavBarProps {
   actions?: ReactNode;
   accessibleLabel?: string;
   sticky?: boolean;
+  /** Quando existe, a barra ganha o ícone de busca, que abre um popover com campo, Buscar e fechar. */
+  onSearch?: (term: string) => void;
+  searchPlaceholder?: string;
 }
 
 const MAX_DEPTH = 4;
@@ -155,12 +161,49 @@ function MobileGroup({ item }: { item: NavBarItem }) {
   );
 }
 
+/** Lupa que abre o campo de busca. Enter ou "Buscar" envia e fecha; Esc, clique fora ou X só fecham. */
+function NavBarSearch({ onSearch, placeholder }: { onSearch: (term: string) => void; placeholder: string }) {
+  const [open, setOpen] = useState(false);
+  const [term, setTerm] = useState("");
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (!term.trim()) return;
+    onSearch(term.trim());
+    setOpen(false);
+  }
+
+  return (
+    <Popover
+      open={open}
+      onOpenChange={setOpen}
+      placement="bottom-end"
+      accessibleLabel="Buscar"
+      content={
+        <form role="search" className={styles.search} onSubmit={submit}>
+          <div className={styles.searchField}>
+            <TextField accessibleLabel="Buscar" placeholder={placeholder} value={term} onChange={setTerm} />
+          </div>
+          <Button type="submit" label="Buscar" />
+          <Button variant="link" iconOnly leftIcon="x" accessibleLabel="Fechar busca" onPress={() => setOpen(false)} />
+        </form>
+      }
+    >
+      <button type="button" className={styles.searchTrigger} aria-label="Abrir busca">
+        <Icon name="magnifying-glass" size="medium" color="var(--icone-secundario)" decorative />
+      </button>
+    </Popover>
+  );
+}
+
 export function NavBar({
   brand,
   items,
   actions,
   accessibleLabel = "Navegação principal",
   sticky = false,
+  onSearch,
+  searchPlaceholder = "O que você procura?",
 }: NavBarProps) {
   validateItems(items, 1);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -187,7 +230,12 @@ export function NavBar({
         </button>
       )}
 
-      {actions && <div className={styles.actions}>{actions}</div>}
+      {(actions || onSearch) && (
+        <div className={styles.actions}>
+          {onSearch && <NavBarSearch onSearch={onSearch} placeholder={searchPlaceholder} />}
+          {actions}
+        </div>
+      )}
 
       <Drawer
         open={mobileOpen}

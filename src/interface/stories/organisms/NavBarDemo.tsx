@@ -1,12 +1,29 @@
 import { useState } from "react";
 import { NavBar } from "../../../components/NavBar/NavBar";
 import { Avatar } from "../../../components/Avatar/Avatar";
-import { Icon } from "../../../components/Icon/Icon";
-import { Badge } from "../../../components/Badge/Badge";
+import { NotificationCenter, type NotificationItem } from "../../../components/NotificationCenter/NotificationCenter";
 import styles from "../Demo.module.css";
 import { DemoCard } from "../DemoCard";
 
+const COMPLETA_CODE = `<NavBar
+  brand={<strong>SeleneSDK</strong>}
+  items={items}
+  onSearch={(termo) => buscar(termo)}
+  actions={
+    <>
+      <NotificationCenter minimal notifications={notificacoes} {...acoes} />
+      <Avatar name="Ana Souza" size="small" />
+    </>
+  }
+/>`;
+
 export function NavBarDemo() {
+  const [busca, setBusca] = useState("");
+  const [notifications, setNotifications] = useState<NotificationItem[]>([
+    { id: "n1", title: "Assine o novo contrato", description: "Revise as cláusulas antes de assinar.", timestamp: "Hoje • há 13 minutos", read: false },
+  ]);
+  const setRead = (ids: string[], read: boolean) =>
+    setNotifications((prev) => prev.map((n) => (ids.includes(n.id) ? { ...n, read } : n)));
   const [rota, setRota] = useState("/pedidos");
 
   const items = [
@@ -18,7 +35,7 @@ export function NavBarDemo() {
 
   return (
     <div className={styles.cards}>
-      <DemoCard title="Completa" description="Brand, navegação primária (item ativo controlado de fora) e ações.">
+      <DemoCard title="Completa" code={COMPLETA_CODE} description="Marca, navegação (item ativo controlado de fora), busca, sino com indicador e avatar.">
         <div className={styles.row} style={{ marginBottom: 8 }}>
           {items.map((item) => (
             <button
@@ -34,14 +51,22 @@ export function NavBarDemo() {
         <NavBar
           brand={<strong style={{ fontSize: 18 }}>SeleneSDK</strong>}
           items={items}
+          onSearch={setBusca}
           actions={
             <>
-              <Icon name="magnifying-glass" size="medium" color="var(--icone-secundario)" />
-              <Badge variant="error" count={3} />
+              <NotificationCenter
+                minimal
+                notifications={notifications}
+                onMarkAsRead={(id) => setRead([id], true)}
+                onMarkAsUnread={(id) => setRead([id], false)}
+                onMarkAllAsRead={() => setRead(notifications.map((n) => n.id), true)}
+                onDeleteMany={(ids) => setNotifications((prev) => prev.filter((n) => !ids.includes(n.id)))}
+              />
               <Avatar name="Ana Souza" size="small" />
             </>
           }
         />
+        {busca && <p className={styles.itemLabel}>Última busca: {busca}</p>}
       </DemoCard>
 
       <DemoCard title="Só brand + ações" description="Items vazio — topbar mínima.">

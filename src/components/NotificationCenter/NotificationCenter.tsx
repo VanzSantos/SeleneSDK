@@ -23,6 +23,8 @@ export interface NotificationCenterProps {
   onMarkAllAsRead: () => void;
   onDeleteMany: (ids: string[]) => void;
   accessibleLabel?: string;
+  /** Sino com só uma bolinha vermelha quando há não lidas, sem número (ex.: na NavBar). */
+  minimal?: boolean;
 }
 
 /** Botão-gatilho (sino + contador de não lidas) + Drawer largo na direita com abas "Todas as mensagens" e "Somente não lidas",
@@ -35,6 +37,7 @@ export function NotificationCenter({
   onMarkAllAsRead,
   onDeleteMany,
   accessibleLabel = "Notificações",
+  minimal = false,
 }: NotificationCenterProps) {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"todas" | "nao-lidas">("todas");
@@ -135,8 +138,20 @@ export function NotificationCenter({
       {/* o Badge sobrepõe o ícone: .iconBox (tamanho do ícone) é a referência dele, .trigger é a área de clique */}
       <span className={styles.trigger} onClick={() => setOpen(true)}>
         <span className={styles.iconBox}>
-          <Button variant="link" iconOnly leftIcon="bell" accessibleLabel={accessibleLabel} onPress={() => setOpen(true)} />
-          {unreadCount > 0 && <Badge variant="error" count={unreadCount} position="top-right" />}
+          <Button
+            variant="link"
+            iconOnly
+            leftIcon="bell"
+            // o indicador é visual: o nome do botão também conta que há não lidas
+            accessibleLabel={unreadCount > 0 ? `${accessibleLabel}, ${unreadCount} não lida${unreadCount > 1 ? "s" : ""}` : accessibleLabel}
+            onPress={() => setOpen(true)}
+          />
+          {unreadCount > 0 &&
+            (minimal ? (
+              <Badge variant="error" dot label="Há mensagens não lidas" position="top-right" />
+            ) : (
+              <Badge variant="error" count={unreadCount} position="top-right" />
+            ))}
         </span>
       </span>
 
