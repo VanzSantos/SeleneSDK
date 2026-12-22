@@ -3,7 +3,7 @@
   "originalName": "Alerta",
   "oneLiner": "Mensagem de status persistente, de formulário ou de página — diferente do HelperText, que é por campo.",
   "category": "display",
-  "status": "validation",
+  "status": "stable",
   "whenToUse": "Comunicar o resultado de uma ação de formulário/página inteira (ex.: 'usuário ou senha inválidos', 'cadastro salvo com sucesso'), um aviso persistente, ou uma informação contextual que precisa de destaque visual.",
   "whenNotToUse": "Mensagem de erro/ajuda de UM campo específico (use HelperText, já associado via aria-describedby); notificação transiente que devia sumir sozinha (isso é Toast, fora deste harness); confirmação que bloqueia o fluxo até o usuário decidir (isso é Modal/Dialog, fora deste harness).",
   "anatomy": [
@@ -193,7 +193,8 @@
     "2026-12-17 — nova prop emphasis ('subtle' padrão, 'strong') a pedido do Design: fundo sólido seguindo a lógica do Toast (fundo-*-forte + texto-invertido; aviso com texto-escuro-fixo). Neutro usa fundo-invertido. Aviso tem borda texto-aviso e neutro borda icone-secundario pra manter 3:1 com o fundo da página. Substitui a ideia de que fundo sólido é exclusivo do Toast: a diferença entre os dois é persistência, não cor. Continua em Validação.",
     "2026-12-17 — aviso forte em amarelo mais claro (borda-aviso, o mesmo do Badge).",
     "AJUSTADO a pedido do usuário — a cor forte passa a ser a principal (padrão) e a clara vira 'Sutil'; a prop emphasis dá lugar a subtle. Telas que já usavam o Alert receberam subtle para não mudar de aparência.",
-    "AJUSTADO a pedido do usuário — o botão de fechar perde o fundo cinza em repouso; o fundo translúcido aparece só no hover."
+    "AJUSTADO a pedido do usuário — o botão de fechar perde o fundo cinza em repouso; o fundo translúcido aparece só no hover.",
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos/Sinalização, Bordas/Sinalização, Textos/Sinalização, Ícones/Sinalização), Estrutural (raio-pp, espaco-pp/m, icone-medio), Tipografia Estilo (texto-m, texto-m-forte)"
