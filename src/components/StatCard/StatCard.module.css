@@ -5,9 +5,8 @@
 }
 
 .content {
-  /* 16px em cima e embaixo (o Card dá 24px, que ficava folgado); 24px nas laterais */
-  margin-top: calc(var(--espaco-pp) * -1);
-  margin-bottom: calc(var(--espaco-pp) * -1);
+  /* 16px nos quatro lados (o Card dá 24px, que ficava folgado) */
+  margin: calc(var(--espaco-pp) * -1);
 }
 
 /* com rodapé, ele encosta na base do Card e define o próprio respiro */
@@ -96,8 +95,8 @@
   justify-content: space-between;
   gap: var(--espaco-pp);
   /* anula o padding lateral do Card: a divisória vai de borda a borda */
-  margin: var(--espaco-p) calc(var(--espaco-g) * -1) 0;
-  padding: var(--espaco-p) var(--espaco-g);
+  margin: var(--espaco-p) calc(var(--espaco-m) * -1) 0;
+  padding: var(--espaco-p) var(--espaco-m);
   border-top: 1px solid var(--borda-base);
 }
 
