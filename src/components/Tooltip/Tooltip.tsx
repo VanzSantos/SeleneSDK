@@ -8,6 +8,7 @@ import {
   offset,
   shift,
   useFloating,
+  useClientPoint,
   useFocus,
   useHover,
   useDismiss,
@@ -26,6 +27,8 @@ export interface TooltipProps {
   placement?: TooltipPlacement;
   autoAdjust?: boolean;
   triggerId?: string;
+  /** O balão acompanha o ponteiro. Usado nos gráficos; no foco por teclado fica preso ao elemento. */
+  followCursor?: boolean;
   children: ReactElement;
 }
 
@@ -34,6 +37,7 @@ export function Tooltip({
   placement = "top",
   autoAdjust = true,
   triggerId,
+  followCursor = false,
   children,
 }: TooltipProps) {
   const [open, setOpen] = useState(false);
@@ -46,7 +50,7 @@ export function Tooltip({
     placement: placement as Placement,
     whileElementsMounted: autoUpdate,
     middleware: [
-      offset(8),
+      offset(followCursor ? 12 : 8),
       ...(autoAdjust ? [flip(), shift({ padding: 8 })] : []),
       arrow({ element: arrowRef }),
     ],
@@ -55,13 +59,15 @@ export function Tooltip({
   // safePolygon: o ponteiro pode ir do gatilho até o balão sem ele fechar (WCAG 1.4.13,
   // conteúdo sobreposto que aparece no hover precisa continuar visível enquanto o
   // ponteiro está nele). O pequeno atraso de abertura evita balão piscando ao cruzar a tela.
-  const hover = useHover(context, { move: false, delay: { open: 150, close: 0 }, handleClose: safePolygon() });
+  const hover = useHover(context, { move: false, delay: { open: 150, close: 0 }, handleClose: followCursor ? null : safePolygon() });
+  const clientPoint = useClientPoint(context, { enabled: followCursor });
   const focus = useFocus(context);
   const dismiss = useDismiss(context);
   const role = useRole(context, { role: "tooltip" });
 
   const { getReferenceProps, getFloatingProps } = useInteractions([
     hover,
+    clientPoint,
     focus,
     dismiss,
     role,
