@@ -118,6 +118,10 @@
     ],
     "icon": [
       "semantic.icone-erro"
+    ],
+    "complementares": [
+      "structural.alvo-minimo",
+      "structural.borda-espessura"
     ]
   },
   "a11y": {
@@ -174,7 +178,8 @@
     "2026-12-22 — ACESSIBILIDADE — aceita o preenchimento automático do código (one-time-code) no primeiro campo. Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
     "2026-12-22 — TELA ESTREITA — ajuste para caber em 320px (zoom de 400%, WCAG 1.4.10). Volta para Validação.",
-    "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário."
+    "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
+    "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp), Tipografia Estilo (texto-g-forte)"

@@ -149,6 +149,11 @@
     "typography": [
       "type-style.texto-m-forte",
       "type-style.texto-p"
+    ],
+    "complementares": [
+      "structural.borda-espessura",
+      "structural.controle-compacto",
+      "structural.foco-deslocamento"
     ]
   },
   "a11y": {
@@ -207,7 +212,8 @@
     "BUG REAL corrigido em teste no navegador (reportado pelo usuário: \"o drawer não está ocupando toda a altura da tela\") — o stylesheet nativo do <dialog> (UA stylesheet) define um max-height próprio pra `dialog:modal` (encontrado como `calc(100% - 38px)` no navegador de teste, o valor varia por engine/versão) que VENCIA sobre `height: 100vh` já declarado em `.drawer` — o painel ficava alguns pixels mais baixo que o topo/fundo reais da tela. Isso afeta QUALQUER consumidor do Drawer (bug do componente como um todo, não de um caso de uso específico) porque o CSS nunca redeclarava max-height, só height — mesma classe de problema já documentada aqui pro left/right (propriedade da UA vencendo quando o CSS autoral não a redeclara). Corrigido com `max-height: 100vh` explícito ao lado de `height: 100vh`.",
     "MANTIDO — revisado contra o AuroraDS (Drawers): painel lateral com contorno em borda-base, título e fechar. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — mesmos grupos usados em modal.contract.json (Fundos, Bordas, Textos, raio-pp, espaco-p/g/gg/m, icone-pequeno, texto-m-forte)"

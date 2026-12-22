@@ -116,6 +116,14 @@
     ],
     "typography": [
       "type-style.texto-p"
+    ],
+    "complementares": [
+      "structural.borda-espessura",
+      "structural.raio-circular",
+      "structural.controle-compacto",
+      "semantic.acao-primaria",
+      "structural.foco-deslocamento",
+      "structural.raio-xp"
     ]
   },
   "a11y": {
@@ -169,7 +177,8 @@
     "MANTIDO — contorno em borda-campo e valor com aria-live; desabilitado em icone-inativo.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTE (pedido do usuário): duas formas — round (padrão) e square (mais quadrada). Só muda o raio; cores e tamanhos iguais, então o contraste não muda.",
-    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
+    "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-p)"

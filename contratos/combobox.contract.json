@@ -160,6 +160,12 @@
     ],
     "typography": [
       "type-style.texto-m"
+    ],
+    "complementares": [
+      "structural.botao-altura",
+      "structural.borda-espessura",
+      "structural.alvo-minimo",
+      "structural.foco-deslocamento"
     ]
   },
   "a11y": {
@@ -232,7 +238,8 @@
     "MANTIDO — botão de limpar (x) antes da seta, digitação com filtro e mensagem 'Nenhum resultado encontrado.' já equivalem ao Input - autocomplete do Aurora.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTE (pedido do usuário): nova prop menuWidth='field' — o cartão de opções tem a mesma largura do campo (middleware size do floating-ui, recalculado a cada reposicionamento/resize). Padrão 'content' mantém o comportamento anterior. No ComboBox o cartão também se alinha pelo contêiner do campo (e não pelo <input>, menor por causa do padding). Sem cor nova: sem impacto no contraste.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno/medio), Tipografia Estilo (texto-m)"

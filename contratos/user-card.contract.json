@@ -78,6 +78,9 @@
     ],
     "spacing": [
       "structural.espaco-pp"
+    ],
+    "complementares": [
+      "structural.foco-deslocamento"
     ]
   },
   "a11y": {
@@ -123,7 +126,8 @@
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): o nome acessível era só o accessibleLabel ('Menu da conta de Ana Souza') e não continha o e-mail visível (WCAG 2.5.3). Agora aria-label = nome, secondaryText e accessibleLabel; accessibleLabel passou a descrever só a FINALIDADE ('Menu da conta'), sem repetir o nome.",
     "MANTIDO — a linha do usuário (raio-p, fundo-secundario) é um item interno e não um cartão independente; o avatar em verde escuro foi tratado antes (contraste). Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos), Estrutural (raio-p, foco-espessura, espaco-pp)"

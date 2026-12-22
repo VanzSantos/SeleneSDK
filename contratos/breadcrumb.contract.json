@@ -60,6 +60,20 @@
     ],
     "typography": [
       "type-style.texto-p"
+    ],
+    "complementares": [
+      "structural.alvo-minimo",
+      "structural.raio-circular",
+      "semantic.fundo-secundario",
+      "structural.raio-xp",
+      "structural.foco-espessura",
+      "semantic.borda-foco",
+      "structural.foco-deslocamento",
+      "structural.espaco-pp",
+      "semantic.fundo-superficie",
+      "structural.borda-espessura",
+      "semantic.borda-base",
+      "structural.raio-pp"
     ]
   },
   "a11y": {
@@ -115,7 +129,8 @@
     "ADOTADO (aproximação ao AuroraDS, Breadcrumbs) — link com hover em pílula cinza (fundo-secundario), mantendo o alvo mínimo de 24px.",
     "NÃO ADOTADO — itens sempre em pílula cinza: o Selene mantém os links como texto e usa a pílula só no hover/foco.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — CONTRATO (auditoria 6): 12 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Link, Textos), Estrutural (espaco-xp, icone-pequeno), Tipografia Estilo (texto-p)"

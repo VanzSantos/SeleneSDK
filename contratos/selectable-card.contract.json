@@ -153,6 +153,20 @@
       "type-style.texto-p",
       "type-style.texto-micro",
       "type-style.texto-g-forte"
+    ],
+    "complementares": [
+      "structural.borda-espessura",
+      "structural.peso-negrito",
+      "component.cartao-texto",
+      "component.cartao-primario-inicio",
+      "component.cartao-primario-fim",
+      "component.cartao-escuro-inicio",
+      "component.cartao-escuro-fim",
+      "component.cartao-azul-fim",
+      "component.cartao-azul-inicio",
+      "component.cartao-texto-secundario",
+      "component.cartao-escuro-destaque",
+      "component.cartao-azul-selo"
     ]
   },
   "a11y": {
@@ -216,7 +230,8 @@
     "Os selos reaproveitam o Badge e só trocam as cores por tom no CSS do cartão, para não criar variantes novas no átomo.",
     "AJUSTADO a pedido do usuário — os fundos dos tons usam as cores dos nossos tokens (verde, neutro, azul e amarelo), sem precisar copiar as cores do anexo.",
     "AJUSTADO a pedido do usuário — os nomes das variantes são genéricos; nomes comerciais entram só pelo conteúdo que quem consome passa (title, badgeLabel).",
-    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão."
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
+    "2026-12-22 — CONTRATO (auditoria 6): 12 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos incluindo Apoio-1/2/3, Bordas, Textos incluindo Info, Ações/Primária), Estrutural (raio-pp/circular, foco-espessura, espaco-xp/p, icone-medio), Tipografia Estilo (texto-m-forte, texto-p, texto-g-forte)"

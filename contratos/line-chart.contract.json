@@ -89,6 +89,11 @@
     ],
     "typography": [
       "type-style.texto-p"
+    ],
+    "complementares": [
+      "structural.foco-espessura",
+      "semantic.borda-foco",
+      "structural.foco-deslocamento"
     ]
   },
   "a11y": {
@@ -141,7 +146,8 @@
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — ACESSIBILIDADE — o gráfico passa de role=\"img\" para role=\"group\" com o mesmo nome, para o leitor de tela alcançar os pontos focáveis (P27). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
-    "2026-12-22 — AJUSTE — o balão acompanha o ponteiro (followCursor), a pedido do usuário: preso ao topo da fatia ou barra, ficava mal posicionado."
+    "2026-12-22 — AJUSTE — o balão acompanha o ponteiro (followCursor), a pedido do usuário: preso ao topo da fatia ou barra, ficava mal posicionado.",
+    "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.css — grafico-serie-1..8 (pendente de sync com tokens.json), Tipografia Estilo (texto-p)",

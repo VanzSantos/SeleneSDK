@@ -128,6 +128,9 @@
       "type-style.texto-p-forte",
       "type-style.texto-m-forte",
       "type-style.texto-g-forte"
+    ],
+    "complementares": [
+      "structural.espaco-pp"
     ]
   },
   "a11y": {
@@ -191,7 +194,8 @@
     "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — o verde claro (secondary) tem ~1,2:1 contra cartões e páginas claras (UserCard, por exemplo) e o contorno sumia; um aro de 1px foi tentado e não resolveu (ficou recortado e fraco). Decisão do Vanz: o PADRÃO volta a ser primary, verde escuro sólido com letra clara (acao-primaria sobre acao-primaria-texto, 9,4:1 no claro; 6,5:1 contra o cartão cinza), que identifica o avatar em qualquer fundo. O secondary e o neutral continuam disponíveis, para fundos que os contrastem. Isso substitui a decisão anterior de que o padrão seria secondary.",
     "REMOVIDO — tom `secondary` (verde claro, que vinha do AuroraDS): dava ~1,2:1 contra cartões e páginas claras e ~1,1:1 no tema escuro, onde o avatar praticamente sumia (visto no catálogo). Um verde claro não chega a 3:1 num fundo escuro sem virar um verde médio, então não há ajuste de cor que o conserte. Decisão do Vanz: ficam só `primary` (padrão, verde sólido) e `neutral` (cinza), que passam nos dois temas. Quem usou `tone=\"secondary\"` (só existiu entre o #20 e este PR) recebe erro de tipo e deve trocar por `primary`.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
+    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos e Superfícies, Textos, Bordas/Sinalização), Estrutural (raio-circular, raio-p, icone-grande, icone-extra-grande, espaco-xg, espaco-xgg), Tipografia Estilo (texto-p, texto-m, texto-m-forte)"

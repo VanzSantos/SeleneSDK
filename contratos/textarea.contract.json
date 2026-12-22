@@ -165,6 +165,9 @@
     ],
     "iconColor": [
       "semantic.icone-erro"
+    ],
+    "complementares": [
+      "structural.borda-espessura"
     ]
   },
   "a11y": {
@@ -217,7 +220,8 @@
     "ADOTADO (aproximação ao AuroraDS) — estado de erro com ícone de aviso (warning-circle, icone-erro) à direita no topo, alinhado à primeira linha, como no AuroraDS. Além do Aurora, resolve WCAG 1.4.1: o erro deixa de depender só da cor da borda. O ícone é decorativo; a mensagem continua no helperText ligado por aria-describedby. icone-erro dá 8,1:1 no claro e 7,6:1 no escuro contra a superfície.",
     "MANTIDO — borda, foco, erro, desabilitado e contador seguem o TextField e o AuroraDS (Input - multilinha); só o ícone de erro foi acrescentado.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos incluindo texto-erro), Estrutural (raio-pp, foco-espessura, espaco-xp/pp), Tipografia Estilo (texto-m, texto-micro)"

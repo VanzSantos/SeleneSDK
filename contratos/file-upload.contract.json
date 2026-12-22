@@ -185,6 +185,11 @@
     "typography": [
       "type-style.texto-p",
       "type-style.texto-m"
+    ],
+    "complementares": [
+      "structural.botao-altura",
+      "structural.borda-espessura",
+      "structural.foco-deslocamento"
     ]
   },
   "a11y": {
@@ -249,7 +254,8 @@
     "ADOTADO (aproximação ao AuroraDS, Upload e Download) — área de soltar com tom verde claro (12% de acao-primaria sobre a superfície) no hover e ao arrastar um arquivo, mantendo a borda verde; o texto segue em texto-primario/texto-secundario com contraste acima de 4,5:1.",
     "MANTIDO — borda tracejada em borda-campo (o Aurora usa um verde claro de baixo contraste, abaixo de 3:1, WCAG 1.4.11), estados de erro e desabilitado, e arquivos listados como chips. NÃO ADOTADO — item de arquivo em pílula com lixeira vermelha: o Selene usa Chip removível; fica como proposta.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones, Ação Primária), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-m)"

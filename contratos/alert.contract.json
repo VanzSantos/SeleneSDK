@@ -28,7 +28,7 @@
         "neutral"
       ],
       "default": "info",
-      "required": true,
+      "required": false,
       "description": "neutral não é um status (nem erro, nem sucesso, nem aviso, nem informação) — é pra mensagem de contexto sem carga emocional/semântica, fundo cinza claro e texto escuro (ver decisions)."
     },
     {
@@ -134,6 +134,16 @@
     "typography": [
       "type-style.texto-m",
       "type-style.texto-m-forte"
+    ],
+    "complementares": [
+      "structural.borda-espessura",
+      "structural.espaco-xp",
+      "structural.foco-espessura",
+      "semantic.borda-foco",
+      "structural.foco-deslocamento",
+      "structural.raio-xp",
+      "structural.controle-compacto",
+      "structural.raio-circular"
     ]
   },
   "variantTokenMap": {
@@ -194,7 +204,8 @@
     "2026-12-17 — aviso forte em amarelo mais claro (borda-aviso, o mesmo do Badge).",
     "AJUSTADO a pedido do usuário — a cor forte passa a ser a principal (padrão) e a clara vira 'Sutil'; a prop emphasis dá lugar a subtle. Telas que já usavam o Alert receberam subtle para não mudar de aparência.",
     "AJUSTADO a pedido do usuário — o botão de fechar perde o fundo cinza em repouso; o fundo translúcido aparece só no hover.",
-    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão."
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
+    "2026-12-22 — CONTRATO (auditoria 6): intent é opcional (padrão 'info'); 8 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos/Sinalização, Bordas/Sinalização, Textos/Sinalização, Ícones/Sinalização), Estrutural (raio-pp, espaco-pp/m, icone-medio), Tipografia Estilo (texto-m, texto-m-forte)"

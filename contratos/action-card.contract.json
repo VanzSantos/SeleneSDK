@@ -155,6 +155,12 @@
     "typography": [
       "type-style.texto-m-forte",
       "type-style.texto-p"
+    ],
+    "complementares": [
+      "structural.controle-compacto",
+      "semantic.borda-foco",
+      "structural.foco-deslocamento",
+      "structural.espaco-pp"
     ]
   },
   "a11y": {
@@ -217,7 +223,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTADO a pedido do usuário, a partir de referência visual — variação ilustrada: desenho à direita, sem ícones, botão secundário por padrão.",
     "AJUSTADO a pedido do usuário — o ícone perde o círculo de fundo; a cor continua indicando o tom (iconTone).",
-    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão."
+    "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
+    "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primária, Ações/Destrutiva incluindo variantes -transparente, Fundos, Textos, Ícones), Estrutural (raio-xp/circular, foco-espessura, espaco-xp/p/m, icone-pequeno/grande), Tipografia Estilo (texto-m-forte, texto-p)"

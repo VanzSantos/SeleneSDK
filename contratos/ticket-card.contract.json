@@ -185,6 +185,15 @@
       "type-style.texto-m-forte",
       "type-style.texto-p",
       "type-style.texto-micro"
+    ],
+    "complementares": [
+      "structural.borda-espessura",
+      "structural.foco-deslocamento",
+      "structural.espaco-pp",
+      "structural.peso-negrito",
+      "semantic.texto-inativo",
+      "semantic.icone-inativo",
+      "semantic.icone-primario"
     ]
   },
   "a11y": {
@@ -244,7 +253,8 @@
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTE (pedido do usuário): (1) o botão '...' ficou bem mais visível — 32px, com borda e fundo de superfície e ícone medium na cor primária (antes 28px, sem fundo, ícone secundário). (2) Botões de mover (cima/baixo e coluna anterior/seguinte) numa fileira no rodapé do card, alternativa por clique ao arrastar. Cada botão só existe se o callback for dado; as pontas ficam desabilitadas. A fileira para o evento de ponteiro e de teclado, para o botão não iniciar o arraste do Kanban (que escuta o card inteiro). Nome acessível por botão e grupo 'Mover <título>'. Contraste: ícone sobre fundo-secundario e sobre fundo-superficie no check:contrast.",
     "AJUSTE (pedido do usuário): os botões de mover (cima, baixo, coluna anterior, próxima coluna) saíram do rodapé e foram para DENTRO do menu '...', depois das ações existentes e separados por um divisor. Cada item só existe se o callback for dado; nas pontas o item fica desabilitado (canMove*). O menu aparece mesmo só com ações de mover. Pointerdown e Enter/Espaço no menu não sobem até o arraste do Kanban (o menu é um portal e os eventos do React sobem pela árvore).",
-    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho)."
+    "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
+    "2026-12-22 — CONTRATO (auditoria 6): 7 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Ícones, Fundos), Estrutural (raio-pp/xp, foco-espessura, espaco-xp/p), Tipografia Estilo (texto-m-forte, texto-p, texto-micro)"
