@@ -10,7 +10,7 @@
     "Gatilho — Button variant='link' iconOnly leftIcon='bell' dentro de um wrapper com área de clique fixa (40x40); o Badge (variant='error', count=quantidade de não lidas, position='top-right') fica ancorado num segundo wrapper do TAMANHO DO ÍCONE (não do wrapper de clique inteiro), pra sobrepor o sino de verdade em vez de flutuar solto num canto; Badge só aparece quando há pelo menos 1 não lida",
     "Drawer reaproveitado, à direita, title='Notificações', size='large'",
     "Abas — 'Todas as mensagens' e 'Somente não lidas' (com a quantidade de não lidas)",
-    "Lista agrupada por group — título (negrito e tom verde claro se não lida), texto, data; ação à esquerda e 'Marcar como lida' à direita",
+    "Lista agrupada por group — título sempre em negrito; fundo verde claro se não lida, cinza bem claro se lida, texto, data; ação à esquerda e 'Marcar como lida' à direita",
     "Checkbox no canto superior direito de cada item — aparece no hover, no foco do teclado, com alguma seleção e sempre em tela de toque",
     "Rodapé fixo — 'Selecionar todas'/'Desmarcar todas'; sem seleção, 'Marcar todas como lidas'; com seleção, 'Apagar' com contador e 'Marcar como lidas'",
     "Lista vazia (sem notificações, ou filtro 'apenas não lidas' sem nenhum resultado) — EmptyState (ícone 'bell', título/descrição variam conforme o motivo de estar vazia)",
@@ -169,7 +169,8 @@
     "AJUSTADO a pedido do usuário — abas só 'Todas' e 'Não lidas' (sai o Switch e as categorias); 'Configurações' sai do rodapé e 'Selecionar' vai para lá; no modo seleção o checkbox substitui o ícone; ações do tipo Revisar, Baixar e Ver conversa sempre na mesma posição. Textos seguem os tokens: título e mensagem em texto-p (14px), data em texto-micro (12px), botões em 16px.",
     "AJUSTADO a pedido do usuário — sai o ícone dos itens; o checkbox aparece no canto superior direito ao passar o mouse (sem modo de seleção); o rodapé tem 'Selecionar todas' e, com seleção, 'Apagar selecionada(s)' em vermelho e 'Marcar como lidas'.",
     "AJUSTADO a pedido do usuário — o botão vira 'Apagar' com o contador de itens selecionados, para os três botões do rodapé caberem com folga.",
-    "AJUSTADO a pedido do usuário — os rótulos das abas passam a ser 'Todas as mensagens' e 'Somente não lidas'."
+    "AJUSTADO a pedido do usuário — os rótulos das abas passam a ser 'Todas as mensagens' e 'Somente não lidas'.",
+    "AJUSTADO a pedido do usuário — o título das lidas também fica em negrito e as lidas ganham fundo cinza bem claro; o que separa lida de não lida é o fundo (cinza ou verde), o 'Marcar como lida' e o texto 'Não lida' para leitor de tela."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"

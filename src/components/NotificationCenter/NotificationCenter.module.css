@@ -86,7 +86,12 @@
   border-radius: var(--raio-pp);
 }
 
-/* não lida: tom verde claro e título em negrito */
+/* lida: cinza bem claro, mais suave que o botão secundário para ele não sumir no fundo */
+.item:not(.itemUnread) {
+  background: color-mix(in srgb, var(--fundo-secundario) 50%, var(--fundo-superficie));
+}
+
+/* não lida: tom verde claro */
 .itemUnread {
   background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
 }
@@ -158,7 +163,7 @@
 .titleRead {
   font-family: var(--texto-p-family);
   font-size: var(--texto-p-size);
-  font-weight: 400;
+  font-weight: 700;
   color: var(--texto-primario);
 }
 
