@@ -3,7 +3,7 @@
   "originalName": "BotaoDeCopiar",
   "oneLiner": "Botão pequeno que copia um texto pra área de transferência, com confirmação visual transiente — ex.: ao lado de uma API key, um link de compartilhamento, um código.",
   "category": "action",
-  "status": "stable",
+  "status": "validation",
   "whenToUse": "Qualquer texto curto (chave, link, código, ID) que o usuário provavelmente vai querer copiar exatamente como está, sem selecionar manualmente.",
   "whenNotToUse": "Copiar um bloco de texto longo/formatado onde a seleção manual já é natural (ex.: parágrafo de um artigo); a ação de 'copiar' já faz parte de um fluxo maior com outros botões — nesse caso, um Button comum com leftIcon='copy-simple' e a lógica de clipboard implementada ali é suficiente, não precisa deste átomo dedicado.",
   "anatomy": [
@@ -124,7 +124,8 @@
     "MANTIDO — sem equivalente no AuroraDS; segue o Button/ícone do sistema com confirmação de cópia. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTE (pedido do usuário): ao copiar, abre um Toast de sucesso (intent success, 3s) via useOptionalToast — que devolve null fora do provider em vez de lançar erro, para o CopyButton não quebrar quem não usa ToastProvider. O check e o aria-label 'Copiado!' continuam.",
-    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo."
+    "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
+    "2026-12-22 — STATUS — volta para validação junto com o Toast (dependência), até o teste com leitor de tela."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ícones: secundario/sucesso/inativo, Fundos), Estrutural (raio-pp, foco-espessura, espaco-xp, icone-pequeno)"
