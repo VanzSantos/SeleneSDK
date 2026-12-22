@@ -11,7 +11,7 @@
     "Drawer reaproveitado, à direita, title='Notificações', size='large'",
     "Abas — 'Todas as mensagens' e 'Somente não lidas' (com a quantidade de não lidas)",
     "Lista agrupada por group — título sempre em negrito; fundo verde claro se não lida, cinza bem claro se lida, texto, data; ação à esquerda",
-    "Coluna da direita: checkbox no canto superior e envelope no canto inferior (fechado = não lida, e clicar marca como lida; aberto = lida). Checkbox no canto superior direito de cada item — aparece no hover, no foco do teclado, com alguma seleção e sempre em tela de toque",
+    "Coluna da direita: checkbox no canto superior e envelope no canto inferior (fechado = não lida, e clicar marca como lida; aberto = lida, e clicar volta para não lida). Checkbox no canto superior direito de cada item — aparece no hover, no foco do teclado, com alguma seleção e sempre em tela de toque",
     "Rodapé fixo — 'Selecionar todas'/'Desmarcar todas'; sem seleção, 'Marcar todas como lidas'; com seleção, 'Apagar' com contador e 'Marcar como lidas'",
     "Lista vazia (sem notificações, ou filtro 'apenas não lidas' sem nenhum resultado) — EmptyState (ícone 'bell', título/descrição variam conforme o motivo de estar vazia)",
     "ConfirmDialog (componente já existente, reaproveitado) — sempre aparece antes de excluir as selecionadas, confirmVariant='destructive', descrição sempre deixa claro que a ação não pode ser desfeita"
@@ -39,6 +39,12 @@
       "type": "function",
       "required": true,
       "description": "(id) => void. Chamado pelo envelope fechado do item e, em loop, por 'Marcar como lidas' da seleção."
+    },
+    {
+      "name": "onMarkAsUnread",
+      "type": "function",
+      "required": false,
+      "description": "(id) => void. Quando existe, o envelope aberto vira botão e volta a mensagem para não lida. Só individual, sem ação em lote."
     },
     {
       "name": "onMarkAllAsRead",
@@ -149,7 +155,8 @@
     "ação de item dentro do texto: a ação principal usa action, sempre na mesma posição",
     "botão de apagar sem nenhuma notificação selecionada",
     "checkbox visível só no hover (precisa aparecer também no foco do teclado e em tela de toque)",
-    "ícone decorativo à esquerda dos itens"
+    "ícone decorativo à esquerda dos itens",
+    "marcar como não lida em lote"
   ],
   "decisions": [
     "Criado a pedido do usuário — 'um elemento na direita [do header], que precisa funcionar como um alerta para mensagens... botão do tipo link, apenas com ícone (sino)... contador de mensagens não lidas... popover ou drawer na direita... apenas não lidas... marcar como não lida... apagar uma a uma, em lote, todas... sempre confirmação antes de apagar'. Pedido explícito: 'Isso deve ser criado como um componente à parte, com contrato específico'.",
@@ -176,7 +183,8 @@
     "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
     "AJUSTADO a pedido do usuário — 'Marcar como lida' vira um envelope abaixo do checkbox: fechado na não lida (clicar marca como lida), aberto na lida. Volta para Validação até nova aprovação.",
     "AJUSTADO a pedido do usuário — o envelope fica no canto inferior direito do item, na mesma vertical do checkbox.",
-    "AJUSTADO a pedido do usuário — a área de clique do envelope passa a ter a altura dos botões de ação (botao-altura, 44px); o ícone mantém o tamanho."
+    "AJUSTADO a pedido do usuário — a área de clique do envelope passa a ter a altura dos botões de ação (botao-altura, 44px); o ícone mantém o tamanho.",
+    "AJUSTADO a pedido do usuário — o envelope aberto também é clicável e marca como não lida, uma por vez (sem ação em lote); o respiro da direita do card passa a igualar o da esquerda."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"

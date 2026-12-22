@@ -27,6 +27,8 @@ export interface NotificationItem {
 export interface NotificationCenterProps {
   notifications: NotificationItem[];
   onMarkAsRead: (id: string) => void;
+  /** Quando existe, o envelope aberto vira botão e volta a mensagem para não lida (só uma por vez). */
+  onMarkAsUnread?: (id: string) => void;
   onMarkAllAsRead: () => void;
   onDeleteMany: (ids: string[]) => void;
   accessibleLabel?: string;
@@ -38,6 +40,7 @@ export interface NotificationCenterProps {
 export function NotificationCenter({
   notifications,
   onMarkAsRead,
+  onMarkAsUnread,
   onMarkAllAsRead,
   onDeleteMany,
   accessibleLabel = "Notificações",
@@ -87,10 +90,9 @@ export function NotificationCenter({
     setSelected(allVisibleSelected ? new Set() : new Set(visible.map((item) => item.id)));
   }
 
-  function markAsRead(id: string) {
-    // o botão some ao marcar: o foco vai para o checkbox do item, para o teclado não se perder
-    document.getElementById(`${uid}item-${id}`)?.querySelector("input")?.focus();
-    onMarkAsRead(id);
+  function toggleRead(item: NotificationItem) {
+    if (item.read) onMarkAsUnread?.(item.id);
+    else onMarkAsRead(item.id);
   }
 
   function markSelectedAsRead() {
@@ -122,7 +124,7 @@ export function NotificationCenter({
           {group.title && <h3 className={styles.groupTitle}>{group.title}</h3>}
           <ul className={styles.list}>
             {group.items.map((item) => (
-              <li key={item.id} id={`${uid}item-${item.id}`} className={`${styles.item} ${item.read ? "" : styles.itemUnread} ${selected.size > 0 ? styles.itemSelecting : ""}`}>
+              <li key={item.id} className={`${styles.item} ${item.read ? "" : styles.itemUnread} ${selected.size > 0 ? styles.itemSelecting : ""}`}>
                 <div className={styles.content}>
                   <span className={item.read ? styles.titleRead : styles.titleUnread}>
                     {!item.read && <span className={styles.srOnly}>Não lida: </span>}
@@ -154,15 +156,15 @@ export function NotificationCenter({
                     />
                   </span>
                   <span className={styles.envelope}>
-                    {item.read ? (
+                    {item.read && !onMarkAsUnread ? (
                       <Icon name="envelope-simple-open" size="medium" color="var(--icone-secundario)" decorative={false} accessibleLabel="Lida" />
                     ) : (
                       <Button
                         variant="link"
                         iconOnly
-                        leftIcon="envelope-simple"
-                        accessibleLabel={`Marcar como lida: ${item.title}`}
-                        onPress={() => markAsRead(item.id)}
+                        leftIcon={item.read ? "envelope-simple-open" : "envelope-simple"}
+                        accessibleLabel={`Marcar como ${item.read ? "não lida" : "lida"}: ${item.title}`}
+                        onPress={() => toggleRead(item)}
                       />
                     )}
                   </span>

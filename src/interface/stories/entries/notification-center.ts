@@ -25,6 +25,7 @@ const story: StoryMeta = {
     },
   ]}
   onMarkAsRead={(id) => marcarComoLida(id)}
+  onMarkAsUnread={(id) => marcarComoNaoLida(id)}
   onMarkAllAsRead={() => marcarTodasComoLidas()}
   onDeleteMany={(ids) => apagarVarias(ids)}
 />`,

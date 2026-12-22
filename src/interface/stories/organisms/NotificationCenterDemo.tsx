@@ -69,6 +69,7 @@ const TRIGGER_CODE = `<NotificationCenter
     },
   ]}
   onMarkAsRead={marcarComoLida}
+  onMarkAsUnread={marcarComoNaoLida}
   onMarkAllAsRead={marcarTodasComoLidas}
   onDeleteMany={apagarVarias}
 />`;
@@ -85,6 +86,7 @@ export function NotificationCenterDemo() {
           <NotificationCenter
             notifications={notifications}
             onMarkAsRead={(id) => setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))}
+            onMarkAsUnread={(id) => setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: false } : n)))}
             onMarkAllAsRead={() => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))}
             onDeleteMany={(ids) => {
               const idSet = new Set(ids);
@@ -99,6 +101,7 @@ export function NotificationCenterDemo() {
           <NotificationCenter
             notifications={allRead}
             onMarkAsRead={(id) => setAllRead((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))}
+            onMarkAsUnread={(id) => setAllRead((prev) => prev.map((n) => (n.id === id ? { ...n, read: false } : n)))}
             onMarkAllAsRead={() => setAllRead((prev) => prev.map((n) => ({ ...n, read: true })))}
             onDeleteMany={(ids) => {
               const idSet = new Set(ids);
@@ -113,6 +116,7 @@ export function NotificationCenterDemo() {
           <NotificationCenter
             notifications={empty}
             onMarkAsRead={(id) => setEmpty((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))}
+            onMarkAsUnread={(id) => setEmpty((prev) => prev.map((n) => (n.id === id ? { ...n, read: false } : n)))}
             onMarkAllAsRead={() => setEmpty((prev) => prev.map((n) => ({ ...n, read: true })))}
             onDeleteMany={(ids) => {
               const idSet = new Set(ids);
