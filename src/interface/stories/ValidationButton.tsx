@@ -19,7 +19,7 @@ export function ValidationButton({ title }: { title: string }) {
     <Button
       variant="secondary"
       fullWidth
-      label="Validar componente"
+      label="Validar"
       leftIcon="check-circle"
       rightIcon="arrow-square-out"
       onPress={() => window.open(validationUrl(title), "_blank", "noopener,noreferrer")}
