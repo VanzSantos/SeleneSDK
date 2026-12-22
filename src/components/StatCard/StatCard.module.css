@@ -5,8 +5,13 @@
 }
 
 .content {
-  margin-top: calc(var(--espaco-pp) * -1);
-  margin-bottom: calc(var(--espaco-pp) * -1);
+  /* 16px nos quatro lados (o Card dá 24px, que ficava folgado) */
+  margin: calc(var(--espaco-pp) * -1);
+}
+
+/* com rodapé, ele encosta na base do Card e define o próprio respiro */
+.withFooter {
+  margin-bottom: calc(var(--espaco-g) * -1);
 }
 
 /* BUG REAL corrigido a pedido do usuário — .header era flex com
@@ -28,20 +33,21 @@
    posicionado, evitando que o texto do label fique embaixo dele. Sem icon,
    .header não precisa desse padding (deixaria espaço vazio à toa). */
 .headerWithIcon {
-  padding-right: 44px;
+  padding-right: 28px;
 }
 
-.iconCircle {
+.headerWithTrend {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espaco-pp);
+}
+
+.icon {
   position: absolute;
   top: 0;
   right: 0;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--raio-circular);
 }
 
 .label {
@@ -66,10 +72,10 @@
 
 .value {
   color: var(--texto-primario);
-  font-family: var(--texto-g-forte-family);
-  font-size: var(--texto-g-forte-size);
-  font-weight: var(--texto-g-forte-weight);
-  line-height: var(--texto-g-forte-line-height);
+  font-family: var(--titulo-p-family);
+  font-size: var(--titulo-p-size);
+  font-weight: var(--titulo-p-weight);
+  line-height: var(--titulo-p-line-height);
 }
 
 /* AJUSTADO a pedido do usuário — rodapé com o indicador de tendência
@@ -82,9 +88,18 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espaco-pp);
-  margin-top: var(--espaco-p);
-  padding-top: var(--espaco-pp);
+  /* anula o padding lateral do Card: a divisória vai de borda a borda */
+  margin: var(--espaco-p) calc(var(--espaco-m) * -1) 0;
+  padding: var(--espaco-p) var(--espaco-m);
   border-top: 1px solid var(--borda-base);
+}
+
+.plainFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-pp);
+  margin-top: var(--espaco-pp);
 }
 
 .footerText {
@@ -93,6 +108,13 @@
   gap: var(--espaco-xp);
   min-width: 0;
   flex-wrap: wrap;
+}
+
+.action {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: var(--texto-micro-size);
+  font-weight: 700;
 }
 
 .trend {
@@ -105,4 +127,8 @@
   color: var(--texto-secundario);
   font-family: var(--texto-micro-family);
   font-size: var(--texto-micro-size);
+}
+
+.footer > svg {
+  flex-shrink: 0;
 }
