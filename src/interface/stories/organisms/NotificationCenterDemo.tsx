@@ -4,16 +4,10 @@ import { Link } from "../../../components/Link/Link";
 import styles from "../Demo.module.css";
 import { DemoCard } from "../DemoCard";
 
-const CATEGORIES = [
-  { value: "contratos", label: "Contratos" },
-  { value: "sistema", label: "Sistema" },
-];
-
 const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
   {
     id: "n1",
     group: "Hoje",
-    category: "contratos",
     icon: "pencil-simple",
     title: "Assine o novo contrato",
     description: "O contrato de prestação de serviços de Ana Souza está pronto. Revise as cláusulas de prazo e reajuste antes de assinar.",
@@ -24,35 +18,30 @@ const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
   {
     id: "n2",
     group: "Hoje",
-    category: "sistema",
     icon: "info",
     title: "Nova política de senhas",
     description: (
       <>
-        A partir de segunda, a senha precisa ter pelo menos 12 caracteres. <Link href="https://example.com/politica" label="Leia a política completa" external underline />
+        A partir de segunda, a senha precisa ter pelo menos 12 caracteres. Veja também as <Link href="https://example.com/dicas" label="dicas de segurança" external underline />.
       </>
     ),
     timestamp: "Hoje • há 2 horas",
     read: false,
+    action: { label: "Ler política", href: "https://example.com/politica", external: true },
   },
   {
     id: "n3",
     group: "Ontem",
-    category: "contratos",
     icon: "chat-circle-text",
     title: "Novo comentário no contrato #4521",
-    description: (
-      <>
-        Bruno Lima comentou: “o anexo veio sem a página de assinaturas, consegue reenviar?”. <Link href="#/notification-center/codigo" label="Ver conversa" underline />
-      </>
-    ),
+    description: "Bruno Lima comentou: “o anexo veio sem a página de assinaturas, consegue reenviar?”.",
     timestamp: "Ontem • 17h08",
     read: false,
+    action: { label: "Ver conversa", href: "#/notification-center/codigo" },
   },
   {
     id: "n4",
     group: "Ontem",
-    category: "sistema",
     icon: "download-simple",
     title: "Relatório de agosto disponível",
     description: "O relatório mensal já pode ser baixado. Ele fica disponível por 30 dias.",
@@ -63,7 +52,6 @@ const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
   {
     id: "n5",
     group: "15 de abril",
-    category: "sistema",
     icon: "calendar",
     title: "Manutenção agendada",
     description: "O sistema ficará indisponível no domingo, das 02h às 04h.",
@@ -72,6 +60,25 @@ const NOTIFICATIONS_INICIAIS: NotificationItem[] = [
   },
 ];
 
+/* escrito à mão: o gerador automático não sabe mostrar o JSX dentro de description */
+const TRIGGER_CODE = `<NotificationCenter
+  notifications={[
+    {
+      id: "n2",
+      group: "Hoje",
+      icon: "info",
+      title: "Nova política de senhas",
+      description: <>Veja também as <Link href="/dicas" label="dicas de segurança" external underline />.</>,
+      timestamp: "Hoje • há 2 horas",
+      read: false,
+      action: { label: "Ler política", href: "/politica", external: true },
+    },
+  ]}
+  onMarkAsRead={marcarComoLida}
+  onMarkAllAsRead={marcarTodasComoLidas}
+  onDeleteMany={apagarVarias}
+/>`;
+
 export function NotificationCenterDemo() {
   const [notifications, setNotifications] = useState<NotificationItem[]>(NOTIFICATIONS_INICIAIS);
   const [allRead, setAllRead] = useState<NotificationItem[]>(NOTIFICATIONS_INICIAIS.map((n) => ({ ...n, read: true })));
@@ -79,11 +86,9 @@ export function NotificationCenterDemo() {
 
   return (
     <div className={styles.cards}>
-      <DemoCard title="Gatilho" description="Clique no sino: abas, datas, links, ações por item e rodapé.">
+      <DemoCard title="Gatilho" code={TRIGGER_CODE} description="Clique no sino: abas Todas e Não lidas, datas, links, ações e rodapé.">
         <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--fundo-secundario)", borderRadius: "var(--raio-pp)" }}>
           <NotificationCenter
-            categories={CATEGORIES}
-            onOpenSettings={() => {}}
             notifications={notifications}
             onMarkAsRead={(id) => setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))}
             onMarkAllAsRead={() => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))}
@@ -95,10 +100,9 @@ export function NotificationCenterDemo() {
         </div>
       </DemoCard>
 
-      <DemoCard title={"Estado \"filtered-empty\""} description={"Todas já lidas; abra e ative o filtro \"só não lidas\" pra ver a lista filtrada vazia."}>
+      <DemoCard title={"Estado \"filtered-empty\""} description={"Todas já lidas; abra a aba Não lidas pra ver a lista vazia."}>
         <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--fundo-secundario)", borderRadius: "var(--raio-pp)" }}>
           <NotificationCenter
-            categories={CATEGORIES}
             notifications={allRead}
             onMarkAsRead={(id) => setAllRead((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))}
             onMarkAllAsRead={() => setAllRead((prev) => prev.map((n) => ({ ...n, read: true })))}

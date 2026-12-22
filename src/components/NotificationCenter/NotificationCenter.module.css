@@ -57,7 +57,8 @@
 .footer {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  min-height: var(--botao-altura);
   gap: var(--espaco-g);
   flex-shrink: 0;
   padding-top: var(--espaco-m);
@@ -95,9 +96,12 @@
   background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
 }
 
+/* mesma largura para o ícone e o checkbox: o texto não se mexe ao selecionar */
 .itemIcon {
   position: relative;
   display: inline-flex;
+  justify-content: center;
+  width: var(--icone-grande);
   flex-shrink: 0;
 }
 
@@ -125,6 +129,18 @@
   align-items: center;
   gap: var(--espaco-m);
   margin-top: var(--espaco-pp);
+}
+
+/* ação à esquerda e "Marcar como lida" à direita, na mesma posição em todos os itens */
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--botao-altura);
+  font-size: var(--texto-rotulo-botao-size);
+}
+
+.markRead {
+  margin-left: auto;
 }
 
 .titleUnread {
