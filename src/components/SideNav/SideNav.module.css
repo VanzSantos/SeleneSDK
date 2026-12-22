@@ -396,6 +396,7 @@
 
   /* a barra é fixa: o contêiner do SideNav reserva a altura dela */
   *:has(> .mobileBar) {
+    box-sizing: border-box;
     padding-top: calc(var(--controle-medio) + var(--espaco-m));
   }
 }

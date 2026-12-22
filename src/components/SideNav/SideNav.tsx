@@ -67,6 +67,9 @@ export interface SideNavProps {
       rodapé com apresentação DIFERENTE no mobile (ex.: um collapse inline
       em vez do Popover usado no desktop) sem duplicar a árvore/Drawer. */
   footerMobile?: ReactNode;
+  /** Logo da barra do celular. Use quando header tiver mais que o logo (ex.: uma busca);
+      omitido = header, ou headerCollapsed. */
+  mobileLogo?: ReactNode;
 }
 
 const MAX_DEPTH = 4;
@@ -168,6 +171,7 @@ export function SideNav({
   mobileOpen: mobileOpenProp,
   onMobileOpenChange,
   footerMobile,
+  mobileLogo,
 }: SideNavProps) {
   validateItems(items, 1);
   const uid = useId();
@@ -221,7 +225,7 @@ export function SideNav({
           página) — SideNav continua dono só do Drawer/árvore de navegação. */}
       {!mobileControlled && (
         <div className={styles.mobileBar}>
-          <div className={styles.mobileLogo}>{header ?? headerCollapsed}</div>
+          <div className={styles.mobileLogo}>{mobileLogo ?? header ?? headerCollapsed}</div>
           <button
             type="button"
             className={styles.hamburger}

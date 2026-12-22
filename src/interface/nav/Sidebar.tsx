@@ -186,6 +186,7 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
       openKeys={searching ? items.map((item) => item.key) : openKeys}
       onOpenKeysChange={(keys) => { if (!searching) setOpenKeys(keys); }}
       accessibleLabel="Navegação de componentes"
+      mobileLogo={<Brand icon="moon" name="SeleneSDK" />}
       header={
         <div className={styles.header}>
           <Brand icon="moon" name="SeleneSDK" />
