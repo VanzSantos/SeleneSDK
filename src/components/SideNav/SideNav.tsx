@@ -126,7 +126,7 @@ function SideNavTree({ items, depth, idPrefix, openKeys, onOpenKeysChange }: Tre
                 onClick={() => toggle(item.key, isOpen)}
               >
                 <span className={styles.groupLabel}>
-                  {item.icon && <Icon name={item.icon} size="small" color="var(--icone-secundario)" decorative />}
+                  {item.icon && <Icon name={item.icon} size="small" weight="bold" color="var(--icone-secundario)" decorative />}
                   {item.label}
                 </span>
                 <span className={isOpen ? styles.caretOpen : styles.caret}>
@@ -148,7 +148,7 @@ function SideNavTree({ items, depth, idPrefix, openKeys, onOpenKeysChange }: Tre
 
         return (
           <li key={item.key} className={styles.item}>
-            <Link href={item.href!} label={item.label} leftIcon={item.icon} current={item.active} />
+            <Link href={item.href!} label={item.label} leftIcon={item.icon} iconWeight="bold" current={item.active} />
           </li>
         );
       })}
@@ -305,7 +305,7 @@ export function SideNav({
                 item.children ? (
                   <li key={item.key}>
                     <button type="button" className={styles.railItem} aria-label={item.label}>
-                      {item.icon && <Icon name={item.icon} size="medium" color="var(--texto-primario)" decorative />}
+                      {item.icon && <Icon name={item.icon} size="small" weight="bold" color="var(--icone-secundario)" decorative />}
                     </button>
                   </li>
                 ) : (
@@ -319,7 +319,7 @@ export function SideNav({
                       {/* Cor sempre texto-primario aqui — hover/ativo (verde +
                           branco) é resolvido via CSS (.railItem:hover/[aria-current],
                           mesmo mecanismo de override de fill em SideNav.module.css). */}
-                      {item.icon && <Icon name={item.icon} size="medium" color="var(--texto-primario)" decorative />}
+                      {item.icon && <Icon name={item.icon} size="small" weight="bold" color="var(--texto-primario)" decorative />}
                     </a>
                   </li>
                 )

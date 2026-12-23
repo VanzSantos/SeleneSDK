@@ -16,9 +16,7 @@ export function DrawerDemo() {
   return (
     <div className={styles.cards}>
       <DemoCard title="modal=true" description="Padrão. bloqueia, igual Modal.">
-        <button type="button" className={styles.trigger} onClick={() => setBloqueante(true)}>
-          Abrir Drawer bloqueante
-        </button>
+        <Button variant="secondary" label="Abrir Drawer bloqueante" onPress={() => setBloqueante(true)} />
         <Drawer open={bloqueante} onClose={() => setBloqueante(false)} title="Detalhes do item">
           <p style={{ margin: 0 }}>
             Com backdrop, focus trap e Esc nativos — tente clicar fora ou apertar Esc.
@@ -28,16 +26,8 @@ export function DrawerDemo() {
 
       <DemoCard title="modal=false" description="Persistente, resto da página continua interativo.">
         <div className={styles.row}>
-          <button type="button" className={styles.trigger} onClick={() => setPersistente(true)}>
-            Abrir Drawer persistente
-          </button>
-          <button
-            type="button"
-            className={styles.trigger}
-            onClick={() => setContador((c) => c + 1)}
-          >
-            Contador: {contador}
-          </button>
+          <Button variant="secondary" label="Abrir Drawer persistente" onPress={() => setPersistente(true)} />
+          <Button variant="secondary" label={`Contador: ${contador}`} onPress={() => setContador((c) => c + 1)} />
         </div>
         <Drawer
           open={persistente}
@@ -53,9 +43,7 @@ export function DrawerDemo() {
       </DemoCard>
 
       <DemoCard title="layout=&quot;push&quot;" description="Só com modal=false. fica AO LADO do conteúdo, empurrando em vez de sobrepor. O consumidor precisa colocar o Drawer no mesmo container flex do conteúdo (Datatable não sabe disso sozinho).">
-        <button type="button" className={styles.trigger} onClick={() => setEmpurrando((v) => !v)}>
-          {empurrando ? "Fechar" : "Abrir"} painel lateral (push)
-        </button>
+        <Button variant="secondary" label={`${empurrando ? "Fechar" : "Abrir"} painel lateral (push)`} onPress={() => setEmpurrando((v) => !v)} />
         <div
           style={{
             display: "flex",
@@ -94,12 +82,8 @@ export function DrawerDemo() {
 
       <DemoCard title="Tamanhos" description="Largura.">
         <div className={styles.row}>
-          <button type="button" className={styles.trigger} onClick={() => setPequeno(true)}>
-            small (320px)
-          </button>
-          <button type="button" className={styles.trigger} onClick={() => setGrande(true)}>
-            large (560px)
-          </button>
+          <Button variant="secondary" label="small (320px)" onPress={() => setPequeno(true)} />
+          <Button variant="secondary" label="large (560px)" onPress={() => setGrande(true)} />
         </div>
         <Drawer open={pequeno} onClose={() => setPequeno(false)} title="Pequeno" size="small">
           <p style={{ margin: 0 }}>320px de largura.</p>
@@ -110,9 +94,7 @@ export function DrawerDemo() {
       </DemoCard>
 
       <DemoCard title="dismissible=false">
-        <button type="button" className={styles.trigger} onClick={() => setNaoDismissible(true)}>
-          Abrir Drawer não-dismissible
-        </button>
+        <Button variant="secondary" label="Abrir Drawer não-dismissible" onPress={() => setNaoDismissible(true)} />
         <Drawer
           open={naoDismissible}
           onClose={() => setNaoDismissible(false)}

@@ -1,4 +1,4 @@
-import { Icon, type IconName } from "../Icon/Icon";
+import { Icon, type IconName, type IconWeight } from "../Icon/Icon";
 import styles from "./Link.module.css";
 
 export type LinkState = "default" | "disabled";
@@ -10,6 +10,7 @@ export interface LinkProps {
   underline?: boolean;
   leftIcon?: IconName;
   rightIcon?: IconName;
+  iconWeight?: IconWeight;
   state?: LinkState;
   onPress?: () => void;
   current?: boolean;
@@ -22,6 +23,7 @@ export function Link({
   underline = false,
   leftIcon,
   rightIcon,
+  iconWeight,
   state = "default",
   onPress,
   current = false,
@@ -47,7 +49,7 @@ export function Link({
       aria-current={current ? "page" : undefined}
       onClick={() => !disabled && onPress?.()}
     >
-      {leftIcon && <Icon name={leftIcon} size="small" color={iconColor} decorative />}
+      {leftIcon && <Icon name={leftIcon} size="small" weight={iconWeight} color={iconColor} decorative />}
       <span>{label}</span>
       {external ? (
         <>
@@ -55,7 +57,7 @@ export function Link({
           <span className={styles.visuallyHidden}>(abre em nova aba)</span>
         </>
       ) : (
-        rightIcon && <Icon name={rightIcon} size="small" color={iconColor} decorative />
+        rightIcon && <Icon name={rightIcon} size="small" weight={iconWeight} color={iconColor} decorative />
       )}
     </a>
   );

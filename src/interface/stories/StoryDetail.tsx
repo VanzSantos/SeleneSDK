@@ -121,6 +121,11 @@ export function StoryDetail({ story, theme, initialSection }: { story: StoryMeta
           {story.description && <p className={styles.description}>{story.description}</p>}
         </div>
 
+        <div className={`${styles.feedback} ${styles.mobileActions}`}>
+          {story.status === "validation" && <ValidationButton title={story.title} />}
+          <FeedbackButton title={story.title} storyId={story.id} theme={theme} />
+        </div>
+
         <UsageNotice status={story.status} contractSource={contractSource} />
 
         {story.previewAsCards ? (

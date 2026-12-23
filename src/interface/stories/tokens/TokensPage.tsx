@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Badge } from "../../../components/Badge/Badge";
 import { Button } from "../../../components/Button/Button";
+import { Datatable } from "../../../components/Datatable/Datatable";
 import { Link } from "../../../components/Link/Link";
 import { OnThisPage, scrollToSection, type TocItem } from "../OnThisPage";
 import { SectionCard } from "../SectionCard";
@@ -144,25 +145,56 @@ function backgroundFor(name: string): string {
   return SIGNAL_TEXT.test(name) && isColor(resolveCssVar(pair).light) ? pair : "fundo-superficie";
 }
 
-function Contrast({ name, light, dark }: { name: string; light: string | null; dark: string | null }) {
-  if (NO_SURFACE_CONTRAST.has(name)) {
-    return <span className={styles.muted}>cor fixa pra fundos sólidos — o contraste depende do fundo escolhido</span>;
-  }
-  const bgName = backgroundFor(name);
-  const bg = resolveCssVar(bgName);
-  const rl = contrastRatio(light, bg.light);
-  const rd = contrastRatio(dark, bg.dark);
-  if (rl === null || rd === null) return null;
-  const ok = rl >= 4.5 && rd >= 4.5;
+type Mode = "light" | "dark";
+
+/** Uma cor em um dos modos: amostra, valor e, nos textos, o contraste contra o fundo daquele modo. */
+function ModeValue({ row, mode }: { row: RowDef; mode: Mode }) {
+  const token = resolveToken(`${row.ns}.${row.name}`);
+  const value = isPrimitiveColor(row) ? token.light : token[mode];
+  const bgName = backgroundFor(row.name);
+  const ratio = row.contrast && !NO_SURFACE_CONTRAST.has(row.name) ? contrastRatio(value, resolveCssVar(bgName)[mode]) : null;
   // texto-inativo é só pra elementos desabilitados, que a WCAG isenta de contraste mínimo
-  const disabledOnly = name === "texto-inativo";
+  const disabledOnly = row.name === "texto-inativo";
   return (
-    <span className={styles.contrast}>
-      <Badge variant={ok ? "success" : disabledOnly ? "neutral" : "warning"} label={ok ? "AA" : disabledOnly ? "só desabilitado" : "abaixo de AA"} />
-      <span className={styles.muted}>
-        sobre {bgName}: claro {formatRatio(rl)} · escuro {formatRatio(rd)}
+    <span className={styles.cellValue}>
+      <span className={styles.primGroup}>
+        <span className={styles.primSwatch} style={{ background: value ?? undefined }} />
+        <code>{value}</code>
       </span>
+      {ratio !== null && (
+        <span className={styles.contrast}>
+          <Badge variant={ratio >= 4.5 ? "success" : disabledOnly ? "neutral" : "warning"} label={ratio >= 4.5 ? "AA" : disabledOnly ? "só desabilitado" : "abaixo de AA"} />
+          <span className={styles.muted}>{formatRatio(ratio)} sobre {bgName}</span>
+        </span>
+      )}
+      {row.contrast && mode === "light" && NO_SURFACE_CONTRAST.has(row.name) && (
+        <span className={styles.muted}>cor fixa: o contraste depende do fundo sólido</span>
+      )}
     </span>
+  );
+}
+
+function ColorTable({ rows, label }: { rows: RowDef[]; label: string }) {
+  return (
+    <Datatable
+      variant="plain"
+      accessibleLabel={label}
+      rowKey="name"
+      data={rows as unknown as Record<string, unknown>[]}
+      columns={[
+        { key: "name", header: "Token", render: (_value, row) => <code className={styles.tokenName}>--{String(row.name)}</code> },
+        { key: "light", header: "Modo claro", render: (_value, row) => <ModeValue row={row as unknown as RowDef} mode="light" /> },
+        { key: "dark", header: "Modo escuro", render: (_value, row) => <ModeValue row={row as unknown as RowDef} mode="dark" /> },
+        {
+          key: "users",
+          header: "Usado por",
+          render: (_value, row) => {
+            const def = row as unknown as RowDef;
+            return def.ns === "primitive" ? <span className={styles.muted}>só base da escala</span> : <UsedBy name={def.name} />;
+          },
+        },
+      ]}
+    />
   );
 }
 
@@ -176,15 +208,7 @@ function TokenRow({ row }: { row: RowDef }) {
         <code className={styles.muted}>{path}</code>
       </div>
       <div className={styles.cellValue} role="cell">
-        {isPrimitiveColor(row) && token.kind === "color" ? (
-          <span className={styles.primGroup}>
-            <span className={styles.primSwatch} style={{ background: token.light ?? undefined }} />
-            <code>{token.light}</code>
-          </span>
-        ) : (
-          <TokenVisual token={token} />
-        )}
-        {row.contrast && <Contrast name={row.name} light={token.light} dark={token.dark} />}
+        <TokenVisual token={token} />
       </div>
       <div className={styles.cellUsers} role="cell">
         {row.ns === "primitive" ? <span className={styles.muted}>só base da escala</span> : <UsedBy name={row.name} />}
@@ -229,14 +253,21 @@ export function TokensPage({ story, theme, initialSection }: { story: StoryMeta;
           </header>
           {story.description && <p className={layout.description}>{story.description}</p>}
           <p className={styles.source}>
-            Lido de <code>tokens/tokens.css</code>, a fonte real dos valores. Ele traz as 5 coleções do Figma
-            (<code>tokens.json</code>); o tema escuro é ajustado à mão por contraste e não copia o modo Escuro do Figma.
+            Lido de <code>tokens/tokens.css</code>, a fonte real dos valores.
           </p>
+        </div>
+
+        <div className={`${layout.feedback} ${layout.mobileActions}`}>
+          <FeedbackButton title={story.title} storyId={story.id} theme={theme} />
         </div>
 
         {sections.map((section) => (
           <SectionCard key={section.id} id={section.id} title={section.title}>
-            <TokenTable rows={section.rows} label={section.title} />
+            {story.tokenPage === "cores" || !story.tokenPage ? (
+              <ColorTable rows={section.rows} label={section.title} />
+            ) : (
+              <TokenTable rows={section.rows} label={section.title} />
+            )}
           </SectionCard>
         ))}
       </div>

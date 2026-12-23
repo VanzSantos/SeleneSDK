@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { EmptyState } from "../components/EmptyState/EmptyState";
-import { Sidebar, ICON_LIBRARY_ID, ABOUT_ID, NOTES_ID } from "./nav/Sidebar";
+import { Sidebar } from "./nav/Sidebar";
+import { ICON_LIBRARY_ID, ABOUT_ID, NOTES_ID } from "./nav/menu";
 import { ALL_STORIES, HIDDEN_IDS, STORIES } from "./stories/registry";
 import { StoryDetail } from "./stories/StoryDetail";
 import { TokensPage } from "./stories/tokens/TokensPage";
@@ -9,6 +10,7 @@ import { AboutPage } from "./stories/AboutPage";
 import { ReleaseNotesPage } from "./stories/ReleaseNotesPage";
 import { ProtoTablePage } from "./prototable/ProtoTablePage";
 import { SCREENS } from "./prototable/registry";
+import { isSectionPage, SectionPage, sectionTitle } from "./stories/SectionPage";
 import { useTheme } from "./theme/useTheme";
 import styles from "./App.module.css";
 
@@ -76,7 +78,7 @@ export function App() {
   useEffect(() => {
     if (standaloneId) return;
     const screen =
-      mode === "prototable" ? "ProtoTable" : selectedId === ICON_LIBRARY_ID ? "Ícones (Phosphor)" : selectedId === ABOUT_ID ? "Boas-vindas" : selectedId === NOTES_ID ? "Notas de versão" : HIDDEN_IDS.has(selectedId) ? "Disponível em breve" : story?.title;
+      mode === "prototable" ? "ProtoTable" : selectedId === ICON_LIBRARY_ID ? "Ícones (Phosphor)" : selectedId === ABOUT_ID ? "Boas-vindas" : selectedId === NOTES_ID ? "Notas de versão" : HIDDEN_IDS.has(selectedId) ? "Disponível em breve" : isSectionPage(selectedId) ? sectionTitle(selectedId) : story?.title;
     document.title = screen ? `${screen} · SeleneSDK` : "SeleneSDK";
   }, [standaloneId, mode, selectedId, story?.title]);
   /* Protótipos ProtoTable-only (sem entrada em stories/registry.ts — pedido
@@ -140,6 +142,8 @@ export function App() {
               <ReleaseNotesPage initialSection={route.section} />
             ) : selectedId === ICON_LIBRARY_ID ? (
               <IconLibrary />
+            ) : isSectionPage(selectedId) ? (
+              <SectionPage key={selectedId} id={selectedId} initialSection={route.section} />
             ) : story?.tokenPage ? (
               <TokensPage key={story.id} story={story} theme={theme} initialSection={route.section} />
             ) : story ? (

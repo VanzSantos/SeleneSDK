@@ -1,3 +1,4 @@
+import { Button } from "../../../components/Button/Button";
 import { useState } from "react";
 import { SideNav } from "../../../components/SideNav/SideNav";
 import { Avatar } from "../../../components/Avatar/Avatar";
@@ -146,12 +147,8 @@ export function SideNavDemo() {
             footer={<Avatar name="Ana Souza" size="small" />}
           />
           <div className={styles.pageArea} style={{ flex: 1, padding: 16 }}>
-            <button type="button" className={styles.trigger} onClick={() => setRota("/")}>
-              Simular rota: /
-            </button>{" "}
-            <button type="button" className={styles.trigger} onClick={() => setRota("/pedidos")}>
-              Simular rota: /pedidos
-            </button>
+            <Button variant="secondary" label="Simular rota: /" onPress={() => setRota("/")} />{" "}
+            <Button variant="secondary" label="Simular rota: /pedidos" onPress={() => setRota("/pedidos")} />
           </div>
         </div>
       </DemoCard>
@@ -208,9 +205,7 @@ export function SideNavDemo() {
 
       <DemoCard title="mobileOpen/onMobileOpenChange" description="Modo controlado: o hambúrguer embutido some, o consumidor desenha o próprio gatilho (botão abaixo) e controla o mesmo Drawer por fora.">
         <div className={styles.pageArea} style={{ padding: 16, display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-start" }}>
-          <button type="button" className={styles.trigger} onClick={() => setMobileOpen(true)}>
-            Abrir navegação (gatilho próprio do consumidor)
-          </button>
+          <Button variant="secondary" label="Abrir navegação (gatilho próprio do consumidor)" onPress={() => setMobileOpen(true)} />
           <SideNav items={flatItems} mobileOpen={mobileOpen} onMobileOpenChange={setMobileOpen} header={<strong style={{ fontSize: 16 }}>SeleneSDK</strong>} />
         </div>
       </DemoCard>

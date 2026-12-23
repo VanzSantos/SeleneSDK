@@ -4,30 +4,19 @@ import { Chip } from "../../components/Chip/Chip";
 import { TextField } from "../../components/TextField/TextField";
 import { normalizeForSearch } from "../../components/shared/normalizeForSearch";
 import { Icon } from "../../components/Icon/Icon";
-import { GROUP_ORDER, STORIES } from "../stories/registry";
-import type { StoryGroup } from "../stories/types";
+import { STORIES } from "../stories/registry";
+import { buildItems, hrefForStory, NOTES_ID } from "./menu";
 import { ThemeToggle } from "../theme/ThemeToggle";
 import type { Theme, ThemePreference } from "../theme/useTheme";
 import styles from "./Sidebar.module.css";
-
-export const ICON_LIBRARY_ID = "__icon-library__";
-export const ABOUT_ID = "__sobre__";
-export const NOTES_ID = "__versoes__";
-
-/** Href de cada tela do Playground — hash da URL, o que dá link direto pra cada
-    componente sem biblioteca de rotas (SideNav só navega por href). */
-export function hrefForStory(id: string) {
-  return `#/${encodeURIComponent(id)}`;
-}
 
 /** Marca de status à esquerda do nome. Rascunho e Validação: nome em cinza mais claro + bolinha
     colorida. Pronto: nome normal + tracinho na cor do texto. SideNav só recebe `label`, então a
     marca vem de CSS por href. */
 /* Marca de status na sidenav: só forma, em cinza (mesma cor do chevron das
    categorias), então não depende de cor pra ser entendida.
-   - draft: bolinha vazada · validation: bolinha cheia
-   - stable: sem marca (estado esperado), mas o espaço é reservado pra os nomes
-     ficarem alinhados · deprecated: X (Close). */
+   - draft: bolinha vazada · validation: bolinha cheia · deprecated: X (Close)
+   - stable e itens sem status: sem marca e sem espaço reservado. */
 const STATUS_MARK = {
   draft: { text: "em rascunho", mark: "ring", dim: true },
   validation: { text: "em validação", mark: "dot", dim: true },
@@ -43,21 +32,21 @@ const MARK_SIZE = "width:var(--espaco-pp);height:var(--espaco-pp);border-radius:
 function statusMarkCss() {
   return (Object.keys(STATUS_MARK) as (keyof typeof STATUS_MARK)[])
     .map((status) => {
-      const links = STORIES.filter((story) => story.status === status).map((story) => `a[href="${hrefForStory(story.id)}"]`);
-      if (links.length === 0) return "";
+      const links = STORIES.filter((story) => story.status === status).map((story) => `nav[aria-label="Navegação de componentes"] a[href="${hrefForStory(story.id)}"]`);
+      if (links.length === 0 || STATUS_MARK[status].mark === "none") return "";
       const { text, mark, dim } = STATUS_MARK[status];
       const faded = "faded" in STATUS_MARK[status];
       const markColor = faded ? "var(--icone-inativo)" : MARK_COLOR;
       const paint =
         mark === "ring" ? `background:transparent;border:var(--borda-espessura) solid ${MARK_COLOR}`
         : mark === "dot" ? `background:${MARK_COLOR}`
-        : mark === "x" ? `background:${markColor};border-radius:0;-webkit-mask:${X_MASK} center/contain no-repeat;mask:${X_MASK} center/contain no-repeat`
-        : "background:transparent";
+        : `background:${markColor};border-radius:0;-webkit-mask:${X_MASK} center/contain no-repeat;mask:${X_MASK} center/contain no-repeat`;
       const onGreen = links.flatMap((link) => [`${link}:hover::before`, `${link}[aria-current="page"]::before`]).join(",");
-      const onGreenPaint = mark === "ring" ? "border-color:var(--texto-invertido)" : mark === "none" ? "" : "background:var(--texto-invertido)";
+      const onGreenPaint = mark === "ring" ? "border-color:var(--texto-invertido)" : "background:var(--texto-invertido)";
       return `${links.join(",")}{gap:var(--espaco-pp);${dim ? `color:var(${faded ? "--texto-placeholder" : "--texto-secundario"});` : ""}}
 ${links.map((link) => `${link}::before`).join(",")}{content:"" / "${text}";flex-shrink:0;${MARK_SIZE};${paint}}
-${onGreenPaint ? `${onGreen}{${onGreenPaint}}\n` : ""}`;
+${onGreen}{${onGreenPaint}}
+`;
     })
     .join("\n");
 }
@@ -70,42 +59,34 @@ function dividerAfterAboutCss() {
   return `li:has(> a[href="${hrefForStory(NOTES_ID)}"]){border-radius:0;padding-bottom:15px;margin-bottom:8px;border-bottom:var(--borda-espessura) solid var(--borda-base)}`;
 }
 
-/* Os itens de dentro de uma categoria não têm recuo próprio: a bolinha (ou o X) de status fica no
-   mesmo alinhamento do texto da categoria, e o nome do componente vem logo depois dela. O recuo vem
-   de um style inline do SideNav, daí o !important, só neste menu. */
+/* TESTE de organização. Nível 2 alinha com o nome do item pai (depois do ícone); nível 3 ganha um recuo.
+   O recuo do SideNav vem de um style inline, daí o !important, só neste menu. */
 function nestedAlignmentCss() {
-  return `nav[aria-label="Navegação de componentes"] ul ul{padding-left:0!important}`;
+  const nav = `nav[aria-label="Navegação de componentes"]`;
+  return `${nav} ul ul{padding-left:var(--espaco-gg)!important}${nav} ul ul ul{padding-left:var(--espaco-m)!important}${nav} button[aria-label="Recolher menu"],${nav} button[aria-label="Expandir menu"]{align-self:flex-start;flex-shrink:0}`;
 }
 
-function buildItems(selectedId: string): SideNavItem[] {
-  // "Boas-vindas" é um item direto (sem grupo): a página tem os assuntos em cards e o menu "Nesta página".
-  const about: SideNavItem = { key: ABOUT_ID, label: "Boas-vindas", href: hrefForStory(ABOUT_ID), active: selectedId === ABOUT_ID };
-  const notes: SideNavItem = { key: NOTES_ID, label: "Notas de versão", href: hrefForStory(NOTES_ID), active: selectedId === NOTES_ID };
-  const groups: SideNavItem[] = [about, notes, ...GROUP_ORDER.map((group) => ({
-    key: `grupo-${group}`,
-    label: group,
-    children: STORIES.filter((story) => story.group === (group as StoryGroup)).map((story) => ({
-      key: story.id,
-      label: story.title,
-      href: hrefForStory(story.id),
-      active: selectedId === story.id,
-    })),
-  })).filter((group) => group.children!.length > 0)];
-
-  groups.push({
-    key: "grupo-icones",
-    label: "Biblioteca de Ícones",
-    children: [
-      {
-        key: ICON_LIBRARY_ID,
-        label: "Ícones (Phosphor)",
-        href: hrefForStory(ICON_LIBRARY_ID),
-        active: selectedId === ICON_LIBRARY_ID,
-      },
-    ],
+/** Chaves dos grupos que levam até a página atual. */
+function activeKeys(items: SideNavItem[]): string[] {
+  return items.flatMap((item) => {
+    if (!item.children) return [];
+    const inner = activeKeys(item.children);
+    return inner.length || item.children.some((child) => child.active) ? [item.key, ...inner] : [];
   });
-  return groups;
 }
+
+function filterItems(items: SideNavItem[], query: string): SideNavItem[] {
+  return items.flatMap((item) => {
+    if (!item.children) return normalizeForSearch(item.label).includes(query) ? [item] : [];
+    const children = filterItems(item.children, query);
+    return children.length ? [{ ...item, children }] : [];
+  });
+}
+
+const leaves = (items: SideNavItem[]): SideNavItem[] => items.flatMap((item) => item.children ? leaves(item.children) : [item]);
+const groupKeys = (items: SideNavItem[]): string[] => items.flatMap((item) => item.children ? [item.key, ...groupKeys(item.children)] : []);
+
+const NARROW = "(max-width: 1100px)";
 
 interface SidebarProps {
   selectedId: string;
@@ -140,26 +121,27 @@ export function SidebarFooter({ theme, onThemePreferenceChange }: {
 }
 
 export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarProps) {
-  // Abre somente o grupo que contém a página atual, sem persistência adicional.
-  const [openKeys, setOpenKeys] = useState<string[]>(() =>
-    buildItems(selectedId).filter((group) => group.children?.some((item) => item.active)).map((group) => group.key)
-  );
+  // Abre somente os grupos que contêm a página atual, sem persistência adicional.
+  const [openKeys, setOpenKeys] = useState<string[]>(() => activeKeys(buildItems(selectedId)));
 
   useEffect(() => {
-    const activeGroup = buildItems(selectedId).find((group) => group.children?.some((item) => item.active));
-    if (activeGroup) {
-      setOpenKeys((keys) => keys.includes(activeGroup.key) ? keys : [...keys, activeGroup.key]);
-    }
+    const active = activeKeys(buildItems(selectedId));
+    setOpenKeys((keys) => active.every((key) => keys.includes(key)) ? keys : [...new Set([...keys, ...active])]);
   }, [selectedId]);
 
+  // Janela estreita: o menu recolhe sozinho, pra sobrar largura pro conteúdo e pro "Nesta página".
+  const [collapsed, setCollapsed] = useState(() => window.matchMedia(NARROW).matches);
+  useEffect(() => {
+    const media = window.matchMedia(NARROW);
+    const update = () => setCollapsed(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
   const [query, setQuery] = useState("");
   const normalizedQuery = normalizeForSearch(query.trim());
   const searching = normalizedQuery.length > 0;
   const allItems = buildItems(selectedId);
-  const items = searching
-    ? allItems.map((group) => ({ ...group, children: group.children?.filter((item) => normalizeForSearch(item.label).includes(normalizedQuery)) }))
-      .filter((group) => group.children?.length)
-    : allItems;
+  const items = searching ? filterItems(allItems, normalizedQuery) : allItems;
   const lastVisiblePage = useRef<string | null>(null);
   useEffect(() => {
     if (lastVisiblePage.current === selectedId) return;
@@ -171,7 +153,7 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
     }
   }, [selectedId, openKeys, searching]);
 
-  const resultCount = items.reduce((count, group) => count + (group.children?.length ?? 0), 0);
+  const resultCount = leaves(items).length;
 
   function clearSearch(container: HTMLElement) {
     setQuery("");
@@ -183,9 +165,13 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
     <style>{statusMarkCss()}{dividerAfterAboutCss()}{nestedAlignmentCss()}</style>
     <SideNav
       items={items}
-      openKeys={searching ? items.map((item) => item.key) : openKeys}
+      openKeys={searching ? groupKeys(items) : openKeys}
       onOpenKeysChange={(keys) => { if (!searching) setOpenKeys(keys); }}
       accessibleLabel="Navegação de componentes"
+      collapsed={collapsed}
+      onCollapsedChange={setCollapsed}
+      headerCollapsed={<Icon name="moon" size="medium" color="var(--texto-primario)" weight="fill" accessibleLabel="SeleneSDK" />}
+      footerCollapsed={<ThemeToggle theme={theme} onChange={onThemePreferenceChange} />}
       mobileLogo={<Brand icon="moon" name="SeleneSDK" />}
       header={
         <div className={styles.header}>
@@ -199,7 +185,7 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
                 clearSearch(event.currentTarget);
               } else if (event.key === "Enter") {
                 event.preventDefault();
-                const firstResult = items[0]?.children?.[0];
+                const firstResult = leaves(items)[0];
                 if (firstResult?.href) window.location.hash = firstResult.href.slice(1);
               }
             }}>

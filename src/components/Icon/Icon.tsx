@@ -28,6 +28,12 @@ import {
   Columns,
   Trash,
   Rows,
+  Note,
+  Atom,
+  PuzzlePiece,
+  Checkerboard,
+  Article,
+  Layout,
   Image,
   Equals,
   List,
@@ -131,6 +137,12 @@ const REGISTRY: Record<string, PhosphorIcon> = {
   "envelope-simple": EnvelopeSimple,
   "envelope-simple-open": EnvelopeSimpleOpen,
   "book-open": BookOpen,
+  note: Note,
+  atom: Atom,
+  "puzzle-piece": PuzzlePiece,
+  checkerboard: Checkerboard,
+  article: Article,
+  layout: Layout,
 };
 
 export type IconName = keyof typeof REGISTRY;

@@ -276,7 +276,9 @@
     "2026-12-22 — CELULAR — prop mobileLogo: a barra do celular mostra só o logo quando header tem mais conteúdo (a busca do próprio site estourava a barra).",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
     "2026-12-22 — CONTRATO (auditoria 6): 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-23 — ÍCONES — os ícones dos itens passam a usar o peso bold, para terem mais presença no menu.",
+    "2026-12-23 — TRILHO — os ícones do menu recolhido têm o mesmo tamanho, peso e cor dos ícones do menu aberto."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-pp/p, espaco-xp/pp/p/m/g, sombra-p), Tipografia Estilo (texto-p, texto-rotulo-botao)"

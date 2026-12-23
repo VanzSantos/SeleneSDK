@@ -44,7 +44,7 @@
 .cellName {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--espaco-xp);
   min-width: 0;
   word-break: break-all;
 }
@@ -112,4 +112,10 @@
   box-sizing: border-box;
   border: var(--borda-espessura) solid var(--borda-base);
   border-radius: var(--raio-xp);
+}
+
+.tokenName {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--texto-micro-size);
+  white-space: nowrap;
 }

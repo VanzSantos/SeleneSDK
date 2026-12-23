@@ -56,20 +56,30 @@
   justify-content: space-between;
 }
 
+/* Celular: sem a coluna lateral, os botões ficam no corpo da página. */
+.mobileActions {
+  display: none;
+  margin-bottom: 0;
+}
+
 @media (max-height: 640px) {
   .toc {
     position: static;
   }
 }
 
-/* Telas estreitas: o menu sai e o conteúdo usa a largura toda. */
-@media (max-width: 1100px) {
+/* Celular (mesma largura em que o SideNav vai pro topo): o "Nesta página" sai. */
+@media (max-width: 768px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .toc {
     display: none;
+  }
+
+  .mobileActions {
+    display: flex;
   }
 }
 
@@ -211,4 +221,9 @@
   .layout {
     padding: var(--espaco-m);
   }
+}
+
+/* A coluna expandida tem respiro interno: botões com menos margem, para o rótulo caber numa linha. */
+.tocExpanded .feedback button {
+  padding-inline: var(--espaco-pp);
 }

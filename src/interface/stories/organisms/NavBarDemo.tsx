@@ -1,3 +1,4 @@
+import { Button } from "../../../components/Button/Button";
 import { useState } from "react";
 import { NavBar } from "../../../components/NavBar/NavBar";
 import { Avatar } from "../../../components/Avatar/Avatar";
@@ -38,14 +39,7 @@ export function NavBarDemo() {
       <DemoCard title="Completa" code={COMPLETA_CODE} description="Marca, navegação (item ativo controlado de fora), busca, sino com indicador e avatar.">
         <div className={styles.row} style={{ marginBottom: 8 }}>
           {items.map((item) => (
-            <button
-              key={item.href}
-              type="button"
-              className={styles.trigger}
-              onClick={() => setRota(item.href)}
-            >
-              Simular rota: {item.label}
-            </button>
+            <Button key={item.href} variant="secondary" label={`Simular rota: ${item.label}`} onPress={() => setRota(item.href)} />
           ))}
         </div>
         <NavBar

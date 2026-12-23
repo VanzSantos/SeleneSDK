@@ -99,3 +99,25 @@
 .markNone {
   color: var(--texto-secundario);
 }
+
+.examples {
+  display: grid;
+  gap: var(--espaco-pp);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--texto-secundario);
+}
+
+.examples li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-pp) var(--espaco-g);
+}
+
+.examples li > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-pp);
+  flex: 1 1 calc(var(--espaco-gg) * 7);
+}

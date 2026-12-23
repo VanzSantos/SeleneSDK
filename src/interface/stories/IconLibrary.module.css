@@ -42,17 +42,20 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   gap: var(--espaco-pp);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.card {
+.item {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--espaco-pp);
-  padding: var(--espaco-m);
-  background: var(--fundo-secundario);
-  border: 1px solid var(--borda-base);
-  border-radius: var(--raio-pp);
+  padding: var(--espaco-m) var(--espaco-xp);
+  /* são 1.500 itens: o navegador só desenha os que estão perto da tela */
+  content-visibility: auto;
+  contain-intrinsic-size: auto calc(var(--espaco-xxgg) + var(--espaco-m));
 }
 
 .name {
@@ -60,4 +63,25 @@
   font-size: var(--texto-micro-size);
   color: var(--texto-secundario);
   text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-m);
+  margin-bottom: var(--espaco-m);
+}
+
+/* a busca ocupa o que sobra, e a espessura fica encostada à direita */
+.search {
+  flex: 1;
+  min-width: calc(var(--espaco-xxgg) * 2);
+}
+
+.icon {
+  width: var(--icone-grande);
+  height: var(--icone-grande);
+  color: var(--texto-primario);
 }

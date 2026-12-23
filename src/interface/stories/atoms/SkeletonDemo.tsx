@@ -1,3 +1,4 @@
+import { Button } from "../../../components/Button/Button";
 import { useState } from "react";
 import { Skeleton } from "../../../components/Skeleton/Skeleton";
 import styles from "../Demo.module.css";
@@ -27,9 +28,7 @@ export function SkeletonDemo() {
       </DemoCard>
 
       <DemoCard title="Alternando carregando/carregado">
-        <button type="button" className={styles.trigger} onClick={() => setCarregado((c) => !c)}>
-          {carregado ? "Voltar pro carregamento" : "Simular conteúdo carregado"}
-        </button>
+        <Button variant="secondary" label={carregado ? "Voltar pro carregamento" : "Simular conteúdo carregado"} onPress={() => setCarregado((c) => !c)} />
         <div style={{ marginTop: 12, width: "100%" }}>
           {carregado ? (
             <p style={{ margin: 0 }}>Conteúdo real carregado com sucesso.</p>
