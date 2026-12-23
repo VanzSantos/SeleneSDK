@@ -8,6 +8,11 @@ import { TextField } from "../../components/TextField/TextField";
 import type { IconDef } from "./phosphorDefs";
 import styles from "./IconLibrary.module.css";
 
+/* Ícones que existem só em uma cópia local do projeto; no site publicado a lista é vazia. */
+const LOCAL = Object.values(
+  import.meta.glob<[string, IconDef][]>("../marca-local/icones.tsx", { eager: true, import: "ICONES_LOCAIS" })
+).flat();
+
 /* No SDK, "calendar" é o CalendarBlank; o Calendar original ganha outro nome para não repetir. */
 const SDK_ALIAS: Record<string, string> = { "calendar-blank": "calendar", calendar: "calendar-phosphor" };
 const registered = new Set<string>(ICON_NAMES);
@@ -29,10 +34,10 @@ export function IconLibrary() {
   }, []);
 
   const term = query.trim().toLowerCase().replace(/\s+/g, "-");
-  const shown = (icons ?? [])
+  const shown = (icons ? [...LOCAL, ...icons] : [])
     .map(([phosphor, def]) => {
       const name = SDK_ALIAS[phosphor] ?? phosphor;
-      return { phosphor, name, drawing: def.get(weight), inSdk: registered.has(name) };
+      return { phosphor, name, drawing: def.get(weight), inSdk: registered.has(name), local: LOCAL.some(([id]) => id === phosphor) };
     })
     .filter((icon) => icon.name.includes(term) || icon.phosphor.includes(term));
 
@@ -41,7 +46,7 @@ export function IconLibrary() {
       <header className={styles.header}>
         <h1 className={styles.title}>Ícones (Phosphor)</h1>
         <span className={styles.count} role="status">
-          {icons ? `${shown.length} de ${icons.length} · ${ICON_NAMES.length} no SDK` : "Carregando…"}
+          {icons ? `${shown.length} de ${icons.length + LOCAL.length} · ${ICON_NAMES.length} no SDK` : "Carregando…"}
         </span>
       </header>
       <p className={styles.description}>
@@ -68,13 +73,14 @@ export function IconLibrary() {
           <EmptyState icon="magnifying-glass" title="Nenhum ícone encontrado" description="Tente outro termo em inglês." />
         ) : (
           <ul className={styles.grid}>
-            {shown.map(({ phosphor, name, drawing, inSdk }) => (
+            {shown.map(({ phosphor, name, drawing, inSdk, local }) => (
               <li key={phosphor} className={styles.item}>
                 <svg className={styles.icon} viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
                   {drawing}
                 </svg>
                 <code className={styles.name}>{name}</code>
                 {inSdk && <Badge variant="success" label="SDK" />}
+                {local && <Badge variant="neutral" label="Local" />}
               </li>
             ))}
           </ul>
