@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/helper-text.contract.json",
   dependencies: [],
-  tokensSummary: ["semantic.texto-secundario", "semantic.texto-erro", "type-style.texto-p"],
+  tokensSummary: ["semantic.text-secondary", "semantic.text-error", "type-style.body-sm"],
   description: "Texto auxiliar abaixo de um campo — ajuda neutra ou erro.",
   code: `<HelperText text="Mínimo de 8 caracteres." intent="default" />
 <HelperText text="E-mail inválido." intent="error" />`,

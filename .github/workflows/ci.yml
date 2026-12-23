@@ -37,25 +37,20 @@ jobs:
 
       - name: Resumir contratos alterados
         if: github.event_name == 'pull_request'
-        id: decisions
-        run: |
-          node scripts/pr-decisions-diff.mjs "origin/${{ github.base_ref }}" "${{ github.sha }}" > /tmp/summary.md
-          echo "summary<<EOF" >> "$GITHUB_OUTPUT"
-          cat /tmp/summary.md >> "$GITHUB_OUTPUT"
-          echo "EOF" >> "$GITHUB_OUTPUT"
+        run: node scripts/pr-decisions-diff.mjs "origin/${{ github.base_ref }}" "${{ github.sha }}" > /tmp/summary.md
 
       - name: Comentar resumo no PR
         if: github.event_name == 'pull_request'
         uses: actions/github-script@v7
-        env:
-          # Via variável de ambiente, NUNCA interpolado no script: o resumo vem de
-          # texto de contrato (pode ter crase, `${` ou aspas, que quebram o JS — foi o
-          # que reprovou o PR #1 — e, num PR de fork, seria injeção de script).
-          SUMMARY: ${{ steps.decisions.outputs.summary }}
         with:
           script: |
-            const summary = (process.env.SUMMARY || "").trim();
+            // Lido do arquivo, NUNCA interpolado no script (o resumo vem de texto de contrato,
+            // que pode ter crase ou aspas) nem passado por variável de ambiente (um resumo
+            // grande estoura o limite do sistema: "Argument list too long").
+            let summary = require("fs").readFileSync("/tmp/summary.md", "utf8").trim();
             if (!summary) return;
+            const LIMIT = 60000; // o GitHub recusa comentário acima de 65536 caracteres
+            if (summary.length > LIMIT) summary = summary.slice(0, LIMIT) + "\n\n_Resumo cortado: veja os contratos no diff._";
             const marker = "<!-- selenesdk-contract-summary -->";
             const body = `${marker}\n${summary}`;
             const { data: comments } = await github.rest.issues.listComments({

@@ -9,7 +9,7 @@ interface FullPageLoadingProps {
 export function FullPageLoading({ embedded = false, message = "Carregando..." }: FullPageLoadingProps) {
   return (
     <div className={embedded ? styles.pageEmbedded : styles.page} role="status" aria-live="polite">
-      <Spinner size="extraLarge" color="var(--acao-primaria)" />
+      <Spinner size="extraLarge" color="var(--action-primary)" />
       <span className={styles.message}>{message}</span>
     </div>
   );

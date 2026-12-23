@@ -59,19 +59,19 @@ function target(ctx: Ctx): Mark[] {
 /* ---- Tabela de medidas (lida dos tokens) ---- */
 
 const ROWS: TableRow[] = [
-  { measure: "Altura mínima (preenchidos)", tokens: ["botao-altura"], value: (t) => t("botao-altura"), usage: "Cresce se o texto quebrar linha ou for ampliado." },
-  { measure: "Padding lateral", tokens: ["espaco-m"], value: (t) => t("espaco-m"), usage: "Entre a borda e o conteúdo." },
-  { measure: "Padding vertical", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Somado à altura da linha do rótulo." },
-  { measure: "Espaço entre ícone, rótulo e contador", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "O mesmo valor para os três." },
-  { measure: "Ícone e Spinner", tokens: ["icone-medio"], value: (t) => `${t("icone-medio")} × ${t("icone-medio")}`, usage: "Ícones decorativos (aria-hidden)." },
-  { measure: "Raio dos cantos", tokens: ["raio-pp"], value: (t) => t("raio-pp"), usage: "Todas as variantes preenchidas e o link." },
-  { measure: "Borda", tokens: ["borda-espessura"], value: (t) => t("borda-espessura"), usage: "Só no disabled (borda-base)." },
-  { measure: "Anel de foco: espessura e distância", tokens: ["foco-espessura", "foco-deslocamento"], value: (t) => `${t("foco-espessura")} / ${t("foco-deslocamento")}`, usage: "Por fora do botão, cor borda-foco." },
-  { measure: "Alvo mínimo (link e somente ícone em link)", tokens: ["alvo-minimo"], value: (t) => `${t("alvo-minimo")} × ${t("alvo-minimo")}`, usage: "WCAG 2.5.8, nível AA." },
-  { measure: "Contador: largura mínima", tokens: ["icone-pequeno", "espaco-xp"], value: (t) => `${parseFloat(t("icone-pequeno")) + parseFloat(t("espaco-xp"))}px`, usage: "Largura mínima da pílula; cresce com os dígitos." },
-  { measure: "Contador: cantos", tokens: ["raio-circular"], value: () => "pílula", usage: "Totalmente arredondado." },
-  { measure: "Rótulo: tipografia", tokens: ["texto-rotulo-botao"], value: (t) => typeValue(t, "texto-rotulo-botao"), usage: "Fonte, tamanho / entrelinha / peso." },
-  { measure: "Contador: tipografia", tokens: ["texto-micro-forte"], value: (t) => typeValue(t, "texto-micro-forte"), usage: "Fonte, tamanho / entrelinha / peso." },
+  { measure: "Altura mínima (preenchidos)", tokens: ["button-height"], value: (t) => t("button-height"), usage: "Cresce se o texto quebrar linha ou for ampliado." },
+  { measure: "Padding lateral", tokens: ["space-md"], value: (t) => t("space-md"), usage: "Entre a borda e o conteúdo." },
+  { measure: "Padding vertical", tokens: ["space-xs"], value: (t) => t("space-xs"), usage: "Somado à altura da linha do rótulo." },
+  { measure: "Espaço entre ícone, rótulo e contador", tokens: ["space-xs"], value: (t) => t("space-xs"), usage: "O mesmo valor para os três." },
+  { measure: "Ícone e Spinner", tokens: ["icon-size-md"], value: (t) => `${t("icon-size-md")} × ${t("icon-size-md")}`, usage: "Ícones decorativos (aria-hidden)." },
+  { measure: "Raio dos cantos", tokens: ["radius-xs"], value: (t) => t("radius-xs"), usage: "Todas as variantes preenchidas e o link." },
+  { measure: "Borda", tokens: ["border-width"], value: (t) => t("border-width"), usage: "Só no disabled (border-default)." },
+  { measure: "Anel de foco: espessura e distância", tokens: ["focus-width", "focus-offset"], value: (t) => `${t("focus-width")} / ${t("focus-offset")}`, usage: "Por fora do botão, cor border-focus." },
+  { measure: "Alvo mínimo (link e somente ícone em link)", tokens: ["target-min"], value: (t) => `${t("target-min")} × ${t("target-min")}`, usage: "WCAG 2.5.8, nível AA." },
+  { measure: "Contador: largura mínima", tokens: ["icon-size-sm", "space-2xs"], value: (t) => `${parseFloat(t("icon-size-sm")) + parseFloat(t("space-2xs"))}px`, usage: "Largura mínima da pílula; cresce com os dígitos." },
+  { measure: "Contador: cantos", tokens: ["radius-full"], value: () => "pílula", usage: "Totalmente arredondado." },
+  { measure: "Rótulo: tipografia", tokens: ["label-button"], value: (t) => typeValue(t, "label-button"), usage: "Fonte, tamanho / entrelinha / peso." },
+  { measure: "Contador: tipografia", tokens: ["caption-strong"], value: (t) => typeValue(t, "caption-strong"), usage: "Fonte, tamanho / entrelinha / peso." },
 ];
 
 export function ButtonMeasures() {

@@ -58,44 +58,44 @@ export interface HistoryProps {
 }
 
 const TONE_FILL: Record<HistoryTone, string> = {
-  neutral: "var(--fundo-secundario)",
-  success: "var(--fundo-sucesso-forte)",
-  warning: "var(--fundo-aviso-forte)",
-  error: "var(--fundo-erro-forte)",
-  info: "var(--icone-info)",
+  neutral: "var(--surface-secondary)",
+  success: "var(--surface-success-strong)",
+  warning: "var(--surface-warning-strong)",
+  error: "var(--surface-error-strong)",
+  info: "var(--icon-info)",
 };
 
-// Amarelo-600 não passa com glyph branco; texto-escuro-fixo passa nos dois temas
-// (texto-primario viraria claro no escuro).
+// Amarelo-600 não passa com glyph branco; text-fixed-dark passa nos dois temas
+// (text-primary viraria claro no escuro).
 const TONE_FILL_ICON: Record<HistoryTone, string> = {
-  neutral: "var(--icone-secundario)",
-  success: "var(--texto-invertido)",
-  warning: "var(--texto-escuro-fixo)",
-  error: "var(--texto-invertido)",
-  info: "var(--texto-invertido)",
+  neutral: "var(--icon-secondary)",
+  success: "var(--text-inverse)",
+  warning: "var(--text-fixed-dark)",
+  error: "var(--text-inverse)",
+  info: "var(--text-inverse)",
 };
 
 // Borda do marcador forte: neutro (cinza sobre cinza-claro) e aviso (amarelo claro) precisam dela
 // para fechar 3:1 contra a superfície (WCAG 1.4.11); os demais não.
 const TONE_FILL_BORDER: Partial<Record<HistoryTone, string>> = {
-  neutral: "var(--icone-secundario)",
-  warning: "var(--texto-aviso)",
+  neutral: "var(--icon-secondary)",
+  warning: "var(--text-warning)",
 };
 
 const TONE_SOFT_BG: Record<HistoryTone, string> = {
-  neutral: "var(--fundo-secundario)",
-  success: "var(--fundo-sucesso)",
-  warning: "var(--fundo-aviso)",
-  error: "var(--fundo-erro)",
-  info: "var(--fundo-info)",
+  neutral: "var(--surface-secondary)",
+  success: "var(--surface-success)",
+  warning: "var(--surface-warning)",
+  error: "var(--surface-error)",
+  info: "var(--surface-info)",
 };
 
 const TONE_SOFT_ICON: Record<HistoryTone, string> = {
-  neutral: "var(--texto-secundario)",
-  success: "var(--texto-sucesso)",
-  warning: "var(--texto-aviso)",
-  error: "var(--texto-erro)",
-  info: "var(--texto-info)",
+  neutral: "var(--text-secondary)",
+  success: "var(--text-success)",
+  warning: "var(--text-warning)",
+  error: "var(--text-error)",
+  info: "var(--text-info)",
 };
 
 const TONE_DEFAULT_ICON: Record<HistoryTone, IconName> = {
@@ -141,7 +141,7 @@ function Changes({ changes }: { changes: HistoryChange[] }) {
           <span className={styles.changeField}>{change.field}</span>
           {change.from !== undefined && <span className={styles.changeFrom}>{change.from}</span>}
           {change.from !== undefined && change.to !== undefined && (
-            <Icon name="arrow-right" size="small" color="var(--icone-secundario)" decorative />
+            <Icon name="arrow-right" size="small" color="var(--icon-secondary)" decorative />
           )}
           {change.to !== undefined ? (
             <span className={styles.changeTo}>{change.to}</span>
@@ -173,7 +173,7 @@ function Body({ event, detailed, accordion }: { event: HistoryEvent; detailed: b
       <span className={styles.title}>{event.title}</span>
       <span className={styles.headerEnd}>
         <Time event={event} />
-        {collapsible && <Icon name={open ? "caret-up" : "caret-down"} size="small" color="var(--acao-primaria)" decorative />}
+        {collapsible && <Icon name={open ? "caret-up" : "caret-down"} size="small" color="var(--action-primary)" decorative />}
       </span>
     </>
   );

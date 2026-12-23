@@ -31,15 +31,15 @@ function LogoIcon() {
       style={{
         width: 36,
         height: 36,
-        borderRadius: "var(--raio-pp)",
-        background: "var(--acao-primaria)",
+        borderRadius: "var(--radius-xs)",
+        background: "var(--action-primary)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         flexShrink: 0,
       }}
     >
-      <Icon name="sparkle" size="small" color="var(--acao-primaria-texto)" decorative />
+      <Icon name="sparkle" size="small" color="var(--action-primary-text)" decorative />
     </span>
   );
 }
@@ -50,9 +50,9 @@ function LogoIcon() {
     só 64px de largura. */
 function Logo() {
   return (
-    <span style={{ display: "flex", alignItems: "center", gap: "var(--espaco-pp)" }}>
+    <span style={{ display: "flex", alignItems: "center", gap: "var(--space-xs)" }}>
       <LogoIcon />
-      <strong style={{ fontSize: 16, color: "var(--texto-primario)" }}>SeleneSDK</strong>
+      <strong style={{ fontSize: 16, color: "var(--text-primary)" }}>SeleneSDK</strong>
     </span>
   );
 }
@@ -60,7 +60,7 @@ function Logo() {
 function MenuRow({ icon, label }: { icon: "user" | "gear" | "arrow-right"; label: string }) {
   return (
     <button type="button" className={styles.menuRow}>
-      <Icon name={icon} size="small" color="var(--icone-secundario)" decorative />
+      <Icon name={icon} size="small" color="var(--icon-secondary)" decorative />
       {label}
     </button>
   );
@@ -75,10 +75,10 @@ function ProfileFooter() {
       placement="top-start"
       accessibleLabel="Menu da conta"
       content={
-        <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 200, padding: "var(--espaco-xp)" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 200, padding: "var(--space-2xs)" }}>
           <MenuRow icon="user" label="Meu perfil" />
           <MenuRow icon="gear" label="Configurações da conta" />
-          <div style={{ borderTop: "1px solid var(--borda-base)", margin: "var(--espaco-xp) 0" }} />
+          <div style={{ borderTop: "1px solid var(--border-default)", margin: "var(--space-2xs) 0" }} />
           <MenuRow icon="arrow-right" label="Sair" />
         </div>
       }
@@ -113,7 +113,7 @@ function ProfileFooterMobile() {
         <div className={styles.userCardCollapsePanel}>
           <MenuRow icon="user" label="Meu perfil" />
           <MenuRow icon="gear" label="Configurações da conta" />
-          <div style={{ borderTop: "1px solid var(--borda-base)", margin: "var(--espaco-xp) 0" }} />
+          <div style={{ borderTop: "1px solid var(--border-default)", margin: "var(--space-2xs) 0" }} />
           <MenuRow icon="arrow-right" label="Sair" />
         </div>
       )}
@@ -137,10 +137,10 @@ export interface AppShellProps {
   layout?: "scroll" | "fixed";
   /** REGRA a pedido do usuário, vale pra qualquer página construída sobre o
       AppShell: o conteúdo real da página deve ficar SEMPRE dentro de um
-      card (superfície fundo-superficie/borda-base/raio-p, ocupando a área
+      card (superfície surface-default/border-default/radius-sm, ocupando a área
       central da tela — mesmo padrão do `.emptyCard` do BackofficeTemplate),
-      nunca solto direto sobre o fundo da página (fundo-secundario/
-      fundo-superficie, o par mais ESCURO, ver .page/.pageEmbedded). Isso
+      nunca solto direto sobre o fundo da página (surface-secondary/
+      surface-default, o par mais ESCURO, ver .page/.pageEmbedded). Isso
       vale mesmo quando o conteúdo é um Datatable: o `.wrapper` dele só
       desenha borda ao redor da `<table>` — título/toolbar do Datatable
       ficam FORA dessa borda, soltos, então mesmo um Datatable precisa do
@@ -224,7 +224,7 @@ export function AppShell({ embedded = false, activeNavKey, breadcrumbItems, layo
                 aria-expanded={mobileNavOpen}
                 onClick={() => setMobileNavOpen(true)}
               >
-                <Icon name="list" size="medium" color="var(--icone-secundario)" decorative />
+                <Icon name="list" size="medium" color="var(--icon-secondary)" decorative />
               </button>
             </div>
           </div>

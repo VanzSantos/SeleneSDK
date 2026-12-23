@@ -7,9 +7,9 @@
   "whenToUse": "Navegação lateral persistente de um produto com várias seções (típico de admin/dashboard/settings) — sempre visível ao lado do conteúdo, com ou sem hierarquia real entre as seções (algumas seções podem ter subseções, até 4 níveis).",
   "whenNotToUse": "Navegação de topo, horizontal (isso é NavBar); hierarquia de onde o usuário está DENTRO de uma página (isso é Breadcrumb); passos de um fluxo sequencial (isso é Stepper/Wizard); um menu de opções contextual de um item específico, não persistente (isso é Popover).",
   "anatomy": [
-    "<nav aria-label> envolvendo tudo, layout vertical, largura fixa (ver prop width), fundo fundo-secundario (um tom a mais que fundo-superficie, a cor de fundo típica de página) — SEM borda nenhuma separando o painel do conteúdo ao lado, nem entre header/lista/footer dentro dele",
-    "Lista de itens (<ul>) — item folha (sem children) é o átomo Link real com Icon opcional à esquerda; item em repouso usa texto-primario; item ativo (aria-current=page) OU em hover tem o MESMO destaque visual: fundo acao-primaria sólido (não mais transparente) preenchendo a linha toda, texto/ícone texto-invertido (branco fixo, não muda entre os temas)",
-    "Item COM children vira um <button> (mesmo padrão do Accordion: aria-expanded + aria-controls, Icon 'caret-down' rotacionando) — clicar expande/recolhe os filhos LOGO ABAIXO, indentados um passo a mais por nível (até o 4º); os filhos herdam o mesmo formato (folha = Link, com children = outro botão expansível). Em hover, o item COM children recebe o MESMO destaque visual dos itens-folha (fundo acao-primaria + texto/ícone texto-invertido, incluindo o caret) — não tem um estado 'ativo' persistente próprio (não é uma página em si), só hover",
+    "<nav aria-label> envolvendo tudo, layout vertical, largura fixa (ver prop width), fundo surface-secondary (um tom a mais que surface-default, a cor de fundo típica de página) — SEM borda nenhuma separando o painel do conteúdo ao lado, nem entre header/lista/footer dentro dele",
+    "Lista de itens (<ul>) — item folha (sem children) é o átomo Link real com Icon opcional à esquerda; item em repouso usa text-primary; item ativo (aria-current=page) OU em hover tem o MESMO destaque visual: fundo action-primary sólido (não mais transparente) preenchendo a linha toda, texto/ícone text-inverse (branco fixo, não muda entre os temas)",
+    "Item COM children vira um <button> (mesmo padrão do Accordion: aria-expanded + aria-controls, Icon 'caret-down' rotacionando) — clicar expande/recolhe os filhos LOGO ABAIXO, indentados um passo a mais por nível (até o 4º); os filhos herdam o mesmo formato (folha = Link, com children = outro botão expansível). Em hover, o item COM children recebe o MESMO destaque visual dos itens-folha (fundo action-primary + texto/ícone text-inverse, incluindo o caret) — não tem um estado 'ativo' persistente próprio (não é uma página em si), só hover",
     "Abaixo de 768px de viewport: o painel inteiro (<nav>, expandido OU trilho recolhido) some e um botão de hambúrguer aparece no lugar onde o consumidor posicionar o SideNav — clicar abre o Drawer (componente já existente do harness, reaproveitado) com a MESMA árvore de itens, mesmo formato de árvore expansível de dentro do painel normal",
     "Modo recolhido (collapsed=true, só existe quando o consumidor passa onCollapsedChange) — o <nav> normal vira um trilho estreito (64px) só com os ícones do 1º nível (item com children mostra o ícone do grupo, sem interação própria — a árvore completa só aparece no hover, ver abaixo); headerCollapsed (opcional) fica fixado no topo do trilho, SEM o botão de recolher/expandir (que só existe dentro do painel completo, ver abaixo). Passar o mouse (ou focar via Tab) em cima do trilho abre um painel completo (mesma largura normal, header/body/footer, árvore inteira, incluindo o botão de recolher/expandir) ANCORADO na borda esquerda do trilho, flutuando POR CIMA do conteúdo ao lado (position:absolute, não empurra layout); tirar o mouse (ou sair do foco) fecha esse painel e volta ao trilho. Clicar no botão de recolher/expandir dentro desse painel chama onCollapsedChange(false), que tira o SideNav do modo recolhido por completo — o <nav> normal volta a ocupar espaço real no layout (empurra o conteúdo ao lado), não é mais um overlay",
     "No painel expandido/overlay (não no trilho), o botão de recolher/expandir fica na MESMA linha do conteúdo de header, encostado à direita (ex.: logo à esquerda, botão à direita) — não numa linha própria acima. No Drawer mobile o header aparece sozinho, sem o botão (recolher/expandir não é um conceito mobile).",
@@ -138,51 +138,51 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.acao-primaria"
+      "semantic.surface-default",
+      "semantic.surface-secondary",
+      "semantic.action-primary"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario",
-      "semantic.texto-invertido"
+      "semantic.text-primary",
+      "semantic.text-secondary",
+      "semantic.text-inverse"
     ],
     "iconColor": [
-      "semantic.icone-secundario",
-      "semantic.texto-primario",
-      "semantic.texto-invertido"
+      "semantic.icon-secondary",
+      "semantic.text-primary",
+      "semantic.text-inverse"
     ],
     "border": [
-      "semantic.borda-foco"
+      "semantic.border-focus"
     ],
     "focusRing": [
-      "structural.foco-espessura",
-      "structural.foco-deslocamento"
+      "structural.focus-width",
+      "structural.focus-offset"
     ],
     "radius": [
-      "structural.raio-pp",
-      "structural.raio-p"
+      "structural.radius-xs",
+      "structural.radius-sm"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-m",
-      "structural.espaco-g"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-md",
+      "structural.space-lg"
     ],
     "typography": [
-      "type-style.texto-p",
-      "type-style.texto-rotulo-botao"
+      "type-style.body-sm",
+      "type-style.label-button"
     ],
     "shadow": [
-      "structural.sombra-p"
+      "structural.shadow-sm"
     ],
     "complementares": [
-      "structural.controle-medio",
-      "structural.borda-espessura",
-      "semantic.borda-base",
-      "structural.espaco-xg",
-      "structural.controle-compacto"
+      "structural.control-medium",
+      "structural.border-width",
+      "semantic.border-default",
+      "structural.space-2xl",
+      "structural.control-compact"
     ]
   },
   "a11y": {
@@ -202,7 +202,7 @@
       "dentro do Drawer mobile, Esc fecha o Drawer inteiro (comportamento nativo já herdado do componente Drawer)",
       "no trilho recolhido, focar (Tab) qualquer item do trilho também abre o painel completo por cima do conteúdo — mesmo efeito do hover do mouse, via onFocus/onBlur no wrapper (ver decisions) — sem isso o painel completo ficaria inacessível por teclado"
     ],
-    "contrastMin": "texto-primario contra fundo-superficie em repouso; texto-invertido (branco fixo) contra acao-primaria (verde) em hover/ativo — mesmo par de alto contraste já usado em Badge/CallControlBar no modo escuro, nos dois temas."
+    "contrastMin": "text-primary contra surface-default em repouso; text-inverse (branco fixo) contra action-primary (verde) em hover/ativo — mesmo par de alto contraste já usado em Badge/CallControlBar no modo escuro, nos dois temas."
   },
   "events": {
     "status": "não definido no contrato original"
@@ -240,7 +240,7 @@
   ],
   "decisions": [
     "CORRIGIDO — auditoria de A11y (2026-09-01): itens de grupo (item com children) no trilho recolhido renderizavam como `<span aria-hidden=\"true\">`, sem tabIndex nem aria-label — BUG REAL, contradizia duas promessas do próprio contrato (a11y.requiredAria: 'aria-label em cada ícone do trilho' e a11y.keyboard: 'focar qualquer item do trilho abre o painel completo'). Na prática, um usuário de teclado não conseguia alcançar nem nomear esses itens, e se um trilho fosse só de grupos, o painel completo ficaria inacessível por teclado. Corrigido trocando o `<span>` por `<button type=\"button\">` real (focável nativamente, sem precisar de tabIndex manual) com aria-label={item.label} — o onFocus/onBlur que já existia no wrapper (delega hovering=true/false) continua funcionando sem mudança, porque focus bubbla até o container.",
-    "CORRIGIDO — auditoria de contratos (2026-09-01): border (borda-foco) e focusRing (foco-espessura) adicionados a tokensAllowed, pro anel de foco visível dos itens interativos (link, botão de item com children, botão de hambúrguer/colapso) — não confundir com a decisão anterior de remover border do contrato: aquela era sobre a borda de SEPARAÇÃO entre painel e conteúdo (removida por completo), não sobre o anel de foco por teclado, que é uma categoria diferente e continua necessário.",
+    "CORRIGIDO — auditoria de contratos (2026-09-01): border (border-focus) e focusRing (focus-width) adicionados a tokensAllowed, pro anel de foco visível dos itens interativos (link, botão de item com children, botão de hambúrguer/colapso) — não confundir com a decisão anterior de remover border do contrato: aquela era sobre a borda de SEPARAÇÃO entre painel e conteúdo (removida por completo), não sobre o anel de foco por teclado, que é uma categoria diferente e continua necessário.",
     "Criado a pedido do usuário — não existia nenhum componente de menu lateral persistente no harness antes deste contrato (só o NavBar horizontal de topo, e um Sidebar interno da própria Playground que NÃO é um componente do design system, é só chrome da ferramenta).",
     "Estrutura em componente SEPARADO do NavBar (não uma prop orientation='vertical' no NavBar) — decisão tomada com o usuário: NavBar e SideNav resolvem a hierarquia de nível 2+ de formas visuais bem diferentes (dropdown em cascata vs. árvore indentada expansível), unificar os dois num componente só misturaria duas interações distintas num contrato só, tornando ambos os casos mais confusos de configurar.",
     "Multi-nível resolvido como ÁRVORE INDENTADA EXPANSÍVEL (mesmo padrão do Accordion, um nível de indentação a mais por profundidade), NÃO como flyout lateral — decisão tomada com o usuário. Flyout economiza espaço vertical mas depende de hover/clique fora do fluxo normal de teclado e foge do padrão mais comum em admin dashboards (que é justamente árvore expansível, ex.: o próprio Sidebar interno da Playground, só que com mais níveis).",
@@ -249,16 +249,16 @@
     "width usa a mesma nomenclatura de 3 tamanhos (small/medium/large) já usada em drawer.contract.json, só com valores absolutos menores (200/248/296px em vez de 320/440/560px) — SideNav é sempre mais estreito que um Drawer de conteúdo típico, mas reaproveitar o mesmo VOCABULÁRIO de tamanho (em vez de inventar pequeno/médio/grande com outro nome) mantém previsibilidade entre os dois contratos.",
     "header/footer são slots livres (ReactNode) opcionais, mesma filosofia de slot livre já usada em brand/actions da NavBar — cobre casos comuns (logo no topo, usuário logado no rodapé) sem o SideNav precisar saber nada sobre esse conteúdo.",
     "variants ['flat', 'grouped'] descrevem só a FORMA dos dados (items todos sem children = flat/1 nível; algum item com children = grouped/multi-nível) — não são props separadas, o próprio formato de items já determina automaticamente qual variante está em uso; documentado aqui só porque o pedido original do usuário foi explícito em 'pensando em apenas um nível de menu e também com múltiplos níveis', então os dois casos precisam continuar sendo primeira classe no contrato, não um 'modo avançado' escondido.",
-    "AJUSTADO a pedido do usuário — REVISA a paleta de cor dos itens: em repouso agora é texto-primario (branco no modo escuro, tom neutro escuro no modo claro) em vez das cores fixas de Link (acao-link-texto/-sobreposto). Cor reaplicada por cima do átomo Link via seletor CSS de maior especificidade (`.item a`) no próprio SideNav (Link continua intacto); o ícone (fill, atributo de apresentação passado pelo Phosphor via Icon) é sobrescrito pela mesma técnica, sem precisar de !important — atributo de apresentação tem prioridade mais baixa que qualquer regra CSS normal.",
-    "REVISADO a pedido do usuário (mesmo dia, rodada seguinte) — hover E ativo/selecionado viraram o MESMO tratamento visual: fundo acao-primaria SÓLIDO (não mais transparente) preenchendo a linha toda + texto/ícone texto-invertido (branco fixo, não acao-primaria como na primeira versão). Isso também passou a valer pros itens 'pai' de submenu (groupHeader) — antes só tinham um hover cinza neutro (fundo-secundario), sem relação com o restante da paleta; agora hover em QUALQUER item de navegação (folha ou pai) usa a mesma dupla fundo-verde/texto-branco. Implementação: o fundo saiu do `<li>` (.itemActive) e foi pro próprio `<a>` (agora `width:100%` pra preencher a linha) — hover e `[aria-current=\"page\"]` acionam a MESMA regra CSS, não existe mais 'ativo com hover' visualmente diferente de 'só hover'. `.itemActive` foi removida do componente (a classe não existe mais em SideNav.tsx) — o destaque agora é 100% dirigido pelo atributo `aria-current` que o próprio Link já expõe, sem precisar de uma classe paralela no `<li>`.",
+    "AJUSTADO a pedido do usuário — REVISA a paleta de cor dos itens: em repouso agora é text-primary (branco no modo escuro, tom neutro escuro no modo claro) em vez das cores fixas de Link (action-link-text/-sobreposto). Cor reaplicada por cima do átomo Link via seletor CSS de maior especificidade (`.item a`) no próprio SideNav (Link continua intacto); o ícone (fill, atributo de apresentação passado pelo Phosphor via Icon) é sobrescrito pela mesma técnica, sem precisar de !important — atributo de apresentação tem prioridade mais baixa que qualquer regra CSS normal.",
+    "REVISADO a pedido do usuário (mesmo dia, rodada seguinte) — hover E ativo/selecionado viraram o MESMO tratamento visual: fundo action-primary SÓLIDO (não mais transparente) preenchendo a linha toda + texto/ícone text-inverse (branco fixo, não action-primary como na primeira versão). Isso também passou a valer pros itens 'pai' de submenu (groupHeader) — antes só tinham um hover cinza neutro (surface-secondary), sem relação com o restante da paleta; agora hover em QUALQUER item de navegação (folha ou pai) usa a mesma dupla fundo-verde/texto-branco. Implementação: o fundo saiu do `<li>` (.itemActive) e foi pro próprio `<a>` (agora `width:100%` pra preencher a linha) — hover e `[aria-current=\"page\"]` acionam a MESMA regra CSS, não existe mais 'ativo com hover' visualmente diferente de 'só hover'. `.itemActive` foi removida do componente (a classe não existe mais em SideNav.tsx) — o destaque agora é 100% dirigido pelo atributo `aria-current` que o próprio Link já expõe, sem precisar de uma classe paralela no `<li>`.",
     "AJUSTADO a pedido do usuário — novo modo recolhido (collapsed/onCollapsedChange). Decisões de implementação: (1) o trilho mostra só o 1º NÍVEL de items, não uma lista achatada de todas as folhas em qualquer profundidade — um item com children no trilho vira um ícone não-interativo (sem href, não é link), porque a interação real desse item (expandir/ver filhos) só existe dentro da árvore completa; achatar níveis profundos no trilho faria itens sem ícone próprio (comum em filhos de 3º/4º nível, que normalmente não repetem ícone) aparecerem como espaços vazios sem sentido. (2) O painel completo que aparece no hover NÃO é um Drawer nem um Popover novo — é o próprio `<nav>` normal (mesmo componente, mesma largura de `width`), só que posicionado com `position:absolute` ancorado na borda do trilho, escapando do espaço reservado de 64px — reaproveita 100% a árvore/lógica de expansão já existente, não duplica nada. (3) hover E foco (onMouseEnter/Leave + onFocus/Blur no wrapper) abrem/fecham o painel — só mouse deixaria o recurso inacessível por teclado. (4) O trilho é sempre 64px fixo, independente da prop `width` (que só se aplica ao painel expandido/overlay) — um trilho mais largo que isso deixaria de parecer um 'trilho de ícones'. (5) header NÃO aparece no trilho recolhido, só no painel expandido/overlay — é ReactNode livre, não dá pra garantir que caiba/faça sentido reduzido a 64px; footer segue a mesma regra (some no trilho), mas REVISADO a pedido do usuário: footerCollapsed dá um jeito explícito do consumidor decidir o que aparece no rodapé do trilho (tipicamente só o Avatar), sem tentar adivinhar/recortar automaticamente o `footer` normal — SideNav não tem como saber qual pedaço de um ReactNode livre é 'só o avatar'.",
     "AJUSTADO a pedido do usuário — botão de recolher/expandir passou a dividir a mesma linha do `header` (antes ficava numa linha própria acima, sempre alinhado à direita sozinho). Implementado com um `headerRow` interno (flex, space-between) que envolve `{header}{toggleButton}` — undefined vira `null`/nada renderizado, sem quebrar o layout quando só um dos dois está presente.",
-    "AJUSTADO a pedido do usuário — removidas TODAS as bordas do componente (painel↔conteúdo, trilho↔conteúdo, header↔lista, footer↔lista, botão de hambúrguer) e o fundo do painel/trilho passou de fundo-superficie (igual à cor de página) pra fundo-secundario (um tom a mais) — a separação visual do conteúdo ao lado passou a vir só da diferença de fundo, não de uma linha. Consequência: o token `border` saiu do tokensAllowed porque o componente simplesmente não usa borda em lugar nenhum mais (a única borda relacionada ao SideNav que ainda existe é do 'User Card' de exemplo no footer — mas isso é CONTEÚDO LIVRE do consumidor, composto na demo com fundo-superficie (o tom mais escuro de novo, contrastando com o fundo-secundario do painel ao redor) e uma borda um pouco mais escura que borda-base via color-mix — não faz parte deste contrato, só do exemplo).",
+    "AJUSTADO a pedido do usuário — removidas TODAS as bordas do componente (painel↔conteúdo, trilho↔conteúdo, header↔lista, footer↔lista, botão de hambúrguer) e o fundo do painel/trilho passou de surface-default (igual à cor de página) pra surface-secondary (um tom a mais) — a separação visual do conteúdo ao lado passou a vir só da diferença de fundo, não de uma linha. Consequência: o token `border` saiu do tokensAllowed porque o componente simplesmente não usa borda em lugar nenhum mais (a única borda relacionada ao SideNav que ainda existe é do 'User Card' de exemplo no footer — mas isso é CONTEÚDO LIVRE do consumidor, composto na demo com surface-default (o tom mais escuro de novo, contrastando com o surface-secondary do painel ao redor) e uma borda um pouco mais escura que border-default via color-mix — não faz parte deste contrato, só do exemplo).",
     "AJUSTADO a pedido do usuário — sem sublinhado no hover dos itens-folha. Link sublinha por padrão no próprio :hover (link.contract.json) — dentro do contexto de navegação do SideNav isso ficava redundante em cima do destaque de fundo+cor sólidos já aplicado; sobrescrito via `text-decoration: none` na mesma regra CSS que já reaplica fundo/cor no hover, sem tocar em Link.tsx nem no contrato do átomo.",
-    "REVISADO a pedido do usuário — o fundo do painel/trilho deixou de ser sempre fundo-secundario (rodada anterior) e passou a ser CONDICIONAL AO TEMA: fundo-superficie (branco) no modo claro, fundo-secundario no modo escuro. Motivo: fundo-secundario é mais ESCURO que fundo-superficie no modo claro, mas mais CLARO que fundo-superficie no modo escuro (mesma inversão de brilho já documentada no fix de Avatar.fallback) — nenhum token único expressa \"sempre a superfície mais clara das duas\" nos dois temas ao mesmo tempo, por isso o par de regras / sobrescrevendo o valor padrão. A \"página\" ao lado (fora do componente, no exemplo/demo) segue exatamente o padrão oposto (fundo-secundario no claro, fundo-superficie no escuro), mantendo o SideNav sempre um tom mais claro que o conteúdo ao redor nos dois temas.",
-    "AJUSTADO a pedido do usuário — espaçamento entre ícone e rótulo aumentado nos itens de menu (folha): gap de espaco-m (16px) reaplicado em , sobrescrevendo o gap padrão do átomo Link (espaco-xp/4px, definido em link.contract.json) via seletor de maior especificidade — mesma técnica já usada pra cor/fill/text-decoration nesse mesmo seletor, Link continua intacto.",
-    "REVISADO a pedido do usuário — o fundo do painel/trilho deixou de ser sempre fundo-secundario (rodada anterior) e passou a ser CONDICIONAL AO TEMA: fundo-superficie (branco) no modo claro, fundo-secundario no modo escuro. Motivo: fundo-secundario é mais ESCURO que fundo-superficie no modo claro, mas mais CLARO que fundo-superficie no modo escuro (mesma inversão de brilho já documentada no fix de Avatar.fallback) — nenhum token único expressa \"sempre a superfície mais clara das duas\" nos dois temas ao mesmo tempo, por isso o par de regras `:root[data-theme=\"dark\"] .nav`/`.rail` sobrescrevendo o valor padrão. A \"página\" ao lado (fora do componente, no exemplo/demo) segue exatamente o padrão oposto (fundo-secundario no claro, fundo-superficie no escuro), mantendo o SideNav sempre um tom mais claro que o conteúdo ao redor nos dois temas.",
-    "AJUSTADO a pedido do usuário — espaçamento entre ícone e rótulo aumentado nos itens de menu (folha): gap de espaco-m (16px) reaplicado em `.item a`, sobrescrevendo o gap padrão do átomo Link (espaco-xp/4px, definido em link.contract.json) via seletor de maior especificidade — mesma técnica já usada pra cor/fill/text-decoration nesse mesmo seletor, Link continua intacto.",
+    "REVISADO a pedido do usuário — o fundo do painel/trilho deixou de ser sempre surface-secondary (rodada anterior) e passou a ser CONDICIONAL AO TEMA: surface-default (branco) no modo claro, surface-secondary no modo escuro. Motivo: surface-secondary é mais ESCURO que surface-default no modo claro, mas mais CLARO que surface-default no modo escuro (mesma inversão de brilho já documentada no fix de Avatar.fallback) — nenhum token único expressa \"sempre a superfície mais clara das duas\" nos dois temas ao mesmo tempo, por isso o par de regras / sobrescrevendo o valor padrão. A \"página\" ao lado (fora do componente, no exemplo/demo) segue exatamente o padrão oposto (surface-secondary no claro, surface-default no escuro), mantendo o SideNav sempre um tom mais claro que o conteúdo ao redor nos dois temas.",
+    "AJUSTADO a pedido do usuário — espaçamento entre ícone e rótulo aumentado nos itens de menu (folha): gap de space-md (16px) reaplicado em , sobrescrevendo o gap padrão do átomo Link (space-2xs/4px, definido em link.contract.json) via seletor de maior especificidade — mesma técnica já usada pra cor/fill/text-decoration nesse mesmo seletor, Link continua intacto.",
+    "REVISADO a pedido do usuário — o fundo do painel/trilho deixou de ser sempre surface-secondary (rodada anterior) e passou a ser CONDICIONAL AO TEMA: surface-default (branco) no modo claro, surface-secondary no modo escuro. Motivo: surface-secondary é mais ESCURO que surface-default no modo claro, mas mais CLARO que surface-default no modo escuro (mesma inversão de brilho já documentada no fix de Avatar.fallback) — nenhum token único expressa \"sempre a superfície mais clara das duas\" nos dois temas ao mesmo tempo, por isso o par de regras `:root[data-theme=\"dark\"] .nav`/`.rail` sobrescrevendo o valor padrão. A \"página\" ao lado (fora do componente, no exemplo/demo) segue exatamente o padrão oposto (surface-secondary no claro, surface-default no escuro), mantendo o SideNav sempre um tom mais claro que o conteúdo ao redor nos dois temas.",
+    "AJUSTADO a pedido do usuário — espaçamento entre ícone e rótulo aumentado nos itens de menu (folha): gap de space-md (16px) reaplicado em `.item a`, sobrescrevendo o gap padrão do átomo Link (space-2xs/4px, definido em link.contract.json) via seletor de maior especificidade — mesma técnica já usada pra cor/fill/text-decoration nesse mesmo seletor, Link continua intacto.",
     "REVISADO a pedido do usuário — nota sobre a decisão anterior (User Card no footer, exemplo/conteúdo livre, não faz parte deste contrato): a borda que ela mencionava foi removida e o fundo passou a acompanhar o fundo da página (mesma classe .pageArea usada nos placeholders de conteúdo da demo), não mais um tom fixo/distinto — segue sendo só exemplo composto na demo, sem afetar o contrato do SideNav em si.",
     "AJUSTADO a pedido do usuário — o botão de recolher/expandir (chevron) NÃO aparece mais no trilho recolhido em repouso (só os ícones ficam visíveis). Ele só existe dentro do headerRow do painel completo, que só é renderizado quando o mouse está sobre o trilho (hovering=true) — ou seja, a única forma de fixar o SideNav aberto (onCollapsedChange(false)) é primeiro passar o mouse por cima pra revelar o painel, e então clicar no chevron que aparece nele. Antes o mesmo botão aparecia TAMBÉM fixo no topo do trilho estreito, redundante com a versão dentro do painel completo.",
     "AJUSTADO a pedido do usuário — nova prop headerCollapsed (mesmo racional de footerCollapsed, só que no topo do trilho em vez do rodapé): antes o header normal simplesmente não aparecia em NENHUM lugar no modo recolhido (só no painel completo/overlay) — pedido explícito do usuário pra continuar mostrando a marca (só o ícone, sem o nome por extenso) mesmo com o SideNav fechado. header continua não aparecendo no trilho — headerCollapsed é um slot SEPARADO, o consumidor decide explicitamente o que cabe reduzido a 64px, SideNav não tenta adivinhar/recortar automaticamente o header normal (mesma razão já documentada pra footerCollapsed).",
@@ -276,9 +276,11 @@
     "2026-12-22 — CELULAR — prop mobileLogo: a barra do celular mostra só o logo quando header tem mais conteúdo (a busca do próprio site estourava a barra).",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
     "2026-12-22 — CONTRATO (auditoria 6): 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-23 — ÍCONES — os ícones dos itens passam a usar o peso bold, para terem mais presença no menu.",
+    "2026-12-23 — TRILHO — os ícones do menu recolhido têm o mesmo tamanho, peso e cor dos ícones do menu aberto."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-pp/p, espaco-xp/pp/p/m/g, sombra-p), Tipografia Estilo (texto-p, texto-rotulo-botao)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (radius-xs/p, space-2xs/pp/p/m/g, shadow-sm), Tipografia Estilo (body-sm, label-button)"
   }
 }

@@ -8,7 +8,7 @@
 
 .item {
   display: flex;
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
 }
 
 .markerColumn {
@@ -22,100 +22,100 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--icone-grande);
-  height: var(--icone-grande);
-  border-radius: var(--raio-circular);
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  border-radius: var(--radius-full);
   flex-shrink: 0;
 }
 
 .dot {
-  width: var(--espaco-pp);
-  height: var(--espaco-pp);
-  border-radius: var(--raio-circular);
-  background: var(--texto-invertido);
+  width: var(--space-xs);
+  height: var(--space-xs);
+  border-radius: var(--radius-full);
+  background: var(--text-inverse);
 }
 
 .connector {
   flex: 1;
-  min-height: var(--espaco-g);
+  min-height: var(--space-lg);
   width: 2px;
-  background: var(--borda-base);
-  margin: var(--espaco-xp) 0;
+  background: var(--border-default);
+  margin: var(--space-2xs) 0;
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
-  padding-bottom: var(--espaco-p);
+  gap: var(--space-2xs);
+  padding-bottom: var(--space-sm);
   min-width: 0;
 }
 
 .headerRow {
   display: flex;
   align-items: baseline;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   flex-wrap: wrap;
 }
 
 .title {
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--peso-negrito);
-  line-height: var(--texto-p-line-height);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--body-sm-line-height);
 }
 
 .timestamp {
-  color: var(--texto-secundario);
-  font-family: var(--texto-micro-family);
-  font-size: var(--texto-micro-size);
-  font-weight: var(--texto-micro-weight);
+  color: var(--text-secondary);
+  font-family: var(--caption-family);
+  font-size: var(--caption-size);
+  font-weight: var(--caption-weight);
 }
 
 .description {
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  line-height: var(--texto-p-line-height);
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  line-height: var(--body-sm-line-height);
 }
 
 .valueBox {
   display: inline-block;
   width: fit-content;
-  padding: var(--espaco-pp) var(--espaco-p);
-  border-radius: var(--raio-xp);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--peso-negrito);
-  line-height: var(--texto-p-line-height);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-2xs);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--body-sm-line-height);
 }
 
 .attachments {
   display: flex;
   flex-wrap: wrap;
-  column-gap: var(--espaco-p);
-  row-gap: var(--espaco-xp);
+  column-gap: var(--space-sm);
+  row-gap: var(--space-2xs);
 }
 
 /* Variante "cards" (Aurora › Histórico): um cartão por evento, marcador de 48px. */
 .cards {
   width: 100%;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
 }
 
 .card {
-  padding: var(--espaco-p) var(--espaco-m);
-  background: var(--fundo-superficie);
-  border: var(--borda-espessura) solid var(--borda-base);
-  border-radius: var(--raio-m);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-default);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-md);
   box-sizing: border-box;
   align-items: flex-start;
 }
 
 .card .marker {
-  width: var(--espaco-xg);
-  height: var(--espaco-xg);
+  width: var(--space-2xl);
+  height: var(--space-2xl);
 }
 
 .card .content {
@@ -130,17 +130,17 @@
 
 .card .timestamp {
   flex-shrink: 0;
-  color: var(--texto-primario);
-  font-weight: var(--peso-negrito);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-bold);
 }
 
 .author {
-  color: var(--texto-secundario);
-  font-family: var(--texto-micro-family);
-  font-size: var(--texto-micro-size);
+  color: var(--text-secondary);
+  font-family: var(--caption-family);
+  font-size: var(--caption-size);
 }
 
 .author strong {
-  font-weight: var(--peso-regular);
+  font-weight: var(--font-weight-regular);
   text-decoration: underline;
 }

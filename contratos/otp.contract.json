@@ -88,40 +88,40 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.fundo-campo"
+      "semantic.surface-default",
+      "semantic.surface-secondary",
+      "semantic.surface-field"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-erro",
-      "semantic.borda-inativo",
-      "semantic.borda-foco",
-      "semantic.borda-campo"
+      "semantic.border-default",
+      "semantic.border-error",
+      "semantic.border-disabled",
+      "semantic.border-focus",
+      "semantic.border-field"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-inativo"
+      "semantic.text-primary",
+      "semantic.text-disabled"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.radius-xs"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp"
+      "structural.space-2xs",
+      "structural.space-xs"
     ],
     "typography": [
-      "type-style.texto-g-forte"
+      "type-style.body-lg-strong"
     ],
     "icon": [
-      "semantic.icone-erro"
+      "semantic.icon-error"
     ],
     "complementares": [
-      "structural.alvo-minimo",
-      "structural.borda-espessura"
+      "structural.target-min",
+      "structural.border-width"
     ]
   },
   "a11y": {
@@ -166,10 +166,10 @@
     "Colar preenche todas as caixas de uma vez a partir da primeira caixa focada, ignorando caracteres não-numéricos da string colada — comportamento padrão de mercado (a maioria dos apps de 2FA envia um SMS tipo 'Seu código é: 123456', colar a mensagem inteira ainda deveria funcionar, então a filtragem de não-dígitos é obrigatória, não opcional).",
     "Backspace em caixa vazia apaga e volta pra caixa anterior (padrão universal já estabelecido por outros produtos) — sem essa regra, apagar um código inteiro exigiria clicar em cada caixa manualmente.",
     "Sem estado 'focus' nem 'readOnly' no enum de state (diferente de TextField) — foco é uma propriedade de cada caixa individual, não do grupo inteiro, e readOnly não tem um caso de uso real pra um código de verificação (ou o campo está editável, ou está disabled).",
-    "Tipografia texto-g-forte (maior, negrito) pro dígito dentro da caixa — mesmo racional visual já usado em outros contextos de 'poucos caracteres importantes' do harness, prioriza legibilidade de um código curto sobre a densidade de texto normal.",
+    "Tipografia body-lg-strong (maior, negrito) pro dígito dentro da caixa — mesmo racional visual já usado em outros contextos de 'poucos caracteres importantes' do harness, prioriza legibilidade de um código curto sobre a densidade de texto normal.",
     "BUG REAL corrigido em uso real (TwoFactorScreen) — onComplete originalmente disparava sem argumento (assinatura () => void), então quem consome precisava ler seu PRÓPRIO state (ex.: um value espelhado via useState) dentro do handler. Como onComplete é chamado SINCRONAMENTE logo depois de onChange (mesmo tick, antes do componente pai re-renderizar), esse state ainda estava com o valor ANTERIOR (closure obsoleta) — colar um código válido de 6 dígitos disparava onComplete, mas o handler via o value antigo (vazio) e reportava 'código inválido' incorretamente. Corrigido passando o value completo como argumento de onComplete (agora (value: string) => void) — quem consome usa o argumento recebido, nunca precisa depender do próprio state estar sincronizado a tempo.",
-    "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.fundo-superficie pra semantic.fundo-campo (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro fundo-campo é idêntico a fundo-superficie (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (fundo-campo um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.surface-default pra semantic.surface-field (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro surface-field é idêntico a surface-default (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (surface-field um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava border-default, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a border-field, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). border-default continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
     "MANTIDO — o AuroraDS não tem componente de código único equivalente (a página tem só o seletor de tempo); o campo segue os campos de texto já revisados. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
@@ -183,6 +183,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp), Tipografia Estilo (texto-g-forte)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos), Estrutural (radius-xs, focus-width, space-2xs/pp), Tipografia Estilo (body-lg-strong)"
   }
 }

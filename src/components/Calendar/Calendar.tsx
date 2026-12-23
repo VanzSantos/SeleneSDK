@@ -90,7 +90,7 @@ export function Calendar({ value, onChange, minDate, maxDate, disabledDate, acce
     <div className={styles.calendar} role="group" aria-label={accessibleLabel}>
       <div className={styles.header}>
         <button type="button" className={styles.navButton} onClick={goToPrevMonth} aria-label="Mês anterior">
-          <Icon name="caret-left" size="small" color="var(--icone-secundario)" decorative />
+          <Icon name="caret-left" size="small" color="var(--icon-secondary)" decorative />
         </button>
         <button
           type="button"
@@ -101,7 +101,7 @@ export function Calendar({ value, onChange, minDate, maxDate, disabledDate, acce
           {MESES[viewMonth]} de {viewYear}
         </button>
         <button type="button" className={styles.navButton} onClick={goToNextMonth} aria-label="Próximo mês">
-          <Icon name="caret-right" size="small" color="var(--icone-secundario)" decorative />
+          <Icon name="caret-right" size="small" color="var(--icon-secondary)" decorative />
         </button>
       </div>
 
@@ -109,11 +109,11 @@ export function Calendar({ value, onChange, minDate, maxDate, disabledDate, acce
         <div className={styles.monthPicker}>
           <div className={styles.yearNav}>
             <button type="button" className={styles.navButton} onClick={() => setViewYear((y) => y - 1)} aria-label="Ano anterior">
-              <Icon name="caret-left" size="small" color="var(--icone-secundario)" decorative />
+              <Icon name="caret-left" size="small" color="var(--icon-secondary)" decorative />
             </button>
             <span className={styles.yearLabel}>{viewYear}</span>
             <button type="button" className={styles.navButton} onClick={() => setViewYear((y) => y + 1)} aria-label="Próximo ano">
-              <Icon name="caret-right" size="small" color="var(--icone-secundario)" decorative />
+              <Icon name="caret-right" size="small" color="var(--icon-secondary)" decorative />
             </button>
           </div>
           <div className={styles.monthsGrid}>

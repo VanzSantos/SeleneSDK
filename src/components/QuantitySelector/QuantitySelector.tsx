@@ -51,7 +51,7 @@ export function QuantitySelector({
         disabled={disabled || atMin}
         aria-label={`Diminuir ${accessibleLabel}`}
       >
-        <Icon name="minus" size="small" color={disabled || atMin ? "var(--icone-inativo)" : "var(--icone-secundario)"} />
+        <Icon name="minus" size="small" color={disabled || atMin ? "var(--icon-disabled)" : "var(--icon-secondary)"} />
       </button>
       <span className={styles.value} aria-live="polite">
         {value}
@@ -63,7 +63,7 @@ export function QuantitySelector({
         disabled={disabled || atMax}
         aria-label={`Aumentar ${accessibleLabel}`}
       >
-        <Icon name="plus" size="small" color={disabled || atMax ? "var(--icone-inativo)" : "var(--acao-primaria-texto)"} />
+        <Icon name="plus" size="small" color={disabled || atMax ? "var(--icon-disabled)" : "var(--action-primary-text)"} />
       </button>
     </div>
   );

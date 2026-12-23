@@ -190,7 +190,7 @@ function RowActionsMenu({ actions, label }: { actions: DatatableRowAction[]; lab
   return (
     <>
       <button type="button" ref={refs.setReference} className={styles.menuTrigger} aria-label={label} {...getReferenceProps()}>
-        <Icon name="dots-three" size="medium" color="var(--icone-secundario)" decorative />
+        <Icon name="dots-three" size="medium" color="var(--icon-secondary)" decorative />
       </button>
       {open && (
         <FloatingPortal>
@@ -717,7 +717,7 @@ export function Datatable<T extends Record<string, unknown>>({
                               aria-controls={filterInputId}
                             >
                               <span className={styles.headerNameText}>{column.header}</span>
-                              <Icon name="magnifying-glass" size="small" color="var(--icone-secundario)" decorative />
+                              <Icon name="magnifying-glass" size="small" color="var(--icon-secondary)" decorative />
                             </button>
                           ) : (
                             <span className={styles.headerLabel}>{column.header}</span>
@@ -735,7 +735,7 @@ export function Datatable<T extends Record<string, unknown>>({
                             <Icon
                               name={isSorted && sortDirection === "desc" ? "caret-down" : "caret-up"}
                               size="small"
-                              color={isSorted ? "var(--acao-primaria)" : "var(--icone-secundario)"}
+                              color={isSorted ? "var(--action-primary)" : "var(--icon-secondary)"}
                             />
                           </button>
                         )}

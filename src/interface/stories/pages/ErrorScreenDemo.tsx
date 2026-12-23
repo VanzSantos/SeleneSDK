@@ -8,7 +8,7 @@ export function ErrorScreenDemo() {
 
   return (
     <div className={styles.frame} style={{ display: "flex", flexDirection: "column" }}>
-      <div style={{ padding: 12, borderBottom: "1px solid var(--borda-base)" }}>
+      <div style={{ padding: 12, borderBottom: "1px solid var(--border-default)" }}>
         <SegmentedControl
           items={[
             { value: "404", label: "404" },

@@ -11,7 +11,7 @@ const story: StoryMeta = {
   category: "data-entry",
   contractFile: "contratos/checkbox.contract.json",
   dependencies: ["Icon", "HelperText", "Tooltip"],
-  tokensSummary: ["semantic.acao-primaria", "semantic.borda-*", "structural.raio-xp"],
+  tokensSummary: ["semantic.action-primary", "semantic.border-*", "structural.radius-2xs"],
   description: "Controle booleano — marcado, desmarcado ou indeterminado. Todo o <label> é clicável, não só a caixa.",
   code: `<Checkbox label="Lembrar-me" checked={lembrar} onChange={setLembrar} />
 <Checkbox label="Selecionar tudo" checked={false} indeterminate />

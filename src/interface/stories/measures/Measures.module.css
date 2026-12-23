@@ -1,42 +1,42 @@
-/* Cor das cotas: só nesta seção de documentação. A cor do texto usa icone-info (contraste AA
-   nos dois temas) e o preenchimento usa fundo-info-forte com transparência. */
+/* Cor das cotas: só nesta seção de documentação. A cor do texto usa icon-info (contraste AA
+   nos dois temas) e o preenchimento usa surface-info-strong com transparência. */
 .measures {
-  --cota-texto: var(--icone-info);
-  --cota-linha: var(--fundo-info-forte);
-  --cota-fundo: color-mix(in srgb, var(--fundo-info-forte) 22%, transparent);
+  --cota-texto: var(--icon-info);
+  --cota-linha: var(--surface-info-strong);
+  --cota-fundo: color-mix(in srgb, var(--surface-info-strong) 22%, transparent);
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-gg);
+  gap: var(--space-xl);
 }
 
 .block {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   min-width: 0;
 }
 
 .heading {
   margin: 0;
-  font-family: var(--texto-m-forte-family);
-  font-size: var(--texto-m-forte-size);
-  font-weight: var(--texto-m-forte-weight);
-  line-height: var(--texto-m-forte-line-height);
-  color: var(--texto-primario);
+  font-family: var(--body-md-strong-family);
+  font-size: var(--body-md-strong-size);
+  font-weight: var(--body-md-strong-weight);
+  line-height: var(--body-md-strong-line-height);
+  color: var(--text-primary);
 }
 
 .lead {
   margin: 0;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  line-height: var(--texto-p-line-height);
-  color: var(--texto-secundario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  line-height: var(--body-sm-line-height);
+  color: var(--text-secondary);
 }
 
 .row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: var(--espaco-m);
+  gap: var(--space-md);
 }
 
 .figure {
@@ -44,9 +44,9 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  border: var(--borda-espessura) solid var(--borda-base);
-  border-radius: var(--raio-p);
-  background: var(--fundo-superficie);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--surface-default);
   overflow: hidden;
 }
 
@@ -56,25 +56,25 @@
   align-items: center;
   justify-content: center;
   min-height: 160px;
-  padding: var(--espaco-g) var(--espaco-g) var(--espaco-g) calc(var(--espaco-g) + var(--espaco-gg));
-  background-image: radial-gradient(color-mix(in srgb, var(--borda-base) 70%, transparent) 1px, transparent 1px);
+  padding: var(--space-lg) var(--space-lg) var(--space-lg) calc(var(--space-lg) + var(--space-xl));
+  background-image: radial-gradient(color-mix(in srgb, var(--border-default) 70%, transparent) 1px, transparent 1px);
   background-size: 12px 12px;
 }
 
 .caption {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
-  padding: var(--espaco-p) var(--espaco-m);
-  border-top: var(--borda-espessura) solid var(--borda-base);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  line-height: var(--texto-p-line-height);
-  color: var(--texto-secundario);
+  gap: var(--space-2xs);
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--border-width) solid var(--border-default);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  line-height: var(--body-sm-line-height);
+  color: var(--text-secondary);
 }
 
 .caption strong {
-  color: var(--texto-primario);
+  color: var(--text-primary);
 }
 
 .specimen {
@@ -96,19 +96,19 @@
 .outline {
   position: absolute;
   box-sizing: border-box;
-  border: var(--borda-espessura) dashed var(--cota-linha);
+  border: var(--border-width) dashed var(--cota-linha);
 }
 
 .target {
   position: absolute;
   box-sizing: border-box;
-  border: var(--borda-espessura) dashed var(--cota-linha);
+  border: var(--border-width) dashed var(--cota-linha);
   background: var(--cota-fundo);
 }
 
 .vline {
   position: absolute;
-  width: var(--borda-espessura);
+  width: var(--border-width);
   background: var(--cota-linha);
 }
 
@@ -116,9 +116,9 @@
 .vline::after {
   content: "";
   position: absolute;
-  left: calc(-1 * var(--espaco-xp));
-  width: calc(var(--espaco-pp) + var(--borda-espessura));
-  height: var(--borda-espessura);
+  left: calc(-1 * var(--space-2xs));
+  width: calc(var(--space-xs) + var(--border-width));
+  height: var(--border-width);
   background: var(--cota-linha);
 }
 
@@ -133,9 +133,9 @@
 .tag {
   position: absolute;
   transform: translate(-50%, -50%);
-  font-family: var(--texto-micro-forte-family);
-  font-size: var(--texto-micro-forte-size);
-  font-weight: var(--texto-micro-forte-weight);
+  font-family: var(--caption-strong-family);
+  font-size: var(--caption-strong-size);
+  font-weight: var(--caption-strong-weight);
   line-height: 1;
   white-space: nowrap;
   color: var(--cota-texto);
@@ -148,30 +148,30 @@
 /* Tabela */
 .tableWrap {
   overflow-x: auto;
-  border: var(--borda-espessura) solid var(--borda-base);
-  border-radius: var(--raio-pp);
-  background: var(--fundo-superficie);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-xs);
+  background: var(--surface-default);
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  line-height: var(--texto-p-line-height);
-  color: var(--texto-primario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  line-height: var(--body-sm-line-height);
+  color: var(--text-primary);
 }
 
 .table th,
 .table td {
-  padding: var(--espaco-pp) var(--espaco-p);
+  padding: var(--space-xs) var(--space-sm);
   text-align: left;
   vertical-align: top;
-  border-bottom: var(--borda-espessura) solid var(--borda-base);
+  border-bottom: var(--border-width) solid var(--border-default);
 }
 
 .table thead th {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
   white-space: nowrap;
 }
 
@@ -192,19 +192,19 @@
 
 .token {
   display: inline-block;
-  margin: 0 var(--espaco-xp) var(--espaco-xp) 0;
-  padding: 0 var(--espaco-pp);
-  border-radius: var(--raio-xp);
-  background: var(--fundo-secundario);
+  margin: 0 var(--space-2xs) var(--space-2xs) 0;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-2xs);
+  background: var(--surface-secondary);
   font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: var(--texto-micro-size);
+  font-size: var(--caption-size);
 }
 
 .srOnly {
   position: absolute;
-  width: var(--borda-espessura);
-  height: var(--borda-espessura);
-  margin: calc(-1 * var(--borda-espessura));
+  width: var(--border-width);
+  height: var(--border-width);
+  margin: calc(-1 * var(--border-width));
   padding: 0;
   overflow: hidden;
   clip: rect(0 0 0 0);

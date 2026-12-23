@@ -79,44 +79,44 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-secundario",
-      "semantic.fundo-superficie",
-      "semantic.acao-primaria"
+      "semantic.surface-secondary",
+      "semantic.surface-default",
+      "semantic.action-primary"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario",
-      "semantic.icone-secundario"
+      "semantic.text-primary",
+      "semantic.text-secondary",
+      "semantic.icon-secondary"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "radius": [
-      "structural.raio-pp",
-      "structural.raio-circular"
+      "structural.radius-xs",
+      "structural.radius-full"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-m",
-      "structural.espaco-g"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-md",
+      "structural.space-lg"
     ],
     "typography": [
-      "type-style.texto-p",
-      "type-style.texto-micro",
-      "type-style.titulo-pp",
-      "type-style.texto-m"
+      "type-style.body-sm",
+      "type-style.caption",
+      "type-style.heading-xs",
+      "type-style.body-md"
     ],
     "border": [
-      "semantic.borda-base",
-      "structural.borda-espessura"
+      "semantic.border-default",
+      "structural.border-width"
     ],
     "complementares": [
-      "structural.controle-medio",
-      "structural.icone-grande",
-      "structural.botao-altura",
-      "structural.peso-negrito"
+      "structural.control-medium",
+      "structural.icon-size-lg",
+      "structural.button-height",
+      "structural.font-weight-bold"
     ]
   },
   "a11y": {
@@ -180,12 +180,12 @@
     "onMarkAsUnread e onDelete (1 id só) saíram do contrato nesta rodada — sem nenhum gatilho de UI que os chamasse mais (per-item actions foram todas removidas), mantê-los como props obrigatórias sem nenhum caminho de uso seria uma API morta/confusa. 'Marcar como lidas' (seleção) reaproveita onMarkAsRead em loop, um call por id — React já agrupa (batch) atualizações de estado disparadas dentro do mesmo handler síncrono, então não há problema de performance/múltiplos re-renders.",
     "'O botão apagar só deve aparecer quando algum item estiver selecionado' — confirmado: `selected.size > 0` é a única condição que renderiza a barra de exclusão, sem nenhum estado alternativo que a mostre fora disso.",
     "Confirmação sempre com confirmVariant='destructive' e a frase-base 'Esta ação não pode ser desfeita' — reaproveita 100% o ConfirmDialog já existente no harness.",
-    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
-    "ADOTADO (aproximação ao AuroraDS, Notificação) — item não lido com tom verde claro (12% de acao-primaria sobre a superfície) além do título em negrito; lidas ficam sem tom. Texto secundário sobre o tom com contraste acima de 4,5:1.",
+    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (border-width/space-2xs), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para action-link-text-hover. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
+    "ADOTADO (aproximação ao AuroraDS, Notificação) — item não lido com tom verde claro (12% de action-primary sobre a superfície) além do título em negrito; lidas ficam sem tom. Texto secundário sobre o tom com contraste acima de 4,5:1.",
     "NÃO ADOTADO — indicador textual 'Não lida' em verde e ícone 'Visualizada' por item: o Selene resume o total de não lidas no Badge e permite filtrar; fica como proposta.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTADO a pedido do usuário — Drawer largo (560px), abas por categoria, agrupamento por data, links no texto, ícone por item com ponto de não lida, ação e 'Marcar como lida' por item e rodapé fixo. Reverte as decisões anteriores de não ter ícone nem botões por item. A exclusão em lote continua, agora atrás de 'Selecionar', para a lista ficar limpa.",
-    "AJUSTADO a pedido do usuário — abas só 'Todas' e 'Não lidas' (sai o Switch e as categorias); 'Configurações' sai do rodapé e 'Selecionar' vai para lá; no modo seleção o checkbox substitui o ícone; ações do tipo Revisar, Baixar e Ver conversa sempre na mesma posição. Textos seguem os tokens: título e mensagem em texto-p (14px), data em texto-micro (12px), botões em 16px.",
+    "AJUSTADO a pedido do usuário — abas só 'Todas' e 'Não lidas' (sai o Switch e as categorias); 'Configurações' sai do rodapé e 'Selecionar' vai para lá; no modo seleção o checkbox substitui o ícone; ações do tipo Revisar, Baixar e Ver conversa sempre na mesma posição. Textos seguem os tokens: título e mensagem em body-sm (14px), data em caption (12px), botões em 16px.",
     "AJUSTADO a pedido do usuário — sai o ícone dos itens; o checkbox aparece no canto superior direito ao passar o mouse (sem modo de seleção); o rodapé tem 'Selecionar todas' e, com seleção, 'Apagar selecionada(s)' em vermelho e 'Marcar como lidas'.",
     "AJUSTADO a pedido do usuário — o botão vira 'Apagar' com o contador de itens selecionados, para os três botões do rodapé caberem com folga.",
     "AJUSTADO a pedido do usuário — os rótulos das abas passam a ser 'Todas as mensagens' e 'Somente não lidas'.",
@@ -193,12 +193,12 @@
     "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
     "AJUSTADO a pedido do usuário — 'Marcar como lida' vira um envelope abaixo do checkbox: fechado na não lida (clicar marca como lida), aberto na lida. Volta para Validação até nova aprovação.",
     "AJUSTADO a pedido do usuário — o envelope fica no canto inferior direito do item, na mesma vertical do checkbox.",
-    "AJUSTADO a pedido do usuário — a área de clique do envelope passa a ter a altura dos botões de ação (botao-altura, 44px); o ícone mantém o tamanho.",
+    "AJUSTADO a pedido do usuário — a área de clique do envelope passa a ter a altura dos botões de ação (button-height, 44px); o ícone mantém o tamanho.",
     "AJUSTADO a pedido do usuário — o envelope aberto também é clicável e marca como não lida, uma por vez (sem ação em lote); o respiro da direita do card passa a igualar o da esquerda.",
-    "AJUSTADO a pedido do usuário — o título 'Notificações' passa a titulo-pp (20px), só neste componente; o Drawer não muda.",
+    "AJUSTADO a pedido do usuário — o título 'Notificações' passa a heading-xs (20px), só neste componente; o Drawer não muda.",
     "AJUSTADO a pedido do usuário — data e hora vão para o rodapé do card, alinhadas à direita, ao lado do envelope.",
-    "AJUSTADO a pedido do usuário — título e mensagem passam de 14px (texto-p) para 16px (texto-m), o mesmo tamanho dos botões; a data segue em texto-micro (12px).",
-    "AJUSTADO a pedido do usuário — só o título fica em 16px (texto-m); a mensagem volta para 14px (texto-p).",
+    "AJUSTADO a pedido do usuário — título e mensagem passam de 14px (body-sm) para 16px (body-md), o mesmo tamanho dos botões; a data segue em caption (12px).",
+    "AJUSTADO a pedido do usuário — só o título fica em 16px (body-md); a mensagem volta para 14px (body-sm).",
     "STATUS — volta a Pronto, aprovado por Vangelis Santos depois dos ajustes.",
     "AJUSTADO a pedido do usuário — o card vira o componente NotificationCard, usado aqui. Volta para Validação até nova aprovação.",
     "AJUSTADO a pedido do usuário — as ações principais têm ícone ligado ao rótulo (icon obrigatório em action).",
@@ -211,6 +211,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-micro)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (radius-xs, focus-width, space-2xs/pp/p/m), Tipografia Estilo (body-sm, caption)"
   }
 }

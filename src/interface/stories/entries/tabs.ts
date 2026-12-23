@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "action",
   contractFile: "contratos/tabs.contract.json",
   dependencies: ["Badge"],
-  tokensSummary: ["semantic.acao-primaria (ativo)", "semantic.texto-secundario/inativo", "type-style.texto-rotulo-botao"],
+  tokensSummary: ["semantic.action-primary (ativo)", "semantic.text-secondary/inativo", "type-style.label-button"],
   description: "Navegação entre painéis mutuamente exclusivos. Ativação automática (seta já seleciona), Home/End, pula abas desabilitadas.",
   code: `<Tabs items={[{value:"a",label:"Detalhes"},{value:"b",label:"Histórico"}]} value={aba} onChange={setAba} />
 <TabPanel value="a" hidden={aba !== "a"}>Conteúdo A</TabPanel>

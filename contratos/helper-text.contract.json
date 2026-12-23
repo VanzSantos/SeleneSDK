@@ -43,11 +43,11 @@
   ],
   "tokensAllowed": {
     "text": [
-      "semantic.texto-secundario",
-      "semantic.texto-erro"
+      "semantic.text-secondary",
+      "semantic.text-error"
     ],
     "typography": [
-      "type-style.texto-p"
+      "type-style.body-sm"
     ]
   },
   "a11y": {
@@ -70,7 +70,7 @@
     "doNotCombine": []
   },
   "forbidden": [
-    "expor variante de sucesso (fora de escopo — token texto-sucesso continua existindo no sistema para outros contextos, só este átomo não usa)",
+    "expor variante de sucesso (fora de escopo — token text-success continua existindo no sistema para outros contextos, só este átomo não usa)",
     "renderizar com texto vazio/null — o átomo nunca lida com esse caso, é o consumidor que decide se monta",
     "receber id pronto da mensagem — o id é sempre derivado de fieldId internamente"
   ],
@@ -84,6 +84,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos/texto-secundario, Textos/Sinalização/texto-erro), Tipografia Estilo (texto-p)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos/text-secondary, Textos/Sinalização/text-error), Tipografia Estilo (body-sm)"
   }
 }

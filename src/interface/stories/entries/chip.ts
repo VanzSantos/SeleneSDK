@@ -11,7 +11,7 @@ const story: StoryMeta = {
   category: "action",
   contractFile: "contratos/chip.contract.json",
   dependencies: ["Icon", "Avatar"],
-  tokensSummary: ["semantic.acao-primaria (selected, hover, pressed)", "semantic.acao-link-texto (secundário)", "semantic.texto-* (variantes, sólido)", "structural.raio-circular", "type-style.texto-p-forte"],
+  tokensSummary: ["semantic.action-primary (selected, hover, pressed)", "semantic.action-link-text (secundário)", "semantic.text-* (variantes, sólido)", "structural.radius-full", "type-style.body-sm-strong"],
   description: "Selecionável (toggle) e/ou removível (X), com ícone ou avatar opcional à esquerda — diferente do Badge, que nunca é interativo. Desligado é verde claro; ligado é verde sólido.",
   code: `<Chip label="Ativos" selected={ativo} onToggle={setAtivo} />
 <Chip label="React" removable onRemove={() => removerTag("React")} />

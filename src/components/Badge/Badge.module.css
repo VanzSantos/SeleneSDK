@@ -3,33 +3,33 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   box-sizing: border-box;
-  min-width: calc(var(--icone-pequeno) + var(--espaco-xp));
-  padding: var(--espaco-xp) var(--espaco-pp);
-  border: var(--borda-espessura) solid transparent;
-  border-radius: var(--raio-circular);
+  min-width: calc(var(--icon-size-sm) + var(--space-2xs));
+  padding: var(--space-2xs) var(--space-xs);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-full);
   white-space: nowrap;
-  font-family: var(--texto-micro-forte-family);
-  font-size: var(--texto-micro-forte-size);
-  font-weight: var(--texto-micro-forte-weight);
-  line-height: var(--texto-micro-forte-line-height);
+  font-family: var(--caption-strong-family);
+  font-size: var(--caption-strong-size);
+  font-weight: var(--caption-strong-weight);
+  line-height: var(--caption-strong-line-height);
 }
 
 /* contador: círculo no caso de um dígito, cresce em pílula com mais dígitos */
 .count {
   /* largura mínima = altura (linha + padding + borda) */
   min-width: calc(
-    (var(--texto-micro-forte-size) * var(--texto-micro-forte-line-height)) + (var(--espaco-xp) * 2) +
-      (var(--borda-espessura) * 2)
+    (var(--caption-strong-size) * var(--caption-strong-line-height)) + (var(--space-2xs) * 2) +
+      (var(--border-width) * 2)
   );
-  padding-inline: var(--espaco-xp);
+  padding-inline: var(--space-2xs);
 }
 
 /* só a bolinha: o texto fica para o leitor de tela */
 .dot {
-  width: calc(var(--icone-pequeno) * 3 / 4);
-  height: calc(var(--icone-pequeno) * 3 / 4);
+  width: calc(var(--icon-size-sm) * 3 / 4);
+  height: calc(var(--icon-size-sm) * 3 / 4);
   min-width: 0;
   padding: 0;
 }
@@ -49,74 +49,74 @@
 /* Status (fundo sólido = tom que antes era só o texto, tom 700; ver
    contratos/badge.contract.json decisions pro porquê) */
 .info {
-  background: var(--fundo-info-forte);
-  border-color: var(--fundo-info-forte);
-  color: var(--texto-invertido);
+  background: var(--surface-info-strong);
+  border-color: var(--surface-info-strong);
+  color: var(--text-inverse);
 }
 
 .success {
-  background: var(--fundo-sucesso-forte);
-  border-color: var(--fundo-sucesso-forte);
-  color: var(--texto-invertido);
+  background: var(--surface-success-strong);
+  border-color: var(--surface-success-strong);
+  color: var(--text-inverse);
 }
 
 .warning {
-  background: var(--borda-aviso);
-  border-color: var(--borda-aviso);
-  color: var(--texto-escuro-fixo);
+  background: var(--border-warning);
+  border-color: var(--border-warning);
+  color: var(--text-fixed-dark);
 }
 
 .error {
-  background: var(--fundo-erro-forte);
-  border-color: var(--fundo-erro-forte);
-  color: var(--texto-invertido);
+  background: var(--surface-error-strong);
+  border-color: var(--surface-error-strong);
+  color: var(--text-inverse);
 }
 
 /* Mais grave que error — ex.: item atrasado/vencido, um degrau acima de "erro" comum.
-   Reaproveita acao-destrutiva-pressionada (Vermelho-800), já existente em tokens.css,
+   Reaproveita action-destructive-pressed (Vermelho-800), já existente em tokens.css,
    em vez de criar um token novo só pra esse variant. */
 .critical {
-  background: var(--acao-destrutiva-pressionada);
-  border-color: var(--acao-destrutiva-pressionada);
-  color: var(--texto-invertido);
+  background: var(--action-destructive-pressed);
+  border-color: var(--action-destructive-pressed);
+  color: var(--text-inverse);
 }
 
 /* Accent (sem status) — accent1=kiwi, accent2=roxo, accent3=laranja */
 .accent1 {
-  background: var(--borda-apoio-3);
-  border-color: var(--borda-apoio-3);
-  color: var(--texto-escuro-fixo);
+  background: var(--border-accent-3);
+  border-color: var(--border-accent-3);
+  color: var(--text-fixed-dark);
 }
 
 .accent2 {
-  background: var(--fundo-apoio-1-forte);
-  border-color: var(--fundo-apoio-1-forte);
-  color: var(--texto-invertido);
+  background: var(--surface-accent-1-strong);
+  border-color: var(--surface-accent-1-strong);
+  color: var(--text-inverse);
 }
 
 .accent3 {
-  background: var(--fundo-apoio-2-forte);
-  border-color: var(--fundo-apoio-2-forte);
-  color: var(--texto-invertido);
+  background: var(--surface-accent-2-strong);
+  border-color: var(--surface-accent-2-strong);
+  color: var(--text-inverse);
 }
 
 /* Sem cor — contexto de superfície (clara/neutra/escura), nunca fundo sólido colorido */
 .neutral {
-  background: var(--fundo-secundario);
-  border-color: var(--borda-base);
-  color: var(--texto-secundario);
+  background: var(--surface-secondary);
+  border-color: var(--border-default);
+  color: var(--text-secondary);
 }
 
 .white {
-  background: var(--fundo-superficie);
-  border-color: var(--borda-base);
-  color: var(--texto-secundario);
+  background: var(--surface-default);
+  border-color: var(--border-default);
+  color: var(--text-secondary);
 }
 
 .dark {
-  background: var(--fundo-invertido);
-  border-color: var(--fundo-invertido);
-  color: var(--texto-invertido);
+  background: var(--surface-inverse);
+  border-color: var(--surface-inverse);
+  color: var(--text-inverse);
 }
 
 /* subtle — fundo claro + texto colorido, o "modelo antigo" do Badge (pré fundo-sólido),
@@ -125,62 +125,62 @@
    (ex.: SelectableCard selecionado com selectedTone igual ao badgeVariant). Ver
    contratos/badge.contract.json, decisions. */
 .subtle.info {
-  background: var(--fundo-info);
-  border-color: var(--fundo-info);
-  color: var(--texto-info);
+  background: var(--surface-info);
+  border-color: var(--surface-info);
+  color: var(--text-info);
 }
 
 .subtle.success {
-  background: var(--fundo-sucesso);
-  border-color: var(--fundo-sucesso);
-  color: var(--texto-sucesso);
+  background: var(--surface-success);
+  border-color: var(--surface-success);
+  color: var(--text-success);
 }
 
 .subtle.warning {
-  background: var(--fundo-aviso);
-  border-color: var(--fundo-aviso);
-  color: var(--texto-aviso);
+  background: var(--surface-warning);
+  border-color: var(--surface-warning);
+  color: var(--text-warning);
 }
 
 .subtle.error {
-  background: var(--fundo-erro);
-  border-color: var(--fundo-erro);
-  color: var(--texto-erro);
+  background: var(--surface-error);
+  border-color: var(--surface-error);
+  color: var(--text-error);
 }
 
 .subtle.critical {
-  background: var(--fundo-erro);
-  border-color: var(--fundo-erro);
-  color: var(--acao-destrutiva-pressionada);
+  background: var(--surface-error);
+  border-color: var(--surface-error);
+  color: var(--action-destructive-pressed);
 }
 
 :root[data-theme="dark"] .subtle.critical {
-  /* acao-destrutiva-pressionada (#8a2c2c) sobre o fundo-erro escuro dava 1,77:1 */
-  color: var(--texto-erro);
+  /* action-destructive-pressed (#8a2c2c) sobre o surface-error escuro dava 1,77:1 */
+  color: var(--text-error);
 }
 
 .subtle.accent1 {
-  background: var(--fundo-apoio-3);
-  border-color: var(--fundo-apoio-3);
-  color: var(--texto-apoio-3);
+  background: var(--surface-accent-3);
+  border-color: var(--surface-accent-3);
+  color: var(--text-accent-3);
 }
 
 .subtle.accent2 {
-  background: var(--fundo-apoio-1);
-  border-color: var(--fundo-apoio-1);
-  color: var(--texto-apoio-1);
+  background: var(--surface-accent-1);
+  border-color: var(--surface-accent-1);
+  color: var(--text-accent-1);
 }
 
 .subtle.accent3 {
-  background: var(--fundo-apoio-2);
-  border-color: var(--fundo-apoio-2);
-  color: var(--texto-apoio-2);
+  background: var(--surface-accent-2);
+  border-color: var(--surface-accent-2);
+  color: var(--text-accent-2);
 }
 
 .subtle.dark {
-  background: var(--fundo-secundario);
-  border-color: var(--fundo-secundario);
-  color: var(--texto-primario);
+  background: var(--surface-secondary);
+  border-color: var(--surface-secondary);
+  color: var(--text-primary);
 }
 
 /* modo anexado: anel na cor da superfície separa o Badge do elemento atrás (ex.: Avatar) */
@@ -188,7 +188,7 @@
 .topLeft,
 .bottomRight,
 .bottomLeft {
-  box-shadow: 0 0 0 calc(var(--borda-espessura) * 2) var(--fundo-superficie);
+  box-shadow: 0 0 0 calc(var(--border-width) * 2) var(--surface-default);
 }
 
 .topRight {
@@ -225,11 +225,11 @@
    claro: warning 1,9:1 e accent1 2,1:1; escuro: critical 2,1:1. A borda de 1px já existia
    (transparente), então o tamanho não muda. O texto sempre passou de 4,5:1. */
 .warning {
-  border-color: var(--texto-aviso);
+  border-color: var(--text-warning);
 }
 
 .accent1 {
-  border-color: var(--fundo-sucesso-forte);
+  border-color: var(--surface-success-strong);
 }
 
 :root[data-theme="dark"] .warning,
@@ -238,5 +238,5 @@
 }
 
 :root[data-theme="dark"] .critical {
-  border-color: var(--borda-erro);
+  border-color: var(--border-error);
 }

@@ -37,15 +37,15 @@ export function Alert({ intent = "info", subtle = false, title, description, act
 
   const role = intent === "error" || intent === "warning" ? "alert" : "status";
   // principal (sólido): texto e ícone seguem o Toast (claro, menos no aviso, que é amarelo nos dois temas)
-  const solidColor = intent === "warning" ? "var(--texto-escuro-fixo)" : "var(--texto-invertido)";
+  const solidColor = intent === "warning" ? "var(--text-fixed-dark)" : "var(--text-inverse)";
   const iconColor =
     !subtle ? solidColor
-    : intent === "neutral" ? "var(--icone-secundario)"
-    : `var(--icone-${VARIANT_SUFFIX[intent]})`;
+    : intent === "neutral" ? "var(--icon-secondary)"
+    : `var(--icon-${VARIANT_SUFFIX[intent]})`;
   const textColor =
     !subtle ? solidColor
-    : intent === "neutral" ? "var(--texto-primario)"
-    : `var(--texto-${VARIANT_SUFFIX[intent]})`;
+    : intent === "neutral" ? "var(--text-primary)"
+    : `var(--text-${VARIANT_SUFFIX[intent]})`;
 
   return (
     <div className={`${styles.alert} ${styles[intent]} ${subtle ? "" : styles.solid}`} role={role}>
@@ -77,7 +77,7 @@ export function Alert({ intent = "info", subtle = false, title, description, act
 
 const VARIANT_SUFFIX: Record<Exclude<AlertIntent, "neutral">, string> = {
   info: "info",
-  success: "sucesso",
-  warning: "aviso",
-  error: "erro",
+  success: "success",
+  warning: "warning",
+  error: "error",
 };

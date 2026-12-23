@@ -38,7 +38,7 @@ export function ImageThumbnail({
       >
         {image}
         <span className={styles.overlay} aria-hidden="true">
-          <Icon name="arrow-square-out" size="small" color="var(--texto-invertido)" />
+          <Icon name="arrow-square-out" size="small" color="var(--text-inverse)" />
         </span>
       </button>
       <Modal open={open} onClose={() => setOpen(false)} accessibleLabel={expandedAlt ?? alt} size="medium">

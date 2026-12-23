@@ -51,7 +51,7 @@ export function CopyButton({ value, accessibleLabel = "Copiar", onCopy, state = 
       <Icon
         name={copied ? "check" : "copy-simple"}
         size="small"
-        color={disabled ? "var(--icone-inativo)" : copied ? "var(--icone-sucesso)" : "var(--icone-secundario)"}
+        color={disabled ? "var(--icon-disabled)" : copied ? "var(--icon-success)" : "var(--icon-secondary)"}
         decorative
       />
     </button>

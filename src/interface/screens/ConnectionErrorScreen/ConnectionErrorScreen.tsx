@@ -35,7 +35,7 @@ export function ConnectionErrorScreen({
 
       <div className={styles.formPanel}>
         <div className={styles.content}>
-          <Icon name="warning-circle" size="extraLarge" color="var(--icone-erro)" decorative />
+          <Icon name="warning-circle" size="extraLarge" color="var(--icon-error)" decorative />
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.description}>{description}</p>
           <Button

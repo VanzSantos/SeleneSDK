@@ -2,26 +2,26 @@
 .status {
   display: inline-flex;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
 }
 
 .dot {
-  width: var(--espaco-pp);
-  height: var(--espaco-pp);
+  width: var(--space-xs);
+  height: var(--space-xs);
   flex-shrink: 0;
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
 }
 
 .pago {
-  background: var(--borda-sucesso);
+  background: var(--border-success);
 }
 
 .pendente {
-  background: var(--icone-aviso);
+  background: var(--icon-warning);
 }
 
 .cancelado {
-  background: var(--borda-erro);
+  background: var(--border-error);
 }
 
 .progress {

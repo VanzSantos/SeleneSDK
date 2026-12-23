@@ -148,48 +148,48 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario"
+      "semantic.surface-default",
+      "semantic.surface-secondary"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-erro",
-      "semantic.borda-inativo",
-      "semantic.acao-primaria",
-      "semantic.borda-foco",
-      "semantic.borda-campo"
+      "semantic.border-default",
+      "semantic.border-error",
+      "semantic.border-disabled",
+      "semantic.action-primary",
+      "semantic.border-focus",
+      "semantic.border-field"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario",
-      "semantic.texto-placeholder",
-      "semantic.texto-inativo"
+      "semantic.text-primary",
+      "semantic.text-secondary",
+      "semantic.text-placeholder",
+      "semantic.text-disabled"
     ],
     "iconColor": [
-      "semantic.icone-secundario",
-      "semantic.icone-inativo",
-      "semantic.acao-primaria"
+      "semantic.icon-secondary",
+      "semantic.icon-disabled",
+      "semantic.action-primary"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.radius-xs"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-m"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-md"
     ],
     "typography": [
-      "type-style.texto-p",
-      "type-style.texto-m"
+      "type-style.body-sm",
+      "type-style.body-md"
     ],
     "complementares": [
-      "structural.botao-altura",
-      "structural.borda-espessura",
-      "structural.foco-deslocamento"
+      "structural.button-height",
+      "structural.border-width",
+      "structural.focus-offset"
     ]
   },
   "a11y": {
@@ -236,7 +236,7 @@
     "cor fora da whitelist de tokensAllowed"
   ],
   "decisions": [
-    "CORRIGIDO — auditoria de contratos (2026-09-01): borda-foco adicionado a border — anel de foco do gatilho usa esse token, ausente da whitelist.",
+    "CORRIGIDO — auditoria de contratos (2026-09-01): border-focus adicionado a border — anel de foco do gatilho usa esse token, ausente da whitelist.",
     "Um componente só com 3 variantes visuais (field/button/dropzone) em vez de 3 componentes separados — o comportamento real (abrir seletor nativo, validar accept/maxSizeMB, listar via Chip, remover) é idêntico nas três, só muda a aparência do gatilho. Mesmo racional já usado no Accordion (item único vs. grupo é o mesmo componente).",
     "Lista de arquivos selecionados reaproveita o átomo Chip (removable=true), nas 3 variantes — evita reinventar uma 'lista removível' quando o harness já tem exatamente esse padrão pronto e testado.",
     "Componente só entrega File[] via onChange — upload de verdade (multipart, progresso, retry, cancelamento) é responsabilidade de quem consome. Mesmo racional do onExport do Datatable: o harness entrega os dados prontos (aqui, os arquivos validados), a operação de rede em si fica de fora.",
@@ -245,20 +245,20 @@
     "Sem preview de imagem nesta v1 (mesmo pra accept='image/*') — não foi pedido; se surgir caso real, decisão nova (provavelmente reaproveitando ImageThumbnail pro preview em vez de reinventar).",
     "Drag-and-drop reforça mas não substitui o clique — a dropzone inteira é um <button> clicável por baixo (mesmo alvo do teclado/Enter), o listener de drop é um extra por cima, não o único caminho (ver a11y notes).",
     "EXTENSÃO — novas props buttonVariant/buttonOutlined (só variant='button'), sob demanda real: SettingsTemplate precisava do gatilho de upload no estilo 'botão link' (ícone + texto, sem fundo/borda), diretamente abaixo do Avatar — o Button interno da variant='button' vinha com variant/outlined FIXOS em 'neutral'/true, sem forma de configurar. Reaproveita o enum ButtonVariant já existente (nenhum enum novo) — default 'neutral'/true preserva 100% o comportamento de todos os outros consumidores já existentes do componente.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava border-default, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a border-field, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). border-default continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
     "REVISADO — Etapa 5: buttonOutlined removido. Gatilho field migra de neutral contornado para neutral preenchido; variant button mantém buttonVariant, sem modificador de contorno. Link da foto em SettingsTemplate/FileUploadDemo preservado. Seleção/validação de arquivos, callbacks e input nativo não mudaram.",
-    "AJUSTADO a pedido do usuário — Fase 1: removida a variante Button secondary verde antes de reutilizar o nome. Gatilhos auxiliares de DatatableDemo e ConfirmDialogDemo migrados para subtle; sem ação principal ambígua. Removidos acao-secundaria-sobreposta/pressionada/texto sem consumo restante e suas entradas em whitelists. acao-secundaria base preservado por CallControlBar; subtle e seus tokens cinza permanecem nesta fase. Histórico, onPress e type preservados.",
-    "AJUSTADO a pedido do usuário — Fase 2: subtle renomeado para secondary cinza na API, CSS, consumidores e documentação; secondary verde não existe mais no Button. Mesmo visual, estados, nomes acessíveis e comportamento de clique. Variantes finais: primary, secondary, neutral, destructive, link; matriz 5×5×6 = 150 combinações por tema, 300 nos dois temas. Tokens acao-sutil-* mantidos para evitar colisão com acao-secundaria verde ainda consumido por CallControlBar. ActionCard secundário e cancelar/voltar/Sidebar passam a secondary. Histórico anterior preservado; breaking change documentada.",
-    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
+    "AJUSTADO a pedido do usuário — Fase 1: removida a variante Button secondary verde antes de reutilizar o nome. Gatilhos auxiliares de DatatableDemo e ConfirmDialogDemo migrados para subtle; sem ação principal ambígua. Removidos action-secondary-hover/pressionada/texto sem consumo restante e suas entradas em whitelists. action-secondary base preservado por CallControlBar; subtle e seus tokens cinza permanecem nesta fase. Histórico, onPress e type preservados.",
+    "AJUSTADO a pedido do usuário — Fase 2: subtle renomeado para secondary cinza na API, CSS, consumidores e documentação; secondary verde não existe mais no Button. Mesmo visual, estados, nomes acessíveis e comportamento de clique. Variantes finais: primary, secondary, neutral, destructive, link; matriz 5×5×6 = 150 combinações por tema, 300 nos dois temas. Tokens action-subtle-* mantidos para evitar colisão com action-secondary verde ainda consumido por CallControlBar. ActionCard secundário e cancelar/voltar/Sidebar passam a secondary. Histórico anterior preservado; breaking change documentada.",
+    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (border-width/space-2xs), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para action-link-text-hover. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
     "ATUALIZAÇÃO DOCUMENTAL — a matriz atual do Button tem 135 combinações por tema (120 preenchidas: quatro variantes, seis formatos e cinco estados; 15 de link: cinco formatos e três estados), 270 no total. Contagens anteriores de 150/300 nas decisões permanecem apenas como histórico. Variantes atuais: primary, secondary cinza, neutral, destructive e link; link não aceita count, pressed ou loading. Sem mudança de comportamento deste componente.",
-    "ADOTADO (aproximação ao AuroraDS, Upload e Download) — área de soltar com tom verde claro (12% de acao-primaria sobre a superfície) no hover e ao arrastar um arquivo, mantendo a borda verde; o texto segue em texto-primario/texto-secundario com contraste acima de 4,5:1.",
-    "MANTIDO — borda tracejada em borda-campo (o Aurora usa um verde claro de baixo contraste, abaixo de 3:1, WCAG 1.4.11), estados de erro e desabilitado, e arquivos listados como chips. NÃO ADOTADO — item de arquivo em pílula com lixeira vermelha: o Selene usa Chip removível; fica como proposta.",
+    "ADOTADO (aproximação ao AuroraDS, Upload e Download) — área de soltar com tom verde claro (12% de action-primary sobre a superfície) no hover e ao arrastar um arquivo, mantendo a borda verde; o texto segue em text-primary/text-secondary com contraste acima de 4,5:1.",
+    "MANTIDO — borda tracejada em border-field (o Aurora usa um verde claro de baixo contraste, abaixo de 3:1, WCAG 1.4.11), estados de erro e desabilitado, e arquivos listados como chips. NÃO ADOTADO — item de arquivo em pílula com lixeira vermelha: o Selene usa Chip removível; fica como proposta.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones, Ação Primária), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-m)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones, Ação Primária), Estrutural (radius-xs, focus-width, space-2xs/pp/p/m), Tipografia Estilo (body-sm, body-md)"
   }
 }

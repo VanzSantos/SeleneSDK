@@ -39,17 +39,17 @@ function target(ctx: Ctx): Mark[] | null {
 }
 
 const ROWS: TableRow[] = [
-  { measure: "Trilho: largura", tokens: ["icone-medio", "espaco-xp"], value: (t) => `${(parseFloat(t("icone-medio")) + parseFloat(t("espaco-xp")) * 2) * 2}px`, usage: "Duas vezes a altura do trilho." },
-  { measure: "Trilho: altura", tokens: ["icone-medio", "espaco-xp"], value: (t) => `${parseFloat(t("icone-medio")) + parseFloat(t("espaco-xp")) * 2}px`, usage: "Botão deslizante mais uma folga de espaco-xp em cada lado." },
-  { measure: "Botão deslizante", tokens: ["icone-medio"], value: (t) => `${t("icone-medio")} × ${t("icone-medio")}`, usage: "Círculo que se move entre desligado e ligado." },
-  { measure: "Folga interna do trilho", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "Entre o trilho preenchido e o botão deslizante." },
-  { measure: "Espaço entre trilho e rótulo", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Só quando há rótulo visível." },
-  { measure: "Respiro da linha", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Padding em volta de trilho e rótulo." },
-  { measure: "Raio da linha", tokens: ["raio-pp"], value: (t) => t("raio-pp"), usage: "Anel de foco." },
-  { measure: "Altura da linha (alvo de toque)", tokens: ["botao-altura"], value: (t) => t("botao-altura"), usage: "Com ou sem rótulo." },
-  { measure: "Botão de ajuda", tokens: ["icone-extra-grande"], value: (t) => `${t("icone-extra-grande")} × ${t("icone-extra-grande")}`, usage: "Só quando há helpText." },
-  { measure: "Anel de foco: espessura", tokens: ["foco-espessura"], value: (t) => t("foco-espessura"), usage: "Contorno sólido em volta da linha, cor borda-foco." },
-  { measure: "Rótulo: tipografia", tokens: ["texto-m"], value: (t) => typeValue(t, "texto-m"), usage: "Fonte, tamanho / entrelinha / peso." },
+  { measure: "Trilho: largura", tokens: ["icon-size-md", "space-2xs"], value: (t) => `${(parseFloat(t("icon-size-md")) + parseFloat(t("space-2xs")) * 2) * 2}px`, usage: "Duas vezes a altura do trilho." },
+  { measure: "Trilho: altura", tokens: ["icon-size-md", "space-2xs"], value: (t) => `${parseFloat(t("icon-size-md")) + parseFloat(t("space-2xs")) * 2}px`, usage: "Botão deslizante mais uma folga de space-2xs em cada lado." },
+  { measure: "Botão deslizante", tokens: ["icon-size-md"], value: (t) => `${t("icon-size-md")} × ${t("icon-size-md")}`, usage: "Círculo que se move entre desligado e ligado." },
+  { measure: "Folga interna do trilho", tokens: ["space-2xs"], value: (t) => t("space-2xs"), usage: "Entre o trilho preenchido e o botão deslizante." },
+  { measure: "Espaço entre trilho e rótulo", tokens: ["space-xs"], value: (t) => t("space-xs"), usage: "Só quando há rótulo visível." },
+  { measure: "Respiro da linha", tokens: ["space-xs"], value: (t) => t("space-xs"), usage: "Padding em volta de trilho e rótulo." },
+  { measure: "Raio da linha", tokens: ["radius-xs"], value: (t) => t("radius-xs"), usage: "Anel de foco." },
+  { measure: "Altura da linha (alvo de toque)", tokens: ["button-height"], value: (t) => t("button-height"), usage: "Com ou sem rótulo." },
+  { measure: "Botão de ajuda", tokens: ["icon-size-xl"], value: (t) => `${t("icon-size-xl")} × ${t("icon-size-xl")}`, usage: "Só quando há helpText." },
+  { measure: "Anel de foco: espessura", tokens: ["focus-width"], value: (t) => t("focus-width"), usage: "Contorno sólido em volta da linha, cor border-focus." },
+  { measure: "Rótulo: tipografia", tokens: ["body-md"], value: (t) => typeValue(t, "body-md"), usage: "Fonte, tamanho / entrelinha / peso." },
 ];
 
 export function SwitchMeasures() {

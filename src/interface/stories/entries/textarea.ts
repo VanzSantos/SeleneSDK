@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "data-entry",
   contractFile: "contratos/textarea.contract.json",
   dependencies: ["FieldLabel", "HelperText", "Icon (indireto)", "Tooltip (indireto)"],
-  tokensSummary: ["semantic.borda-*", "semantic.fundo-superficie", "semantic.texto-erro", "type-style.texto-m/texto-micro"],
+  tokensSummary: ["semantic.border-*", "semantic.surface-default", "semantic.text-error", "type-style.body-md/caption"],
   description: "Igual ao TextField, mas multi-linha. Sem leftIcon/rightIcon — não há espaço natural pra ícone num campo que quebra linha. showCharacterCount mostra 'N/max'; enforceMaxLength=false permite digitar além do limite (pra quem quer avisar em vez de bloquear).",
   code: `<Textarea label="Descrição" value={v} onChange={setV} maxLength={280} showCharacterCount />
 <Textarea label="Comentário" required state="error" helperText="Obrigatório." />

@@ -53,7 +53,7 @@ function EllipsisMenu({ items }: { items: BreadcrumbItem[] }) {
         aria-haspopup="menu"
         aria-expanded={open}
       >
-        <Icon name="dots-three" size="small" color="var(--icone-secundario)" decorative />
+        <Icon name="dots-three" size="small" color="var(--icon-secondary)" decorative />
       </button>
       {open && (
         <FloatingPortal>
@@ -101,7 +101,7 @@ export function Breadcrumb({ items, firstItemIcon, collapseThreshold = 3 }: Brea
         ) : (
           <Link href={item.href!} label={item.label} leftIcon={isFirst ? firstItemIcon : undefined} />
         )}
-        {!isLast && <Icon name="caret-right" size="small" color="var(--icone-secundario)" decorative />}
+        {!isLast && <Icon name="caret-right" size="small" color="var(--icon-secondary)" decorative />}
       </li>
     );
   }
@@ -113,7 +113,7 @@ export function Breadcrumb({ items, firstItemIcon, collapseThreshold = 3 }: Brea
         {isCollapsed && (
           <li className={styles.item}>
             <EllipsisMenu items={hiddenItems} />
-            <Icon name="caret-right" size="small" color="var(--icone-secundario)" decorative />
+            <Icon name="caret-right" size="small" color="var(--icon-secondary)" decorative />
           </li>
         )}
         {items.slice(visibleTailStart).map((item, offsetIndex) => renderItem(item, visibleTailStart + offsetIndex))}

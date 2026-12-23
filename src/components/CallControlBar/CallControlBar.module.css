@@ -1,10 +1,10 @@
 .bar {
   display: inline-flex;
   align-items: center;
-  gap: var(--espaco-p);
-  padding: var(--espaco-pp);
-  background: var(--fundo-invertido);
-  border-radius: var(--raio-circular);
+  gap: var(--space-sm);
+  padding: var(--space-xs);
+  background: var(--surface-inverse);
+  border-radius: var(--radius-full);
 }
 
 .control {
@@ -13,29 +13,29 @@
   justify-content: center;
   flex-shrink: 0;
   width: 44px;
-  height: var(--botao-altura);
-  background: color-mix(in srgb, var(--texto-invertido) 15%, transparent);
+  height: var(--button-height);
+  background: color-mix(in srgb, var(--text-inverse) 15%, transparent);
   border: none;
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
   cursor: pointer;
   transition: background-color 0.12s ease;
 }
 
 .control:hover {
-  background: color-mix(in srgb, var(--texto-invertido) 25%, transparent);
+  background: color-mix(in srgb, var(--text-inverse) 25%, transparent);
 }
 
 .control:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .hangUp {
-  background: var(--acao-destrutiva);
+  background: var(--action-destructive);
 }
 
 .hangUp:hover {
-  background: var(--acao-destrutiva-sobreposta);
+  background: var(--action-destructive-hover);
 }
 
 .cluster {
@@ -45,7 +45,7 @@
 }
 
 .clustered {
-  border-radius: var(--raio-circular) 0 0 var(--raio-circular);
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
 }
 
 .chevron {
@@ -53,22 +53,22 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--controle-compacto);
-  height: var(--botao-altura);
-  background: color-mix(in srgb, var(--texto-invertido) 15%, transparent);
+  width: var(--control-compact);
+  height: var(--button-height);
+  background: color-mix(in srgb, var(--text-inverse) 15%, transparent);
   border: none;
-  border-radius: 0 var(--raio-circular) var(--raio-circular) 0;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
   cursor: pointer;
   transition: background-color 0.12s ease;
 }
 
 .chevron:hover {
-  background: color-mix(in srgb, var(--texto-invertido) 25%, transparent);
+  background: color-mix(in srgb, var(--text-inverse) 25%, transparent);
 }
 
 .chevron:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .deviceMenu {
@@ -80,56 +80,56 @@
 .deviceItem {
   display: flex;
   align-items: center;
-  gap: var(--espaco-xp);
-  padding: var(--espaco-pp) var(--espaco-p);
+  gap: var(--space-2xs);
+  padding: var(--space-xs) var(--space-sm);
   border: none;
   background: none;
-  border-radius: var(--raio-xp);
-  color: var(--texto-invertido);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  line-height: var(--texto-p-line-height);
+  border-radius: var(--radius-2xs);
+  color: var(--text-inverse);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  line-height: var(--body-sm-line-height);
   text-align: left;
   cursor: pointer;
 }
 
 .deviceItem:hover {
-  background: color-mix(in srgb, var(--texto-invertido) 15%, transparent);
+  background: color-mix(in srgb, var(--text-inverse) 15%, transparent);
 }
 
 .deviceItem:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline: var(--focus-width) solid var(--border-focus);
   outline-offset: -2px;
 }
 
 .settingsPanel {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
   min-width: 220px;
 }
 
 .settingsField {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
 }
 
 .settingsRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-p);
-  /* O painel é escuro (fundo-invertido): o Switch usa fundo-secundario/acao-sutil-sobreposta
+  gap: var(--space-sm);
+  /* O painel é escuro (surface-inverse): o Switch usa surface-secondary/action-subtle-hover
      no hover/pressionado, que aqui viravam um bloco CLARO. Redefine os dois tokens só
      neste escopo, com o mesmo véu translúcido dos itens do menu de dispositivos. */
-  --fundo-secundario: color-mix(in srgb, var(--texto-invertido) 15%, transparent);
-  --acao-sutil-sobreposta: color-mix(in srgb, var(--texto-invertido) 25%, transparent);
+  --surface-secondary: color-mix(in srgb, var(--text-inverse) 15%, transparent);
+  --action-subtle-hover: color-mix(in srgb, var(--text-inverse) 25%, transparent);
 }
 
 .settingsLabel {
-  color: color-mix(in srgb, var(--texto-invertido) 70%, transparent);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--peso-negrito);
+  color: color-mix(in srgb, var(--text-inverse) 70%, transparent);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--font-weight-bold);
 }

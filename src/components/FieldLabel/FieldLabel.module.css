@@ -1,32 +1,32 @@
 .wrapper {
   display: inline-flex;
   align-items: center;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
 }
 
 .label {
-  font-family: var(--texto-rotulo-campo-family);
-  font-size: var(--texto-rotulo-campo-size);
-  font-weight: var(--texto-rotulo-campo-weight);
-  line-height: var(--texto-rotulo-campo-line-height);
-  color: var(--texto-primario);
+  font-family: var(--label-field-family);
+  font-size: var(--label-field-size);
+  font-weight: var(--label-field-weight);
+  line-height: var(--label-field-line-height);
+  color: var(--text-primary);
 }
 
 .required {
-  color: var(--texto-obrigatorio);
+  color: var(--text-required);
 }
 
 .infoTrigger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--alvo-minimo);
-  min-height: var(--alvo-minimo);
+  min-width: var(--target-min);
+  min-height: var(--target-min);
   cursor: help;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
 }
 
 .infoTrigger:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }

@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/password-strength-meter.contract.json",
   dependencies: [],
-  tokensSummary: ["semantic.acao-destrutiva/borda-aviso/info/sucesso", "structural.raio-circular"],
+  tokensSummary: ["semantic.action-destructive/border-warning/info/sucesso", "structural.radius-full"],
   description: "Barra segmentada + rótulo textual de força de senha, pareado com TextField type='password' — heurística simples e visual, não é cálculo de entropia criptográfica.",
   code: `<TextField label="Nova senha" type="password" value={senha} onChange={setSenha} />
 <PasswordStrengthMeter value={senha} />`,

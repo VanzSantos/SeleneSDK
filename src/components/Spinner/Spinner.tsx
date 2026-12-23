@@ -6,16 +6,16 @@ export type SpinnerSize = "small" | "medium" | "large" | "extraLarge";
 export type SpinnerThickness = "thin" | "medium";
 
 const SIZE_VAR: Record<SpinnerSize, string> = {
-  small: "var(--icone-pequeno)",
-  medium: "var(--icone-medio)",
-  large: "var(--icone-grande, 24px)",
-  extraLarge: "var(--icone-extra-grande, 32px)",
+  small: "var(--icon-size-sm)",
+  medium: "var(--icon-size-md)",
+  large: "var(--icon-size-lg, 24px)",
+  extraLarge: "var(--icon-size-xl, 32px)",
 };
 
 export interface SpinnerProps {
   size?: SpinnerSize;
   thickness?: SpinnerThickness;
-  /** Token semântico de cor, já resolvido para um valor CSS (ex.: "var(--acao-carregando-texto)"). */
+  /** Token semântico de cor, já resolvido para um valor CSS (ex.: "var(--action-loading-text)"). */
   color: string;
   decorative?: boolean;
   accessibleLabel?: string;

@@ -20,18 +20,10 @@ export function ModalDemo() {
     <div className={styles.cards}>
       <DemoCard title="Cabeçalho" description="4 variações.">
         <div className={styles.row}>
-          <button type="button" className={styles.trigger} onClick={() => setTituloEX(true)}>
-            Título + X
-          </button>
-          <button type="button" className={styles.trigger} onClick={() => setSoTitulo(true)}>
-            Só título
-          </button>
-          <button type="button" className={styles.trigger} onClick={() => setSoX(true)}>
-            Só X
-          </button>
-          <button type="button" className={styles.trigger} onClick={() => setSemCabecalho(true)}>
-            Nenhum
-          </button>
+          <Button variant="secondary" label="Título + X" onPress={() => setTituloEX(true)} />
+          <Button variant="secondary" label="Só título" onPress={() => setSoTitulo(true)} />
+          <Button variant="secondary" label="Só X" onPress={() => setSoX(true)} />
+          <Button variant="secondary" label="Nenhum" onPress={() => setSemCabecalho(true)} />
         </div>
         <Modal open={tituloEX} onClose={() => setTituloEX(false)} title="Editar perfil">
           <p style={{ margin: 0 }}>title definido + dismissible=true (padrão).</p>
@@ -68,12 +60,8 @@ export function ModalDemo() {
 
       <DemoCard title="Tamanhos" description="Size.">
         <div className={styles.row}>
-          <button type="button" className={styles.trigger} onClick={() => setPequeno(true)}>
-            small
-          </button>
-          <button type="button" className={styles.trigger} onClick={() => setGrande(true)}>
-            large
-          </button>
+          <Button variant="secondary" label="small" onPress={() => setPequeno(true)} />
+          <Button variant="secondary" label="large" onPress={() => setGrande(true)} />
         </div>
         <Modal open={pequeno} onClose={() => setPequeno(false)} title="Modal pequeno" size="small">
           <p style={{ margin: 0 }}>400px de largura máxima.</p>
@@ -85,12 +73,8 @@ export function ModalDemo() {
 
       <DemoCard title="Padding" description="Mesma escala do Card.">
         <div className={styles.row}>
-          <button type="button" className={styles.trigger} onClick={() => setPaddingSmall(true)}>
-            padding=&quot;small&quot;
-          </button>
-          <button type="button" className={styles.trigger} onClick={() => setPaddingMedium(true)}>
-            padding=&quot;medium&quot;
-          </button>
+          <Button variant="secondary" label="padding=&quot;small&quot;" onPress={() => setPaddingSmall(true)} />
+          <Button variant="secondary" label="padding=&quot;medium&quot;" onPress={() => setPaddingMedium(true)} />
         </div>
         <Modal
           open={paddingSmall}
@@ -98,7 +82,7 @@ export function ModalDemo() {
           title="Padding compacto"
           padding="small"
         >
-          <p style={{ margin: 0 }}>espaco-p (12px) — mesmo valor de Card padding=&quot;small&quot;.</p>
+          <p style={{ margin: 0 }}>space-sm (12px) — mesmo valor de Card padding=&quot;small&quot;.</p>
         </Modal>
         <Modal
           open={paddingMedium}
@@ -106,14 +90,12 @@ export function ModalDemo() {
           title="Padding médio"
           padding="medium"
         >
-          <p style={{ margin: 0 }}>espaco-g (24px) — mesmo valor de Card padding=&quot;medium&quot;.</p>
+          <p style={{ margin: 0 }}>space-lg (24px) — mesmo valor de Card padding=&quot;medium&quot;.</p>
         </Modal>
       </DemoCard>
 
       <DemoCard title="dismissible=false" description="Só fecha pelo botão dentro.">
-        <button type="button" className={styles.trigger} onClick={() => setNaoDismissible(true)}>
-          Abrir modal não-dismissible
-        </button>
+        <Button variant="secondary" label="Abrir modal não-dismissible" onPress={() => setNaoDismissible(true)} />
         <Modal
           open={naoDismissible}
           onClose={() => setNaoDismissible(false)}
@@ -130,9 +112,7 @@ export function ModalDemo() {
       </DemoCard>
 
       <DemoCard title="role=alertdialog" description="Confirmação crítica.">
-        <button type="button" className={styles.trigger} onClick={() => setAlerta(true)}>
-          Excluir item
-        </button>
+        <Button variant="secondary" label="Excluir item" onPress={() => setAlerta(true)} />
         <Modal
           open={alerta}
           onClose={() => setAlerta(false)}

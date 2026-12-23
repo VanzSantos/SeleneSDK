@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/alert.contract.json",
   dependencies: ["Icon"],
-  tokensSummary: ["semantic.fundo-*/borda-*/texto-*/icone-* (Sinalização)", "type-style.texto-m-forte"],
+  tokensSummary: ["semantic.surface-*/border-*/text-*/icon-* (Sinalização)", "type-style.body-md-strong"],
   description: "Mensagem de status de formulário/página — diferente do HelperText, que é por campo. Ícone nunca é opcional.",
   code: `<Alert intent="error" description="Usuário ou senha inválidos." />
 <Alert intent="error" subtle description="Usuário ou senha inválidos." />

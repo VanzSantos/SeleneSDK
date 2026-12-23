@@ -5,14 +5,14 @@
   position: relative;
   overflow: hidden;
   /* O SideNav precisa ser sempre a superfície mais CLARA das duas (ele vs. a
-     página, ver SideNav.module.css): no claro o menu é fundo-superficie, então
-     a página fica em fundo-secundario; no escuro o menu é fundo-secundario, a
-     página volta pra fundo-superficie. */
-  background: var(--fundo-secundario);
+     página, ver SideNav.module.css): no claro o menu é surface-default, então
+     a página fica em surface-secondary; no escuro o menu é surface-secondary, a
+     página volta pra surface-default. */
+  background: var(--surface-secondary);
 }
 
 :root[data-theme="dark"] .shell {
-  background: var(--fundo-superficie);
+  background: var(--surface-default);
 }
 
 .main {
@@ -32,21 +32,21 @@
 .standalone {
   height: 100vh;
   overflow: auto;
-  background: var(--fundo-superficie);
+  background: var(--surface-default);
 }
 
 /* Link "Pular para o conteúdo": fora da tela até receber foco por teclado. */
 .skipLink {
   position: absolute;
-  top: var(--espaco-pp);
-  left: var(--espaco-pp);
+  top: var(--space-xs);
+  left: var(--space-xs);
   z-index: 1000;
-  padding: var(--espaco-pp) var(--espaco-m);
-  border-radius: var(--raio-pp);
-  background: var(--fundo-superficie);
-  color: var(--acao-link-texto);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-xs);
+  background: var(--surface-default);
+  color: var(--action-link-text);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-200%);
@@ -54,7 +54,7 @@
 
 .skipLink:focus-visible {
   transform: none;
-  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline: var(--focus-width) solid var(--border-focus);
   outline-offset: 2px;
 }
 
@@ -64,5 +64,5 @@
 }
 
 .soon {
-  padding: var(--espaco-gg);
+  padding: var(--space-xl);
 }

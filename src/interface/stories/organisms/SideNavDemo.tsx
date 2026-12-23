@@ -1,3 +1,4 @@
+import { Button } from "../../../components/Button/Button";
 import { useState } from "react";
 import { SideNav } from "../../../components/SideNav/SideNav";
 import { Avatar } from "../../../components/Avatar/Avatar";
@@ -18,15 +19,15 @@ function WorkspaceLogoIcon() {
       style={{
         width: 32,
         height: 32,
-        borderRadius: "var(--raio-pp)",
-        background: "var(--acao-primaria)",
+        borderRadius: "var(--radius-xs)",
+        background: "var(--action-primary)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         flexShrink: 0,
       }}
     >
-      <Icon name="sparkle" size="small" color="var(--acao-primaria-texto)" decorative />
+      <Icon name="sparkle" size="small" color="var(--action-primary-text)" decorative />
     </span>
   );
 }
@@ -37,7 +38,7 @@ function WorkspaceLogoIcon() {
     header é um slot 100% livre (contratos/side-nav.contract.json). */
 function WorkspaceHeader() {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: "var(--espaco-pp)" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: "var(--space-xs)" }}>
       <WorkspaceLogoIcon />
       <StackedText primaryText="SeleneSDK" secondaryText="selenesdk.com" />
     </div>
@@ -52,19 +53,19 @@ function MenuRow({ icon, label, tone = "default" }: { icon: IconName; label: str
       style={{
         display: "flex",
         alignItems: "center",
-        gap: "var(--espaco-pp)",
+        gap: "var(--space-xs)",
         width: "100%",
-        padding: "var(--espaco-p)",
+        padding: "var(--space-sm)",
         border: "none",
-        borderRadius: "var(--raio-pp)",
-        background: active ? "var(--fundo-invertido)" : "none",
-        color: active ? "var(--texto-invertido)" : "var(--texto-primario)",
+        borderRadius: "var(--radius-xs)",
+        background: active ? "var(--surface-inverse)" : "none",
+        color: active ? "var(--text-inverse)" : "var(--text-primary)",
         cursor: "pointer",
         textAlign: "left",
         font: "inherit",
       }}
     >
-      <Icon name={icon} size="small" color={active ? "var(--texto-invertido)" : "var(--icone-secundario)"} decorative />
+      <Icon name={icon} size="small" color={active ? "var(--text-inverse)" : "var(--icon-secondary)"} decorative />
       {label}
     </button>
   );
@@ -82,11 +83,11 @@ function ProfileFooter() {
       placement="top-start"
       accessibleLabel="Menu da conta"
       content={
-        <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 220, padding: "var(--espaco-xp)" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 220, padding: "var(--space-2xs)" }}>
           <MenuRow icon="user" label="My profile" />
           <MenuRow icon="gear" label="Account settings" tone="active" />
           <MenuRow icon="device-mobile" label="Device management" />
-          <div style={{ borderTop: "1px solid var(--borda-base)", margin: "var(--espaco-xp) 0" }} />
+          <div style={{ borderTop: "1px solid var(--border-default)", margin: "var(--space-2xs) 0" }} />
           <MenuRow icon="arrow-right" label="Log out" />
         </div>
       }
@@ -139,25 +140,21 @@ export function SideNavDemo() {
   return (
     <div className={styles.cards}>
       <DemoCard title="Um nível só" description="flat. com Icon por item.">
-        <div style={{ height: 280, border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
+        <div style={{ height: 280, border: "1px solid var(--border-default)", borderRadius: "var(--radius-xs)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
           <SideNav
             items={flatItems}
             header={<strong style={{ fontSize: 16 }}>SeleneSDK</strong>}
             footer={<Avatar name="Ana Souza" size="small" />}
           />
           <div className={styles.pageArea} style={{ flex: 1, padding: 16 }}>
-            <button type="button" className={styles.trigger} onClick={() => setRota("/")}>
-              Simular rota: /
-            </button>{" "}
-            <button type="button" className={styles.trigger} onClick={() => setRota("/pedidos")}>
-              Simular rota: /pedidos
-            </button>
+            <Button variant="secondary" label="Simular rota: /" onPress={() => setRota("/")} />{" "}
+            <Button variant="secondary" label="Simular rota: /pedidos" onPress={() => setRota("/pedidos")} />
           </div>
         </div>
       </DemoCard>
 
       <DemoCard title="Multi-nível" description="Até 4. árvore expansível indentada; header/footer compostos com Avatar+StackedText+Popover, estética inspirada nas referências (workspace no topo, cartão de perfil com menu no rodapé).">
-        <div style={{ height: 480, border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
+        <div style={{ height: 480, border: "1px solid var(--border-default)", borderRadius: "var(--radius-xs)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
           <SideNav
             items={treeItems}
             openKeys={openKeys}
@@ -173,7 +170,7 @@ export function SideNavDemo() {
       </DemoCard>
 
       <DemoCard title="Recolhido" description="collapsed. trilho só de ícones; passe o mouse por cima pra ver o painel completo (mesmo header/footer compostos acima) abrir sobre o conteúdo, sem empurrar o layout.">
-        <div style={{ height: 480, border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
+        <div style={{ height: 480, border: "1px solid var(--border-default)", borderRadius: "var(--radius-xs)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
           <SideNav
             items={treeItems}
             openKeys={openKeys}
@@ -193,7 +190,7 @@ export function SideNavDemo() {
       </DemoCard>
 
       <DemoCard title={"width=\"small\""} description="200px, mesma escala small/medium/large do Drawer.">
-        <div style={{ height: 280, border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
+        <div style={{ height: 280, border: "1px solid var(--border-default)", borderRadius: "var(--radius-xs)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
           <SideNav
             items={flatItems}
             width="small"
@@ -208,9 +205,7 @@ export function SideNavDemo() {
 
       <DemoCard title="mobileOpen/onMobileOpenChange" description="Modo controlado: o hambúrguer embutido some, o consumidor desenha o próprio gatilho (botão abaixo) e controla o mesmo Drawer por fora.">
         <div className={styles.pageArea} style={{ padding: 16, display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-start" }}>
-          <button type="button" className={styles.trigger} onClick={() => setMobileOpen(true)}>
-            Abrir navegação (gatilho próprio do consumidor)
-          </button>
+          <Button variant="secondary" label="Abrir navegação (gatilho próprio do consumidor)" onPress={() => setMobileOpen(true)} />
           <SideNav items={flatItems} mobileOpen={mobileOpen} onMobileOpenChange={setMobileOpen} header={<strong style={{ fontSize: 16 }}>SeleneSDK</strong>} />
         </div>
       </DemoCard>

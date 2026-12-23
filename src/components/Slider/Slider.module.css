@@ -1,20 +1,20 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   width: 100%;
 }
 
 .label {
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--peso-negrito);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--font-weight-bold);
 }
 
 .trackWrapper {
   position: relative;
-  height: var(--alvo-minimo);
+  height: var(--target-min);
   display: flex;
   align-items: center;
 }
@@ -23,16 +23,16 @@
   position: absolute;
   left: 0;
   right: 0;
-  height: var(--espaco-xp);
-  border-radius: var(--raio-circular);
-  background: var(--borda-campo);
+  height: var(--space-2xs);
+  border-radius: var(--radius-full);
+  background: var(--border-field);
 }
 
 .trackFill {
   position: absolute;
-  height: var(--espaco-xp);
-  border-radius: var(--raio-circular);
-  background: var(--acao-primaria);
+  height: var(--space-2xs);
+  border-radius: var(--radius-full);
+  background: var(--action-primary);
 }
 
 .rangeInput {
@@ -50,24 +50,24 @@
 
 .rangeInput::-webkit-slider-runnable-track {
   background: transparent;
-  height: var(--espaco-xp);
+  height: var(--space-2xs);
 }
 
 .rangeInput::-moz-range-track {
   background: transparent;
-  height: var(--espaco-xp);
+  height: var(--space-2xs);
 }
 
 .rangeInput::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
   pointer-events: auto;
-  width: var(--alvo-minimo);
-  height: var(--alvo-minimo);
-  border-radius: var(--raio-circular);
-  background: var(--acao-primaria);
-  border: 2px solid var(--fundo-superficie);
-  box-shadow: 0 0 0 1px var(--acao-primaria);
+  width: var(--target-min);
+  height: var(--target-min);
+  border-radius: var(--radius-full);
+  background: var(--action-primary);
+  border: 2px solid var(--surface-default);
+  box-shadow: 0 0 0 1px var(--action-primary);
   cursor: pointer;
   /* centraliza o polegar de 24px no trilho de 4px: (4 − 24) / 2 */
   margin-top: -10px;
@@ -75,47 +75,47 @@
 
 .rangeInput::-moz-range-thumb {
   pointer-events: auto;
-  width: var(--alvo-minimo);
-  height: var(--alvo-minimo);
-  border-radius: var(--raio-circular);
-  background: var(--acao-primaria);
-  border: 2px solid var(--fundo-superficie);
-  box-shadow: 0 0 0 1px var(--acao-primaria);
+  width: var(--target-min);
+  height: var(--target-min);
+  border-radius: var(--radius-full);
+  background: var(--action-primary);
+  border: 2px solid var(--surface-default);
+  box-shadow: 0 0 0 1px var(--action-primary);
   cursor: pointer;
 }
 
 .rangeInput:focus-visible::-webkit-slider-thumb {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .rangeInput:focus-visible::-moz-range-thumb {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .rangeInput:disabled::-webkit-slider-thumb {
-  background: var(--texto-inativo);
-  box-shadow: 0 0 0 1px var(--texto-inativo);
+  background: var(--text-disabled);
+  box-shadow: 0 0 0 1px var(--text-disabled);
   cursor: not-allowed;
 }
 
 .rangeInput:disabled::-moz-range-thumb {
-  background: var(--texto-inativo);
-  box-shadow: 0 0 0 1px var(--texto-inativo);
+  background: var(--text-disabled);
+  box-shadow: 0 0 0 1px var(--text-disabled);
   cursor: not-allowed;
 }
 
 .value {
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 .helperText {
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 /* Tooltip com o valor, acima do polegar, só durante o arraste/teclado. */
@@ -123,14 +123,14 @@
   position: absolute;
   bottom: calc(100% + 6px);
   transform: translateX(-50%);
-  padding: var(--espaco-xp) var(--espaco-pp);
-  border-radius: var(--raio-pp);
-  background: var(--fundo-invertido);
-  color: var(--texto-invertido);
-  font-family: var(--texto-micro-family);
-  font-size: var(--texto-micro-size);
-  font-weight: var(--peso-negrito);
-  line-height: var(--texto-micro-line-height);
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-xs);
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  font-family: var(--caption-family);
+  font-size: var(--caption-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--caption-line-height);
   white-space: nowrap;
   pointer-events: none;
   z-index: 1;
@@ -143,10 +143,10 @@
   left: 50%;
   transform: translateX(-50%);
   border: 5px solid transparent;
-  border-top-color: var(--fundo-invertido);
+  border-top-color: var(--surface-inverse);
 }
 
 /* no tema escuro o balão se perde no fundo: contorno de campo, como o Tooltip */
 :global(:root[data-theme="dark"]) .tooltip {
-  box-shadow: 0 0 0 1px var(--borda-campo);
+  box-shadow: 0 0 0 1px var(--border-field);
 }

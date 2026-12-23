@@ -2,7 +2,7 @@
   width: 100%;
   height: 1px;
   flex-shrink: 0;
-  background: var(--borda-base);
+  background: var(--border-default);
 }
 
 .vertical {
@@ -10,28 +10,28 @@
   height: 100%;
   align-self: stretch;
   flex-shrink: 0;
-  background: var(--borda-base);
+  background: var(--border-default);
 }
 
 .row {
   display: flex;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   width: 100%;
 }
 
 .line {
   flex: 1;
   height: 1px;
-  background: var(--borda-base);
+  background: var(--border-default);
 }
 
 .label {
   flex-shrink: 0;
   white-space: nowrap;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--texto-p-weight);
-  line-height: var(--texto-p-line-height);
-  color: var(--texto-secundario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--body-sm-weight);
+  line-height: var(--body-sm-line-height);
+  color: var(--text-secondary);
 }

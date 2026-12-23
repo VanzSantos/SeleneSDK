@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/image-thumbnail.contract.json",
   dependencies: ["Modal", "Icon"],
-  tokensSummary: ["semantic.fundo-secundario", "semantic.borda-base", "structural.raio-pp", "structural.icone-extra-grande/espaco-xg/espaco-xgg (tamanhos)"],
+  tokensSummary: ["semantic.surface-secondary", "semantic.border-default", "structural.radius-xs", "structural.icon-size-xl/space-2xl/space-3xl (tamanhos)"],
   description: "Miniatura de imagem, clicável opcional pra abrir ampliada num Modal. Nasceu como tipo de célula pra Datatable.",
   code: `<ImageThumbnail src="/produto.jpg" alt="Fone azul" clickable />`,
   previewAsCards: true,

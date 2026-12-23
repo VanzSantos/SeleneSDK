@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "action",
   contractFile: "contratos/call-control-bar.contract.json",
   dependencies: ["Icon", "Popover", "Switch"],
-  tokensSummary: ["semantic.fundo-invertido/acao-destrutiva/acao-destrutiva-sobreposta/texto-invertido/acao-secundaria", "structural.raio-circular/raio-xp/foco-espessura/espaco-pp/p/xp/icone-medio/pequeno"],
+  tokensSummary: ["semantic.surface-inverse/action-destructive/action-destructive-hover/text-inverse/action-secondary", "structural.radius-full/radius-2xs/focus-width/space-xs/p/xp/icon-size-md/pequeno"],
   description: "Fileira de botões circulares pra controlar videochamada — encerrar (sempre vermelho, sem toggle), microfone e câmera (troca de ícone conforme ligado/mudo + chevron adjacente opcional, formando uma cápsula única, pra escolher dispositivo via Popover tone='dark') e configurações (Popover tone='dark' com alto-falante + desfoque de fundo, opcional). 100% controlado, sem confirmação embutida no onHangUp.",
   code: `<CallControlBar
   micOn={micOn} onToggleMic={() => setMicOn(v => !v)} micDevices={mics} selectedMicDeviceId={micId} onSelectMicDevice={setMicId}

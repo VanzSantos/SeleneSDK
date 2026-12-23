@@ -8,7 +8,7 @@
   "whenNotToUse": "Gráfico solto dentro de outro cartão que já tem título (use só o gráfico). Qualquer conteúdo que não seja um gráfico (use Card).",
   "anatomy": [
     "Card com padding large",
-    "Cabeçalho: título (negrito, texto-m) e subtítulo (texto-p, texto-secundario) à esquerda; ação à direita",
+    "Cabeçalho: título (negrito, body-md) e subtítulo (body-sm, text-secondary) à esquerda; ação à direita",
     "O gráfico embaixo, ocupando a largura"
   ],
   "dependencies": [
@@ -52,19 +52,19 @@
   ],
   "tokensAllowed": {
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario"
+      "semantic.text-primary",
+      "semantic.text-secondary"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-m"
+      "structural.space-2xs",
+      "structural.space-md"
     ],
     "typography": [
-      "type-style.texto-m",
-      "type-style.texto-p"
+      "type-style.body-md",
+      "type-style.body-sm"
     ],
     "complementares": [
-      "structural.peso-negrito"
+      "structural.font-weight-bold"
     ]
   },
   "a11y": {
@@ -73,7 +73,7 @@
     "keyboard": [
       "a ação à direita é um elemento focável do próprio consumidor"
     ],
-    "contrastMin": "texto-primario e texto-secundario sobre a superfície do Card, já medidos nos pares de texto do check:contrast.",
+    "contrastMin": "text-primary e text-secondary sobre a superfície do Card, já medidos nos pares de texto do check:contrast.",
     "notes": "Escolha o nível do título conforme a hierarquia da página; o padrão é h3."
   },
   "events": {
@@ -101,7 +101,7 @@
     "ação com mais de um controle (agrupe em um só)"
   ],
   "decisions": [
-    "ADOTADO (comparação com o AuroraDS, Charts) — o quadro 'Charts Medsênior' envolve cada gráfico num cartão com título em negrito, subtítulo cinza ('Atualizações referentes a…') e ação à direita. O ChartCard repete esse cabeçalho sobre o Card do SDK, então herda cantos (raio-m) e contorno.",
+    "ADOTADO (comparação com o AuroraDS, Charts) — o quadro 'Charts Medsênior' envolve cada gráfico num cartão com título em negrito, subtítulo cinza ('Atualizações referentes a…') e ação à direita. O ChartCard repete esse cabeçalho sobre o Card do SDK, então herda cantos (radius-md) e contorno.",
     "MANTIDO — o gráfico segue sem cartão por padrão: BarChart, LineChart e PieChart continuam usáveis soltos, dentro de outro cartão ou de um painel.",
     "NÃO ADOTADO — destaque de valor ('Vendas do mês R$ 15.768,00') dentro do cartão de linha do Aurora: já é o StatCard.",
     "STATUS — passa de Rascunho para Validação: componente completo, com contrato; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual.",
@@ -110,6 +110,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (texto-primario, texto-secundario), Estrutural (espaco-xp, espaco-m), Tipografia Estilo (texto-m, texto-p)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (text-primary, text-secondary), Estrutural (space-2xs, space-md), Tipografia Estilo (body-md, body-sm)"
   }
 }

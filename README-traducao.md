@@ -40,7 +40,7 @@ de decisão e tudo que é lido por humano permanece em português.
 
 ## O que eu NÃO traduzi, e por quê
 
-- **Nomes de token** (`acao-primaria`, `texto-primario`, `raio-pp`...): são as variáveis
+- **Nomes de token** (`action-primary`, `text-primary`, `radius-xs`...): são as variáveis
   reais no `tokens.json` exportado do Figma. Traduzir aqui cria uma segunda fonte da
   verdade — o arquivo de tokens e os contratos ficariam descritos com nomes diferentes dos
   reais, reintroduzindo o mesmo tipo de divergência que estamos tentando eliminar. Se

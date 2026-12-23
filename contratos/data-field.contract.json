@@ -7,9 +7,9 @@
   "whenToUse": "Mostrar um dado individual já resolvido (não editável nesta tela) com seu rótulo, dentro de uma grade de campos — ex.: 'CPF: 000.000.000-00', 'Matrícula: 000000', num painel de detalhe de um registro (beneficiário, ticket, empresa, prestador). Padrão identificado como o mais repetido em telas de detalhe de sistemas internos (ver analise-sistemas-legados.md, item 1.1).",
   "whenNotToUse": "Campo que o usuário PODE editar nesta tela (isso é TextField/Select, não DataField); duas linhas de texto sem rótulo/valor com hierarquia diferente, tipo nome+e-mail dentro de uma célula de tabela (isso é StackedText — ver decisions pra diferença exata); título+descrição de um bloco maior de conteúdo (Card, EmptyState).",
   "anatomy": [
-    "Caixa (fundo, borda leve, raio-pp)",
-    "Rótulo (linha de cima, texto-secundario, menor)",
-    "Valor (linha de baixo, texto-primario, maior) — com ícone decorativo opcional prefixando o texto"
+    "Caixa (fundo, borda leve, radius-xs)",
+    "Rótulo (linha de cima, text-secondary, menor)",
+    "Valor (linha de baixo, text-primary, maior) — com ícone decorativo opcional prefixando o texto"
   ],
   "dependencies": [
     "Icon"
@@ -40,42 +40,42 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie"
+      "semantic.surface-default"
     ],
     "border": [
-      "semantic.borda-base"
+      "semantic.border-default"
     ],
     "text": [
-      "semantic.texto-secundario",
-      "semantic.texto-primario"
+      "semantic.text-secondary",
+      "semantic.text-primary"
     ],
     "iconColor": [
-      "semantic.icone-secundario"
+      "semantic.icon-secondary"
     ],
     "iconSize": [
-      "structural.icone-pequeno"
+      "structural.icon-size-sm"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.radius-xs"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm"
     ],
     "typography": [
-      "type-style.texto-p",
-      "type-style.texto-m"
+      "type-style.body-sm",
+      "type-style.body-md"
     ],
     "complementares": [
-      "structural.borda-espessura"
+      "structural.border-width"
     ]
   },
   "a11y": {
     "role": "none — rótulo e valor são texto simples dentro de um container, sem role própria. Quando usado dentro de uma grade/formulário maior, a ordem natural do DOM (rótulo antes do valor) já comunica a relação, sem precisar de aria-labelledby artificial.",
     "requiredAria": [],
     "keyboard": [],
-    "contrastMin": "AAA (7:1) pro valor (texto-primario), AA (4.5:1) mínimo pro rótulo (texto-secundario) — mesma régua já usada em texto-secundario no resto do harness (ex.: StackedText).",
+    "contrastMin": "AAA (7:1) pro valor (text-primary), AA (4.5:1) mínimo pro rótulo (text-secondary) — mesma régua já usada em text-secondary no resto do harness (ex.: StackedText).",
     "notes": "Ícone é sempre decorative=true (aria-hidden) — o texto do valor já comunica o dado por escrito, o ícone é reforço visual, nunca a única pista (mesmo racional de Alert/Timeline/Badge)."
   },
   "events": {
@@ -109,9 +109,9 @@
     "value é sempre string (não ReactNode livre) nesta v1 — mantém o contrato simples e prevê exatamente o caso observado (texto formatado). Se surgir um caso real de valor rico (ex.: um Chip ou Badge dentro do valor), é decisão nova, não antecipada aqui.",
     "Estritamente só-leitura nesta v1, sem um modo 'editável' — a análise já cogitava essa possibilidade, mas nenhum caso real observado nos prints mostrava esse campo específico virando editável in-place; construir esse modo agora seria especular. Quando um campo precisa ser editável, o padrão do harness já é trocar pra TextField/Select (ex.: já acontece hoje na edição de linha do Datatable).",
     "Caixa com borda (não só texto solto) — reflete fielmente o padrão visual mais comum nos prints (rótulo+valor sempre dentro de uma caixa com borda leve), diferente de simplesmente empilhar dois textos sem contêiner.",
-    "Rótulo em type-style.texto-p (14px/400, texto-secundario) e valor em type-style.texto-m (16px/400, texto-primario) — cria a hierarquia de tamanho vista nos prints (rótulo visivelmente menor que o valor) reaproveitando os dois estilos de tipografia já existentes no harness, sem introduzir um terceiro.",
-    "BUG REAL corrigido em teste no navegador — a caixa tinha `gap: espaco-xp` (4px) explícito entre rótulo e valor, além do `padding: espaco-pp` (8px) da caixa. Mesmo o gap explícito sendo numericamente menor que o padding, o line-height de cada estilo tipográfico (texto-p 1.4, texto-m 1.5) adiciona espaçamento extra (leading) acima/abaixo de cada linha de texto, que se soma ao gap explícito — o resultado visual era um espaço entre rótulo e valor maior que o espaço entre o texto e a borda da caixa, mesmo com os tokens 'certos' aplicados. Corrigido removendo o gap explícito (`gap: 0`) e deixando o line-height de cada linha ser a única fonte de espaçamento entre elas — o padding da caixa (uniforme nos 4 lados) passa a dominar visualmente a régua de espaçamento, como esperado. Reforça uma lição geral do harness: gap explícito + line-height não são aditivamente intuitivos, então composições de texto empilhado devem ser conferidas visualmente no navegador, não só pelos valores nominais dos tokens.",
-    "BUG REAL corrigido em teste no navegador (2ª rodada, mesma causa raiz da anterior) — mesmo com padding numericamente igual nos 4 lados (`padding: espaco-pp`, 8px), o padding vertical (topo/baixo) lia visualmente maior que o horizontal (esquerda/direita). Causa: o line-height das linhas de texto adiciona leading vertical (acima da primeira linha, abaixo da última) que não tem equivalente horizontal — texto não tem 'leading lateral', só o padding puro. Corrigido trocando pra `padding: espaco-pp espaco-p` (8px vertical / 12px horizontal) — o padding horizontal levemente maior compensa a ausência de leading lateral, equilibrando a percepção visual dos 4 lados. Confirmado no navegador que a caixa passou a ler como 'padding uniforme' de verdade, não só nominalmente.",
+    "Rótulo em type-style.body-sm (14px/400, text-secondary) e valor em type-style.body-md (16px/400, text-primary) — cria a hierarquia de tamanho vista nos prints (rótulo visivelmente menor que o valor) reaproveitando os dois estilos de tipografia já existentes no harness, sem introduzir um terceiro.",
+    "BUG REAL corrigido em teste no navegador — a caixa tinha `gap: space-2xs` (4px) explícito entre rótulo e valor, além do `padding: space-xs` (8px) da caixa. Mesmo o gap explícito sendo numericamente menor que o padding, o line-height de cada estilo tipográfico (body-sm 1.4, body-md 1.5) adiciona espaçamento extra (leading) acima/abaixo de cada linha de texto, que se soma ao gap explícito — o resultado visual era um espaço entre rótulo e valor maior que o espaço entre o texto e a borda da caixa, mesmo com os tokens 'certos' aplicados. Corrigido removendo o gap explícito (`gap: 0`) e deixando o line-height de cada linha ser a única fonte de espaçamento entre elas — o padding da caixa (uniforme nos 4 lados) passa a dominar visualmente a régua de espaçamento, como esperado. Reforça uma lição geral do harness: gap explícito + line-height não são aditivamente intuitivos, então composições de texto empilhado devem ser conferidas visualmente no navegador, não só pelos valores nominais dos tokens.",
+    "BUG REAL corrigido em teste no navegador (2ª rodada, mesma causa raiz da anterior) — mesmo com padding numericamente igual nos 4 lados (`padding: space-xs`, 8px), o padding vertical (topo/baixo) lia visualmente maior que o horizontal (esquerda/direita). Causa: o line-height das linhas de texto adiciona leading vertical (acima da primeira linha, abaixo da última) que não tem equivalente horizontal — texto não tem 'leading lateral', só o padding puro. Corrigido trocando pra `padding: space-xs space-sm` (8px vertical / 12px horizontal) — o padding horizontal levemente maior compensa a ausência de leading lateral, equilibrando a percepção visual dos 4 lados. Confirmado no navegador que a caixa passou a ler como 'padding uniforme' de verdade, não só nominalmente.",
     "MANTIDO — a página do AuroraDS não traz quadro isolado equivalente para comparação direta; o componente segue os tokens e já respeita os contrastes. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
@@ -119,6 +119,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-p, texto-m)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (radius-xs, space-2xs/pp, icon-size-sm), Tipografia Estilo (body-sm, body-md)"
   }
 }

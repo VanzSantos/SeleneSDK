@@ -8,7 +8,7 @@
   "whenNotToUse": "Evolução contínua no tempo (LineChart) ou parte de um todo (PieChart). Um único número (StatCard). Dados que precisam de leitura exata linha a linha (Datatable).",
   "anatomy": [
     "figure com o gráfico (Nivo, SVG), a legenda em HTML e o botão 'Ver como tabela'",
-    "Eixos e grade em texto-secundario e borda-base",
+    "Eixos e grade em text-secondary e border-default",
     "Barras em cor lisa, com borda na cor da superfície entre vizinhas e só os cantos de cima arredondados",
     "Tooltip do SDK em cada barra (hover e foco por teclado)"
   ],
@@ -68,35 +68,35 @@
   ],
   "tokensAllowed": {
     "series": [
-      "semantic.grafico-serie-1",
-      "semantic.grafico-serie-2",
-      "semantic.grafico-serie-3",
-      "semantic.grafico-serie-4",
-      "semantic.grafico-serie-5",
-      "semantic.grafico-serie-6",
-      "semantic.grafico-serie-7",
-      "semantic.grafico-serie-8"
+      "semantic.chart-series-1",
+      "semantic.chart-series-2",
+      "semantic.chart-series-3",
+      "semantic.chart-series-4",
+      "semantic.chart-series-5",
+      "semantic.chart-series-6",
+      "semantic.chart-series-7",
+      "semantic.chart-series-8"
     ],
     "text": [
-      "semantic.texto-secundario",
-      "semantic.texto-primario"
+      "semantic.text-secondary",
+      "semantic.text-primary"
     ],
     "border": [
-      "semantic.borda-base"
+      "semantic.border-default"
     ],
     "background": [
-      "semantic.fundo-superficie"
+      "semantic.surface-default"
     ],
     "radius": [
-      "structural.raio-xp"
+      "structural.radius-2xs"
     ],
     "typography": [
-      "type-style.texto-p"
+      "type-style.body-sm"
     ],
     "complementares": [
-      "structural.foco-espessura",
-      "semantic.borda-foco",
-      "structural.foco-deslocamento"
+      "structural.focus-width",
+      "semantic.border-focus",
+      "structural.focus-offset"
     ]
   },
   "a11y": {
@@ -109,7 +109,7 @@
       "Esc fecha o Tooltip",
       "'Ver como tabela' troca o gráfico por uma tabela com os mesmos números"
     ],
-    "contrastMin": "Cada cor de série tem ao menos 3:1 contra fundo-superficie e fundo-secundario nos dois temas (WCAG 1.4.11), medido em check:contrast.",
+    "contrastMin": "Cada cor de série tem ao menos 3:1 contra surface-default e surface-secondary nos dois temas (WCAG 1.4.11), medido em check:contrast.",
     "notes": "A cor nunca é a única forma de ler o dado: valor no Tooltip, legenda em texto e a tabela equivalente."
   },
   "events": {
@@ -130,7 +130,7 @@
     ]
   },
   "forbidden": [
-    "cores fora de grafico-serie-1..8",
+    "cores fora de chart-series-1..8",
     "padrões ou texturas nas barras (cor sempre lisa)",
     "tooltip do Nivo (usa-se o Tooltip do SDK)",
     "valores sem accessibleLabel"
@@ -138,14 +138,14 @@
   "decisions": [
     "ADOTADO — Nivo (@nivo/bar) como base, biblioteca já usada na empresa. Carregado sob demanda (lazy), então só pesa quando um gráfico aparece.",
     "ADOTADO — ponte tokens -> Nivo (shared/chartTokens.ts): o Nivo desenha SVG com cores em texto, então os tokens são lidos do :root e relidos quando o data-theme muda.",
-    "ADOTADO — paleta de 8 séries (grafico-serie-1..8), cor lisa. A ordem segue o quadro 'Charts Medsênior' do AuroraDS: verde da marca, laranja, roxo e azul primeiro (matizes bem distintos), depois kiwi, amarelo e menta, e a 8ª é cinza. A ordem das séries é escolhida para que vizinhas tenham o maior contraste possível; barras vizinhas ganham borda de 2px na cor da superfície.",
-    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — medido contra a superfície no claro: kiwi (2,1:1), menta (1,8:1), laranja (2,7:1) e amarelo (1,9:1) falhavam. Foram escurecidos no tema claro (kiwi #769919, menta #2f9c65, laranja #e46404, amarelo #ab850d); no escuro todos já passavam. Passam também sobre fundo-secundario. As 8 séries entram no check:contrast (192/192).",
+    "ADOTADO — paleta de 8 séries (chart-series-1..8), cor lisa. A ordem segue o quadro 'Charts Medsênior' do AuroraDS: verde da marca, laranja, roxo e azul primeiro (matizes bem distintos), depois kiwi, amarelo e menta, e a 8ª é cinza. A ordem das séries é escolhida para que vizinhas tenham o maior contraste possível; barras vizinhas ganham borda de 2px na cor da superfície.",
+    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — medido contra a superfície no claro: kiwi (2,1:1), menta (1,8:1), laranja (2,7:1) e amarelo (1,9:1) falhavam. Foram escurecidos no tema claro (kiwi #769919, menta #2f9c65, laranja #e46404, amarelo #ab850d); no escuro todos já passavam. Passam também sobre surface-secondary. As 8 séries entram no check:contrast (192/192).",
     "ADOTADO — Tooltip do SDK em cada barra (hover e foco por teclado), no lugar do tooltip do Nivo; o Tooltip foi levado a portal para não ser cortado pelo SVG.",
     "ADOTADO — tabela de dados equivalente ('Ver como tabela'): leitor de tela e teclado leem os mesmos números.",
     "NÃO ADOTADO — animação de entrada: desligada (animate=false) até haver decisão de movimento do SDK.",
     "ADOTADO (comparação com o AuroraDS, Charts) — paleta reordenada (verde, laranja, roxo, azul…) e legenda com bolinhas em vez de quadradinhos. As cores e o contraste (3:1 nos dois temas) não mudam: só a ordem.",
     "STATUS — passa de Rascunho para Validação: protótipo completo, com contrato e contraste medido; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual.",
-    "ADOTADO (pedido do usuário: cores fortes e conflitantes) — paleta harmonizada com as famílias que o SDK já usa em outros componentes (verde Medsênior, azul de info, kiwi, roxo, âmbar de aviso, cinza), sem o laranja e o amarelo vivos, que brigavam com os estados de erro/aviso. Claro: #006631 #1c63d9 #6c9013 #9471d1 #b07a0a #0d8f4f #2f80ed #6b7280. Escuro: #22ab65 #3a97f7 #95c11f #b095d8 #ebb612 #78d6a6 #92d1fe #9ca3af (todos primitivos da escala). Continua com 3:1 contra fundo-superficie e fundo-secundario nos dois temas (check:contrast 208/208); a ordem das séries segue sendo escolhida para vizinhas contrastarem. Atualizado também em tokens.json.",
+    "ADOTADO (pedido do usuário: cores fortes e conflitantes) — paleta harmonizada com as famílias que o SDK já usa em outros componentes (verde Medsênior, azul de info, kiwi, roxo, âmbar de aviso, cinza), sem o laranja e o amarelo vivos, que brigavam com os estados de erro/aviso. Claro: #006631 #1c63d9 #6c9013 #9471d1 #b07a0a #0d8f4f #2f80ed #6b7280. Escuro: #22ab65 #3a97f7 #95c11f #b095d8 #ebb612 #78d6a6 #92d1fe #9ca3af (todos primitivos da escala). Continua com 3:1 contra surface-default e surface-secondary nos dois temas (check:contrast 208/208); a ordem das séries segue sendo escolhida para vizinhas contrastarem. Atualizado também em tokens.json.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — ACESSIBILIDADE — o gráfico passa de role=\"img\" para role=\"group\" com o mesmo nome, para o leitor de tela alcançar os pontos focáveis (P27). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
@@ -154,7 +154,7 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.css — grafico-serie-1..8 (pendente de sync com tokens.json), Estrutural (raio-xp), Tipografia Estilo (texto-p)",
+    "tokensFile": "tokens/tokens.css — chart-series-1..8 (pendente de sync com tokens.json), Estrutural (radius-2xs), Tipografia Estilo (body-sm)",
     "library": "https://nivo.rocks/bar/"
   }
 }

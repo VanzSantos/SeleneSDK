@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "data-entry",
   contractFile: "contratos/calendar.contract.json",
   dependencies: ["Icon"],
-  tokensSummary: ["semantic.acao-primaria (selecionado)", "semantic.fundo-secundario (hover)", "structural.raio-circular", "type-style.texto-p"],
+  tokensSummary: ["semantic.action-primary (selecionado)", "semantic.surface-secondary (hover)", "structural.radius-full", "type-style.body-sm"],
   description: "Grade de mês com seleção de uma data — setas de mês sempre visíveis, e o rótulo 'Mês de Ano' abre um seletor rápido pra pular direto pra outro mês/ano.",
   code: `<Calendar
   value={data}

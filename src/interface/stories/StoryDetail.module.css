@@ -1,16 +1,16 @@
 /* Largura total da área principal (antes: coluna de 880px centralizada). Quem usa
    .wrapper sozinho (ProtoTable) só ganha o respiro; a tela de componente usa .layout. */
 .wrapper {
-  padding: calc(var(--espaco-m) * 2) calc(var(--espaco-m) * 2.5);
+  padding: calc(var(--space-md) * 2) calc(var(--space-md) * 2.5);
 }
 
 /* Tela de componente: conteúdo + menu "Nesta página" fixo à direita. */
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 192px;
-  gap: calc(var(--espaco-m) * 2);
+  gap: calc(var(--space-md) * 2);
   align-items: start;
-  padding: calc(var(--espaco-m) * 2) calc(var(--espaco-m) * 2.5);
+  padding: calc(var(--space-md) * 2) calc(var(--space-md) * 2.5);
 }
 
 /* Cada seção é um Card; o espaço entre eles vem só do gap (nada de margin por seção). */
@@ -18,7 +18,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--espaco-m) * 2.5);
+  gap: calc(var(--space-md) * 2.5);
 }
 
 .pageHeader {
@@ -27,7 +27,7 @@
 
 /* Ao rolar até uma âncora, deixa um respiro acima do título; foco só por programação. */
 .content [id] {
-  scroll-margin-top: var(--espaco-m);
+  scroll-margin-top: var(--space-md);
 }
 
 .content [id]:focus {
@@ -38,7 +38,7 @@
    própria: telas baixas demais pra caber o menu inteiro deixam ele rolar junto com a página. */
 .toc {
   position: sticky;
-  top: calc(var(--espaco-m) * 2);
+  top: calc(var(--space-md) * 2);
   align-self: start;
 }
 
@@ -46,8 +46,8 @@
 .feedback {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-pp);
-  margin-bottom: var(--espaco-m);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
 }
 
 /* Largura da coluna; balão à esquerda, "abre em nova aba" à direita e o texto entre os dois. */
@@ -56,14 +56,20 @@
   justify-content: space-between;
 }
 
+/* Celular: sem a coluna lateral, os botões ficam no corpo da página. */
+.mobileActions {
+  display: none;
+  margin-bottom: 0;
+}
+
 @media (max-height: 640px) {
   .toc {
     position: static;
   }
 }
 
-/* Telas estreitas: o menu sai e o conteúdo usa a largura toda. */
-@media (max-width: 1100px) {
+/* Celular (mesma largura em que o SideNav vai pro topo): o "Nesta página" sai. */
+@media (max-width: 768px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -71,27 +77,31 @@
   .toc {
     display: none;
   }
+
+  .mobileActions {
+    display: flex;
+  }
 }
 
 .header {
   display: flex;
   align-items: center;
-  gap: var(--espaco-pp);
-  margin-bottom: var(--espaco-xp);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-2xs);
 }
 
 .title {
   margin: 0;
-  font-family: var(--texto-m-family);
-  font-size: var(--titulo-m-size);
+  font-family: var(--body-md-family);
+  font-size: var(--heading-md-size);
   font-weight: 600;
-  color: var(--texto-primario);
+  color: var(--text-primary);
 }
 
 .description {
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-m-size);
-  color: var(--texto-secundario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-md-size);
+  color: var(--text-secondary);
   margin: 0;
 }
 
@@ -99,8 +109,8 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: var(--espaco-m);
-  margin-bottom: var(--espaco-pp);
+  gap: var(--space-md);
+  margin-bottom: var(--space-xs);
 }
 
 /* "Device frame" simulando um smartphone — largura fixa dentro de um iframe
@@ -110,9 +120,9 @@
   width: 390px;
   height: 700px;
   max-height: 70vh;
-  border: 1px solid var(--borda-base);
-  border-radius: var(--raio-p);
-  background: var(--fundo-superficie);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--surface-default);
 }
 
 /* Templates/Páginas já trazem sua própria moldura (LoginScreenDemo.module.css
@@ -121,8 +131,8 @@
 .canvasFlush {
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--borda-base);
-  border-radius: var(--raio-pp);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs);
 }
 
 .canvas {
@@ -130,55 +140,55 @@
   align-items: center;
   justify-content: center;
   min-height: 200px;
-  padding: var(--espaco-m) 0;
+  padding: var(--space-md) 0;
   min-width: 0;
   /* fonte base do design system por padrão em toda demo — componentes sem
      tipografia própria (ex.: Link, que herda do contexto de propósito) só
      mostram a fonte certa se o contexto ao redor já a definir. Sem isso,
      ficavam na fonte padrão do navegador dentro do canvas. */
-  font-family: var(--texto-m-family);
-  color: var(--texto-primario);
+  font-family: var(--body-md-family);
+  color: var(--text-primary);
 }
 
 .code {
   margin: 0;
-  padding: var(--espaco-m);
+  padding: var(--space-md);
   /* dentro de um Card (superfície): o bloco desce um degrau pra se destacar */
-  background: var(--fundo-secundario);
-  border-radius: var(--raio-pp);
+  background: var(--surface-secondary);
+  border-radius: var(--radius-xs);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: var(--texto-p-size);
+  font-size: var(--body-sm-size);
   line-height: 1.6;
-  color: var(--texto-primario);
+  color: var(--text-primary);
 }
 
 .meta {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: var(--espaco-xp) var(--espaco-m);
+  gap: var(--space-2xs) var(--space-md);
   margin: 0;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 .meta dt {
-  color: var(--texto-secundario);
+  color: var(--text-secondary);
 }
 
 .meta dd {
   margin: 0;
-  color: var(--texto-primario);
+  color: var(--text-primary);
 }
 
 
 /* Opt-in: índices com subseções de pré-visualização cabem na área rolável. */
 .tocExpanded {
   position: sticky;
-  max-height: calc(100dvh - var(--espaco-m) * 4);
+  max-height: calc(100dvh - var(--space-md) * 4);
   overflow-y: auto;
-  padding: var(--espaco-pp);
+  padding: var(--space-xs);
   box-sizing: border-box;
 }
 
@@ -187,28 +197,33 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
 }
 
 .previewTitle {
   margin: 0;
-  font-family: var(--texto-g-forte-family);
-  font-size: var(--texto-g-forte-size);
-  font-weight: var(--texto-g-forte-weight);
-  line-height: var(--texto-g-forte-line-height);
-  color: var(--texto-primario);
+  font-family: var(--body-lg-strong-family);
+  font-size: var(--body-lg-strong-size);
+  font-weight: var(--body-lg-strong-weight);
+  line-height: var(--body-lg-strong-line-height);
+  color: var(--text-primary);
 }
 
 .previewCards {
   min-width: 0;
-  font-family: var(--texto-m-family);
-  color: var(--texto-primario);
+  font-family: var(--body-md-family);
+  color: var(--text-primary);
 }
 
 /* Celular ou zoom alto: menos margem, para o exemplo ter largura. */
 @media (max-width: 480px) {
   .wrapper,
   .layout {
-    padding: var(--espaco-m);
+    padding: var(--space-md);
   }
+}
+
+/* A coluna expandida tem respiro interno: botões com menos margem, para o rótulo caber numa linha. */
+.tocExpanded .feedback button {
+  padding-inline: var(--space-xs);
 }

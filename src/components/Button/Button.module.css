@@ -3,21 +3,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   box-sizing: border-box;
-  min-height: var(--botao-altura);
+  min-height: var(--button-height);
   height: auto;
   max-width: 100%;
-  padding: var(--espaco-pp) var(--espaco-m);
-  border-radius: var(--raio-pp);
-  border: var(--borda-espessura) solid transparent;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-xs);
+  border: var(--border-width) solid transparent;
   background: var(--btn-bg);
   --btn-content-color: var(--btn-text);
   color: var(--btn-content-color);
-  font-family: var(--texto-rotulo-botao-family);
-  font-size: var(--texto-rotulo-botao-size);
-  font-weight: var(--texto-rotulo-botao-weight);
-  line-height: var(--texto-rotulo-botao-line-height);
+  font-family: var(--label-button-family);
+  font-size: var(--label-button-size);
+  font-weight: var(--label-button-weight);
+  line-height: var(--label-button-line-height);
   cursor: pointer;
 }
 
@@ -34,28 +34,28 @@
 }
 
 .button:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .button:disabled {
-  background: var(--acao-inativa);
-  --btn-content-color: var(--acao-inativa-texto);
+  background: var(--action-disabled);
+  --btn-content-color: var(--action-disabled-text);
   /* Disabled: pílula cinza escuro (cinza claro no tema escuro) sobre fundo inativo. */
-  --btn-count-bg: var(--texto-secundario);
-  --btn-count-text: var(--fundo-superficie);
+  --btn-count-bg: var(--text-secondary);
+  --btn-count-text: var(--surface-default);
   cursor: not-allowed;
 }
 
 /* O contorno leve identifica o estado inativo sem alterar a paleta de ações. */
 .button:not(.link):disabled {
-  border-color: var(--borda-base);
+  border-color: var(--border-default);
 }
 
 /* O formato somente ícone usa o mesmo alvo nos dois eixos. */
 .button:not(.link)[data-icon-only] {
-  width: var(--botao-altura);
-  min-width: var(--botao-altura);
+  width: var(--button-height);
+  min-width: var(--button-height);
   padding: 0;
 }
 
@@ -71,7 +71,7 @@
   max-width: 100%;
   align-items: center;
   justify-content: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
 }
 
 .loading .content {
@@ -98,82 +98,82 @@
 
 /* Variantes preenchidas */
 .primary {
-  --btn-bg: var(--acao-primaria);
-  --btn-bg-hover: var(--acao-primaria-sobreposta);
-  --btn-bg-active: var(--acao-primaria-pressionada);
-  --btn-text: var(--acao-primaria-texto);
-  --btn-count-bg: var(--acao-primaria-texto);
-  --btn-count-text: var(--acao-primaria);
+  --btn-bg: var(--action-primary);
+  --btn-bg-hover: var(--action-primary-hover);
+  --btn-bg-active: var(--action-primary-pressed);
+  --btn-text: var(--action-primary-text);
+  --btn-count-bg: var(--action-primary-text);
+  --btn-count-text: var(--action-primary);
 }
 
 .neutral {
-  --btn-bg: var(--acao-neutra);
-  --btn-bg-hover: var(--acao-neutra-sobreposta);
-  --btn-bg-active: var(--acao-neutra-pressionada);
-  --btn-text: var(--acao-neutra-texto);
-  --btn-count-bg: var(--acao-neutra-texto);
-  --btn-count-text: var(--acao-neutra);
+  --btn-bg: var(--action-neutral);
+  --btn-bg-hover: var(--action-neutral-hover);
+  --btn-bg-active: var(--action-neutral-pressed);
+  --btn-text: var(--action-neutral-text);
+  --btn-count-bg: var(--action-neutral-text);
+  --btn-count-text: var(--action-neutral);
 }
 
 .secondary {
-  --btn-bg: var(--acao-sutil);
-  --btn-bg-hover: var(--acao-sutil-sobreposta);
-  --btn-bg-active: var(--acao-sutil-pressionada);
-  --btn-text: var(--acao-sutil-texto);
-  --btn-count-bg: var(--acao-sutil-texto);
-  --btn-count-text: var(--acao-sutil);
+  --btn-bg: var(--action-subtle);
+  --btn-bg-hover: var(--action-subtle-hover);
+  --btn-bg-active: var(--action-subtle-pressed);
+  --btn-text: var(--action-subtle-text);
+  --btn-count-bg: var(--action-subtle-text);
+  --btn-count-text: var(--action-subtle);
 }
 
 .destructive {
-  --btn-bg: var(--acao-destrutiva);
-  --btn-bg-hover: var(--acao-destrutiva-sobreposta);
-  --btn-bg-active: var(--acao-destrutiva-pressionada);
-  --btn-text: var(--acao-destrutiva-texto);
-  --btn-count-bg: var(--acao-destrutiva-texto);
-  --btn-count-text: var(--acao-destrutiva);
+  --btn-bg: var(--action-destructive);
+  --btn-bg-hover: var(--action-destructive-hover);
+  --btn-bg-active: var(--action-destructive-pressed);
+  --btn-text: var(--action-destructive-text);
+  --btn-count-bg: var(--action-destructive-text);
+  --btn-count-text: var(--action-destructive);
 }
 
 .link {
-  --btn-bg: var(--acao-link);
-  --btn-text: var(--acao-link-texto);
+  --btn-bg: var(--action-link);
+  --btn-text: var(--action-link-text);
   text-decoration: none;
   height: auto;
   /* alvo mínimo de 24x24 (WCAG 2.5.8) — o botão-link sem padding ficava com 22x22 (só ícone) */
-  min-width: var(--alvo-minimo);
-  min-height: var(--alvo-minimo);
+  min-width: var(--target-min);
+  min-height: var(--target-min);
   padding: 0;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
 }
 
 /* O marcador permanente pertence apenas ao rótulo, nunca aos ícones. */
 .link .label {
   text-decoration: underline;
-  text-decoration-thickness: var(--borda-espessura);
-  text-underline-offset: var(--espaco-xp);
+  text-decoration-thickness: var(--border-width);
+  text-underline-offset: var(--space-2xs);
 }
 
 .link:hover:not(:disabled),
 .link[data-state="hover"]:not(:disabled) {
-  --btn-content-color: var(--acao-link-texto-sobreposto);
+  --btn-content-color: var(--action-link-text-hover);
 }
 
 .link:disabled {
-  background: var(--acao-link);
+  background: var(--action-link);
 }
 
 /* state=loading — aria-busy, bloqueia clique via handler; permanece focável (não usa :disabled) */
 .loading {
   cursor: progress;
-  background: var(--acao-carregando);
+  background: var(--action-loading);
 }
 
 /* Texto só pra leitor de tela — usado pra manter o nome do botão em state=loading,
    quando o rótulo visível dá lugar ao Spinner. */
 .srOnly {
   position: absolute;
-  width: var(--borda-espessura);
-  height: var(--borda-espessura);
-  margin: calc(-1 * var(--borda-espessura));
+  width: var(--border-width);
+  height: var(--border-width);
+  margin: calc(-1 * var(--border-width));
   padding: 0;
   overflow: hidden;
   clip: rect(0 0 0 0);
@@ -188,18 +188,18 @@
   white-space: nowrap;
   align-items: center;
   justify-content: center;
-  min-width: calc(var(--icone-pequeno) + var(--espaco-xp));
+  min-width: calc(var(--icon-size-sm) + var(--space-2xs));
   box-sizing: border-box;
-  padding: var(--espaco-xp) var(--espaco-pp);
-  border-radius: var(--raio-circular);
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-full);
   /* Contador = inverso do botão: pílula na cor do texto do botão e número na cor do
      fundo dele (definidos por variante abaixo), então sempre contrasta nos dois temas. */
   background: var(--btn-count-bg);
   color: var(--btn-count-text);
-  font-family: var(--texto-micro-forte-family);
-  font-size: var(--texto-micro-forte-size);
-  font-weight: var(--texto-micro-forte-weight);
-  line-height: var(--texto-micro-forte-line-height);
+  font-family: var(--caption-strong-family);
+  font-size: var(--caption-strong-size);
+  font-weight: var(--caption-strong-weight);
+  line-height: var(--caption-strong-line-height);
 }
 
 /* Ajuste local: mantém o indicador e aria-busy sem rotação contínua. */

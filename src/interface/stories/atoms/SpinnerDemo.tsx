@@ -11,7 +11,7 @@ export function SpinnerDemo() {
         <div className={styles.row}>
           {SIZES.map((size) => (
             <div key={size} className={styles.item}>
-              <Spinner size={size} color="var(--acao-primaria)" />
+              <Spinner size={size} color="var(--action-primary)" />
               <span className={styles.itemLabel}>{size}</span>
             </div>
           ))}
@@ -22,7 +22,7 @@ export function SpinnerDemo() {
         <div className={styles.row}>
           {SIZES.map((size) => (
             <div key={size} className={styles.item}>
-              <Spinner size={size} thickness="thin" color="var(--acao-primaria)" />
+              <Spinner size={size} thickness="thin" color="var(--action-primary)" />
               <span className={styles.itemLabel}>thin · {size}</span>
             </div>
           ))}
@@ -32,16 +32,16 @@ export function SpinnerDemo() {
       <DemoCard title="Cor sempre explícita" description="Nunca herdada.">
         <div className={styles.row}>
           <div className={styles.item}>
-            <Spinner color="var(--acao-primaria)" />
-            <span className={styles.itemLabel}>acao-primaria</span>
+            <Spinner color="var(--action-primary)" />
+            <span className={styles.itemLabel}>action-primary</span>
           </div>
           <div className={styles.item}>
-            <Spinner color="var(--acao-destrutiva)" />
-            <span className={styles.itemLabel}>acao-destrutiva</span>
+            <Spinner color="var(--action-destructive)" />
+            <span className={styles.itemLabel}>action-destructive</span>
           </div>
           <div className={styles.item}>
-            <Spinner color="var(--icone-secundario)" />
-            <span className={styles.itemLabel}>icone-secundario</span>
+            <Spinner color="var(--icon-secondary)" />
+            <span className={styles.itemLabel}>icon-secondary</span>
           </div>
         </div>
       </DemoCard>
@@ -49,7 +49,7 @@ export function SpinnerDemo() {
       <DemoCard title="Standalone com anúncio pra leitor de tela">
         <div className={styles.row}>
           <div className={styles.item}>
-            <Spinner color="var(--acao-primaria)" decorative={false} accessibleLabel="Carregando" />
+            <Spinner color="var(--action-primary)" decorative={false} accessibleLabel="Carregando" />
             <span className={styles.itemLabel}>decorative=false</span>
           </div>
         </div>

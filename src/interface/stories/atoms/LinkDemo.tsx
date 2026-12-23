@@ -5,8 +5,8 @@ import { DemoCard } from "../DemoCard";
 export function LinkDemo() {
   return (
     <div className={styles.cards}>
-      <DemoCard title="Herda a tipografia do contexto" description="Texto-p (14px) aqui, propositalmente menor que o padrão do canvas (texto-m, 16px), pra provar que não é coincidência.">
-        <p style={{ margin: 0, fontFamily: "var(--texto-p-family)", fontSize: "var(--texto-p-size)" }}>
+      <DemoCard title="Herda a tipografia do contexto" description="Texto-p (14px) aqui, propositalmente menor que o padrão do canvas (body-md, 16px), pra provar que não é coincidência.">
+        <p style={{ margin: 0, fontFamily: "var(--body-sm-family)", fontSize: "var(--body-sm-size)" }}>
           Leia nossos <Link href="#" label="termos de uso" /> antes de continuar.
         </p>
       </DemoCard>

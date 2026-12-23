@@ -296,7 +296,7 @@ export function AutorizacaoOCRScreen({ embedded = false }: AutorizacaoOCRScreenP
           {etapa === "processando" && (
             <div className={styles.contentCard}>
               <div className={styles.processingWrapper}>
-                <Spinner size="large" color="var(--acao-primaria)" decorative={false} accessibleLabel="Processando OCR" />
+                <Spinner size="large" color="var(--action-primary)" decorative={false} accessibleLabel="Processando OCR" />
                 <p>Extraindo dados do médico e dos procedimentos...</p>
               </div>
             </div>

@@ -34,7 +34,7 @@ export function BadgeDemo() {
       <DemoCard title="Sem cor" description="Neutral / white / dark — contexto de superfície.">
         <div className={styles.row}>
           <Badge variant="neutral" label="Rascunho" />
-          <div style={{ padding: 4, background: "var(--fundo-secundario)", borderRadius: 8 }}>
+          <div style={{ padding: 4, background: "var(--surface-secondary)", borderRadius: 8 }}>
             <Badge variant="white" label="Arquivado" />
           </div>
           <Badge variant="dark" label="v2.1.0" />
@@ -67,7 +67,7 @@ export function BadgeDemo() {
                 width: 48,
                 height: 48,
                 borderRadius: "9999px",
-                background: "var(--acao-inativa)",
+                background: "var(--action-disabled)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",

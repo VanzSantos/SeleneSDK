@@ -9,7 +9,7 @@
   "anatomy": [
     "<div> linha: superfície que reage a hover, pressionado e foco",
     "<label> alvo clicável, com input nativo escondido (role=switch)",
-    "Trilho (pill) preenchido, raio-circular",
+    "Trilho (pill) preenchido, radius-full",
     "Thumb (bolinha branca) com ícone: minus desligado, check ligado",
     "Texto do rótulo (opcional), em negrito e verde quando ligado",
     "Subtexto (opcional, HelperText)",
@@ -100,54 +100,54 @@
   ],
   "tokensAllowed": {
     "rowBackground": [
-      "semantic.fundo-secundario",
-      "semantic.acao-sutil-sobreposta",
-      "semantic.acao-primaria-transparente"
+      "semantic.surface-secondary",
+      "semantic.action-subtle-hover",
+      "semantic.action-primary-transparent"
     ],
     "trackBackground": [
-      "semantic.borda-campo",
-      "semantic.acao-primaria",
-      "semantic.acao-inativa"
+      "semantic.border-field",
+      "semantic.action-primary",
+      "semantic.action-disabled"
     ],
     "thumbBackground": [
-      "semantic.acao-primaria-texto",
-      "semantic.icone-inativo"
+      "semantic.action-primary-text",
+      "semantic.icon-disabled"
     ],
     "thumbIcon": [
-      "semantic.borda-campo",
-      "semantic.acao-primaria",
-      "semantic.acao-inativa"
+      "semantic.border-field",
+      "semantic.action-primary",
+      "semantic.action-disabled"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.acao-link-texto",
-      "semantic.texto-inativo"
+      "semantic.text-primary",
+      "semantic.action-link-text",
+      "semantic.text-disabled"
     ],
     "helpIcon": [
-      "semantic.icone-secundario"
+      "semantic.icon-secondary"
     ],
     "radius": [
-      "structural.raio-circular",
-      "structural.raio-pp"
+      "structural.radius-full",
+      "structural.radius-xs"
     ],
     "focusRing": [
-      "semantic.borda-foco",
-      "structural.foco-espessura",
-      "structural.foco-deslocamento"
+      "semantic.border-focus",
+      "structural.focus-width",
+      "structural.focus-offset"
     ],
     "spacing": [
-      "structural.espaco-pp",
-      "structural.espaco-xp"
+      "structural.space-xs",
+      "structural.space-2xs"
     ],
     "size": [
-      "structural.botao-altura",
-      "structural.icone-medio",
-      "structural.icone-pequeno",
-      "structural.icone-extra-grande"
+      "structural.button-height",
+      "structural.icon-size-md",
+      "structural.icon-size-sm",
+      "structural.icon-size-xl"
     ],
     "typography": [
-      "type-style.texto-m",
-      "type-style.texto-m-forte"
+      "type-style.body-md",
+      "type-style.body-md-strong"
     ]
   },
   "a11y": {
@@ -185,20 +185,20 @@
     "colocar o botão de ajuda dentro do <label> — clicar nele alternaria o Switch"
   ],
   "decisions": [
-    "RESOLVIDO — bug real encontrado numa Datatable com Switch 'nu' (sem label, via accessibleLabel) na coluna de ações: a linha da tabela não encolhia em densidade condensed. Causa raiz: .row tinha min-height:44px em content-box (padrão do CSS), e .bare somava seu padding vertical (espaco-pp em cima + embaixo) POR CIMA desse valor, resultando em 60px reais em vez dos 44px pretendidos — o comentário original de .bare já dizia 'garante os 44×44px', mas o box model errado deixava passar pra 60. Corrigido com box-sizing:border-box em .row, fazendo o padding de .bare contar DENTRO do orçamento de 44px, não somar em cima. Acontecia em qualquer Switch sem label (medium ou small), não é específico de size='small' — só ficou visível ao medir pixel a pixel numa tabela tentando encolher.",
+    "RESOLVIDO — bug real encontrado numa Datatable com Switch 'nu' (sem label, via accessibleLabel) na coluna de ações: a linha da tabela não encolhia em densidade condensed. Causa raiz: .row tinha min-height:44px em content-box (padrão do CSS), e .bare somava seu padding vertical (space-xs em cima + embaixo) POR CIMA desse valor, resultando em 60px reais em vez dos 44px pretendidos — o comentário original de .bare já dizia 'garante os 44×44px', mas o box model errado deixava passar pra 60. Corrigido com box-sizing:border-box em .row, fazendo o padding de .bare contar DENTRO do orçamento de 44px, não somar em cima. Acontecia em qualquer Switch sem label (medium ou small), não é específico de size='small' — só ficou visível ao medir pixel a pixel numa tabela tentando encolher.",
     "RESOLVIDO com o usuário — label é opcional (diferente de Checkbox/Radio, onde é sempre obrigatório): Switch é comumente usado 'nu' dentro de uma linha de lista de configurações onde o texto já existe fora do componente (ex.: uma linha com 'Notificações por e-mail' + o Switch alinhado à direita, onde o texto da linha inteira já é o rótulo). Quando label é omitido, accessibleLabel é obrigatório — impede um Switch sem nome acessível.",
     "RESOLVIDO com o usuário — sem state=error/HelperText (diferente de Checkbox): Switch representa uma ação instantânea que já aplicou o efeito assim que o usuário interagiu, não um valor pendente de validação/submit. Se a ação falhar (ex.: erro de rede ao salvar a preferência), a comunicação é responsabilidade de um Toast/mensagem externa ao componente, não de um estado embutido no Switch — mesmo raciocínio já usado para não dar RadioGroup especulativo ao Radio.",
-    "RESOLVIDO com o usuário — dimensões derivadas dos tokens estruturais existentes, já que não há token dedicado de trilho/thumb no tokens.json (diferente do Checkbox, que reaproveita icone-medio direto pra caixa): thumb = structural.icone-medio (20px, mesmo valor usado no círculo do Radio). Trilho: altura = icone-medio + 2×espaco-xp (20 + 8 = 28px), largura = 2× a altura (56px). Deriva inteiramente de tokens já existentes, não introduz nenhum valor cru novo — mesma disciplina já registrada nas decisions do Checkbox/Radio.",
+    "RESOLVIDO com o usuário — dimensões derivadas dos tokens estruturais existentes, já que não há token dedicado de trilho/thumb no tokens.json (diferente do Checkbox, que reaproveita icon-size-md direto pra caixa): thumb = structural.icon-size-md (20px, mesmo valor usado no círculo do Radio). Trilho: altura = icon-size-md + 2×space-2xs (20 + 8 = 28px), largura = 2× a altura (56px). Deriva inteiramente de tokens já existentes, não introduz nenhum valor cru novo — mesma disciplina já registrada nas decisions do Checkbox/Radio.",
     "role=switch em cima de <input type=\"checkbox\"> nativo, não um <button role=\"switch\"> customizado — mantém a mesma base de Checkbox/Radio (input nativo escondido + span decorativo aria-hidden), reaproveita o comportamento de teclado/toggle do checkbox nativo em vez de reimplementar aria-checked manualmente num button.",
-    "Cor do trilho ligado reaproveita semantic.acao-primaria, mesmo token que Checkbox usa pro fundo marcado — não cria uma família nova de cor 'ligado' separada da família de seleção já estabelecida.",
-    "Cor do trilho desligado (habilitado) usa semantic.fundo-secundario + borda semantic.borda-base — deliberadamente diferente de semantic.acao-inativa (reservada para o estado disabled, mesmo padrão do Checkbox/Radio) pra não confundir visualmente 'desligado, mas ainda usável' com 'desabilitado'.",
-    "Thumb é sempre semantic.fundo-superficie (branco), em todos os estados (ligado/desligado/disabled) — a posição do thumb (esquerda/direita) já comunica o estado por si só, diferente do Checkbox que precisa trocar a cor do glifo porque o ícone de check é a única pista visual.",
+    "Cor do trilho ligado reaproveita semantic.action-primary, mesmo token que Checkbox usa pro fundo marcado — não cria uma família nova de cor 'ligado' separada da família de seleção já estabelecida.",
+    "Cor do trilho desligado (habilitado) usa semantic.surface-secondary + borda semantic.border-default — deliberadamente diferente de semantic.action-disabled (reservada para o estado disabled, mesmo padrão do Checkbox/Radio) pra não confundir visualmente 'desligado, mas ainda usável' com 'desabilitado'.",
+    "Thumb é sempre semantic.surface-default (branco), em todos os estados (ligado/desligado/disabled) — a posição do thumb (esquerda/direita) já comunica o estado por si só, diferente do Checkbox que precisa trocar a cor do glifo porque o ícone de check é a única pista visual.",
     "Borda do trilho fixa em 2px — não é token, mesma constante não-tokenizada já usada na caixa do Checkbox/círculo do Radio.",
-    "REVISADO — size='small' adicionado a pedido do usuário pra caber na coluna de ações de datatable.contract.json (trilho medium ficava desproporcional numa célula de tabela densa). Dimensões seguem a mesma fórmula do medium, só trocando o token do thumb: thumb=structural.icone-pequeno (16px em vez de 20px), trilho altura=thumb+2×espaco-xp (24px), largura=2×altura (48px) — nenhum valor cru novo, mesma disciplina de derivação do medium. O alvo de toque de 44×44px continua garantido via padding invisível no <label>, não relaxado — só o desenho visual muda de tamanho.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
-    "AJUSTADO (AB#168091) — aproximação ao AuroraDS: trilho preenchido sem borda e ícone dentro do thumb (minus desligado, check ligado). Substitui as decisões anteriores sobre trilho com borda, fundo-secundario e thumb fundo-superficie. Aurora usa cinza #828282 no desligado; aqui usa borda-campo (4,8:1 no claro). Sem hover próprio no trilho: quem reage é a linha, como em Checkbox e Radio. Foco sólido em volta da linha, não o tracejado do Aurora.",
+    "REVISADO — size='small' adicionado a pedido do usuário pra caber na coluna de ações de datatable.contract.json (trilho medium ficava desproporcional numa célula de tabela densa). Dimensões seguem a mesma fórmula do medium, só trocando o token do thumb: thumb=structural.icon-size-sm (16px em vez de 20px), trilho altura=thumb+2×space-2xs (24px), largura=2×altura (48px) — nenhum valor cru novo, mesma disciplina de derivação do medium. O alvo de toque de 44×44px continua garantido via padding invisível no <label>, não relaxado — só o desenho visual muda de tamanho.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava border-default, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a border-field, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). border-default continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "AJUSTADO (AB#168091) — aproximação ao AuroraDS: trilho preenchido sem borda e ícone dentro do thumb (minus desligado, check ligado). Substitui as decisões anteriores sobre trilho com borda, surface-secondary e thumb surface-default. Aurora usa cinza #828282 no desligado; aqui usa border-field (4,8:1 no claro). Sem hover próprio no trilho: quem reage é a linha, como em Checkbox e Radio. Foco sólido em volta da linha, não o tracejado do Aurora.",
     "EXTENSÃO (AB#168091) — mudança de API: props opcionais helperText e helpText, iguais às de Radio. Nenhum consumidor precisa mudar.",
-    "AJUSTADO (AB#168091) — tokens: thumb usa acao-primaria-texto (branco nos dois temas); 2px/4px fixos do trilho viraram espaco-xp; linha usa botao-altura no lugar de 44px. Dimensões do trilho inalteradas (56×28 e 48×24).",
+    "AJUSTADO (AB#168091) — tokens: thumb usa action-primary-text (branco nos dois temas); 2px/4px fixos do trilho viraram space-2xs; linha usa button-height no lugar de 44px. Dimensões do trilho inalteradas (56×28 e 48×24).",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
     "2026-12-17 — a pedido do Design: tamanho único (prop size removida), nova labelPosition ('right'/'left'), nova showIcon, e o hover/pressionado sai da linha e vai pro trilho (halo). O anel de foco continua em volta da linha.",
@@ -206,6 +206,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos), Estrutural (raio-circular, foco-espessura, espaco-pp, espaco-xp, icone-medio), Tipografia Estilo (texto-m)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos), Estrutural (radius-full, focus-width, space-xs, space-2xs, icon-size-md), Tipografia Estilo (body-md)"
   }
 }

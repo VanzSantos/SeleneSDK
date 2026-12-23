@@ -64,51 +64,51 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.acao-primaria"
+      "semantic.surface-default",
+      "semantic.surface-secondary",
+      "semantic.action-primary"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-foco"
+      "semantic.border-default",
+      "semantic.border-focus"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario",
-      "semantic.texto-inativo",
-      "semantic.acao-primaria",
-      "semantic.acao-primaria-texto",
-      "semantic.acao-link-texto"
+      "semantic.text-primary",
+      "semantic.text-secondary",
+      "semantic.text-disabled",
+      "semantic.action-primary",
+      "semantic.action-primary-text",
+      "semantic.action-link-text"
     ],
     "iconColor": [
-      "semantic.icone-secundario"
+      "semantic.icon-secondary"
     ],
     "iconSize": [
-      "structural.icone-pequeno"
+      "structural.icon-size-sm"
     ],
     "radius": [
-      "structural.raio-circular",
-      "structural.raio-pp"
+      "structural.radius-full",
+      "structural.radius-xs"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-m"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-md"
     ],
     "typography": [
-      "type-style.texto-p",
-      "type-style.texto-micro",
-      "type-style.texto-rotulo-botao"
+      "type-style.body-sm",
+      "type-style.caption",
+      "type-style.label-button"
     ],
     "complementares": [
-      "structural.borda-espessura",
-      "structural.controle-compacto",
-      "structural.foco-deslocamento",
-      "structural.peso-negrito"
+      "structural.border-width",
+      "structural.control-compact",
+      "structural.focus-offset",
+      "structural.font-weight-bold"
     ]
   },
   "a11y": {
@@ -124,7 +124,7 @@
       "Tab navega entre os controles do cabeçalho e os dias habilitados do mês corrente, na ordem natural do DOM — sem navegação por seta dentro da grade nesta v1 (ver decisions)",
       "Enter/Espaço seleciona o dia focado ou aciona os botões de navegação (comportamento nativo de <button>)"
     ],
-    "contrastMin": "AAA (7:1) pro texto dos dias do mês corrente/cabeçalho; dias de mês adjacente e desabilitados usam semantic.texto-inativo, deliberadamente fora dessa régua (mesma exceção documentada em outros contratos pra estados 'disabled' ou 'não é o foco principal').",
+    "contrastMin": "AAA (7:1) pro texto dos dias do mês corrente/cabeçalho; dias de mês adjacente e desabilitados usam semantic.text-disabled, deliberadamente fora dessa régua (mesma exceção documentada em outros contratos pra estados 'disabled' ou 'não é o foco principal').",
     "notes": "Grade sempre 6 linhas fixas — evita a altura do Calendar pular ao trocar de mês (mesmo racional de altura previsível já aplicado em Skeleton/Datatable)."
   },
   "events": {
@@ -161,11 +161,11 @@
     "aria-current=\"date\" pro dia de hoje — token correto da spec ARIA especificamente pra 'data atual' num calendário, seguindo a mesma disciplina já usada em aria-current=\"page\" (Breadcrumb/NavBar/Link) e aria-current=\"step\" (Stepper): cada contexto usa o valor de aria-current mais específico da spec, nunca um genérico 'true'.",
     "minDate/maxDate/disabledDate compõem juntos num único estado visual 'disabled' — o dia fica cinza e não-clicável independente de qual das três regras o desabilitou; a distinção do motivo (fora do intervalo vs. bloqueado especificamente) não tem um caso de uso real ainda que justifique estados visuais separados.",
     "Locale fixo em pt-BR (nomes de mês e dia da semana hardcoded), sem prop de internacionalização — o harness inteiro já é pt-BR (mesmo racional de Alert/Toast/Datatable não terem prop de idioma).",
-    "Dias de mês adjacente usam opacity: 0.5 (valor cru, não é um token de cor) sobre a mesma cor semantic.texto-inativo, em vez de um token de opacidade dedicado — mesma classe de exceção documentada em border-width de Checkbox/Radio/Switch e no padding 0 do Datatable condensed: resolve uma necessidade visual real (esmaecer sem inventar uma nova cor) sem token formal ainda existente pra 'opacidade' no harness.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto que usava acao-primaria como COR (estado ativo/hover/atual) ficava com 3,68:1 no modo escuro (#16814a sobre #161616; mínimo 4,5:1). Passou a usar acao-link-texto (#006631 no claro, #3ecf82 no escuro — 7,13:1 e 9,01:1). Bordas e fundos continuam em acao-primaria; só a cor do TEXTO mudou.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava texto-inativo, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a texto-secundario (6,87:1 / 8,70:1). texto-inativo fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
-    "ADOTADO (aproximação ao AuroraDS, Calendário) — dias da semana em negrito, divisor sob o cabeçalho (borda-base) e hover do dia em verde claro (12% de acao-primaria sobre a superfície; o texto segue em texto-primario).",
-    "MANTIDO — dia selecionado em círculo verde escuro com texto claro (acao-primaria / acao-primaria-texto) e dias adjacentes e desabilitados em tons de texto, como no Aurora. NÃO ADOTADO — cabeçalho com o dia em destaque grande no topo: o Selene mantém a navegação por mês/ano no topo, mais compacta.",
+    "Dias de mês adjacente usam opacity: 0.5 (valor cru, não é um token de cor) sobre a mesma cor semantic.text-disabled, em vez de um token de opacidade dedicado — mesma classe de exceção documentada em border-width de Checkbox/Radio/Switch e no padding 0 do Datatable condensed: resolve uma necessidade visual real (esmaecer sem inventar uma nova cor) sem token formal ainda existente pra 'opacidade' no harness.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto que usava action-primary como COR (estado ativo/hover/atual) ficava com 3,68:1 no modo escuro (#16814a sobre #161616; mínimo 4,5:1). Passou a usar action-link-text (#006631 no claro, #3ecf82 no escuro — 7,13:1 e 9,01:1). Bordas e fundos continuam em action-primary; só a cor do TEXTO mudou.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava text-disabled, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a text-secondary (6,87:1 / 8,70:1). text-disabled fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
+    "ADOTADO (aproximação ao AuroraDS, Calendário) — dias da semana em negrito, divisor sob o cabeçalho (border-default) e hover do dia em verde claro (12% de action-primary sobre a superfície; o texto segue em text-primary).",
+    "MANTIDO — dia selecionado em círculo verde escuro com texto claro (action-primary / action-primary-text) e dias adjacentes e desabilitados em tons de texto, como no Aurora. NÃO ADOTADO — cabeçalho com o dia em destaque grande no topo: o Selene mantém a navegação por mês/ano no topo, mais compacta.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-17 — a data de hoje ganha círculo verde claro (igual ao hover); quando hoje está indisponível, o círculo é cinza claro.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
@@ -173,6 +173,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-circular/pp, foco-espessura, espaco-xp/pp/p/m, icone-pequeno), Tipografia Estilo (texto-p, texto-micro, texto-rotulo-botao)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (radius-full/pp, focus-width, space-2xs/pp/p/m, icon-size-sm), Tipografia Estilo (body-sm, caption, label-button)"
   }
 }

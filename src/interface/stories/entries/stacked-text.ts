@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/stacked-text.contract.json",
   dependencies: [],
-  tokensSummary: ["semantic.texto-primario/secundario", "structural.espaco-xp", "type-style.texto-p/texto-micro"],
+  tokensSummary: ["semantic.text-primary/secundario", "structural.space-2xs", "type-style.body-sm/caption"],
   description: "Duas linhas de texto na mesma célula — principal em cima, secundário embaixo. Nasceu da célula 'Nome + E-mail' da Datatable, ganhou contrato próprio.",
   code: `<StackedText primaryText="Ana Souza" secondaryText="ana@exemplo.com" />`,
   previewAsCards: true,

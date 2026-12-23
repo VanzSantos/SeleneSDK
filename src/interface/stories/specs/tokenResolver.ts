@@ -1,8 +1,8 @@
 import tokensCss from "../../../../tokens/tokens.css?raw";
 
 /**
- * Resolve os caminhos de token dos contratos ("semantic.fundo-superficie",
- * "structural.espaco-p", "type-style.texto-p") nos valores reais de
+ * Resolve os caminhos de token dos contratos ("semantic.surface-default",
+ * "structural.space-sm", "type-style.body-sm") nos valores reais de
  * tokens/tokens.css — a fonte única de verdade, lida em build pelo Vite (?raw),
  * nunca copiada à mão. Mapeamento (ver token-notation.md):
  *   semantic.X / structural.X  ->  --X
@@ -50,7 +50,7 @@ export type TokenKind = "color" | "shadow" | "length" | "type" | "other";
 
 export interface ResolvedToken {
   path: string;
-  /** nome do token sem o namespace (ex.: "espaco-p") */
+  /** nome do token sem o namespace (ex.: "space-sm") */
   name: string;
   kind: TokenKind;
   light: string | null;
@@ -88,7 +88,7 @@ export function resolveToken(path: string): ResolvedToken {
   return { path, name, kind: kindOf(light), light, dark };
 }
 
-/** Valor resolvido (claro/escuro) de uma variável CSS pelo nome sem "--" (ex.: "espaco-p"). */
+/** Valor resolvido (claro/escuro) de uma variável CSS pelo nome sem "--" (ex.: "space-sm"). */
 export function resolveCssVar(name: string): { light: string | null; dark: string | null } {
   return { light: resolveVar(`--${name}`, LIGHT), dark: resolveVar(`--${name}`, DARK) };
 }

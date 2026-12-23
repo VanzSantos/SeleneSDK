@@ -1,25 +1,25 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   width: 100%;
 }
 
 .container {
   display: flex;
   align-items: center;
-  gap: var(--espaco-xp);
-  height: var(--botao-altura);
-  padding: 0 var(--espaco-pp);
-  background: var(--fundo-campo);
-  border: var(--borda-espessura) solid var(--borda-campo);
-  border-radius: var(--raio-pp);
+  gap: var(--space-2xs);
+  height: var(--button-height);
+  padding: 0 var(--space-xs);
+  background: var(--surface-field);
+  border: var(--border-width) solid var(--border-field);
+  border-radius: var(--radius-xs);
   box-sizing: border-box;
 }
 
 .container:focus-within {
-  border-color: var(--borda-foco);
-  box-shadow: 0 0 0 var(--foco-espessura) color-mix(in srgb, var(--borda-foco) 30%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 var(--focus-width) color-mix(in srgb, var(--border-focus) 30%, transparent);
 }
 
 .input {
@@ -28,33 +28,33 @@
   border: none;
   outline: none;
   background: transparent;
-  font-family: var(--texto-m-family);
-  font-size: var(--texto-m-size);
-  font-weight: var(--texto-m-weight);
-  line-height: var(--texto-m-line-height);
-  color: var(--texto-primario);
+  font-family: var(--body-md-family);
+  font-size: var(--body-md-size);
+  font-weight: var(--body-md-weight);
+  line-height: var(--body-md-line-height);
+  color: var(--text-primary);
 }
 
 .input::placeholder {
-  color: var(--texto-placeholder);
+  color: var(--text-placeholder);
 }
 
 .error {
-  border-color: var(--borda-erro);
+  border-color: var(--border-error);
 }
 
 .error:focus-within {
-  border-color: var(--borda-erro);
-  box-shadow: 0 0 0 var(--foco-espessura) color-mix(in srgb, var(--borda-erro) 30%, transparent);
+  border-color: var(--border-error);
+  box-shadow: 0 0 0 var(--focus-width) color-mix(in srgb, var(--border-error) 30%, transparent);
 }
 
 .disabled {
-  background: var(--fundo-secundario);
-  border-color: var(--borda-inativo);
+  background: var(--surface-secondary);
+  border-color: var(--border-disabled);
 }
 
 .disabled .input {
-  color: var(--texto-inativo);
+  color: var(--text-disabled);
   cursor: not-allowed;
 }
 
@@ -63,39 +63,39 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--alvo-minimo);
-  height: var(--alvo-minimo);
+  width: var(--target-min);
+  height: var(--target-min);
   background: none;
   border: none;
-  border-radius: var(--raio-xp);
+  border-radius: var(--radius-2xs);
   cursor: pointer;
 }
 
 .clearButton:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .clearButton:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .listbox {
   z-index: 1000;
   max-height: 240px;
   overflow-y: auto;
-  background: var(--fundo-superficie);
-  border: var(--borda-espessura) solid var(--borda-base);
-  border-radius: var(--raio-pp);
+  background: var(--surface-default);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-xs);
   box-sizing: border-box;
-  padding: var(--espaco-xp);
+  padding: var(--space-2xs);
 }
 
 .empty {
-  padding: var(--espaco-pp);
-  font-family: var(--texto-m-family);
-  font-size: var(--texto-m-size);
-  color: var(--texto-secundario);
+  padding: var(--space-xs);
+  font-family: var(--body-md-family);
+  font-size: var(--body-md-size);
+  color: var(--text-secondary);
   text-align: center;
 }
 
@@ -103,21 +103,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-pp);
-  padding: var(--espaco-pp);
-  border-radius: var(--raio-xp);
-  font-family: var(--texto-m-family);
-  font-size: var(--texto-m-size);
-  color: var(--texto-primario);
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border-radius: var(--radius-2xs);
+  font-family: var(--body-md-family);
+  font-size: var(--body-md-size);
+  color: var(--text-primary);
   cursor: pointer;
 }
 
 .optionActive {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .optionDisabled {
-  color: var(--texto-inativo);
+  color: var(--text-disabled);
   cursor: not-allowed;
 }
 

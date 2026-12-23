@@ -8,7 +8,7 @@
   "whenNotToUse": "Comparar poucas categorias sem ordem (BarChart) ou parte de um todo (PieChart). Um único número (StatCard).",
   "anatomy": [
     "figure com o gráfico (Nivo, SVG), a legenda em HTML e o botão 'Ver como tabela'",
-    "Eixos e grade horizontal em texto-secundario e borda-base",
+    "Eixos e grade horizontal em text-secondary e border-default",
     "Uma linha de 2px por série, em cor lisa, sem preenchimento de área",
     "Um ponto por valor (círculo de 5px com borda na cor da superfície), com Tooltip do SDK"
   ],
@@ -68,32 +68,32 @@
   ],
   "tokensAllowed": {
     "series": [
-      "semantic.grafico-serie-1",
-      "semantic.grafico-serie-2",
-      "semantic.grafico-serie-3",
-      "semantic.grafico-serie-4",
-      "semantic.grafico-serie-5",
-      "semantic.grafico-serie-6",
-      "semantic.grafico-serie-7",
-      "semantic.grafico-serie-8"
+      "semantic.chart-series-1",
+      "semantic.chart-series-2",
+      "semantic.chart-series-3",
+      "semantic.chart-series-4",
+      "semantic.chart-series-5",
+      "semantic.chart-series-6",
+      "semantic.chart-series-7",
+      "semantic.chart-series-8"
     ],
     "text": [
-      "semantic.texto-secundario",
-      "semantic.texto-primario"
+      "semantic.text-secondary",
+      "semantic.text-primary"
     ],
     "border": [
-      "semantic.borda-base"
+      "semantic.border-default"
     ],
     "background": [
-      "semantic.fundo-superficie"
+      "semantic.surface-default"
     ],
     "typography": [
-      "type-style.texto-p"
+      "type-style.body-sm"
     ],
     "complementares": [
-      "structural.foco-espessura",
-      "semantic.borda-foco",
-      "structural.foco-deslocamento"
+      "structural.focus-width",
+      "semantic.border-focus",
+      "structural.focus-offset"
     ]
   },
   "a11y": {
@@ -106,7 +106,7 @@
       "Esc fecha o Tooltip",
       "'Ver como tabela' troca o gráfico por uma tabela com os mesmos números"
     ],
-    "contrastMin": "Linhas e pontos usam as cores de série, com ao menos 3:1 contra fundo-superficie e fundo-secundario nos dois temas (WCAG 1.4.11), medido em check:contrast.",
+    "contrastMin": "Linhas e pontos usam as cores de série, com ao menos 3:1 contra surface-default e surface-secondary nos dois temas (WCAG 1.4.11), medido em check:contrast.",
     "notes": "A cor nunca é a única forma de ler o dado: valor no Tooltip, legenda em texto e a tabela equivalente. Com várias séries, a posição vertical da linha ajuda a distinguir além da cor."
   },
   "events": {
@@ -127,14 +127,14 @@
     ]
   },
   "forbidden": [
-    "cores fora de grafico-serie-1..8",
+    "cores fora de chart-series-1..8",
     "área preenchida sob a linha (a cor lisa cobriria outras séries)",
     "tooltip do Nivo (usa-se o Tooltip do SDK)",
     "valores sem accessibleLabel",
     "curva suave quando o valor exato entre dois pontos importa (use curve='linear')"
   ],
   "decisions": [
-    "ADOTADO — mesma base do BarChart: Nivo (@nivo/line) carregado sob demanda, paleta grafico-serie-1..8 lida dos tokens e relida ao trocar de tema, e a mesma forma de dados (data + indexBy + keys), então trocar de barras para linhas não muda os dados.",
+    "ADOTADO — mesma base do BarChart: Nivo (@nivo/line) carregado sob demanda, paleta chart-series-1..8 lida dos tokens e relida ao trocar de tema, e a mesma forma de dados (data + indexBy + keys), então trocar de barras para linhas não muda os dados.",
     "ADOTADO — moldura compartilhada (shared/ChartFrame): legenda em HTML, tabela equivalente e botão 'Ver como tabela' agora são do ChartFrame e usados por BarChart e LineChart (e pelo PieChart).",
     "ADOTADO — pontos desenhados pelo SDK, não pelo Nivo, para que cada um tenha Tooltip do SDK, foco por teclado e rótulo 'categoria, série: valor'; o ponto tem borda de 2px na cor da superfície para se separar da linha.",
     "NÃO ADOTADO — área preenchida sob a linha: com séries em cor lisa e opacas, a área de uma série esconderia as outras.",
@@ -142,7 +142,7 @@
     "CONTRASTE — as cores de série e seus 3:1 contra a superfície já foram medidos e corrigidos no BarChart (as 16 formas estão no check:contrast); o LineChart não introduz cor nova. Linhas de 3px sobre a superfície precisam do mesmo 3:1.",
     "ADOTADO (comparação com o AuroraDS, Charts) — curva suave como padrão (monotoneX, que nunca ultrapassa os valores vizinhos) e linha de 2px, como no quadro 'Charts Medsênior'; paleta reordenada (verde, laranja, roxo, azul) e legenda com bolinhas. 'linear' continua como opção para quando o valor exato entre pontos importa; os pontos ficam sempre nos valores reais.",
     "STATUS — passa de Rascunho para Validação: componente completo, com contrato; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual.",
-    "ADOTADO (pedido do usuário: cores fortes e conflitantes) — paleta harmonizada com as famílias que o SDK já usa em outros componentes (verde Medsênior, azul de info, kiwi, roxo, âmbar de aviso, cinza), sem o laranja e o amarelo vivos, que brigavam com os estados de erro/aviso. Claro: #006631 #1c63d9 #6c9013 #9471d1 #b07a0a #0d8f4f #2f80ed #6b7280. Escuro: #22ab65 #3a97f7 #95c11f #b095d8 #ebb612 #78d6a6 #92d1fe #9ca3af (todos primitivos da escala). Continua com 3:1 contra fundo-superficie e fundo-secundario nos dois temas (check:contrast 208/208); a ordem das séries segue sendo escolhida para vizinhas contrastarem. Atualizado também em tokens.json.",
+    "ADOTADO (pedido do usuário: cores fortes e conflitantes) — paleta harmonizada com as famílias que o SDK já usa em outros componentes (verde Medsênior, azul de info, kiwi, roxo, âmbar de aviso, cinza), sem o laranja e o amarelo vivos, que brigavam com os estados de erro/aviso. Claro: #006631 #1c63d9 #6c9013 #9471d1 #b07a0a #0d8f4f #2f80ed #6b7280. Escuro: #22ab65 #3a97f7 #95c11f #b095d8 #ebb612 #78d6a6 #92d1fe #9ca3af (todos primitivos da escala). Continua com 3:1 contra surface-default e surface-secondary nos dois temas (check:contrast 208/208); a ordem das séries segue sendo escolhida para vizinhas contrastarem. Atualizado também em tokens.json.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — ACESSIBILIDADE — o gráfico passa de role=\"img\" para role=\"group\" com o mesmo nome, para o leitor de tela alcançar os pontos focáveis (P27). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
@@ -151,7 +151,7 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.css — grafico-serie-1..8 (pendente de sync com tokens.json), Tipografia Estilo (texto-p)",
+    "tokensFile": "tokens/tokens.css — chart-series-1..8 (pendente de sync com tokens.json), Tipografia Estilo (body-sm)",
     "library": "https://nivo.rocks/line/"
   }
 }

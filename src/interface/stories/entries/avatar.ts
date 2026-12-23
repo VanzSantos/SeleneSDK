@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/avatar.contract.json",
   dependencies: ["Icon"],
-  tokensSummary: ["semantic.acao-primaria (tom)", "semantic.borda-sucesso/aviso/inativo (status)", "structural.icone-grande/extra-grande/espaco-xg/xgg", "type-style.texto-micro-forte/p-forte/m-forte/g-forte"],
+  tokensSummary: ["semantic.action-primary (tom)", "semantic.border-success/aviso/inativo (status)", "structural.icon-size-lg/extra-grande/space-2xl/xgg", "type-style.caption-strong/p-forte/m-forte/g-forte"],
   description: "Foto → iniciais → ícone genérico, nessa ordem de fallback. 4 tamanhos, 2 tons (verde sólido, cinza), circle ou square, indicador de presença opcional.",
   code: `<Avatar src="/foto.jpg" name="Ana Souza" />
 <Avatar name="Ana Souza" size="large" status="online" />

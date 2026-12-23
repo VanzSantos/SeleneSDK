@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "page",
   contractFile: "sem contrato — página, não componente",
   dependencies: ["Icon", "Button"],
-  tokensSummary: ["semantic.acao-primaria/acao-secundaria (gradiente decorativo)", "semantic.icone-sucesso", "structural.espaco-m/g/gg"],
+  tokensSummary: ["semantic.action-primary/action-secondary (gradiente decorativo)", "semantic.icon-success", "structural.space-md/g/gg"],
   description: "Mesma estrutura de split-screen do LoginScreen — mensagem de sucesso genérica (título, descrição e ação configuráveis via props) pra reaproveitar depois de qualquer fluxo concluído (ex.: fim de um cadastro, redefinição de senha).",
   code: `import { SuccessScreen } from "./interface/screens/SuccessScreen/SuccessScreen";
 

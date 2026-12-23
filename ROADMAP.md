@@ -16,8 +16,8 @@ Textarea, Alert, Select, ComboBox, Link, Switch, Divider, Badge, Avatar, Toast/S
 Breadcrumb, Progress Bar, Skeleton, Empty State, RadioGroup. Typeahead do Select
 corrigido (normalização de acento via findMatch customizado, normalizeForSearch
 extraído pra shared/ e reaproveitado por Select + ComboBox). Card com elevação
-(prop `elevation`: none/low/medium/high) — tokens de sombra (sombra-pp/p/m) criados
-em tokens.css seguindo a convenção xp/pp/p/m/g/gg já usada em raio-*/espaco-*, ainda
+(prop `elevation`: none/low/medium/high) — tokens de sombra (shadow-xs/p/m) criados
+em tokens.css seguindo a convenção xp/pp/p/m/g/gg já usada em radius-*/space-*, ainda
 não existem como coleção formal no Figma (dívida a reconciliar, ver
 card.contract.json). Modal/Dialog (organismo) — <dialog> nativo (showModal), focus
 trap e Esc nativos, dismissible controla as 3 vias de fechamento implícito juntas.
@@ -106,7 +106,7 @@ próprio Datatable (nenhuma célula quebra conteúdo em várias linhas, a coluna
 cresce pra caber). Bug real corrigido: imagem ampliada do ImageThumbnail não ficava
 centralizada no Modal — `margin: 0 auto` resolveu. REVISADO — densidade ganhou um 3º
 nível a pedido do usuário (perguntado antes, confirmado): `comfortable` (só via prop,
-inalterada), `compact` (encolhida de espaco-pp/8px pra espaco-xp/4px, virou o DEFAULT) e
+inalterada), `compact` (encolhida de space-xs/8px pra space-2xs/4px, virou o DEFAULT) e
 `condensed` (novo, 2px fixo — não é token, mesma exceção já documentada em border-width
 de Checkbox/Radio/Switch). O botão de densidade da toolbar alterna só compact ↔
 condensed (comfortable fica fora do ciclo). Ícone do botão de densidade muda com o
@@ -131,7 +131,7 @@ altos (Switch/Stepper) que dominam a altura da linha independente do padding —
 foi pra 1px (exceção documentada, mesma classe de exceção do border-width de
 Checkbox/Radio/Switch). Bug real: padding horizontal também encolhia com a densidade,
 colando o conteúdo na borda da tabela em compact/condensed — corrigido pra ficar FIXO
-(espaco-pp/8px) nas 3 densidades, maior que o espaco-xp/4px que o compact usava antes;
+(space-xs/8px) nas 3 densidades, maior que o space-2xs/4px que o compact usava antes;
 só o padding vertical muda entre comfortable/compact/condensed agora.
 
 Datatable v6 — dois bugs reais reportados depois da v5. (1) Mapeamento ícone↔estado do
@@ -160,8 +160,8 @@ que deixa o container crescer além do viewport quando o conteúdo é alto, faze
 inteiro rolar; trocado pra `height: 100vh` + `overflow: hidden`, forçando `.sidebar` e
 `.main` (que já tinham `overflow-y: auto` cada um) a serem os únicos a rolar de verdade.
 Item ativo da navegação (Sidebar.module.css `.itemActive`) mudou de fundo
-`fundo-superficie` + texto `acao-primaria` (verde, bold) pra fundo `fundo-invertido`
-(cinza quase preto) + texto `texto-invertido` (branco) — pedido explícito do usuário,
+`surface-default` + texto `action-primary` (verde, bold) pra fundo `surface-inverse`
+(cinza quase preto) + texto `text-inverse` (branco) — pedido explícito do usuário,
 tokens já existentes no harness, nenhum valor novo.
 
 Ajustes gerais em 5 componentes, pedidos numa rodada só depois de usar o harness de
@@ -174,9 +174,9 @@ primeiro item + reticências clicáveis (abre popover via @floating-ui com os it
 meio, mesmo padrão de Select/Datatable) + últimos 2 itens (pai imediato + atual).
 Ícone novo no registro: 'dots-three' (reticências) e 'house' (usado no demo do
 firstItemIcon). Alert — contorno de info/success/warning/error trocado da cor "crua"
-pra `color-mix(in srgb, var(--borda-X) 35%, var(--fundo-X))`, bem mais sutil, sem token
-novo; novo intent 'neutral' (fundo-secundario + texto-primario + ícone 'info' em
-icone-secundario, sem carga de status). Drawer — nova prop `layout`: 'overlay' (default,
+pra `color-mix(in srgb, var(--border-X) 35%, var(--surface-X))`, bem mais sutil, sem token
+novo; novo intent 'neutral' (surface-secondary + text-primary + ícone 'info' em
+icon-secondary, sem carga de status). Drawer — nova prop `layout`: 'overlay' (default,
 comportamento inalterado) | 'push'. PERGUNTADO ao usuário se a correção deveria valer
 sempre que modal=false (já que o oneLiner do contrato prometia "ao lado do conteúdo" mas
 a implementação sempre usava position:fixed, nunca cumprindo isso) ou virar uma prop nova
@@ -197,7 +197,7 @@ revalidados no navegador. (1) Breadcrumb — texto do popover de reticências n�
 fonte do harness. Causa: o popover é renderizado via FloatingPortal (escapa da árvore do
 <nav>), e Link não tem tipografia própria (herda do contexto, por design — ver
 link.contract.json); fora do portal, não havia mais contexto do harness pra herdar.
-Corrigido declarando type-style.texto-p explicitamente em .menu. (2) Drawer — o exemplo de
+Corrigido declarando type-style.body-sm explicitamente em .menu. (2) Drawer — o exemplo de
 layout="push" no Playground não demonstrava o efeito de forma convincente. Causa: TODO o
 DrawerDemo estava dentro de um container com maxWidth:480, deixando pouquíssimo espaço
 sobrando pro conteúdo principal quando o painel de 320px abria ao lado. Corrigido soltando
@@ -235,7 +235,7 @@ durante o scroll do conteúdo).
 
 Link ganhou a prop `current?: boolean` (default false) pra suportar o NavBar acima —
 quando true, aplica `aria-current="page"` e um estilo visual distinto (cor
-`acao-link-texto-sobreposto` já existente, reaproveitada, + negrito), mesmo padrão
+`action-link-text-hover` já existente, reaproveitada, + negrito), mesmo padrão
 `aria-current="page"` já usado no último item do Breadcrumb, mas aqui o elemento continua
 um `<a>` real clicável (Breadcrumb usa texto puro pro item atual porque ali navegar pra
 "onde eu já estou" não faz sentido; no NavBar faz, ver parágrafo acima).
@@ -253,11 +253,11 @@ alcançada). `aria-current="step"` na etapa atual (diferente do `aria-current="p
 Breadcrumb/NavBar/Link — token correto da spec ARIA pra indicadores de progresso
 sequencial). Só horizontal nesta v1. Bug real encontrado testando no navegador: quando uma
 etapa `current` tinha `icon` customizado, o ícone ficava invisível — a cor sempre usava
-`acao-primaria-texto` (pensada pro marcador `completed`, que tem fundo preenchido com
-`acao-primaria`), mas o marcador `current` não tem fundo preenchido (só borda), resultando
+`action-primary-text` (pensada pro marcador `completed`, que tem fundo preenchido com
+`action-primary`), mas o marcador `current` não tem fundo preenchido (só borda), resultando
 em ícone claro sobre fundo claro. Corrigido pra cor do ícone acompanhar o estado do
-marcador (completed usa `acao-primaria-texto`, current usa `acao-primaria`, pending usa
-`icone-secundario`). Testado no navegador: avançar/retroceder etapa via botões externos
+marcador (completed usa `action-primary-text`, current usa `action-primary`, pending usa
+`icon-secondary`). Testado no navegador: avançar/retroceder etapa via botões externos
 atualiza `currentStep` e o `aria-current="step"` migra corretamente pro item certo, etapa
 `pending` confirmada não-clicável (renderiza `<div>`, não `<button>`) mesmo com
 `onStepClick` fornecido.
@@ -474,7 +474,7 @@ a sobreposição, sem duplicar a lógica de fallback foto→iniciais→ícone qu
 resolve. Avatares mais à esquerda ficam por cima (z-index decrescente), convenção visual
 já estabelecida (Figma, Google Docs). Indicador "+N" (quando avatars.length > max) tem
 aria-label descritivo próprio (ex.: "e mais 2 pessoas"), nunca só o texto visual cru.
-Contorno entre avatares sobrepostos usa a cor do fundo (semantic.fundo-superficie) como
+Contorno entre avatares sobrepostos usa a cor do fundo (semantic.surface-default) como
 borda, sem token de borda novo. Testado no navegador: 7 pessoas com max=5 mostrando 5
 avatares + "+2" com aria-label "e mais 2 pessoas" confirmado via DOM; 3 pessoas cabendo
 todas sem indicador de overflow; variante size="small" com max=3.
@@ -523,7 +523,7 @@ decisão deliberada de não trazer lib de estimativa (ex.: zxcvbn) sem necessida
 comprovada, mesmo racional já usado no Datatable pra não trazer lib de PDF/planilha.
 Testado no navegador: "abc" mostrando "Fraca" (1 segmento vermelho); "Def123!@" (atende
 os 5 critérios) mostrando "Muito forte" com os 4 segmentos verdes confirmados via
-getComputedStyle (rgb(33,150,83) = borda-sucesso) — um screenshot intermediário parecia
+getComputedStyle (rgb(33,150,83) = border-success) — um screenshot intermediário parecia
 mostrar só 1 segmento colorido, mas era só a transição CSS de cor capturada a meio
 caminho, não um bug real.
 
@@ -646,12 +646,12 @@ especial), cada um com ícone de check/x conforme o valor atual atende ou não. 
 pedido do usuário.
 
 Slider — o círculo de arrastar (thumb) passou de contorno (fundo claro, borda verde) para
-preenchido de verde (`acao-primaria`), com anel branco fino ao redor pra manter contraste
+preenchido de verde (`action-primary`), com anel branco fino ao redor pra manter contraste
 contra trilhos preenchidos. Mesmo ajuste no estado disabled (preenchido cinza). AJUSTADO a
 pedido do usuário.
 
 Timeline — os círculos marcadores passaram de contorno (fundo claro, borda colorida) para
-preenchidos com a cor do tone, com o ícone sempre branco (`texto-invertido`) por cima.
+preenchidos com a cor do tone, com o ícone sempre branco (`text-inverse`) por cima.
 Tone sem ícone explícito agora usa um ícone default por tone (success=check,
 warning=warning-circle, error=x-circle, info=info). AJUSTADO a pedido do usuário.
 
@@ -686,18 +686,18 @@ inválido e tirando o foco do campo, o texto reverte pro último valor válido c
 
 Ajustes pedidos pelo usuário em 2026-08-23:
 
-Rating — cor amarela clareada: color='yellow' trocou de semantic.icone-aviso (Amarelo-700,
-#9B610D, tom mostarda/marrom) pra semantic.borda-aviso (Amarelo-500, #EBB612, amarelo-ouro
+Rating — cor amarela clareada: color='yellow' trocou de semantic.icon-warning (Amarelo-700,
+#9B610D, tom mostarda/marrom) pra semantic.border-warning (Amarelo-500, #EBB612, amarelo-ouro
 mais claro/saturado) — nenhum token novo, reaproveita um token já existente no harness.
 AJUSTADO a pedido do usuário.
 
-Badge/Chip/Timeline — variantes success/warning/error clareadas um degrau: de texto-erro/
-texto-sucesso/texto-aviso (tom 700 de cada família) pra fundo-erro-forte/fundo-sucesso-
-forte/fundo-aviso-forte (tom 600) — os dois primeiros já existiam em tokens.css pro Toast,
-fundo-aviso-forte (Amarelo-600, #C2870C) é novo. success (5.56:1) e error (5.18:1) com
-texto branco continuam AA. warning é a exceção: fundo-aviso-forte + texto branco cai pra
+Badge/Chip/Timeline — variantes success/warning/error clareadas um degrau: de text-error/
+text-success/text-warning (tom 700 de cada família) pra surface-error-strong/surface-success-
+forte/surface-warning-strong (tom 600) — os dois primeiros já existiam em tokens.css pro Toast,
+surface-warning-strong (Amarelo-600, #C2870C) é novo. success (5.56:1) e error (5.18:1) com
+texto branco continuam AA. warning é a exceção: surface-warning-strong + texto branco cai pra
 3.10:1 (abaixo do mínimo AA) — nesse caso específico o texto/ícone usa semantic.texto-
-primario (preto, ~6.6:1) em vez de texto-invertido, seguindo a instrução do usuário de só
+primario (preto, ~6.6:1) em vez de text-inverse, seguindo a instrução do usuário de só
 usar texto preto onde o contraste com branco ficar prejudicado. accent1/2/3 e info não
 mudaram (pedido foi só verde/amarelo/vermelho). AJUSTADO a pedido do usuário. Testado no
 navegador: Badge "Pendente" e Chip "Aviso" com texto preto legível sobre o fundo mais
@@ -706,7 +706,7 @@ marcadores success/error mais claros e glyph branco nítido.
 
 RadioGroup — nova prop `orientation` ('vertical' default | 'horizontal'). horizontal usa
 flex-direction:row + flex-wrap:wrap (quebra pra próxima linha sem exigir cálculo de
-colunas de quem consome), espaçamento horizontal em espaco-m. AJUSTADO a pedido do
+colunas de quem consome), espaçamento horizontal em space-md. AJUSTADO a pedido do
 usuário. Testado no navegador: grupo de 4 opções (Feminino/Masculino/Outro/Prefiro não
 dizer) numa linha, quebrando a 4ª opção pra segunda linha por falta de espaço.
 
@@ -726,8 +726,8 @@ zera hiddenColumnKeys (equivalente a marcar de volta todos os checkboxes do drop
 linha de Chips removable entre o Alert de colunas ocultas e a tabela — um Chip por filtro
 ("Nome da coluna: valor"), removível individualmente (chama onFilterChange(columnKey, '')
 só daquele) + botão "Limpar todos".
-3. Borda esquerda da coluna sticky (column.sticky='right') trocada de borda-base (cinza
-claro, quase invisível durante o scroll) pra borda-inativo (mais escura) + uma sombra
+3. Borda esquerda da coluna sticky (column.sticky='right') trocada de border-default (cinza
+claro, quase invisível durante o scroll) pra border-disabled (mais escura) + uma sombra
 sutil — destaque visual claro de onde a coluna fixa termina e o conteúdo rolável começa.
 4. No exemplo completo do Playground, o controle de habilitar/desabilitar (helpers.
 requestToggleDisabled) trocou de Switch pra Button iconOnly com ícone eye/eye-slash — a
@@ -754,33 +754,33 @@ com action agora usa esse layout de uma linha só. AJUSTADO a pedido do usuário
 navegador: Alert de "1 coluna oculta" renderizando numa linha, "Restaurar" à direita.
 
 Rating — no display='compact', o TEXTO do value (ex.: "4.8") com color='yellow' escureceu
-de semantic.borda-aviso (Amarelo-500, a mesma cor da estrela) pra semantic.texto-aviso
-(Amarelo-700, mais escuro) — só o texto, a estrela continua no amarelo-500 mais claro.
-Motivo: o amarelo-500 que funciona bem numa estrela grande preenchida fica claro demais
+de semantic.border-warning (Amarelo-500, a mesma cor da estrela) pra semantic.text-warning
+(Amarelo-700, mais escuro) — só o texto, a estrela continua no yellow-500 mais claro.
+Motivo: o yellow-500 que funciona bem numa estrela grande preenchida fica claro demais
 pra ler como texto pequeno. AJUSTADO a pedido do usuário. Testado no navegador.
 
-Badge/Chip — variante warning clareada mais um degrau: de fundo-aviso-forte (Amarelo-600)
-pra semantic.borda-aviso (Amarelo-500, já existente no harness, mesmo tom usado no Rating
-e na borda-aviso original). Texto continua semantic.texto-primario (preto), sem mudança —
+Badge/Chip — variante warning clareada mais um degrau: de surface-warning-strong (Amarelo-600)
+pra semantic.border-warning (Amarelo-500, já existente no harness, mesmo tom usado no Rating
+e na border-warning original). Texto continua semantic.text-primary (preto), sem mudança —
 fundo mais claro só aumenta o contraste com texto preto. Timeline NÃO mudou nesta rodada
-(pedido foi só Badge e Chip) — continua em fundo-aviso-forte. AJUSTADO a pedido do
+(pedido foi só Badge e Chip) — continua em surface-warning-strong. AJUSTADO a pedido do
 usuário. Testado no navegador: Badge "Pendente" visivelmente mais claro, texto preto ainda
 legível.
 
 Badge — ajustes nas 3 variantes accent (categoria, sem status) pedidos pelo usuário em
 2026-08-23 (terceira rodada):
 
-accent1/kiwi — clareado de texto-apoio-3 (Kiwi-700) pra semantic.borda-apoio-3 (Kiwi-500,
-token já existente) + texto trocado de branco pra semantic.texto-primario (preto). Pedido
+accent1/kiwi — clareado de text-accent-3 (Kiwi-700) pra semantic.border-accent-3 (Kiwi-500,
+token já existente) + texto trocado de branco pra semantic.text-primary (preto). Pedido
 explícito incluiu as duas mudanças juntas: kiwi-500 com texto branco cai pra 2.02:1 (falha
 AA), com texto preto fica em 8.38:1 (AAA).
 
 accent2/roxo — clareado "um pouco" (pedido mais moderado que kiwi/laranja): de
-texto-apoio-1 (Roxo-700) pra um novo token semantic.fundo-apoio-1-forte (Roxo-600, #643BB3
-— um degrau só). Texto continua branco (texto-invertido): 7.13:1, ainda AAA.
+text-accent-1 (Roxo-700) pra um novo token semantic.surface-accent-1-strong (Roxo-600, #643BB3
+— um degrau só). Texto continua branco (text-inverse): 7.13:1, ainda AAA.
 
-accent3/laranja — clareado: de texto-apoio-2 (Laranja-700) pra um novo token
-semantic.fundo-apoio-2-forte (Laranja-600, #C64208). Texto continua branco: 4.80:1, ainda
+accent3/laranja — clareado: de text-accent-2 (Laranja-700) pra um novo token
+semantic.surface-accent-2-strong (Laranja-600, #C64208). Texto continua branco: 4.80:1, ainda
 AA mas o mais apertado dos 3 accents — não desceu até Laranja-500 (que teria exigido texto
 preto como o kiwi, 3.26:1 com branco) porque o usuário não pediu troca de cor de texto
 pro laranja, só "mais clara".
@@ -825,7 +825,7 @@ nunca com count), renderizada à esquerda do texto com `color="currentColor"` (h
 de texto da variant ativa, sem token de cor novo). Novo variant `critical` — um degrau
 mais grave que error, pra domínios onde error já está ocupado por outro status (ex.:
 Kanban com "Atrasado" E "Urgente"/"Recusado" coexistindo) — reaproveita
-semantic.acao-destrutiva-pressionada (Vermelho-800) já existente em tokens.css, nenhum
+semantic.action-destructive-pressed (Vermelho-800) já existente em tokens.css, nenhum
 token novo criado; contraste com texto branco 11.42:1 (AAA, o mais alto de todas as
 variantes coloridas do Badge). Variantes de domínio mais específicas da análise (Em
 Análise, Autorização Parcial, Carência Contratual) não ganharam variant dedicado — mapeiam
@@ -839,8 +839,8 @@ de 3.2 (Selectable Card) e 3.3 (Action Card) e do item 5.1 (Ticket Card) — des
 
 **2. ✅ FEITO (2026-08-23) — Átomo novo — DataField.** Novo componente
 `src/components/DataField/` (contrato `contratos/data-field.contract.json`): rótulo
-(texto-p, texto-secundario) em cima + valor (texto-m, texto-primario, com ícone opcional
-prefixando) embaixo, dentro de uma caixa com borda leve (borda-base, raio-pp) — o padrão
+(body-sm, text-secondary) em cima + valor (body-md, text-primary, com ícone opcional
+prefixando) embaixo, dentro de uma caixa com borda leve (border-default, radius-xs) — o padrão
 mais repetido de todos os prints da análise (Visão 360, Credenciamento, Internações,
 proposta do corretor). Props: `label` (obrigatório), `value` (obrigatório, string já
 formatada — DataField não mascara/formata nada), `icon` (opcional, decorativo, prefixa o
@@ -860,7 +860,7 @@ desta mesma fila.
 AJUSTE (2026-08-23, pedido do usuário) — BUG REAL corrigido: o espaço visual entre rótulo
 e valor estava maior que o espaço entre o texto e a borda da caixa, mesmo com `padding`
 uniforme nos 4 lados e um `gap` explícito (4px) numericamente menor que o `padding` (8px).
-Causa: o line-height de cada estilo tipográfico (texto-p 1.4, texto-m 1.5) soma leading
+Causa: o line-height de cada estilo tipográfico (body-sm 1.4, body-md 1.5) soma leading
 próprio acima/abaixo de cada linha, que se acumula com o gap explícito — o resultado
 visual não bate com os valores nominais dos tokens. Corrigido removendo o gap explícito
 (`gap: 0` no container), deixando o line-height de cada linha ser a única fonte de
@@ -869,10 +869,10 @@ de espaçamento. Testado no navegador (screenshot antes/depois + medição via
 getBoundingClientRect). Build e typecheck limpos.
 
 AJUSTE 2 (2026-08-23, pedido do usuário) — BUG REAL corrigido, mesma causa raiz: mesmo com
-`padding: espaco-pp` numericamente igual nos 4 lados (8px), o padding vertical (topo/
+`padding: space-xs` numericamente igual nos 4 lados (8px), o padding vertical (topo/
 baixo) lia visualmente maior que o horizontal — o line-height das linhas de texto soma
 leading vertical (acima da 1ª linha, abaixo da última) sem equivalente horizontal, já que
-texto não tem "leading lateral". Corrigido trocando pra `padding: espaco-pp espaco-p`
+texto não tem "leading lateral". Corrigido trocando pra `padding: space-xs space-sm`
 (8px vertical / 12px horizontal) — o horizontal levemente maior compensa a ausência de
 leading lateral e equilibra a percepção dos 4 lados. Testado no navegador. Build e
 typecheck limpos.
@@ -887,8 +887,8 @@ ProgressBar, TextField/Button):**
   é derivado automaticamente como `${label}: ${count}` (reduz risco de esquecer o
   accessibleLabel obrigatório do ProgressBar numa lista longa). PRÉ-REQUISITO cumprido
   primeiro: ProgressBar ganhou 3 variantes novas (`warning`/`critical`/`neutral`,
-  reaproveitando os mesmos tokens já usados no Badge — borda-aviso/
-  acao-destrutiva-pressionada/borda-inativo, nenhum token novo) pra cobrir listas de
+  reaproveitando os mesmos tokens já usados no Badge — border-warning/
+  action-destructive-pressed/border-disabled, nenhum token novo) pra cobrir listas de
   severidade tipo "No prazo/Atenção/Urgente/Atrasado" observadas na análise. BUG REAL
   corrigido em teste no navegador: a raiz do componente (`<ul>`) não tinha `width: 100%`,
   então o wrapper de demo (`align-items: center`) colapsava a lista inteira pra poucos
@@ -904,8 +904,8 @@ ProgressBar, TextField/Button):**
   (input nativo `type="radio"` sr-only + `<label>` visual — aqui o `<label>` é o cartão
   inteiro, não uma linha simples), então seleção/navegação por teclado/leitor de tela vêm
   de graça do próprio HTML nativo, sem reimplementar aria-checked/roving tabindex. Preço em
-  texto-g-forte (maior que o título) porque é o dado mais escaneável entre opções. Estado
-  selecionado usa fundo-invertido + texto-invertido (mesmo par de maior contraste já usado
+  body-lg-strong (maior que o título) porque é o dado mais escaneável entre opções. Estado
+  selecionado usa surface-inverse + text-inverse (mesmo par de maior contraste já usado
   em Badge variant='dark'), não uma cor de 'seleção' nova. É o componente INDIVIDUAL (como
   Radio), sem um 'Group' — quem consome monta a grade (grid CSS) com o mesmo `name` em
   cada card; não construído agora porque o layout de grade real varia caso a caso (decisão
@@ -919,12 +919,12 @@ ProgressBar, TextField/Button):**
 
 AJUSTE (2026-08-23, pedido do usuário) — nova prop `selectedTone`
 (dark/primary/accent1/accent2/accent3/info, default 'dark') pra escolher a cor de fundo do
-cartão quando checked=true, em vez de fundo-invertido fixo: "no estado selecionado deve
+cartão quando checked=true, em vez de surface-inverse fixo: "no estado selecionado deve
 ser possível escolher a cor do fundo, entre verde (a cor principal), preto, kiwi, azul,
-etc". Mapeamento: dark=fundo-invertido (preto, default original), primary=acao-primaria
-(verde, com acao-primaria-texto branco, mesmo par do Button), accent1=borda-apoio-3 (kiwi,
-com texto-primario preto — mesma exceção de contraste já aplicada no Badge accent1),
-accent2=fundo-apoio-1-forte (roxo), accent3=fundo-apoio-2-forte (laranja), info=texto-info
+etc". Mapeamento: dark=surface-inverse (preto, default original), primary=action-primary
+(verde, com action-primary-text branco, mesmo par do Button), accent1=border-accent-3 (kiwi,
+com text-primary preto — mesma exceção de contraste já aplicada no Badge accent1),
+accent2=surface-accent-1-strong (roxo), accent3=surface-accent-2-strong (laranja), info=text-info
 (azul). Nenhum token novo — os 6 tons reaproveitam exatamente os mesmos tokens já usados
 em Badge/Button. Círculo indicador de seleção passou a usar `currentColor` em vez de uma
 cor fixa, pra acompanhar automaticamente qualquer tom escolhido sem repetir regra de cor
@@ -939,10 +939,10 @@ cor da tag, ao selecionar o card, a tag deve assumir o fundo branco e o texto fi
 da seleção (mas em um tom melhor de contraste)". Badge ganhou nova prop `inverted`
 (boolean, default false) — quando true, troca o fundo sólido pelo par claro+colorido
 equivalente, que é literalmente o "modelo antigo" do Badge (antes da mudança pra fundo
-sólido, ver item Badge na seção "Feito" mais acima): fundo-erro/sucesso/aviso/info/
-apoio-1/2/3 + texto-erro/sucesso/aviso/info/apoio-1/2/3, todos já existentes em tokens.css
-— nenhum token novo. critical (sem "modelo antigo" correspondente) usa fundo-erro +
-acao-destrutiva-pressionada como texto. Contraste de todos os pares ≥4.9:1 (AA), maioria
+sólido, ver item Badge na seção "Feito" mais acima): surface-error/sucesso/aviso/info/
+apoio-1/2/3 + text-error/sucesso/aviso/info/apoio-1/2/3, todos já existentes em tokens.css
+— nenhum token novo. critical (sem "modelo antigo" correspondente) usa surface-error +
+action-destructive-pressed como texto. Contraste de todos os pares ≥4.9:1 (AA), maioria
 ≥6.8:1 (AAA) — já validados antes para os mesmos pares em alert.contract.json.
 SelectableCard agora detecta quando `badgeVariant` é da mesma família de cor que
 `selectedTone` (mapa fixo dark↔dark, accent1↔accent1, accent2↔accent2, accent3↔accent3,
@@ -981,7 +981,7 @@ AJUSTE (2026-08-23, pedido do usuário) — 2 mudanças:
    "os ícones na parte superior esquerda estão muito parecidos com botões, isso pode
    confundir os usuários" — o badge sólido tinha a mesma linguagem visual de um botão
    iconOnly do harness (fundo colorido + cantos arredondados + ícone branco), lendo como
-   clicável sem ser. iconTone ganhou uma 3ª opção 'neutral' (icone-secundario, cinza) —
+   clicável sem ser. iconTone ganhou uma 3ª opção 'neutral' (icon-secondary, cinza) —
    "podem ser coloridos ou não".
 2. Novo par de props `secondaryVariant`/`secondaryOutlined` (reaproveita ButtonVariant,
    nenhum enum novo) — permite um rodapé com DOIS botões reais lado a lado, não só
@@ -1000,11 +1000,11 @@ AJUSTE 2 (2026-08-23, pedido do usuário) — 2 mudanças:
    align-items:stretch e cards vizinhos mais altos na mesma linha) — "o espaço em branco
    [deve ficar] entre o texto e o botão", não sobrando embaixo dos botões. Implementado
    envolvendo o conteúdo num wrapper flex-column height:100%, com
-   `.actions { margin-top: auto; padding-top: espaco-m }`. Confirmado no navegador via
+   `.actions { margin-top: auto; padding-top: space-md }`. Confirmado no navegador via
    getBoundingClientRect: dois ActionCard na mesma linha da grade, conteúdo de tamanhos
    diferentes, botões alinhados exatamente no mesmo Y (428px nos dois).
 2. Ícone principal voltou a ter um círculo de fundo ao redor, mas agora TRANSLÚCIDO (10%
-   de opacidade, tokens acao-primaria-transparente/acao-destrutiva-transparente já
+   de opacidade, tokens action-primary-transparent/action-destructive-transparent já
    existentes em tokens.css, reaproveitados pela 1ª vez fora de Button) em vez de sólido
    com ícone branco — "os ícones da esquerda estão muito sutis... crie uma div redonda ao
    redor dele, com a cor de fundo na mesma cor do ícone, só que bem clarinha". Diferença
@@ -1045,7 +1045,7 @@ candidato a decisão nova" foi resolvida agora com um caso de uso real):
 - Nova prop `enforceMaxLength` (default true) — controla SE `maxLength` vira o atributo
   nativo do `<textarea>` (bloqueio físico de digitação) ou só alimenta o contador/estado
   "acima do limite" sem bloquear (`enforceMaxLength=false`, digitação livre além do
-  limite). Contador fica texto-erro quando a contagem ultrapassa maxLength — só alcançável
+  limite). Contador fica text-error quando a contagem ultrapassa maxLength — só alcançável
   com enforceMaxLength=false.
 
 CommentComposer (repassa pro Textarea + adiciona a peça que só faz sentido aqui, já que
@@ -1072,8 +1072,8 @@ limpos.
 **CallControlBar** (molécula) criado — fileira de botões circulares para controlar uma
 videochamada (Icon como única dependência), padrão identificado repetido em pelo menos
 4 telas do fluxo de videochamada nos sistemas legados analisados (Entrevista qualificada,
-Avaliação, Notas). Cápsula escura (`fundo-invertido` + `raio-circular`) contendo: botão de
-encerrar chamada (sempre vermelho, `acao-destrutiva`/`acao-destrutiva-sobreposta` no hover,
+Avaliação, Notas). Cápsula escura (`surface-inverse` + `radius-full`) contendo: botão de
+encerrar chamada (sempre vermelho, `action-destructive`/`action-destructive-hover` no hover,
 nunca configurável, não é toggle), botão de microfone e botão de câmera (ambos controlados
 via props `micOn`/`cameraOn`, alternam entre glifo ligado/mudo — `microphone`/
 `microphone-slash`, `video-camera`/`video-camera-slash` — em vez de mudar de cor, replicando
@@ -1085,8 +1085,8 @@ internamente — decisão de deixar isso a cargo de quem consome, documentada no
 5 novos ícones adicionados ao registro do Icon sob demanda deste consumidor real: `phone-x`,
 `microphone`, `microphone-slash`, `video-camera`, `video-camera-slash` (mais `gear`, já
 adicionado antes para o ActionCard). Nenhum token novo criado — reaproveitados
-`fundo-invertido`/`texto-invertido` (padrão de superfície escura já existente) e
-`acao-destrutiva`/`acao-destrutiva-sobreposta` (tokens de botão destrutivo do Button).
+`surface-inverse`/`text-inverse` (padrão de superfície escura já existente) e
+`action-destructive`/`action-destructive-hover` (tokens de botão destrutivo do Button).
 Testado no navegador: renderização da cápsula com 3 e 4 botões, clique no microfone
 alternando corretamente o ícone e `aria-pressed`/`aria-label`. Nenhum bug real encontrado.
 Build e typecheck limpos.
@@ -1095,7 +1095,7 @@ Build e typecheck limpos.
 Contrato e componente **Timeline** estendidos com duas novas propriedades opcionais em
 `items[]`: `value` (string) renderiza uma caixa de valor destacada abaixo da descrição —
 fundo claro + texto colorido forte, sempre no MESMO tone do item (sem tone próprio),
-reaproveitando o mesmo par de tokens `fundo-X`/`texto-X` já usado no Badge `inverted`
+reaproveitando o mesmo par de tokens `surface-X`/`text-X` já usado no Badge `inverted`
 (nenhum token novo criado); `attachments` (array de `{ label, href, external? }`) renderiza
 uma lista de links reais abaixo da caixa de valor, um por linha, cada um usando o
 componente **Link** já existente (não Button variant="link" — é navegação/download real de
@@ -1126,7 +1126,7 @@ DatePicker/StatCard já existentes):**
   AJUSTE (2026-08-27, pedido do usuário): o botão de overflow (···) genérico virou um menu
   de ações real, aberto via **Popover** (role="menu", placement="bottom-end"), com até 5
   itens fixos — Duplicar, Habilitar/Desabilitar (rótulo e ícone trocam conforme a prop
-  `enabled`), Editar, Ver detalhes, Apagar (único item destrutivo, texto-erro, sem
+  `enabled`), Editar, Ver detalhes, Apagar (único item destrutivo, text-error, sem
   confirmação embutida — mesmo racional do onHangUp do CallControlBar). Cada item tem seu
   próprio callback (onDuplicate/onToggleEnabled/onEdit/onViewDetails/onDelete) e só aparece
   no menu se for fornecido; o botão de overflow em si só renderiza se pelo menos um
@@ -1152,7 +1152,7 @@ DatePicker/StatCard já existentes):**
   própria sobre isso ("cartões arrastáveis(?)") e o projeto não tem nenhuma lib de DnD
   instalada; decidiu-se não implementar especulativamente, fica como decisão nova se um caso
   de uso real confirmar a necessidade. Coluna vazia mostra um texto simples "Nenhum ticket"
-  (texto-inativo), não o componente EmptyState — pesado demais pra uma coluna de 280px. Board
+  (text-disabled), não o componente EmptyState — pesado demais pra uma coluna de 280px. Board
   com scroll horizontal, colunas de largura fixa. BUG REAL encontrado e corrigido em teste no
   navegador: `.board` (flex item dentro do wrapper de demo) crescia até a largura total do
   conteúdo em vez de respeitar o espaço do pai — o `overflow-x:auto` declarado nunca
@@ -1204,12 +1204,12 @@ DatePicker/StatCard já existentes):**
   AJUSTE (2026-08-27, pedido do usuário): 3 refinamentos finos no **StatCard**. (1) "O
   padding top e bottom do card pode ser um pouco menor" — sem trocar o padding='medium' do
   Card (que segue controlando o horizontal), um wrapper `.content` interno ganhou
-  margin-top/bottom negativo de -espaco-pp (-8px), comprimindo o vertical pra ~16px contra
+  margin-top/bottom negativo de -space-xs (-8px), comprimindo o vertical pra ~16px contra
   24px horizontal. (2) "O texto que fica na parte de cima do card não deve estar em
   negrito" — label perdeu o font-weight:700 hardcoded, virou 400/normal. (3) "O texto da
   parte de baixo do card precisa ser um pouquinho mais escuro, por questão de contraste" —
-  helperText trocou de texto-inativo (#9ca3af, pensado originalmente pra estados
-  desabilitados) pra texto-secundario (#4b5563). Testado no navegador nos dois demos
+  helperText trocou de text-disabled (#9ca3af, pensado originalmente pra estados
+  desabilitados) pra text-secondary (#4b5563). Testado no navegador nos dois demos
   (DashboardTemplate e StatCardDemo). Build e typecheck limpos.
   AJUSTE (2026-08-27, pedido do usuário): 3 correções na barra de destaque, no ícone e na
   borda do **StatCard**. (1) "A faixa colorida na esquerda, não deve existir" — barra de 4px
@@ -1220,7 +1220,7 @@ DatePicker/StatCard já existentes):**
   continua sendo só um tint claro, não a cor do próprio ícone). (3) "Quando um card for
   crítico, a borda do card pode ficar vermelha ou não" — nova prop `critical` (boolean,
   default false), explícita e opcional, NÃO derivada automaticamente de uma tendência
-  negativa — implementada com `box-shadow: inset 0 0 0 1px var(--acao-destrutiva)` num
+  negativa — implementada com `box-shadow: inset 0 0 0 1px var(--action-destructive)` num
   wrapper que só existe quando `critical=true`, sem modificar o contrato do Card. Testado no
   navegador: faixa lateral sumiu de todos os cards, ícone do "Ticket médio" ficou vermelho
   igual ao indicador -3%, card "Cancelamentos" do DashboardTemplate e "Inadimplência" do
@@ -1228,7 +1228,7 @@ DatePicker/StatCard já existentes):**
   `getComputedStyle` (`box-shadow: rgb(202, 52, 52) inset`). Build e typecheck limpos.
   AJUSTE (2026-08-27, pedido do usuário): "Não vejo nenhum border vermelho" — BUG REAL
   encontrado. O box-shadow `inset` do `critical` estava sendo pintado por baixo da própria
-  borda cinza (`borda-base`) que o Card interno já desenha no mesmo pixel — o Card, sendo
+  borda cinza (`border-default`) que o Card interno já desenha no mesmo pixel — o Card, sendo
   filho, pinta sua borda por cima do box-shadow inset do wrapper pai, escondendo o vermelho
   completamente mesmo com a propriedade CSS corretamente aplicada (por isso o
   `getComputedStyle` anterior confirmava o valor, mas nada aparecia na tela). Corrigido
@@ -1255,8 +1255,8 @@ DatePicker/StatCard já existentes):**
   `aria-label: "Início"`/`"Fim"` via JS), ícone de calendário visível nos dois campos. Build
   e typecheck limpos.
   AJUSTE (2026-08-27, pedido do usuário): "O tom de vermelho na borda do statcard, pode ser
-  bem mais claro e o spread pode passar de 1.5px pra 1px" — trocado `acao-destrutiva`
-  (#ca3434, vermelho mais saturado) por `borda-erro` (#eb5757, mais claro — mesmo token já
+  bem mais claro e o spread pode passar de 1.5px pra 1px" — trocado `action-destructive`
+  (#ca3434, vermelho mais saturado) por `border-error` (#eb5757, mais claro — mesmo token já
   usado nos estados `state='error'` de TextField/Select/DatePicker, então `critical` no
   StatCard passou a usar exatamente a mesma cor de erro do resto do harness) e reduzido o
   spread do box-shadow de 1.5px pra 1px. Testado no navegador: borda mais fina e mais clara,
@@ -1279,15 +1279,15 @@ react-beautiful-dnd/react-dnd).
 
 - 2. Datatable — borda esquerda da coluna fixa ✅ FEITO (2026-08-28) — REVISÃO de uma
   decisão anterior. A coluna de ação fixa (`column.sticky='right'`) tinha a borda esquerda
-  em `borda-inativo` (#9ca3af, mais escura), decisão tomada num pedido anterior do usuário
+  em `border-disabled` (#9ca3af, mais escura), decisão tomada num pedido anterior do usuário
   pra destacar melhor a divisão durante o scroll. O pedido atual reverteu isso: "o border
   esquerdo da coluna de ação, quando estiver fixada, deve ser cinza, na mesma cor das bordas
-  da tabela" — trocado de volta pra `borda-base` (#d1d5db), a mesma cor de todas as outras
+  da tabela" — trocado de volta pra `border-default` (#d1d5db), a mesma cor de todas as outras
   bordas da tabela. A sombra sutil (box-shadow) que já separava visualmente a coluna fixa do
   conteúdo rolável foi mantida — ela sozinha já cumpre esse papel, sem precisar de uma cor de
   borda diferente do resto. Testado no navegador via `getComputedStyle`
-  (`borderLeft: "1px solid rgb(209, 213, 219)"`, confirmando borda-base). Token
-  `borda-inativo` removido da whitelist do contrato (não é mais usado em nenhum lugar do
+  (`borderLeft: "1px solid rgb(209, 213, 219)"`, confirmando border-default). Token
+  `border-disabled` removido da whitelist do contrato (não é mais usado em nenhum lugar do
   componente). Build e typecheck limpos.
 
 - 3. KanbanBoard — 5 ajustes grandes ✅ FEITO (2026-08-28)
@@ -1346,8 +1346,8 @@ react-beautiful-dnd/react-dnd).
     resetando tudo). Build e typecheck limpos.
   AJUSTE (2026-08-28, pedido do usuário): "O fundo geral deve ser branco, para que o fundo
   cinza das colunas se destaque" — fundo do **KanbanTemplate** (`.page`/`.pageEmbedded`)
-  trocado de `fundo-secundario` (cinza, mesma cor das colunas — sem contraste nenhum entre
-  página e coluna) pra `fundo-superficie` (branco). Testado no navegador: colunas cinzas
+  trocado de `surface-secondary` (cinza, mesma cor das colunas — sem contraste nenhum entre
+  página e coluna) pra `surface-default` (branco). Testado no navegador: colunas cinzas
   agora se destacam claramente contra o fundo branco da página. Build e typecheck limpos.
 
 - 1. CallControlBar — chevron de dispositivo + configurações reais ✅ FEITO (2026-08-28)
@@ -1375,18 +1375,18 @@ react-beautiful-dnd/react-dnd).
   devem combinar e se adaptar com o botão que está à esquerda, como se os dois juntos
   formassem uma elipse, separados apenas por um espaço (gap) de 1 ou 2 px" — botão de
   toggle (mic/câmera) perdeu o arredondamento do lado que encosta no chevron (só
-  raio-circular do lado externo) e o chevron perdeu o arredondamento do lado oposto —
+  radius-full do lado externo) e o chevron perdeu o arredondamento do lado oposto —
   juntos com gap de 2px, leem como uma única elipse partida ao meio por uma linha fina, em
   vez de dois controles soltos. (2) "Dropdown dos botões de áudio, vídeo e configurações:
   Deve ter o fundo escuro, no mesmo tom dos fundos dos botões, com os textos adaptados pra
   leitura funcionar" — EXTENSÃO no contrato do **Popover**: nova prop `tone` ('light'
   padrão | 'dark'), usada nos 3 popovers do CallControlBar. Popover só resolve fundo/borda
-  do painel (fundo-invertido reaproveitado); as cores de texto dentro do conteúdo continuam
-  responsabilidade de quem consome — `.deviceItem` trocou pra texto-invertido (hover:
-  overlay translúcido em vez do fundo-secundario claro que ficaria ilegível), `.settingsLabel`
-  virou texto-invertido a 70% de opacidade, e o ícone de check do item selecionado trocou
-  de acao-primaria (verde escuro, baixo contraste sobre fundo quase preto) pra
-  acao-secundaria (verde-limão, alto contraste). BUG PRÉ-EXISTENTE encontrado e corrigido de
+  do painel (surface-inverse reaproveitado); as cores de texto dentro do conteúdo continuam
+  responsabilidade de quem consome — `.deviceItem` trocou pra text-inverse (hover:
+  overlay translúcido em vez do surface-secondary claro que ficaria ilegível), `.settingsLabel`
+  virou text-inverse a 70% de opacidade, e o ícone de check do item selecionado trocou
+  de action-primary (verde escuro, baixo contraste sobre fundo quase preto) pra
+  action-secondary (verde-limão, alto contraste). BUG PRÉ-EXISTENTE encontrado e corrigido de
   passagem: `contratos/popover.contract.json` tinha uma vírgula faltando entre duas entradas
   do array `decisions` (JSON malformado, `json.load` falhava) — corrigido junto desta
   edição. Testado no navegador: cápsula mic/chevron e câmera/chevron parecem uma peça só;
@@ -1403,9 +1403,9 @@ sob `:root[data-theme="dark"]`, sobrescrevendo TODAS as variáveis de cor (nenhu
 estrutural/tipografia muda entre temas). Paleta construída do zero (não existe como
 coleção no Figma ainda) seguindo a mesma disciplina de contraste do modo claro — validada
 com um script Python de contraste WCAG rodado contra os pares fundo/texto reais do
-sistema (todos ≥3:1, a maioria ≥4.5:1; ajustei `acao-destrutiva` de #d64545 pra #c93f3f
+sistema (todos ≥3:1, a maioria ≥4.5:1; ajustei `action-destructive` de #d64545 pra #c93f3f
 depois que o primeiro valor deu 4.38:1 com texto branco, abaixo do alvo). Decisão de
-design: `fundo-invertido`/`texto-invertido` NÃO trocam de valor entre temas — representam
+design: `surface-inverse`/`text-inverse` NÃO trocam de valor entre temas — representam
 uma superfície propositalmente escura em qualquer tema (cápsula do CallControlBar, Badge
 dark), não "o oposto do tema atual", mesmo racional de uma barra de chamada de vídeo
 continuar escura em app claro ou escuro.
@@ -1430,7 +1430,7 @@ sinalizaram 9 + 21 candidatos, mas a inspeção manual de cada um confirmou que 
 tinham `aria-label` ou `id`+label corretos (falsos positivos do meu script, que não lidava
 bem com atributos quebrados em múltiplas linhas) — a cobertura de acessibilidade já
 documentada em cada contrato (aria-pressed/aria-expanded/aria-haspopup, foco visível,
-navegação por teclado) se confirmou real no código, não só no papel. `texto-inativo` (~3.4:1
+navegação por teclado) se confirmou real no código, não só no papel. `text-disabled` (~3.4:1
 nos dois temas) é a única cor deliberadamente abaixo de AA — aceitável pelo padrão relaxado
 combinado com o próprio racional dos contratos ('estado desabilitado comunica
 indisponibilidade via contraste reduzido de propósito').
@@ -1445,11 +1445,11 @@ JSON. Encontrados e corrigidos:
   `rating.contract.json`.
 - **2 contratos referenciando tokens fantasma** (citados na whitelist mas inexistentes em
   `tokens.css` e nunca usados em nenhum componente real, confirmado via grep):
-  `icon.contract.json` (semantic.icone-primario, semantic.icone-invertido,
-  semantic.acao-apoio-1-texto, semantic.acao-apoio-2-texto) e `spinner.contract.json`
-  (semantic.icone-primario, semantic.icone-invertido) — removidos e substituídos pelos
-  tokens que a base de código REALMENTE usa pra essas cores (texto-invertido,
-  texto-secundario, acao-primaria); `icone-apoio-3` (existia em tokens.css mas faltava na
+  `icon.contract.json` (semantic.icon-primary, semantic.icon-inverse,
+  semantic.action-accent-1-text, semantic.action-accent-2-text) e `spinner.contract.json`
+  (semantic.icon-primary, semantic.icon-inverse) — removidos e substituídos pelos
+  tokens que a base de código REALMENTE usa pra essas cores (text-inverse,
+  text-secondary, action-primary); `icon-accent-3` (existia em tokens.css mas faltava na
   whitelist do Icon) também foi adicionado.
 - **4 contratos com inconsistência de formatação em `dependencies`**
   (`combobox.contract.json`, `select.contract.json`, `text-field.contract.json`,
@@ -1476,41 +1476,41 @@ que quebra quando o token muda de valor no tema escuro. Corrigido token por toke
 componente por componente.
 
 **Fundo das páginas menos azulado.** A paleta neutra original do modo escuro
-(`fundo-superficie`/`fundo-secundario`/`borda-base`/`icone-secundario`/`texto-secundario`)
+(`surface-default`/`surface-secondary`/`border-default`/`icon-secondary`/`text-secondary`)
 usava uma escala azul-ardósia (slate). Trocada por uma escala verdadeiramente neutra
 (baixíssima saturação, no espírito do dark mode do próprio Claude) —
-`fundo-superficie: #262624`, `fundo-secundario: #302f2d`, `borda-base: #46453f`.
+`surface-default: #262624`, `surface-secondary: #302f2d`, `border-default: #46453f`.
 
-**Token novo: `semantic.texto-escuro-fixo`.** Contraparte fixa de `texto-invertido`
+**Token novo: `semantic.text-fixed-dark`.** Contraparte fixa de `text-inverse`
 (que já não mudava de valor entre temas) — texto SEMPRE escuro (#111827), pra fundos que
 continuam claros/saturados em qualquer tema (ex.: Badge/Chip/Toast `warning`,
-Badge `accent1`/kiwi). O bug raiz: esses componentes usavam `texto-primario` (que
+Badge `accent1`/kiwi). O bug raiz: esses componentes usavam `text-primary` (que
 CORRETAMENTE vira claro no escuro pra texto de página comum) como se fosse "sempre
-escuro" — no claro isso por acaso funcionava (texto-primario É escuro lá), no escuro
-quebrou (texto-primario virou claro, mas o fundo amarelo/kiwi continuou claro também).
+escuro" — no claro isso por acaso funcionava (text-primary É escuro lá), no escuro
+quebrou (text-primary virou claro, mas o fundo amarelo/kiwi continuou claro também).
 Corrigido em `badge.contract.json`/`chip.contract.json`/`toast.contract.json` (CSS +
 `Toast.tsx`/`Chip.tsx`, onde o ícone tinha cor calculada em JS, não só CSS). De brinde,
 `Badge`/`Chip` `variant='info'` tinha o MESMO tipo de bug ao contrário: usava
-`texto-info` (pensado pra texto, clareia no escuro) como FUNDO sólido — trocado pra
-`fundo-info-forte` (a família "-forte", já pensada pra fundo sólido fixo, que
+`text-info` (pensado pra texto, clareia no escuro) como FUNDO sólido — trocado pra
+`surface-info-strong` (a família "-forte", já pensada pra fundo sólido fixo, que
 success/error/critical já usavam corretamente).
 
-**Token novo: `semantic.fundo-campo`.** "O fundo dos inputs de forma geral, devem ser
+**Token novo: `semantic.surface-field`.** "O fundo dos inputs de forma geral, devem ser
 levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor" —
-no claro é idêntico a `fundo-superficie` (sem mudança visual), no escuro é um degrau mais
+no claro é idêntico a `surface-default` (sem mudança visual), no escuro é um degrau mais
 escuro (`#201f1e`) que a própria página. Aplicado ao fundo real de campo em 11
 componentes: TextField, Select (trigger, não o dropdown), ComboBox (idem), DatePicker/
 TimePicker/DateTimePicker (trigger, não o popover do calendário), Textarea, Otp,
 QuantitySelector, Checkbox, Radio — cada um com uma entrada em `decisions` no próprio
 contrato.
 
-**Botões — `acao-neutra`/`acao-sutil` reformulados só no escuro.** "A variante neutral
-preenchido deve ter o fundo bem mais claro e as letras escuras" → `acao-neutra` virou
-quase-branco (#e5e4e1) com `acao-neutra-texto` escuro, só no dark override (claro
+**Botões — `action-neutral`/`action-subtle` reformulados só no escuro.** "A variante neutral
+preenchido deve ter o fundo bem mais claro e as letras escuras" → `action-neutral` virou
+quase-branco (#e5e4e1) com `action-neutral-text` escuro, só no dark override (claro
 inalterado). "A variante subtle preenchido, precisa do fundo apenas um nível mais claro"
-→ `acao-sutil` virou um cinza um degrau acima da página (#3a3937). "A variante neutral
+→ `action-subtle` virou um cinza um degrau acima da página (#3a3937). "A variante neutral
 outlined precisa que tanto o texto, quanto a borda e os ícones sejam bem claros, quase
-brancos" → resolvido de graça pela mesma troca de `acao-neutra`, já que
+brancos" → resolvido de graça pela mesma troca de `action-neutral`, já que
 `outlined.neutral` reaproveita a MESMA variável pra border-color e --btn-text (nenhuma
 mudança de código em Button.tsx). **FileUpload** (que usa `<Button variant="neutral"
 outlined>` internamente) ficou visível automaticamente, sem nenhuma edição própria.
@@ -1520,7 +1520,7 @@ escuro do CallControlBar (já em uso desde a rodada anterior), documentado forma
 contrato. O bug relatado ("input claro, texto do dropdown escuro") era do PRÓPRIO
 `PopoverDemo.tsx` — os dois exemplos usavam `style={{...}}` inline sem `background`/`color`
 nenhum, herdando o preto/branco padrão do navegador em vez de acompanhar o tema. Corrigido
-com `var(--fundo-campo)`/`var(--texto-primario)` explícitos.
+com `var(--surface-field)`/`var(--text-primary)` explícitos.
 
 **Modal.** BUG REAL: `.dialog` nunca declarava `background`/`color` próprios — o
 `<dialog>` nativo tem fundo branco por padrão no user-agent stylesheet, então o card do
@@ -1531,14 +1531,14 @@ existiam (só faltava declará-los).
 `color`/`background` no `<body>` — qualquer texto sem cor própria (ex.: um `<p>` passado
 como children pro Drawer) caía no preto padrão do navegador, ignorando o tema. Criado
 `src/base.css` (importado uma vez em `main.tsx`) com `html, body { background:
-var(--fundo-superficie); color: var(--texto-primario) }` — fixa Drawer e qualquer outro
+var(--surface-default); color: var(--text-primary) }` — fixa Drawer e qualquer outro
 container de conteúdo livre de uma vez, na raiz do problema.
 
 **Barra de rolagem.** Não vira um componente React formal (scrollbar é renderizada pelo
 navegador, não algo que se componha em JSX — um `Scrollbar.tsx` sem props nem
 comportamento seria só burocracia). Estilizada globalmente em `base.css` via
 `scrollbar-color`/`scrollbar-width` (Firefox) + `::-webkit-scrollbar*` (Chrome/Safari/
-Edge), fina e minimalista, usando `borda-inativo`/`icone-secundario` — já reage ao tema
+Edge), fina e minimalista, usando `border-disabled`/`icon-secondary` — já reage ao tema
 automaticamente, sem token novo.
 
 Testado no navegador, item por item: Badge (info/warning/accent1 legíveis), Chip (mesmos
@@ -1546,7 +1546,7 @@ Testado no navegador, item por item: Badge (info/warning/accent1 legíveis), Chi
 Button neutral/subtle/outlined.neutral, FileUpload (botões agora visíveis), Modal (fundo
 escuro correto), Drawer (texto do conteúdo claro), Popover (input escuro dentro do
 painel claro, menu de ações legível). Confirmado sem regressão no modo claro (Badge/Chip
-inalterados visualmente, fundo-campo idêntico a fundo-superficie). Build e typecheck
+inalterados visualmente, surface-field idêntico a surface-default). Build e typecheck
 limpos.
 
 ### Modo escuro — 2ª rodada de correção (2026-08-28)
@@ -1555,25 +1555,25 @@ Sete ajustes finos pedidos pelo usuário depois de mais uma rodada de teste.
 
 **1. Fundos ainda muito claros — valores exatos.** Escala neutra da rodada anterior
 (`#262624`/`#302f2d`/`#201f1e`) trocada pelos 3 valores exatos pedidos:
-`fundo-campo` (mais escuro) `#111111`, `fundo-superficie` (intermediário) `#161616`,
-`fundo-secundario` (menos escuro) `#20201F`.
+`surface-field` (mais escuro) `#111111`, `surface-default` (intermediário) `#161616`,
+`surface-secondary` (menos escuro) `#20201F`.
 
 **2 + 3 + 5. Menu selecionado / Tooltip / SelectableCard 'preto' padrão ainda azulados —
-mesma causa raiz.** Os 3 reaproveitavam `semantic.fundo-invertido` (#111827, ainda
+mesma causa raiz.** Os 3 reaproveitavam `semantic.surface-inverse` (#111827, ainda
 azul-ardósia, nunca tinha sido neutralizado na rodada anterior porque esse token
 deliberadamente NÃO muda de valor entre temas). Neutralizado direto na fonte —
-`fundo-invertido: #111111` (mesmo tom mais escuro pedido no item 1) — resolve os 3 de
+`surface-inverse: #111111` (mesmo tom mais escuro pedido no item 1) — resolve os 3 de
 uma vez: Tooltip, o item ativo da Sidebar do Playground, e `SelectableCard`
 `selectedTone='dark'` (o valor padrão). Efeito colateral notado e corrigido de
-propósito: com a página agora tão escura quanto `fundo-invertido`, o item ativo da
+propósito: com a página agora tão escura quanto `surface-inverse`, o item ativo da
 Sidebar (chrome só do Playground, sem contrato) ficaria quase invisível em vez de se
-destacar — trocado pra `acao-primaria`/`acao-primaria-texto` (verde de marca), garantindo
-contraste nos dois temas. Tooltip ganhou `box-shadow: sombra-p` pelo mesmo motivo
-(fundo-invertido sozinho não bastava mais pra se destacar da própria página no escuro).
+destacar — trocado pra `action-primary`/`action-primary-text` (verde de marca), garantindo
+contraste nos dois temas. Tooltip ganhou `box-shadow: shadow-sm` pelo mesmo motivo
+(surface-inverse sozinho não bastava mais pra se destacar da própria página no escuro).
 
-**4. Avatar com fundo muito próximo da página.** `fundo-secundario` (usado no círculo de
+**4. Avatar com fundo muito próximo da página.** `surface-secondary` (usado no círculo de
 fallback iniciais/ícone) ficou perto demais da página depois do escurecimento geral —
-trocado pra `borda-inativo`, mais claro, ainda neutro.
+trocado pra `border-disabled`, mais claro, ainda neutro.
 
 **6. Ordem de empilhamento do Toast.** Container trocou `flex-direction: column-reverse`
 por `column` — a fila já era mantida em ordem cronológica (mais antigo primeiro)
@@ -1587,7 +1587,7 @@ tem `color: CanvasText` no user-agent stylesheet, herdado DIRETO pelos filhos a 
 próprio `<dialog>` — o reset global de `body` (criado na rodada anterior) nunca alcança
 esse elemento, porque a cadeia de herança de `color` começa no `<dialog>` (que já tem seu
 próprio valor da UA), não pula direto de `<body>`. Corrigido com `color:
-var(--texto-primario)` explícito em `.drawer`, mesmo fix do `.dialog` do Modal.
+var(--text-primary)` explícito em `.drawer`, mesmo fix do `.dialog` do Modal.
 
 Testado no navegador, item por item, nos dois temas: fundos mais escuros confirmados
 visualmente; Sidebar com item ativo verde (mesma cor nos dois temas); Tooltip com sombra
@@ -1599,14 +1599,14 @@ typecheck limpos.
 
 ### Modo escuro — 3ª rodada (2026-08-28): Avatar regrediu no modo claro
 
-O fix do Avatar (item 4 da rodada anterior) trocou `fundo-secundario` por
-`borda-inativo` GLOBALMENTE, sem perceber que `borda-inativo` tem valores bem diferentes
+O fix do Avatar (item 4 da rodada anterior) trocou `surface-secondary` por
+`border-disabled` GLOBALMENTE, sem perceber que `border-disabled` tem valores bem diferentes
 por tema: no escuro (#5c5b54) ficou correto, mas no claro (#9ca3af, bem mais saturado
-que o `fundo-secundario` original #f3f4f6) ficou escuro demais — "apenas no modo claro,
+que o `surface-secondary` original #f3f4f6) ficou escuro demais — "apenas no modo claro,
 o fundo do círculo do avatar com letras e ícone está muito escuro. No modo escuro está
 ótimo." Corrigido restringindo a troca só ao modo escuro, via seletor CSS
-`[data-theme="dark"] .fallback` — modo claro voltou pra `fundo-secundario` (correto
-desde sempre, nunca devia ter mudado), modo escuro continua com `borda-inativo`
+`[data-theme="dark"] .fallback` — modo claro voltou pra `surface-secondary` (correto
+desde sempre, nunca devia ter mudado), modo escuro continua com `border-disabled`
 (correto). Testado nos dois temas no navegador. Build e typecheck limpos.
 
 ### Auditoria de contratos ausentes (2026-08-28)
@@ -1640,8 +1640,8 @@ todo o resto do harness). 2 ícones novos no registro do Icon: `identification-c
 (leftIcon do campo CPF) e `leaf` (marca genérica usada no redesenho).
 
 **LoginScreen reescrito por completo.** Layout split-screen edge-to-edge: painel
-esquerdo com um gradiente decorativo nos tons verdes da própria marca (`acao-primaria`/
-`acao-secundaria` — sem foto real disponível neste harness, um gradiente abstrato no lugar
+esquerdo com um gradiente decorativo nos tons verdes da própria marca (`action-primary`/
+`action-secondary` — sem foto real disponível neste harness, um gradiente abstrato no lugar
 de tentar simular uma foto de banco de imagens) + marca (ícone + wordmark genérico
 "Portal", não copiando nome/logo real de nenhum cliente) + headline; painel direito
 sempre presente, contendo um Card flutuante (`padding='large'`, `elevation='low'`, a
@@ -1671,14 +1671,14 @@ uma referência com um único cartão flutuante (imagem + formulário dentro do 
 contorno arredondado, sem borda cinza separada em volta do formulário) e sem
 texto/logo sobrepostos na imagem — a informação necessária já vem embutida na própria
 imagem inserida ali. Mudanças: (1) removido o `Card` do painel de formulário — o `Card`
-sempre aplica `border: 1px solid var(--borda-base)` (não tem variante sem borda), então
+sempre aplica `border: 1px solid var(--border-default)` (não tem variante sem borda), então
 usar `Card` aqui sempre deixaria a borda cinza que o usuário rejeitou; a página passou a
-montar o cartão flutuante direto com CSS própria (`.floatingCard`, `--raio-p` +
-`--sombra-m`, sem `border`), consistente com o precedente já estabelecido de que
+montar o cartão flutuante direto com CSS própria (`.floatingCard`, `--radius-sm` +
+`--shadow-md`, sem `border`), consistente com o precedente já estabelecido de que
 layout de página é responsabilidade da própria página, não do componente; (2) removidos
 o logo, o wordmark e a headline que ficavam sobrepostos no painel de imagem — o painel
 virou um `<div>` só com o gradiente de fundo, decorativo (`aria-hidden`); (3) fundo da
-página passou a usar `--fundo-secundario` (tom neutro) pra dar contraste ao cartão
+página passou a usar `--surface-secondary` (tom neutro) pra dar contraste ao cartão
 branco flutuante, igual à referência. No mobile (<768px), o cartão perde o
 arredondamento e a sombra e vira tela cheia (fazia sentido manter esse comportamento
 igual ao resto do redesenho: sem o painel de imagem, um cartão "flutuante" no meio da
@@ -1686,7 +1686,7 @@ tela não faz sentido visual). Testado nos dois temas e no breakpoint mobile via
 `getComputedStyle`. Build limpo.
 
 **AJUSTADO a pedido do usuário (mesmo dia, 2ª rodada):** padding do painel de
-formulário aumentado pro maior espaçamento estrutural disponível (`--espaco-xgg`,
+formulário aumentado pro maior espaçamento estrutural disponível (`--space-3xl`,
 64px) pra dar a sensação vazia/clean pedida (16px no mobile, via media query, onde
 64px sobraria demais numa tela de 375px). Além disso, o painel de formulário nunca
 pode passar de 50% da largura da tela e em monitores grandes deve ficar entre 35% e
@@ -1728,7 +1728,7 @@ KanbanTemplate, nos dois modos (desktop e "ver como smartphone"). Build limpo.
 
 **AJUSTADO a pedido do usuário (mesmo dia, 3ª rodada):** confirmado (sem mudança de
 código) que o padding do painel de formulário só diminui na media query mobile
-(`<=768px`, `--espaco-g`) — em nenhum outro breakpoint (nem o de 1440px, que só mexe em
+(`<=768px`, `--space-lg`) — em nenhum outro breakpoint (nem o de 1440px, que só mexe em
 `flex-basis`/`max-width`) o padding muda; testado a 320px de viewport real sem overflow
 horizontal.
 
@@ -1839,7 +1839,7 @@ className={styles.floatingCard}>` que envolvia imagem+formulário — agora
 `.imagePanel`/`.formPanel` são filhos diretos de `.page`/`.pageEmbedded`, sem
 `border-radius`, `box-shadow`, `max-width` ou padding na página. Mantido tudo o resto
 já validado nas rodadas anteriores: painel de imagem sem logo/texto, CPF mascarado,
-padding generoso dentro do formulário (`--espaco-xgg`), formulário nunca passando de
+padding generoso dentro do formulário (`--space-3xl`), formulário nunca passando de
 40%/37% da largura real da tela, breakpoint mobile (imagem some abaixo de 768px).
 Verificado via `getBoundingClientRect`: `top/left/right/bottom` = 0 em relação à
 viewport (zero margem). Build limpo.
@@ -1849,7 +1849,7 @@ viewport (zero margem). Build limpo.
 Pedido do usuário: aplicar a mesma estrutura/lógica do LoginScreen (split-screen
 edge-to-edge, sem cartão flutuante, sem `Card`, painel de imagem decorativo à
 esquerda sem logo/texto, painel de formulário à direita nunca passando de 40%/37%
-da tela, padding generoso `--espaco-xgg`, breakpoint mobile <768px escondendo a
+da tela, padding generoso `--space-3xl`, breakpoint mobile <768px escondendo a
 imagem) em [ForgotPasswordScreen](src/interface/screens/ForgotPasswordScreen/ForgotPasswordScreen.tsx),
 [ResetPasswordScreen](src/interface/screens/ResetPasswordScreen/ResetPasswordScreen.tsx),
 [SignUpScreen](src/interface/screens/SignUpScreen/SignUpScreen.tsx),
@@ -1925,12 +1925,12 @@ rodada anterior).
 status genéricas, reaproveitáveis por qualquer fluxo (não só auth):**
 
 - [SuccessScreen](src/interface/screens/SuccessScreen/SuccessScreen.tsx) — ícone
-  `check-circle` em `--icone-sucesso`, título/descrição/label do botão configuráveis
+  `check-circle` em `--icon-success`, título/descrição/label do botão configuráveis
   via props (com defaults genéricos), `onAction` delegado ao consumidor. Conteúdo
   centralizado (mensagem de status, não formulário) — mesmo tratamento que o
   TwoFactorScreen já usa quando o conteúdo não é uma lista de campos.
 - [ConnectionErrorScreen](src/interface/screens/ConnectionErrorScreen/ConnectionErrorScreen.tsx)
-  — ícone `warning-circle` em `--icone-erro`, botão "Tentar novamente" que simula
+  — ícone `warning-circle` em `--icon-error`, botão "Tentar novamente" que simula
   ~900ms de loading (`Button state="loading"`) antes de chamar `onRetry` — só pra
   demonstrar visualmente o estado de carregamento do botão nesta demo sem backend
   real, igual ao resto do harness (ex.: `Wizard`'s `validating`). Deliberadamente
@@ -1971,14 +1971,14 @@ que o DatePicker já usa (não existe um ícone combinado data+hora no registro,
 um agora seria antecipar sem um pedido explícito por ele).
 
 Implementação idêntica nos 3: `showIcon` só controla a renderização condicional do
-`<Icon>` fixo (mesma cor condicional de sempre — `--icone-inativo` quando
-`disabled`, `--icone-secundario` nos demais estados) — não mexe em `showPicker`,
+`<Icon>` fixo (mesma cor condicional de sempre — `--icon-disabled` quando
+`disabled`, `--icon-secondary` nos demais estados) — não mexe em `showPicker`,
 máscara, popover ou nenhum outro comportamento. Prop propagada nos dois branches
 (campo único e range) dos 3 componentes.
 
 **Autoauditoria contra os 3 contratos:** tokens de cor do ícone continuam dentro da
-whitelist `tokensAllowed.iconColor` já existente nos 3 (`semantic.icone-secundario`,
-`semantic.icone-inativo`) — nenhum token novo fora da lista. Nenhum estado novo
+whitelist `tokensAllowed.iconColor` já existente nos 3 (`semantic.icon-secondary`,
+`semantic.icon-disabled`) — nenhum token novo fora da lista. Nenhum estado novo
 adicionado. a11y não muda (ícone já era `decorative` nos 3). Nenhuma divergência
 encontrada.
 
@@ -2097,18 +2097,18 @@ que não é um componente do design system). `items` é a mesma árvore recursiv
 (`{ key, label, href?, icon?, active?, children? }`), item com filhos vira um
 botão expansível reaproveitando EXATAMENTE o padrão de estado do Accordion
 (`openKeys`/`onOpenKeysChange`, controlado) — cada nível indenta um passo a mais
-(`padding-left: var(--espaco-m)` recursivo). Item-folha é o átomo Link (com `leftIcon`
+(`padding-left: var(--space-md)` recursivo). Item-folha é o átomo Link (com `leftIcon`
 opcional), ativo ganha `aria-current=page` + destaque de fundo
-(`acao-primaria-transparente` no `<li>`) — a cor de texto/ícone continua sendo a que
+(`action-primary-transparent` no `<li>`) — a cor de texto/ícone continua sendo a que
 o próprio Link já aplica no estado `current`, SideNav não sobrescreve. `width`
 small/medium/large (200/248/296px, mesmo vocabulário de tamanho do Drawer, valores
 menores). `header`/`footer` são slots livres (mesma filosofia de `brand`/`actions`
 da NavBar). Mesmo colapso em Drawer abaixo de 768px que a NavBar.
 
 **Autoauditoria contra os 2 contratos:** 1 divergência real encontrada e corrigida —
-o contrato do SideNav descrevia o item ativo com "texto/ícone acao-primaria", mas a
+o contrato do SideNav descrevia o item ativo com "texto/ícone action-primary", mas a
 implementação usa a cor que o próprio Link já aplica no estado `current`
-(`acao-link-texto-sobreposto`) — só o FUNDO do `<li>` usa `acao-primaria-transparente`.
+(`action-link-text-hover`) — só o FUNDO do `<li>` usa `action-primary-transparent`.
 Corrigido o contrato (anatomy, tokensAllowed.text/iconColor, a11y.contrastMin) pra
 bater com a implementação real, em vez de mudar o código pra inventar uma cor
 própria onde o harness já tem uma decisão estabelecida (NavBar já documenta esse
@@ -2132,10 +2132,10 @@ Pedido do usuário, 2 ajustes nos componentes de menu criados na rodada anterior
 também mudar o FUNDO do NavBar/SideNav pra escuro (senão texto branco sumiria
 contra o fundo claro do modo claro) — usuário confirmou que o fundo continua
 acompanhando o tema normalmente, só a cor do texto muda. Resolvido com
-`texto-primario` em repouso (já é quase-branco no modo escuro, tom neutro escuro
-no modo claro — o MESMO token, sem duplicar lógica de tema) e `acao-primaria`
+`text-primary` em repouso (já é quase-branco no modo escuro, tom neutro escuro
+no modo claro — o MESMO token, sem duplicar lógica de tema) e `action-primary`
 (verde, igual nos dois temas) pro item ativo/hover — REVISA a paleta anterior
-(`acao-link-texto`/`-sobreposto`, herdada do átomo Link).
+(`action-link-text`/`-sobreposto`, herdada do átomo Link).
 
 Como reaplicar essa cor sem tocar no átomo Link (cor fixa por contrato, sem prop
 de override) nem violar o `forbidden` de "não reimplementar o link fora do átomo
@@ -2149,8 +2149,8 @@ a cor como **atributo de apresentação SVG** (`fill="var(...)"`), não como est
 inline — atributos de apresentação têm a prioridade MAIS BAIXA de todo o cascade
 CSS, perdendo pra qualquer regra normal de folha de estilo (nem precisa de
 `!important`). Confirmado no navegador via `getComputedStyle`: ícone padrão
-`rgb(243,244,246)` (texto-primario escuro) e ícone do item ativo
-`rgb(22,129,74)` (acao-primaria) — a técnica funciona.
+`rgb(243,244,246)` (text-primary escuro) e ícone do item ativo
+`rgb(22,129,74)` (action-primary) — a técnica funciona.
 
 **2. SideNav — modo recolhido (collapsed/onCollapsedChange).** Novo par de props
 (a presença de `onCollapsedChange` é o que ATIVA o recurso inteiro — mesmo
@@ -2181,8 +2181,8 @@ Pedido do usuário: 3 imagens de referência (sidebars tipo "Yorigo Lab" e
 
 **O que mudou no componente em si (CSS, sem mudança de contrato/prop):** raio das
 "pílulas" de item (ativo, hover, cabeçalho de grupo, ícone do trilho) subiu de
-`raio-pp` (8px) pra `raio-p` (12px) — mais arredondado, mais perto do visual das
-referências; item-folha inativo ganhou fundo sutil no hover (`fundo-secundario`,
+`radius-xs` (8px) pra `radius-sm` (12px) — mais arredondado, mais perto do visual das
+referências; item-folha inativo ganhou fundo sutil no hover (`surface-secondary`,
 antes só a cor do texto mudava); botão de recolher/expandir perdeu a borda
 (ícone solto com hover, mais discreto, como nas referências). Nenhum token novo
 fora da whitelist já existente — só reaproveitou tokens que o contrato já
@@ -2199,7 +2199,7 @@ demonstrando o padrão recomendado sem o SideNav precisar saber nada sobre o que
 tem dentro de header/footer — mesma filosofia de slot livre já documentada no
 contrato. O menu do Popover (My profile / Account settings / Device management /
 Log out) replica a estrutura das referências, com o item "ativo" em
-`fundo-invertido`/`texto-invertido` (mesmos tokens fixos já usados em
+`surface-inverse`/`text-inverse` (mesmos tokens fixos já usados em
 Badge/CallControlBar no modo escuro).
 
 Testado no navegador nos dois temas: header com selo verde + nome/URL, cartão de
@@ -2231,8 +2231,8 @@ header/body/footer do painel normal). Sem essa prop, nada muda — o rodapé
 simplesmente não aparece no trilho, comportamento de antes.
 
 **Autoauditoria pegou 1 divergência da rodada anterior:** o polish visual
-(raio-p em vez de raio-pp nas pílulas) nunca tinha sido refletido no
-`tokensAllowed.radius` do contrato — só listava raio-pp. Corrigido agora.
+(radius-sm em vez de radius-xs nas pílulas) nunca tinha sido refletido no
+`tokensAllowed.radius` do contrato — só listava radius-xs. Corrigido agora.
 
 Testado no navegador: painel expandido mostra o botão `<` ao lado do logo;
 trilho recolhido mostra o botão `>` sozinho no topo e o Avatar "TR" sozinho
@@ -2247,8 +2247,8 @@ hover cinza neutro, sem relação com a paleta verde do resto).
 
 **REVISA a decisão de cor da rodada anterior** (fundo verde translúcido só no
 ativo, texto verde no ativo/hover, fundo cinza neutro no hover comum) — agora
-hover e ativo são o MESMO tratamento: fundo `acao-primaria` SÓLIDO (não mais
-transparente) + texto/ícone `texto-invertido` (branco fixo, mesmo token de
+hover e ativo são o MESMO tratamento: fundo `action-primary` SÓLIDO (não mais
+transparente) + texto/ícone `text-inverse` (branco fixo, mesmo token de
 Badge/CallControlBar no modo escuro). Vale pros 3 níveis de renderização
 (painel expandido/overlay, cabeçalho de grupo, trilho recolhido).
 
@@ -2258,7 +2258,7 @@ preencher a linha toda) — hover e `aria-current="page"` acionam a MESMA regra
 CSS, então não existe mais "ativo com hover" visualmente diferente de "só
 hover". `groupHeader` (item pai) ganhou o mesmo par hover verde/branco,
 incluindo o caret. No trilho, `.railItem` ganhou o mesmo tratamento e o ícone
-de cada item folha simplificou pra sempre `texto-primario` no JSX — hover/ativo
+de cada item folha simplificou pra sempre `text-primary` no JSX — hover/ativo
 agora são resolvidos só via CSS (`fill` sobrescrevendo o atributo de
 apresentação do Phosphor), consistente com o resto.
 
@@ -2276,18 +2276,18 @@ trilho↔conteúdo, header↔lista, footer↔lista, botão de hambúrguer. `bord
 do `tokensAllowed` do contrato (o componente não usa mais nenhuma).
 
 **2. Painel num tom mais claro que a página.** Fundo do painel/trilho passou de
-`fundo-superficie` (igual à página) pra `fundo-secundario` (um tom a mais) — a
+`surface-default` (igual à página) pra `surface-secondary` (um tom a mais) — a
 separação visual do conteúdo ao lado agora vem só da diferença de fundo, não de
-uma linha. `fundo-secundario` é o mesmo token de "superfície secundária" já
+uma linha. `surface-secondary` é o mesmo token de "superfície secundária" já
 usado em cards/painéis no resto do harness (mais claro que a página no modo
 escuro, mais escuro no modo claro — comportamento por tema já estabelecido,
 não recalculado por componente).
 
 **3. "User Card" mais escuro.** O cartão de perfil no rodapé (composição de
-exemplo na demo, não parte do contrato) voltou a usar `fundo-superficie` (o
-tom mais escuro/de página) como fundo — contrastando com o `fundo-secundario`
+exemplo na demo, não parte do contrato) voltou a usar `surface-default` (o
+tom mais escuro/de página) como fundo — contrastando com o `surface-secondary`
 mais claro do painel ao redor — e a borda ficou um pouco mais escura que
-`borda-base` via `color-mix(in srgb, var(--borda-base), black 20%)` (sem
+`border-default` via `color-mix(in srgb, var(--border-default), black 20%)` (sem
 inventar token novo).
 
 **4. Sem sublinhado no hover.** Link sublinha por padrão no próprio `:hover`
@@ -2308,11 +2308,11 @@ Pedido do usuário, 4 ajustes (o 2º ajuste da rodada anterior, "painel num tom
 mais claro que a página", precisou ser REVISADO aqui — ver item 1):
 
 **1. Fundo do painel por tema.** No modo claro o painel/trilho volta a usar
-`fundo-superficie` (branco) e a página ao lado usa `fundo-secundario` (cinza
-claro); no modo escuro é o oposto (painel em `fundo-secundario`, página em
-`fundo-superficie`) — comportamento já existente da rodada anterior. O motivo
+`surface-default` (branco) e a página ao lado usa `surface-secondary` (cinza
+claro); no modo escuro é o oposto (painel em `surface-secondary`, página em
+`surface-default`) — comportamento já existente da rodada anterior. O motivo
 de precisar do par condicional por tema (`:root[data-theme="dark"] .nav`/`.rail`)
-em vez de um token só: `fundo-secundario` é mais ESCURO que `fundo-superficie`
+em vez de um token só: `surface-secondary` é mais ESCURO que `surface-default`
 no modo claro, mas mais CLARO no modo escuro (mesma inversão já documentada no
 fix de `Avatar.fallback`) — nenhum token único representa "sempre a superfície
 mais clara das duas" nos dois temas ao mesmo tempo. Nova classe `.pageArea`
@@ -2326,9 +2326,9 @@ usar a mesma `.pageArea` da página ao lado, em vez de um tom fixo/distinto —
 o cartão agora se funde visualmente com a página, tanto no modo claro quanto
 no escuro.
 
-**3. Mais espaço entre ícone e texto.** `gap: var(--espaco-m)` (16px)
+**3. Mais espaço entre ícone e texto.** `gap: var(--space-md)` (16px)
 reaplicado em `.item a`, sobrescrevendo o gap padrão do átomo Link
-(`espaco-xp`/4px) via seletor de maior especificidade — mesma técnica já
+(`space-2xs`/4px) via seletor de maior especificidade — mesma técnica já
 usada pra cor/fill/sublinhado nesse mesmo seletor, Link.tsx continua intacto.
 
 **4. Rebrand pra LVXFR.** Removida toda menção a "Gastura" e a vocabulário de
@@ -2357,10 +2357,10 @@ Build limpo.
 
 Bug encontrado pelo usuário via screenshot: `.groupLabel` (label dentro do
 `groupHeader`, usado pelos itens "pai" de submenu) ainda usava o gap antigo
-(`espaco-pp`/8px) da rodada anterior a essa, enquanto `.item a` (itens-folha)
-já tinha sido ajustado pra `espaco-m`/16px — o pedido de "aumentar o
+(`space-xs`/8px) da rodada anterior a essa, enquanto `.item a` (itens-folha)
+já tinha sido ajustado pra `space-md`/16px — o pedido de "aumentar o
 espaçamento" só tinha sido aplicado num dos dois lugares. Corrigido: `.groupLabel`
-agora usa o mesmo `espaco-m`. Testado no navegador (computed style + screenshot)
+agora usa o mesmo `space-md`. Testado no navegador (computed style + screenshot)
 — gap de "Documentos" (item pai) agora bate visualmente com "Início"/"Sobre"
 (itens-folha). Build limpo.
 
@@ -2377,12 +2377,12 @@ Relatórios (ativo)/Configurações) + um logo próprio do TEMPLATE acima dele
 (elemento à parte, não é o slot `header` do SideNav — o header não aparece
 no modo recolhido, então não daria pra usar o slot pra isso) — os dois
 empilhados na MESMA cor de fundo por tema (`.railColumn`, reaproveitando o
-mesmo par `fundo-superficie`/`fundo-secundario` por `data-theme` já usado em
+mesmo par `surface-default`/`surface-secondary` por `data-theme` já usado em
 `SideNav.module.css`) pra formar uma coluna visualmente contínua, sem costura.
 `NavBar` no topo, com o título "🏠 Início" no slot `brand` (slot livre, não
 usado como logo aqui — é conteúdo agnóstico, mesma filosofia de
 Card/Modal) e notificações+conta no slot `actions`. Área de conteúdo é um
-card branco vazio (`fundo-superficie`, `raio-p`), sem nada dentro — é
+card branco vazio (`surface-default`, `radius-sm`), sem nada dentro — é
 literalmente uma página vazia, ponto de partida pra qualquer tela nova.
 
 Não usei `Breadcrumb` pro título "Início" porque o contrato do Breadcrumb
@@ -2401,7 +2401,7 @@ harness).
 
 Testado no navegador nos dois temas: logo+trilho formam uma coluna contínua
 (mesma cor top a baixo) tanto no claro (branco) quanto no escuro
-(fundo-secundario); hover no trilho abre o painel completo com os 3 itens
+(surface-secondary); hover no trilho abre o painel completo com os 3 itens
 (Relatórios com destaque verde); clique no menu de conta abre o Popover com
 "Meu perfil"/"Configurações da conta"/"Sair". Registrado no Playground
 (`registry.ts`, grupo Templates) com `BackofficeTemplateDemo`. Build limpo.
@@ -2411,7 +2411,7 @@ Testado no navegador nos dois temas: logo+trilho formam uma coluna contínua
 Pedido do usuário, 4 ajustes na primeira versão do template:
 
 **1. Header, não NavBar.** A barra superior deixou de usar o componente
-`NavBar` (que sempre vem com `fundo-superficie` + borda inferior fixos,
+`NavBar` (que sempre vem com `surface-default` + borda inferior fixos,
 comportamento do próprio contrato do NavBar, não configurável por fora) e
 virou um `<header>` simples do template, sem borda nenhuma, com a MESMA cor
 de fundo da página ao redor (par de regras por tema idêntico ao de `.page`)
@@ -2427,12 +2427,12 @@ composição já validada em `SideNavDemo.tsx`, `footerCollapsed` mostra só o
 Avatar no trilho recolhido.
 
 **3. Página sempre mais escura que o SideNav.** Bug real: `.page`/
-`.pageEmbedded` usavam `fundo-secundario` fixo (sem variar por tema),
+`.pageEmbedded` usavam `surface-secondary` fixo (sem variar por tema),
 enquanto `.railColumn` já tinha o par condicional por tema — no modo ESCURO
-os dois acabavam com a MESMA cor (`fundo-secundario`), sem contraste nenhum
+os dois acabavam com a MESMA cor (`surface-secondary`), sem contraste nenhum
 entre SideNav e página. Corrigido: `.page`/`.pageEmbedded`/`.topBar`/
-`.userCard` agora usam o par INVERSO do `.railColumn` (`fundo-secundario` no
-claro, `fundo-superficie` no escuro) — confirmado nos dois temas via
+`.userCard` agora usam o par INVERSO do `.railColumn` (`surface-secondary` no
+claro, `surface-default` no escuro) — confirmado nos dois temas via
 `getComputedStyle`: claro = trilho branco (255,255,255) / página cinza
 (243,244,246); escuro = trilho (32,32,31) / página (22,22,22), sempre mais
 escura.
@@ -2488,11 +2488,11 @@ hierarquia real"), então ficou `firstItemIcon="house"` + 2 items (`Início` →
 só não dava pra virar Breadcrumb sem violar esse forbidden.
 
 **4. Card de conteúdo mais claro que o fundo, nos dois temas — bug real.**
-`.emptyCard` usava `fundo-superficie` fixo; no modo escuro isso batia
-EXATAMENTE com o fundo da página (que também usa `fundo-superficie` no
+`.emptyCard` usava `surface-default` fixo; no modo escuro isso batia
+EXATAMENTE com o fundo da página (que também usa `surface-default` no
 escuro, ver rodada anterior) — card e página ficavam com a mesma cor, sem
 contraste nenhum. Corrigido com o mesmo par de regras por tema já usado no
-SideNav: `fundo-superficie` no claro, `fundo-secundario` no escuro — sempre
+SideNav: `surface-default` no claro, `surface-secondary` no escuro — sempre
 mais claro que a página (que usa o par oposto). Confirmado via
 `getComputedStyle` nos dois temas: claro = página 243,244,246 / card branco;
 escuro = página 22,22,22 / card 32,32,31 (mais claro).
@@ -2535,8 +2535,8 @@ componente próprio, contratado (`contratos/user-card.contract.json`,
 internamente, o `content` (menu de conta) continua 100% livre e por fora,
 mesmo racional já estabelecido em `action-card.contract.json` pra onInfo/
 onSettings ("só expõe o gatilho, o que abre é responsabilidade de quem
-consome"). O fundo (par de tokens da PÁGINA — fundo-secundario no claro/
-fundo-superficie no escuro, sempre o oposto do painel/SideNav que o contém)
+consome"). O fundo (par de tokens da PÁGINA — surface-secondary no claro/
+surface-default no escuro, sempre o oposto do painel/SideNav que o contém)
 ficou fixado DENTRO do componente — antes essa mesma regra estava duplicada
 em CSS module por consumidor (`Demo.module.css`/`.pageArea`,
 `BackofficeTemplate.module.css`/`.userCard`, ambos removidos agora). Ícone
@@ -2555,7 +2555,7 @@ da árvore de DOM estilizada do app (fim do `<body>`) — `html`/`body` não
 define `font-family` nenhuma no harness (cada componente declara a própria,
 ver `base.css`), então conteúdo livre que dependesse de herança normal
 (`font: inherit` nos botões de menu) caía pra fonte padrão do navegador.
-Corrigido definindo `font-family`/`font-size` (texto-p) direto no
+Corrigido definindo `font-family`/`font-size` (body-sm) direto no
 `.popover` (`Popover.module.css`) — mesmo racional do fix de cor já
 existente em `base.css` pra Drawer/Modal, agora aplicado à fonte: dá um
 valor padrão sensato pra QUALQUER conteúdo livre dentro de qualquer
@@ -2927,7 +2927,7 @@ navbar ou tabs no topo do card de Perfil".
 
 **1. NavBar removida por completo.** A página deixou de ter qualquer barra
 superior — agora é só o Card centralizado direto na página (fundo
-fundo-secundario ao redor, igual antes).
+surface-secondary ao redor, igual antes).
 
 **2. Navegação lateral (coluna de botões Perfil/Segurança/Notificações)
 virou Tabs**, dentro do próprio Card, logo acima do conteúdo de cada seção
@@ -2975,10 +2975,10 @@ Avatar passou a mostrar a imagem enviada.
 
 **Mais espaço entre Tabs e conteúdo.** O `padding-top` que separa o
 `tablist` do conteúdo vem do próprio `TabPanel` (`Tabs.module.css`,
-`.panel`, `espaco-m`/16px) — COMPARTILHADO por qualquer consumidor de Tabs
+`.panel`, `space-md`/16px) — COMPARTILHADO por qualquer consumidor de Tabs
 no harness. Em vez de alterar isso globalmente, cada seção do
 SettingsTemplate ganhou um wrapper próprio (`.panelContent`) com mais
-`espaco-m` por cima, dobrando o espaçamento total (32px, confirmado via
+`space-md` por cima, dobrando o espaçamento total (32px, confirmado via
 `getBoundingClientRect` no navegador) só aqui.
 
 Testado nos dois temas. Registry atualizado (description). Build limpo.
@@ -3076,9 +3076,9 @@ from last month [neutro]").
 
 **3. Reestruturação geral, inspirada nas referências (item 2 do pedido).**
 Rodapé separado do valor grande por uma linha divisória (`border-top:
-1px solid borda-base`) + seta decorativa (`arrow-right`) alinhada à
+1px solid border-default`) + seta decorativa (`arrow-right`) alinhada à
 direita, fechando a linha — mesmo affordance "ver mais" das referências.
-A seta é SEMPRE neutra (`icone-secundario`), nunca colorida pelo tone —
+A seta é SEMPRE neutra (`icon-secondary`), nunca colorida pelo tone —
 não é parte do indicador de tendência, só um elemento visual, StatCard
 continua sem `onClick` (mesmo racional do Card).
 
@@ -3094,7 +3094,7 @@ atualizado. Build limpo.
 
 Pedido do usuário: "diminua o espaço (gap) entre o texto menor do topo e o
 texto principal (maior em negrito)". `margin-top` do `.valueRow` (que
-separava o valor grande do rótulo acima) usava `espaco-xp` (4px) — já o
+separava o valor grande do rótulo acima) usava `space-2xs` (4px) — já o
 menor token da escala estrutural do harness, então "diminuir" só era
 possível indo além da escala: zerado (`margin-top: 0`, não um valor de
 pixel solto — é a ausência de espaçamento extra), sobrando só o
@@ -3142,10 +3142,10 @@ exceto em casos que seja dada uma outra direção explícita."
 
 Auditoria dos 2 consumidores atuais do AppShell (`BackofficeTemplate`,
 `CrudTemplate` — únicos, confirmado via grep): os dois já seguem a regra.
-`BackofficeTemplate` usa `.emptyCard` (superfície fundo-superficie/
-borda-base/raio-p) explicitamente. `CrudTemplate` não envolve o `Datatable`
+`BackofficeTemplate` usa `.emptyCard` (superfície surface-default/
+border-default/radius-sm) explicitamente. `CrudTemplate` não envolve o `Datatable`
 num `Card` à parte, mas o próprio `Datatable` já desenha essa MESMA
-superfície de card sozinho (fundo-superficie/borda-base/raio-pp,
+superfície de card sozinho (surface-default/border-default/radius-xs,
 confirmado em `Datatable.module.css`) — envolvê-lo em outro `Card`
 duplicaria a borda, então já está em conformidade sem mudança de código.
 
@@ -3167,17 +3167,17 @@ Reexame de `Datatable.module.css`: `.container` (raiz, contém a toolbar
 com título/densidade/colunas/exportação) NÃO tem borda nem background —
 só `display:flex; flex-direction:column; gap`. Só o `.wrapper` interno
 (que envolve exclusivamente a `<table>`) desenha
-`border: 1px solid borda-base` + `border-radius`. Ou seja: a linha de
+`border: 1px solid border-default` + `border-radius`. Ou seja: a linha de
 título + botão "Novo registro" + ícones da toolbar ficava solta
-diretamente sobre o fundo da página (fundo-secundario/fundo-superficie),
+diretamente sobre o fundo da página (surface-secondary/surface-default),
 fora de qualquer card — a conclusão anterior estava errada. `Card`
 (átomo) foi descartado como wrapper porque `Card.module.css` sempre
-aplica `border: 1px solid borda-base` sem prop pra remover — duplicaria a
+aplica `border: 1px solid border-default` sem prop pra remover — duplicaria a
 borda do `.wrapper` do Datatable.
 
 Mudança de código: `CrudTemplate.module.css` ganhou `.contentCard`, cópia
-exata do padrão do `.emptyCard` do BackofficeTemplate (fundo-superficie
-no claro/fundo-secundario no escuro, `raio-p`, sem borda, width 100%/
+exata do padrão do `.emptyCard` do BackofficeTemplate (surface-default
+no claro/surface-secondary no escuro, `radius-sm`, sem borda, width 100%/
 min-height 100%). `CrudTemplate.tsx` envolve o `<Datatable>` nesse
 `<div className={styles.contentCard}>`, dentro do `.body` já existente.
 Os dois `Modal` (confirmação em lote, "Novo cliente") continuam FORA do
@@ -3214,7 +3214,7 @@ recém-tocados + os maiores/mais complexos). Nenhuma prop documentada
 divergia do TSX real, e nenhum token usado no CSS estava ausente de
 `tokens/tokens.css` — o problema real, em 12 contratos, era
 `tokensAllowed` SUBDECLARADO: o CSS já usava o token certo
-(normalmente `raio-xp`, `foco-espessura`/`borda-foco` do anel de foco,
+(normalmente `radius-2xs`, `focus-width`/`border-focus` do anel de foco,
 ou uma categoria inteira ausente como `focusRing`/`border`/`iconColor`/
 `typography`), só o contrato não listava. Corrigido em: `select`,
 `combobox`, `modal`, `toast`, `rating`, `call-control-bar`, `user-card`,
@@ -3468,12 +3468,12 @@ Popover.children/content, SideNav.header/footer/etc., Tooltip.children) contra
 - **FilterBar** (`.bar`) — slot `filters` sem fonte própria.
 - **Wizard** (`.wizard`) — conteúdo de cada etapa (`steps[].content`) sem fonte própria.
 
-Fix igual nos 6: `color: var(--texto-primario)` (quando ainda não tinha) +
-`font-family/font-size: var(--texto-p-family/--texto-p-size)` no container raiz que
+Fix igual nos 6: `color: var(--text-primary)` (quando ainda não tinha) +
+`font-family/font-size: var(--body-sm-family/--body-sm-size)` no container raiz que
 recebe o conteúdo livre — mesmo padrão já validado em `popover.contract.json`.
 `tokensAllowed` de cada contrato atualizado onde faltava (Card e Wizard não tinham
-sequer as categorias `text`/`typography`; FilterBar não tinha `semantic.texto-primario`
-em `text`; Modal/Drawer não tinham `type-style.texto-p` em `typography`). `ProtoTablePage.
+sequer as categorias `text`/`typography`; FilterBar não tinha `semantic.text-primary`
+em `text`; Modal/Drawer não tinham `type-style.body-sm` em `typography`). `ProtoTablePage.
 module.css` também ganhou a declaração no `.leafCard`/`.commitList` (o caso
 originalmente reportado).
 
@@ -3598,13 +3598,13 @@ Auditoria (skill `acessibilidade-medsenior`, perfil padrão, desktop) nas 82 tel
 Playground, nos 66 componentes e nos tokens. Resultado antes: 8 itens P-* com falha.
 Corrigido (cada mudança tem entrada `CORRIGIDO`/`EXTENSÃO` em `decisions` do contrato):
 
-- **P01 (contraste de texto):** `texto-inativo` só em desabilitado (informativo passou a
-  `texto-secundario`); `acao-primaria` como TEXTO passou a `acao-link-texto`; fundos "forte"
+- **P01 (contraste de texto):** `text-disabled` só em desabilitado (informativo passou a
+  `text-secondary`); `action-primary` como TEXTO passou a `action-link-text`; fundos "forte"
   escuros de erro/sucesso/info/apoio-2 escurecidos (≥ 4,62:1); tokens da variante secondary do
   Button (texto mais escuro, hover/pressed menos escuros); contornados primary/destructive no
   escuro; Avatar, Badge invertido crítico, SelectableCard.
-- **P02 (borda de campo ≥ 3:1):** token novo `borda-campo` (`#6b7280` claro, `#85847c` escuro),
-  aplicado em campos, checkbox/radio/switch/slider e afins. `borda-base` segue pra divisórias.
+- **P02 (borda de campo ≥ 3:1):** token novo `border-field` (`#6b7280` claro, `#85847c` escuro),
+  aplicado em campos, checkbox/radio/switch/slider e afins. `border-default` segue pra divisórias.
 - **P10:** `KanbanBoard` ganhou `KeyboardSensor` (Espaço/Enter pega, setas movem entre colunas,
   Esc cancela) com anúncios em pt-BR.
 - **P14:** link "Pular para o conteúdo" e `<title>` por tela no Playground.
@@ -3626,6 +3626,6 @@ Nova categoria antes de "Átomos", com 4 páginas geradas (nada digitado à mão
 `tokens/tokens.css`, agrupados pelos cabeçalhos de comentário do próprio arquivo; "usado por"
 vem dos `tokensAllowed` dos contratos. Cada token mostra valor nos dois temas, amostra e os
 componentes que o declaram; tokens de texto mostram o contraste (texto de sinalização é medido
-contra o próprio fundo, `texto-inativo` aparece como "só desabilitado"). A página avisa que o
+contra o próprio fundo, `text-disabled` aparece como "só desabilitado"). A página avisa que o
 `tokens.json` (export do Figma) não é atualizado por ela e pode estar defasado.
 Código: `src/interface/stories/tokens/` (`TokensPage`, `tokenData`).

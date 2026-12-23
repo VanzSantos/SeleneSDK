@@ -158,7 +158,7 @@ export function TicketCard({
                       <Icon
                         name={item.icon}
                         size="small"
-                        color={item.destructive ? "var(--texto-erro)" : item.disabled ? "var(--icone-inativo)" : "var(--icone-secundario)"}
+                        color={item.destructive ? "var(--text-error)" : item.disabled ? "var(--icon-disabled)" : "var(--icon-secondary)"}
                         decorative
                       />
                       {item.label}
@@ -172,7 +172,7 @@ export function TicketCard({
                 className={styles.overflowButton}
                 aria-label={`Mais opções para ${title}`}
               >
-                <Icon name="dots-three" size="medium" color="var(--icone-primario)" decorative />
+                <Icon name="dots-three" size="medium" color="var(--icon-primary)" decorative />
               </button>
             </Popover>
           )}
@@ -182,7 +182,7 @@ export function TicketCard({
 
         {deadlineLabel && (
           <span className={styles.deadline}>
-            <Icon name="hourglass" size="small" color="var(--icone-secundario)" decorative />
+            <Icon name="hourglass" size="small" color="var(--icon-secondary)" decorative />
             {deadlineLabel}
           </span>
         )}

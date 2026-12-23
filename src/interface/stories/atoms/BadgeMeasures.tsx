@@ -60,19 +60,19 @@ function Case({ caption, ...props }: { caption: string } & BadgeProps) {
 }
 
 const ROWS: TableRow[] = [
-  { measure: "Padding lateral", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Entre a borda e o conteúdo, nos dois lados." },
-  { measure: "Padding vertical", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "Somado à altura da linha do texto." },
-  { measure: "Borda", tokens: [], value: () => "1px", usage: "Valor fixo no CSS; mesma cor do fundo (borda-base nas variantes sem cor)." },
-  { measure: "Largura mínima (texto)", tokens: ["icone-pequeno", "espaco-xp"], value: (t) => `${parseFloat(t("icone-pequeno")) + parseFloat(t("espaco-xp"))}px`, usage: "Piso da largura; na prática o padding lateral já a supera, e o Badge cresce com o texto." },
-  { measure: "Contador", tokens: ["espaco-xp"], value: () => "largura = altura", usage: "Círculo com um dígito; com mais dígitos cresce na horizontal, com padding lateral de espaco-xp." },
-  { measure: "Bolinha (dot)", tokens: ["icone-pequeno"], value: (t) => `${parseFloat(t("icone-pequeno")) * 0.75}px`, usage: "Três quartos de icone-pequeno; sem texto visível." },
-  { measure: "Anel no modo anexado", tokens: ["borda-espessura", "fundo-superficie"], value: (t) => `${parseFloat(t("borda-espessura")) * 2}px`, usage: "Contorno na cor da superfície, só com position." },
-  { measure: "Espaço entre ícone e texto", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "Só quando há ícone." },
-  { measure: "Ícone", tokens: ["icone-pequeno"], value: (t) => `${t("icone-pequeno")} × ${t("icone-pequeno")}`, usage: "Decorativo, na cor do texto." },
-  { measure: "Cantos", tokens: ["raio-circular"], value: () => "pílula", usage: "Totalmente arredondado." },
+  { measure: "Padding lateral", tokens: ["space-xs"], value: (t) => t("space-xs"), usage: "Entre a borda e o conteúdo, nos dois lados." },
+  { measure: "Padding vertical", tokens: ["space-2xs"], value: (t) => t("space-2xs"), usage: "Somado à altura da linha do texto." },
+  { measure: "Borda", tokens: [], value: () => "1px", usage: "Valor fixo no CSS; mesma cor do fundo (border-default nas variantes sem cor)." },
+  { measure: "Largura mínima (texto)", tokens: ["icon-size-sm", "space-2xs"], value: (t) => `${parseFloat(t("icon-size-sm")) + parseFloat(t("space-2xs"))}px`, usage: "Piso da largura; na prática o padding lateral já a supera, e o Badge cresce com o texto." },
+  { measure: "Contador", tokens: ["space-2xs"], value: () => "largura = altura", usage: "Círculo com um dígito; com mais dígitos cresce na horizontal, com padding lateral de space-2xs." },
+  { measure: "Bolinha (dot)", tokens: ["icon-size-sm"], value: (t) => `${parseFloat(t("icon-size-sm")) * 0.75}px`, usage: "Três quartos de icon-size-sm; sem texto visível." },
+  { measure: "Anel no modo anexado", tokens: ["border-width", "surface-default"], value: (t) => `${parseFloat(t("border-width")) * 2}px`, usage: "Contorno na cor da superfície, só com position." },
+  { measure: "Espaço entre ícone e texto", tokens: ["space-2xs"], value: (t) => t("space-2xs"), usage: "Só quando há ícone." },
+  { measure: "Ícone", tokens: ["icon-size-sm"], value: (t) => `${t("icon-size-sm")} × ${t("icon-size-sm")}`, usage: "Decorativo, na cor do texto." },
+  { measure: "Cantos", tokens: ["radius-full"], value: () => "pílula", usage: "Totalmente arredondado." },
   { measure: "Posição sobre outro elemento", tokens: [], value: () => "centro no canto", usage: "Com position, o centro do Badge fica no canto do elemento (translate de 50%)." },
   { measure: "Limite do contador", tokens: [], value: () => "99+", usage: "Acima de max (padrão 99) mostra \"99+\"." },
-  { measure: "Tipografia", tokens: ["texto-micro-forte"], value: (t) => typeValue(t, "texto-micro-forte"), usage: "Fonte, tamanho / entrelinha / peso." },
+  { measure: "Tipografia", tokens: ["caption-strong"], value: (t) => typeValue(t, "caption-strong"), usage: "Fonte, tamanho / entrelinha / peso." },
 ];
 
 export function BadgeMeasures() {

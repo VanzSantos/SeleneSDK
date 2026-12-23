@@ -55,16 +55,16 @@ export function Chip({
     .filter(Boolean)
     .join(" ");
   const removeIconColor = selected
-    ? "var(--acao-primaria-texto)"
+    ? "var(--action-primary-text)"
     : disabled
-      ? "var(--acao-inativa-texto)"
+      ? "var(--action-disabled-text)"
       : secondary
-        ? "var(--acao-link-texto)"
+        ? "var(--action-link-text)"
         : variant === "neutral"
-          ? "var(--texto-secundario)"
+          ? "var(--text-secondary)"
           : variant === "warning"
-            ? "var(--texto-escuro-fixo)"
-            : "var(--texto-invertido)";
+            ? "var(--text-fixed-dark)"
+            : "var(--text-inverse)";
 
   return (
     <span className={classes}>

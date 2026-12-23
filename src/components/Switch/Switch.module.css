@@ -5,13 +5,13 @@
   align-items: center;
   width: fit-content;
   max-width: 100%;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
 }
 
 /* mesmo anel de foco do Button, em volta da linha toda */
 .row:has(.input:focus-visible) {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .target {
@@ -21,11 +21,11 @@
   grid-template-columns: auto auto;
   align-content: center;
   align-items: center;
-  column-gap: var(--espaco-pp);
+  column-gap: var(--space-xs);
   box-sizing: border-box;
-  min-height: var(--botao-altura);
+  min-height: var(--button-height);
   min-width: 0;
-  padding: var(--espaco-pp);
+  padding: var(--space-xs);
   cursor: pointer;
 }
 
@@ -33,7 +33,7 @@
 .bare .target {
   grid-template-columns: auto;
   justify-content: center;
-  padding: 0 var(--espaco-xp);
+  padding: 0 var(--space-2xs);
 }
 
 .disabled .target {
@@ -55,8 +55,8 @@
 }
 
 .track {
-  --thumb-size: var(--icone-medio);
-  --track-height: calc(var(--thumb-size) + (var(--espaco-xp) * 2));
+  --thumb-size: var(--icon-size-md);
+  --track-height: calc(var(--thumb-size) + (var(--space-2xs) * 2));
   --track-width: calc(var(--track-height) * 2);
   flex-shrink: 0;
   display: inline-flex;
@@ -64,24 +64,24 @@
   box-sizing: border-box;
   width: var(--track-width);
   height: var(--track-height);
-  padding: var(--espaco-xp);
-  border-radius: var(--raio-circular);
+  padding: var(--space-2xs);
+  border-radius: var(--radius-full);
   /* trilho desligado preenchido: 3:1 contra a superfície (WCAG 1.4.11) */
-  background: var(--borda-campo);
+  background: var(--border-field);
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .checked {
-  background: var(--acao-primaria);
+  background: var(--action-primary);
 }
 
 /* hover e pressionado vivem no próprio trilho (halo), não na linha toda */
 .row:not(.disabled) .target:hover .track {
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acao-primaria) 20%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--action-primary) 20%, transparent);
 }
 
 .row:not(.disabled) .target:active .track {
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acao-primaria) 32%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--action-primary) 32%, transparent);
 }
 
 .thumb {
@@ -90,31 +90,31 @@
   justify-content: center;
   width: var(--thumb-size);
   height: var(--thumb-size);
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
   /* branco nos dois temas */
-  background: var(--acao-primaria-texto);
-  color: var(--borda-campo);
+  background: var(--action-primary-text);
+  color: var(--border-field);
   transition: transform 0.15s ease;
 }
 
 /* o glifo respeita o tamanho do botão deslizante */
 .thumb svg {
-  width: calc(var(--thumb-size) - var(--espaco-xp));
-  height: calc(var(--thumb-size) - var(--espaco-xp));
+  width: calc(var(--thumb-size) - var(--space-2xs));
+  height: calc(var(--thumb-size) - var(--space-2xs));
 }
 
 .checked .thumb {
-  color: var(--acao-primaria);
-  transform: translateX(calc(var(--track-width) - (var(--espaco-xp) * 2) - var(--thumb-size)));
+  color: var(--action-primary);
+  transform: translateX(calc(var(--track-width) - (var(--space-2xs) * 2) - var(--thumb-size)));
 }
 
 .disabled .track {
-  background: var(--acao-inativa);
+  background: var(--action-disabled);
 }
 
 .disabled .thumb {
-  background: var(--icone-inativo);
-  color: var(--acao-inativa);
+  background: var(--icon-disabled);
+  color: var(--action-disabled);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -126,11 +126,11 @@
 
 .labelText {
   display: inline-grid;
-  font-family: var(--texto-m-family);
-  font-size: var(--texto-m-size);
-  font-weight: var(--texto-m-weight);
-  line-height: var(--texto-m-line-height);
-  color: var(--texto-primario);
+  font-family: var(--body-md-family);
+  font-size: var(--body-md-size);
+  font-weight: var(--body-md-weight);
+  line-height: var(--body-md-line-height);
+  color: var(--text-primary);
 }
 
 .labelText::after {
@@ -138,16 +138,16 @@
   height: 0;
   overflow: hidden;
   visibility: hidden;
-  font-weight: var(--texto-m-forte-weight);
+  font-weight: var(--body-md-strong-weight);
 }
 
 .selected .labelText {
-  font-weight: var(--texto-m-forte-weight);
-  color: var(--acao-link-texto);
+  font-weight: var(--body-md-strong-weight);
+  color: var(--action-link-text);
 }
 
 .disabled .labelText {
-  color: var(--texto-inativo);
+  color: var(--text-disabled);
 }
 
 /* o texto de apoio alinha com o rótulo: segunda coluna da grade */
@@ -160,23 +160,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--icone-extra-grande);
-  height: var(--icone-extra-grande);
-  margin-right: var(--espaco-xp);
+  width: var(--icon-size-xl);
+  height: var(--icon-size-xl);
+  margin-right: var(--space-2xs);
   padding: 0;
   border: 0;
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
   background: transparent;
   cursor: pointer;
 }
 
 .help:hover {
-  background: var(--acao-primaria-transparente);
+  background: var(--action-primary-transparent);
 }
 
 .help:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 /* rótulo à esquerda: inverte as duas colunas; o subtexto acompanha o rótulo */

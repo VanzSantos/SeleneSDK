@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "action",
   contractFile: "contratos/segmented-control.contract.json",
   dependencies: ["Icon"],
-  tokensSummary: ["semantic.fundo-secundario/superficie", "semantic.borda-base", "structural.raio-pp"],
+  tokensSummary: ["semantic.surface-secondary/superficie", "semantic.border-default", "structural.radius-xs"],
   description: "Grupo de botões de seleção única (role=radiogroup), lado a lado, pra alternar filtro/visualização — diferente de Tabs (navegação entre painéis).",
   code: `<SegmentedControl
   items={[{ value: "lista", label: "Lista" }, { value: "grade", label: "Grade" }]}

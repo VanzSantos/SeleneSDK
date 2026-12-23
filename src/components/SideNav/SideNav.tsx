@@ -108,7 +108,7 @@ function SideNavTree({ items, depth, idPrefix, openKeys, onOpenKeysChange }: Tre
   }
 
   return (
-    <ul className={styles.list} style={{ paddingLeft: depth > 1 ? "var(--espaco-m)" : 0 }}>
+    <ul className={styles.list} style={{ paddingLeft: depth > 1 ? "var(--space-md)" : 0 }}>
       {items.map((item) => {
         if (item.children) {
           const isOpen = openKeys.includes(item.key);
@@ -126,11 +126,11 @@ function SideNavTree({ items, depth, idPrefix, openKeys, onOpenKeysChange }: Tre
                 onClick={() => toggle(item.key, isOpen)}
               >
                 <span className={styles.groupLabel}>
-                  {item.icon && <Icon name={item.icon} size="small" color="var(--icone-secundario)" decorative />}
+                  {item.icon && <Icon name={item.icon} size="small" weight="bold" color="var(--icon-secondary)" decorative />}
                   {item.label}
                 </span>
                 <span className={isOpen ? styles.caretOpen : styles.caret}>
-                  <Icon name="caret-down" size="small" color="var(--icone-secundario)" decorative />
+                  <Icon name="caret-down" size="small" color="var(--icon-secondary)" decorative />
                 </span>
               </button>
               <div id={panelId} role="region" aria-labelledby={headerId} hidden={!isOpen}>
@@ -148,7 +148,7 @@ function SideNavTree({ items, depth, idPrefix, openKeys, onOpenKeysChange }: Tre
 
         return (
           <li key={item.key} className={styles.item}>
-            <Link href={item.href!} label={item.label} leftIcon={item.icon} current={item.active} />
+            <Link href={item.href!} label={item.label} leftIcon={item.icon} iconWeight="bold" current={item.active} />
           </li>
         );
       })}
@@ -189,7 +189,7 @@ export function SideNav({
       aria-label={collapsed ? "Expandir menu" : "Recolher menu"}
       onClick={() => onCollapsedChange!(!collapsed)}
     >
-      <Icon name={collapsed ? "caret-right" : "caret-left"} size="small" color="var(--icone-secundario)" decorative />
+      <Icon name={collapsed ? "caret-right" : "caret-left"} size="small" color="var(--icon-secondary)" decorative />
     </button>
   );
 
@@ -233,7 +233,7 @@ export function SideNav({
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(true)}
           >
-            <Icon name="list" size="medium" color="var(--icone-secundario)" decorative />
+            <Icon name="list" size="medium" color="var(--icon-secondary)" decorative />
           </button>
         </div>
       )}
@@ -305,7 +305,7 @@ export function SideNav({
                 item.children ? (
                   <li key={item.key}>
                     <button type="button" className={styles.railItem} aria-label={item.label}>
-                      {item.icon && <Icon name={item.icon} size="medium" color="var(--texto-primario)" decorative />}
+                      {item.icon && <Icon name={item.icon} size="small" weight="bold" color="var(--icon-secondary)" decorative />}
                     </button>
                   </li>
                 ) : (
@@ -316,10 +316,10 @@ export function SideNav({
                       aria-label={item.label}
                       aria-current={item.active ? "page" : undefined}
                     >
-                      {/* Cor sempre texto-primario aqui — hover/ativo (verde +
+                      {/* Cor sempre text-primary aqui — hover/ativo (verde +
                           branco) é resolvido via CSS (.railItem:hover/[aria-current],
                           mesmo mecanismo de override de fill em SideNav.module.css). */}
-                      {item.icon && <Icon name={item.icon} size="medium" color="var(--texto-primario)" decorative />}
+                      {item.icon && <Icon name={item.icon} size="small" weight="bold" color="var(--text-primary)" decorative />}
                     </a>
                   </li>
                 )

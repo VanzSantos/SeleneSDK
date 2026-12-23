@@ -80,55 +80,55 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.acao-primaria"
+      "semantic.surface-default",
+      "semantic.surface-secondary",
+      "semantic.action-primary"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.acao-primaria",
-      "semantic.borda-foco"
+      "semantic.border-default",
+      "semantic.action-primary",
+      "semantic.border-focus"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario",
-      "semantic.texto-inativo",
-      "semantic.acao-primaria-texto",
-      "semantic.acao-link-texto"
+      "semantic.text-primary",
+      "semantic.text-secondary",
+      "semantic.text-disabled",
+      "semantic.action-primary-text",
+      "semantic.action-link-text"
     ],
     "iconColor": [
-      "semantic.acao-primaria-texto",
-      "semantic.icone-secundario"
+      "semantic.action-primary-text",
+      "semantic.icon-secondary"
     ],
     "iconSize": [
-      "structural.icone-pequeno"
+      "structural.icon-size-sm"
     ],
     "radius": [
-      "structural.raio-circular"
+      "structural.radius-full"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-g"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-lg"
     ],
     "typography": [
-      "type-style.texto-p",
-      "type-style.texto-micro",
-      "type-style.texto-rotulo-botao"
+      "type-style.body-sm",
+      "type-style.caption",
+      "type-style.label-button"
     ],
     "complementares": [
-      "structural.alvo-minimo",
-      "structural.raio-pp",
-      "structural.foco-deslocamento",
-      "structural.icone-extra-grande",
-      "structural.peso-medio",
-      "structural.peso-negrito",
-      "structural.espaco-m",
-      "type-style.texto-m"
+      "structural.target-min",
+      "structural.radius-xs",
+      "structural.focus-offset",
+      "structural.icon-size-xl",
+      "structural.font-weight-medium",
+      "structural.font-weight-bold",
+      "structural.space-md",
+      "type-style.body-md"
     ]
   },
   "a11y": {
@@ -176,22 +176,22 @@
     "onStepClick só habilita clique em etapas completed/current, nunca pending — mesmo racional de 'não adivinhar/pular à frente' já usado em Select/ComboBox (navegação por teclado pula itens disabled). Sem onStepClick, o componente é 100% estático/informativo — a orquestração de navegação de verdade (validar a etapa atual antes de deixar avançar, etc.) é responsabilidade do organismo Wizard, não deste indicador.",
     "aria-current=\"step\" (não \"page\") — token correto da especificação ARIA especificamente pra indicadores de progresso sequencial (steps/wizards), diferente do aria-current=\"page\" já usado em Breadcrumb (último item) e NavBar/Link (prop current, ver link.contract.json).",
     "Só horizontal nesta v1 — mesmo racional já usado em Tabs/NavBar (vertical fica pra quando um caso de uso real pedir, não construído especulativamente).",
-    "structural.espaco-g entrou em tokensAllowed.spacing — largura mínima do conector entre etapas (evita conectores colapsados demais em telas estreitas com labels curtos).",
+    "structural.space-lg entrou em tokensAllowed.spacing — largura mínima do conector entre etapas (evita conectores colapsados demais em telas estreitas com labels curtos).",
     "Wizard (organismo separado, fila do roadmap) reaproveita Stepper como o indicador visual, mas não faz parte deste contrato — Stepper nunca sabe о que está sendo validado ou quando avançar; ele só reflete um currentStep que já vem pronto de fora.",
-    "BUG CORRIGIDO (teste em navegador) — item.icon numa etapa 'current' ficava invisível: a cor do ícone usava sempre semantic.acao-primaria-texto (pensada pro marcador 'completed', que tem fundo preenchido com acao-primaria), mas o marcador 'current' não tem fundo preenchido (só borda) — resultado era ícone claro sobre fundo claro. Corrigido pra cor do ícone acompanhar o estado do marcador: completed usa acao-primaria-texto (fundo preenchido), current usa semantic.acao-primaria (mesma cor do texto/borda do marcador current), pending usa semantic.icone-secundario.",
+    "BUG CORRIGIDO (teste em navegador) — item.icon numa etapa 'current' ficava invisível: a cor do ícone usava sempre semantic.action-primary-text (pensada pro marcador 'completed', que tem fundo preenchido com action-primary), mas o marcador 'current' não tem fundo preenchido (só borda) — resultado era ícone claro sobre fundo claro. Corrigido pra cor do ícone acompanhar o estado do marcador: completed usa action-primary-text (fundo preenchido), current usa semantic.action-primary (mesma cor do texto/borda do marcador current), pending usa semantic.icon-secondary.",
     "AJUSTADO a pedido do usuário — duas variantes visuais explícitas em vez de uma única aparência fixa: 'inline' (texto ao lado do marcador, sem conector — itens ficam do tamanho do próprio conteúdo, mais compacto pra poucos passos curtos) e 'stacked' (conector ligando os marcadores, texto abaixo — itens dividem a largura igualmente, mais legível quando há vários passos lado a lado, ex.: dentro do Wizard). default='stacked' porque preserva o racional visual original do componente (conector sempre existiu); 'inline' é o opt-in pra quando o espaço horizontal for mais escasso ou os labels forem curtos o bastante pra caberem ao lado do marcador sem quebrar a leitura. A lógica de estado (pending/current/completed), navegação (onStepClick) e aria-current continuam idênticas nas duas variantes — só a disposição visual muda.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto que usava acao-primaria como COR (estado ativo/hover/atual) ficava com 3,68:1 no modo escuro (#16814a sobre #161616; mínimo 4,5:1). Passou a usar acao-link-texto (#006631 no claro, #3ecf82 no escuro — 7,13:1 e 9,01:1). Bordas e fundos continuam em acao-primaria; só a cor do TEXTO mudou.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava texto-inativo, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a texto-secundario (6,87:1 / 8,70:1). texto-inativo fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto que usava action-primary como COR (estado ativo/hover/atual) ficava com 3,68:1 no modo escuro (#16814a sobre #161616; mínimo 4,5:1). Passou a usar action-link-text (#006631 no claro, #3ecf82 no escuro — 7,13:1 e 9,01:1). Bordas e fundos continuam em action-primary; só a cor do TEXTO mudou.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava text-disabled, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a text-secondary (6,87:1 / 8,70:1). text-disabled fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): o botão do passo clicável tinha aria-label '{label}, concluída/etapa atual', que descartava o número e a descrição visíveis (WCAG 2.5.3 Label in Name). aria-label removido; o estado virou texto só pra leitor de tela (.srOnly) dentro do botão, então o nome acessível = texto visível + estado. Wizard herda a correção.",
     "MANTIDO — revisado contra o AuroraDS (Steppers): marcador concluído em verde cheio, atual com anel e conector linear já equivalem. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "REVISÃO VISUAL (referência Material UI + Untitled UI/AtoB): marcadores preenchidos — pendente cinza (fundo-secundario), atual verde com halo de 4px, concluída verde com check — em vez de anel com borda. Conector passa a ocupar todo o espaço entre as bordas dos marcadores (antes um traço curto solto). Rótulo da etapa pendente em texto-secundario/500, atual em 700 e concluída em texto-primario. Nova variant='vertical'. Contraste: número do marcador pendente medido em check:contrast; atual/concluída usam acao-primaria-texto sobre acao-primaria.",
-    "variant='minimal' (pedido do usuário, ref. changelog do GitHub): mesma estrutura da vertical, mas o marcador é uma bolinha de 10px sem número/ícone e o conector tem 1px. Estados: pendente = icone-secundario, concluída = acao-primaria, atual = acao-primaria com halo. O estado continua anunciado por leitor de tela (', concluída'/', etapa atual'). Pares de contraste (forma ≥3:1) no check:contrast.",
-    "variant='bars' (pedido do usuário, ref. segmentos de progresso e 'Stepper: Etapa linear' do Aurora): é variante do Stepper, não outro componente, pois usa os mesmos items/currentStep/onStepClick. Rótulo e estado ficam em texto só para leitor de tela (o nome acessível do botão clicável continua o rótulo da etapa). Como não há texto visível, só adote quando a etapa atual é identificada em outro lugar da tela. Concluídas e atual usam acao-primaria (forma ≥3:1, no check:contrast); pendentes usam borda-base, mesmo padrão do trilho do ProgressBar.",
-    "AJUSTE (pedido do usuário): (1) variant='compact' para designs responsivos — marcador + conector, texto só na etapa ativa (rótulo truncado com reticências se faltar espaço; descrição omitida). Etapas inativas continuam com nome acessível completo (texto sr-only + estado). (2) bars + showTitle: título e descrição da etapa atual abaixo das barras, em texto-m bold, com aria-live polite — resolve o ponto de 'bars' sem texto visível. Cores já medidas nas variantes anteriores; nada novo no check:contrast.",
+    "REVISÃO VISUAL (referência Material UI + Untitled UI/AtoB): marcadores preenchidos — pendente cinza (surface-secondary), atual verde com halo de 4px, concluída verde com check — em vez de anel com borda. Conector passa a ocupar todo o espaço entre as bordas dos marcadores (antes um traço curto solto). Rótulo da etapa pendente em text-secondary/500, atual em 700 e concluída em text-primary. Nova variant='vertical'. Contraste: número do marcador pendente medido em check:contrast; atual/concluída usam action-primary-text sobre action-primary.",
+    "variant='minimal' (pedido do usuário, ref. changelog do GitHub): mesma estrutura da vertical, mas o marcador é uma bolinha de 10px sem número/ícone e o conector tem 1px. Estados: pendente = icon-secondary, concluída = action-primary, atual = action-primary com halo. O estado continua anunciado por leitor de tela (', concluída'/', etapa atual'). Pares de contraste (forma ≥3:1) no check:contrast.",
+    "variant='bars' (pedido do usuário, ref. segmentos de progresso e 'Stepper: Etapa linear' do Aurora): é variante do Stepper, não outro componente, pois usa os mesmos items/currentStep/onStepClick. Rótulo e estado ficam em texto só para leitor de tela (o nome acessível do botão clicável continua o rótulo da etapa). Como não há texto visível, só adote quando a etapa atual é identificada em outro lugar da tela. Concluídas e atual usam action-primary (forma ≥3:1, no check:contrast); pendentes usam border-default, mesmo padrão do trilho do ProgressBar.",
+    "AJUSTE (pedido do usuário): (1) variant='compact' para designs responsivos — marcador + conector, texto só na etapa ativa (rótulo truncado com reticências se faltar espaço; descrição omitida). Etapas inativas continuam com nome acessível completo (texto sr-only + estado). (2) bars + showTitle: título e descrição da etapa atual abaixo das barras, em body-md bold, com aria-live polite — resolve o ponto de 'bars' sem texto visível. Cores já medidas nas variantes anteriores; nada novo no check:contrast.",
     "2026-12-17 — nova showCount: em bars, mostra a contagem da etapa ('2 de 4'), junto do título ou sozinha.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — ACESSIBILIDADE — passo clicável com altura mínima alvo-minimo (P17). Volta para Validação.",
+    "2026-12-22 — ACESSIBILIDADE — passo clicável com altura mínima target-min (P17). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
     "2026-12-22 — TELA ESTREITA — ajuste para caber em 320px (zoom de 400%, WCAG 1.4.10). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
@@ -199,6 +199,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária), Estrutural (raio-circular, foco-espessura, espaco-xp/pp/p, icone-pequeno), Tipografia Estilo (texto-p, texto-micro, texto-rotulo-botao)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária), Estrutural (radius-full, focus-width, space-2xs/pp/p, icon-size-sm), Tipografia Estilo (body-sm, caption, label-button)"
   }
 }

@@ -80,74 +80,74 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-erro",
-      "semantic.fundo-sucesso",
-      "semantic.fundo-aviso",
-      "semantic.fundo-info",
-      "semantic.fundo-secundario",
-      "semantic.fundo-erro-forte",
-      "semantic.fundo-sucesso-forte",
-      "semantic.fundo-info-forte",
-      "semantic.fundo-invertido",
-      "semantic.borda-aviso"
+      "semantic.surface-error",
+      "semantic.surface-success",
+      "semantic.surface-warning",
+      "semantic.surface-info",
+      "semantic.surface-secondary",
+      "semantic.surface-error-strong",
+      "semantic.surface-success-strong",
+      "semantic.surface-info-strong",
+      "semantic.surface-inverse",
+      "semantic.border-warning"
     ],
     "border": [
-      "semantic.borda-erro",
-      "semantic.borda-sucesso",
-      "semantic.borda-aviso",
-      "semantic.borda-info",
-      "semantic.borda-base",
-      "semantic.fundo-erro-forte",
-      "semantic.fundo-sucesso-forte",
-      "semantic.fundo-info-forte",
-      "semantic.texto-aviso",
-      "semantic.icone-secundario"
+      "semantic.border-error",
+      "semantic.border-success",
+      "semantic.border-warning",
+      "semantic.border-info",
+      "semantic.border-default",
+      "semantic.surface-error-strong",
+      "semantic.surface-success-strong",
+      "semantic.surface-info-strong",
+      "semantic.text-warning",
+      "semantic.icon-secondary"
     ],
     "text": [
-      "semantic.texto-erro",
-      "semantic.texto-sucesso",
-      "semantic.texto-aviso",
-      "semantic.texto-info",
-      "semantic.texto-primario",
-      "semantic.texto-invertido",
-      "semantic.texto-escuro-fixo"
+      "semantic.text-error",
+      "semantic.text-success",
+      "semantic.text-warning",
+      "semantic.text-info",
+      "semantic.text-primary",
+      "semantic.text-inverse",
+      "semantic.text-fixed-dark"
     ],
     "icon": [
-      "semantic.icone-erro",
-      "semantic.icone-sucesso",
-      "semantic.icone-aviso",
-      "semantic.icone-info",
-      "semantic.icone-secundario",
-      "semantic.texto-invertido",
-      "semantic.texto-escuro-fixo"
+      "semantic.icon-error",
+      "semantic.icon-success",
+      "semantic.icon-warning",
+      "semantic.icon-info",
+      "semantic.icon-secondary",
+      "semantic.text-inverse",
+      "semantic.text-fixed-dark"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.radius-xs"
     ],
     "spacing": [
-      "structural.espaco-pp",
-      "structural.espaco-m"
+      "structural.space-xs",
+      "structural.space-md"
     ],
     "iconSize": [
-      "structural.icone-medio"
+      "structural.icon-size-md"
     ],
     "typography": [
-      "type-style.texto-m",
-      "type-style.texto-m-forte"
+      "type-style.body-md",
+      "type-style.body-md-strong"
     ],
     "complementares": [
-      "structural.borda-espessura",
-      "structural.espaco-xp",
-      "structural.foco-espessura",
-      "semantic.borda-foco",
-      "structural.foco-deslocamento",
-      "structural.raio-xp",
-      "structural.controle-compacto",
-      "structural.raio-circular"
+      "structural.border-width",
+      "structural.space-2xs",
+      "structural.focus-width",
+      "semantic.border-focus",
+      "structural.focus-offset",
+      "structural.radius-2xs",
+      "structural.control-compact",
+      "structural.radius-full"
     ]
   },
   "variantTokenMap": {
-    "note": "Mesmo esquema de determinismo do Button: sufixo do token em português concorda em feminino/forma própria (erro, sucesso, aviso, info); valor da prop em inglês (error, success, warning, info). 'warning'→'aviso' é o único par que não é cognato — atenção especial. 'neutral' é exceção deliberada ao padrão de sufixo (ver decisions): usa icone-secundario/texto-primario diretamente, não 'icone-neutro'/'texto-neutro' (tokens que não existem).",
+    "note": "Mesmo esquema de determinismo do Button: sufixo do token em português concorda em feminino/forma própria (erro, sucesso, aviso, info); valor da prop em inglês (error, success, warning, info). 'warning'→'aviso' é o único par que não é cognato — atenção especial. 'neutral' é exceção deliberada ao padrão de sufixo (ver decisions): usa icon-secondary/text-primary diretamente, não 'icone-neutro'/'texto-neutro' (tokens que não existem).",
     "info": "info",
     "success": "sucesso",
     "warning": "aviso",
@@ -190,18 +190,18 @@
     "4 intents (info/success/warning/error) mapeiam direto pras 4 famílias 'Sinalização' que já existem em tokens.json — nenhum token novo de cor foi criado, só trazidos pro tokens.css. As famílias apoio-1/apoio-2 também existem no tokens.json mas não têm significado universal de status (são tons de categoria/marca, não 'isso deu certo/errado') — ficaram fora deste contrato; usar Alert pra 'apoio' não tem semântica clara. Se surgir um caso real, é decisão nova.",
     "role dinâmica por intent: 'alert' (interrompe, aria-live assertivo) só pra error/warning, que precisam de atenção imediata — ex.: 'usuário ou senha inválidos' depois de um submit. 'status' (aria-live polido) pra info/success, que não devem cortar o que a pessoa está fazendo no meio.",
     "Contraste testado texto-do-intent CONTRA o fundo tintado do MESMO intent (não contra branco, que seria um teste artificial já que o Alert nunca aparece sobre fundo branco puro): erro 7.32:1 (AAA), sucesso 6.87:1 (AA), aviso 4.90:1 (AA — o mais apertado, não reduzir peso do texto ali), info 6.84:1 (AA).",
-    "Título usa type-style.texto-m-forte (negrito, token de tipografia dedicado que já existe em tokens.json) — não é font-weight cru aplicado por fora.",
+    "Título usa type-style.body-md-strong (negrito, token de tipografia dedicado que já existe em tokens.json) — não é font-weight cru aplicado por fora.",
     "dismissible/onDismiss: Alert é 100% controlado, como todo o resto do harness (TextField/value, Checkbox/checked) — não guarda estado próprio de 'estou visível'. onDismiss só avisa; remover da árvore é responsabilidade de quem consome.",
     "Ícone por intent é fixo (não é uma prop customizável) — info→'info', success→'check-circle', warning→'warning-circle', error→'x-circle', neutral→'info' (mesmo glifo do info, ver decision abaixo) — mantém o registro fechado do Icon e a consistência visual entre todos os usos de Alert no produto.",
-    "REVISADO — contorno (border-color) de info/success/warning/error trocado da cor 'crua' (ex.: borda-erro #eb5757, bem saturada) pra color-mix(in srgb, var(--borda-X) 35%, var(--fundo-X)) — mistura a mesma cor semântica com o próprio fundo tintado do Alert, produzindo um contorno bem mais sutil (mesmo tom, muito menos saturado) sem inventar nenhum token de cor novo. Pedido explícito do usuário ('cores genéricas e sem graça, contorno mais sutil melhoraria'). Mesma técnica (color-mix sobre tokens existentes) já usada em outros lugares do harness (ex.: hover do botão de fechar deste próprio Alert).",
-    "Intent 'neutral' adicionado a pedido do usuário — fundo cinza claro (fundo-secundario) + texto escuro (texto-primario), pra mensagem de contexto sem carga de status (nem erro, nem sucesso, nem aviso, nem info). Ícone reaproveita o glifo de 'info' (só muda a cor, pra icone-secundario) — não existe um glifo 'neutro' que faça sentido ter separado, e a regra de 'ícone nunca é opcional' (a11y.notes) continua valendo. Contorno usa borda-base diretamente (já é um cinza neutro, sem saturação pra suavizar via color-mix como os outros 4 intents).",
+    "REVISADO — contorno (border-color) de info/success/warning/error trocado da cor 'crua' (ex.: border-error #eb5757, bem saturada) pra color-mix(in srgb, var(--border-X) 35%, var(--surface-X)) — mistura a mesma cor semântica com o próprio fundo tintado do Alert, produzindo um contorno bem mais sutil (mesmo tom, muito menos saturado) sem inventar nenhum token de cor novo. Pedido explícito do usuário ('cores genéricas e sem graça, contorno mais sutil melhoraria'). Mesma técnica (color-mix sobre tokens existentes) já usada em outros lugares do harness (ex.: hover do botão de fechar deste próprio Alert).",
+    "Intent 'neutral' adicionado a pedido do usuário — fundo cinza claro (surface-secondary) + texto escuro (text-primary), pra mensagem de contexto sem carga de status (nem erro, nem sucesso, nem aviso, nem info). Ícone reaproveita o glifo de 'info' (só muda a cor, pra icon-secondary) — não existe um glifo 'neutro' que faça sentido ter separado, e a regra de 'ícone nunca é opcional' (a11y.notes) continua valendo. Contorno usa border-default diretamente (já é um cinza neutro, sem saturação pra suavizar via color-mix como os outros 4 intents).",
     "AJUSTADO a pedido do usuário — nova prop 'action' opcional ({ label, onAction }), pra casos como Datatable precisar de um Alert com uma ação curta embutida (ver contratos/datatable.contract.json, decisions, colunas ocultas). Renderizada como <button> em texto sublinhado, cor=currentColor (herda a cor de texto do intent ativo, sem token extra) — não é um Button do harness (variant='link') porque Button tem padding/altura pensados pra ficar fora de contexto de texto corrido; aqui a ação precisa ler como parte da frase, não como um controle separado flutuando ao lado. Alert continua 100% controlado: onAction só avisa, quem decide o que fazer (ex.: restaurar colunas) é responsabilidade de quem consome, mesmo racional já usado em onDismiss.",
     "AJUSTADO a pedido do usuário — description e action ficam na MESMA linha (flex row, justify-content:space-between, action alinhado à direita), não mais empilhados verticalmente. Motivo: o caso de uso real (Datatable, colunas ocultas) pedia um alerta de uma linha só, sem quebra — o layout anterior (action abaixo da descrição, alinhado à esquerda) ocupava uma segunda linha sem necessidade quando a descrição é curta o bastante pra caber ao lado da ação. Quando title também está presente, ele continua numa linha própria acima (title nunca teve layout inline com a ação, isso não mudou).",
     "ADOTADO (aproximação ao AuroraDS, Feedback / Alerta em tela e Snackbar) — botão de fechar circular com fundo translúcido da própria cor do texto (12%, 22% no hover), em vez do X solto. O alvo continua 28px.",
     "MANTIDO — intenções, cores tintadas com borda suave (secundário do Aurora) e ação em texto; o Aurora tem ainda a versão primária com fundo sólido, que no Selene é o Toast. Contraste do texto sobre o fundo de cada intenção já medido.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "2026-12-17 — nova prop emphasis ('subtle' padrão, 'strong') a pedido do Design: fundo sólido seguindo a lógica do Toast (fundo-*-forte + texto-invertido; aviso com texto-escuro-fixo). Neutro usa fundo-invertido. Aviso tem borda texto-aviso e neutro borda icone-secundario pra manter 3:1 com o fundo da página. Substitui a ideia de que fundo sólido é exclusivo do Toast: a diferença entre os dois é persistência, não cor. Continua em Validação.",
-    "2026-12-17 — aviso forte em amarelo mais claro (borda-aviso, o mesmo do Badge).",
+    "2026-12-17 — nova prop emphasis ('subtle' padrão, 'strong') a pedido do Design: fundo sólido seguindo a lógica do Toast (surface-*-strong + text-inverse; aviso com text-fixed-dark). Neutro usa surface-inverse. Aviso tem borda text-warning e neutro borda icon-secondary pra manter 3:1 com o fundo da página. Substitui a ideia de que fundo sólido é exclusivo do Toast: a diferença entre os dois é persistência, não cor. Continua em Validação.",
+    "2026-12-17 — aviso forte em amarelo mais claro (border-warning, o mesmo do Badge).",
     "AJUSTADO a pedido do usuário — a cor forte passa a ser a principal (padrão) e a clara vira 'Sutil'; a prop emphasis dá lugar a subtle. Telas que já usavam o Alert receberam subtle para não mudar de aparência.",
     "AJUSTADO a pedido do usuário — o botão de fechar perde o fundo cinza em repouso; o fundo translúcido aparece só no hover.",
     "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
@@ -209,6 +209,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos/Sinalização, Bordas/Sinalização, Textos/Sinalização, Ícones/Sinalização), Estrutural (raio-pp, espaco-pp/m, icone-medio), Tipografia Estilo (texto-m, texto-m-forte)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos/Sinalização, Bordas/Sinalização, Textos/Sinalização, Ícones/Sinalização), Estrutural (radius-xs, space-xs/m, icon-size-md), Tipografia Estilo (body-md, body-md-strong)"
   }
 }

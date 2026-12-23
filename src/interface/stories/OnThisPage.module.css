@@ -1,101 +1,101 @@
 .toc {
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 .title {
-  margin: 0 0 var(--espaco-pp);
-  font-size: var(--texto-micro-size);
+  margin: 0 0 var(--space-xs);
+  font-size: var(--caption-size);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--texto-secundario);
+  color: var(--text-secondary);
 }
 
 .list {
   list-style: none;
   margin: 0;
-  padding: 0 0 0 var(--espaco-pp);
-  border-left: 1px solid var(--borda-base);
+  padding: 0 0 0 var(--space-xs);
+  border-left: 1px solid var(--border-default);
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
 }
 
 .sub {
-  padding-left: var(--espaco-pp);
+  padding-left: var(--space-xs);
 }
 
 .subsub {
-  padding-left: var(--espaco-m);
+  padding-left: var(--space-md);
 }
 
 /* Links discretos: o Link do SDK é verde por padrão; num índice de página todos verdes
    competem com o conteúdo. Só a seção atual ganha cor e peso. */
 .toc a {
-  color: var(--texto-secundario);
+  color: var(--text-secondary);
   font-weight: 400;
 }
 
 .toc a:hover {
-  color: var(--texto-primario);
+  color: var(--text-primary);
 }
 
 .toc a[aria-current="page"] {
-  color: var(--acao-link-texto);
+  color: var(--action-link-text);
   font-weight: 600;
 }
 
 /* Usa tokens no índice expandido; as páginas sem opt-in preservam o estilo. */
 .expanded {
-  font-size: var(--texto-p-size);
+  font-size: var(--body-sm-size);
 }
 
 .expanded .title {
-  font-family: var(--texto-micro-forte-family);
-  font-size: var(--texto-micro-forte-size);
-  font-weight: var(--texto-micro-forte-weight);
+  font-family: var(--caption-strong-family);
+  font-size: var(--caption-strong-size);
+  font-weight: var(--caption-strong-weight);
 }
 
 .expanded .list {
-  border-left-width: var(--borda-espessura);
+  border-left-width: var(--border-width);
 }
 
 .expanded a {
-  min-height: var(--alvo-minimo);
+  min-height: var(--target-min);
   margin-block: 0;
-  font-weight: var(--texto-p-weight);
+  font-weight: var(--body-sm-weight);
 }
 
 .expanded a[aria-current="page"] {
-  font-weight: var(--texto-m-forte-weight);
+  font-weight: var(--body-md-strong-weight);
 }
 
 .expanded a:focus-visible {
-  outline-offset: var(--foco-deslocamento);
+  outline-offset: var(--focus-offset);
 }
 
 /* Grupo que abre e fecha (ano e mês nas Notas de versão): mesma cara dos links do índice. */
 .toggle {
   display: inline-flex;
   align-items: center;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   width: 100%;
-  min-height: var(--alvo-minimo);
+  min-height: var(--target-min);
   padding: 0;
   border: none;
   background: none;
   cursor: pointer;
   font: inherit;
   text-align: left;
-  color: var(--texto-secundario);
+  color: var(--text-secondary);
 }
 
 .toggle:hover {
-  color: var(--texto-primario);
+  color: var(--text-primary);
 }
 
 .toggle:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline: var(--focus-width) solid var(--border-focus);
   outline-offset: 2px;
 }

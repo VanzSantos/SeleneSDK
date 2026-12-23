@@ -5,16 +5,16 @@
   height: 100vh;
   display: flex;
   overflow: hidden;
-  background: var(--fundo-superficie);
-  font-family: var(--texto-m-family);
+  background: var(--surface-default);
+  font-family: var(--body-md-family);
 }
 
 .pageEmbedded {
   height: 100%;
   display: flex;
   overflow: hidden;
-  background: var(--fundo-superficie);
-  font-family: var(--texto-m-family);
+  background: var(--surface-default);
+  font-family: var(--body-md-family);
 }
 
 /* AJUSTADO a pedido do usuário — mesma foto do LoginScreen (casal de idosos
@@ -33,8 +33,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--fundo-superficie);
-  padding: var(--espaco-xgg);
+  background: var(--surface-default);
+  padding: var(--space-3xl);
   box-sizing: border-box;
   overflow-y: auto;
 }
@@ -44,27 +44,27 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   width: 100%;
   max-width: 360px;
   box-sizing: border-box;
 }
 
 .title {
-  margin: var(--espaco-pp) 0 0;
-  color: var(--texto-primario);
-  font-family: var(--texto-m-forte-family);
-  font-size: var(--titulo-p-size);
+  margin: var(--space-xs) 0 0;
+  color: var(--text-primary);
+  font-family: var(--body-md-strong-family);
+  font-size: var(--heading-sm-size);
   font-weight: 700;
   line-height: 1.3;
 }
 
 .description {
-  margin: 0 0 var(--espaco-p);
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  line-height: var(--texto-p-line-height);
+  margin: 0 0 var(--space-sm);
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  line-height: var(--body-sm-line-height);
 }
 
 @media (min-width: 1440px) {
@@ -81,6 +81,6 @@
 
   .formPanel {
     max-width: none;
-    padding: var(--espaco-g);
+    padding: var(--space-lg);
   }
 }

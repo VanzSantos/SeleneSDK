@@ -10,16 +10,16 @@
    font-family manualmente no próprio conteúdo. */
 .popover {
   z-index: 1000;
-  background: var(--fundo-superficie);
-  border: var(--borda-espessura) solid var(--borda-base);
-  border-radius: var(--raio-pp);
-  box-shadow: var(--sombra-p);
-  padding: var(--espaco-pp);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  background: var(--surface-default);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-xs);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 .dark {
-  background: var(--fundo-invertido);
-  border-color: var(--fundo-invertido);
+  background: var(--surface-inverse);
+  border-color: var(--surface-inverse);
 }

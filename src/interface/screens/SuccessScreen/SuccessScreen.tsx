@@ -24,7 +24,7 @@ export function SuccessScreen({
 
       <div className={styles.formPanel}>
         <div className={styles.content}>
-          <Icon name="check-circle" size="extraLarge" color="var(--icone-sucesso)" decorative />
+          <Icon name="check-circle" size="extraLarge" color="var(--icon-success)" decorative />
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.description}>{description}</p>
           <Button variant="primary" label={actionLabel} onPress={onAction} />

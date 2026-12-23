@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "data-entry",
   contractFile: "contratos/date-picker.contract.json",
   dependencies: ["Calendar", "FieldLabel", "HelperText", "Icon"],
-  tokensSummary: ["semantic.borda-base/erro/inativo", "structural.raio-pp", "type-style.texto-m"],
+  tokensSummary: ["semantic.border-default/erro/inativo", "structural.radius-xs", "type-style.body-md"],
   description: "Campo de texto que abre o Calendar num popover ancorado — data única ou intervalo (dois campos independentes, Início/Fim). Ícone de calendário à esquerda do trigger (showIcon=false esconde). hideLabel omite o FieldLabel visível sem perder o nome acessível (vira aria-label).",
   code: `<DatePicker label="Data de entrega" value={data} onChange={setData} />
 <DatePicker label="Período" range value={intervalo} onChange={setIntervalo} />`,

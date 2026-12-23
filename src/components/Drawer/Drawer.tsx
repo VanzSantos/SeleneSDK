@@ -106,7 +106,7 @@ export function Drawer({
                 onClick={onClose}
                 aria-label="Fechar"
               >
-                <Icon name="x" size="small" color="var(--texto-secundario)" />
+                <Icon name="x" size="small" color="var(--text-secondary)" />
               </button>
             )}
           </div>

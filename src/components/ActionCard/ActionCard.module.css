@@ -6,11 +6,11 @@
 
 .header {
   /* altura dos utilitários, para os títulos alinharem entre cards com e sem eles */
-  min-height: var(--controle-compacto);
+  min-height: var(--control-compact);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--espaco-p);
+  margin-bottom: var(--space-sm);
 }
 
 .icon {
@@ -21,85 +21,85 @@
 .utilities {
   display: flex;
   align-items: center;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
 }
 
 .utilityButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--controle-compacto);
-  height: var(--controle-compacto);
+  width: var(--control-compact);
+  height: var(--control-compact);
   background: none;
   border: none;
-  border-radius: var(--raio-xp);
+  border-radius: var(--radius-2xs);
   cursor: pointer;
 }
 
 .utilityButton:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .utilityButton:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .title {
   display: block;
-  margin-bottom: var(--espaco-xp);
-  color: var(--texto-primario);
-  font-family: var(--texto-m-forte-family);
-  font-size: var(--texto-m-forte-size);
-  font-weight: var(--texto-m-forte-weight);
-  line-height: var(--texto-m-forte-line-height);
+  margin-bottom: var(--space-2xs);
+  color: var(--text-primary);
+  font-family: var(--body-md-strong-family);
+  font-size: var(--body-md-strong-size);
+  font-weight: var(--body-md-strong-weight);
+  line-height: var(--body-md-strong-line-height);
 }
 
 .description {
   display: block;
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--texto-p-weight);
-  line-height: var(--texto-p-line-height);
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--body-sm-weight);
+  line-height: var(--body-sm-line-height);
 }
 
 .status {
   display: flex;
   align-items: center;
-  gap: var(--espaco-xp);
-  margin-top: var(--espaco-p);
+  gap: var(--space-2xs);
+  margin-top: var(--space-sm);
 }
 
 .statusDot {
-  width: var(--espaco-pp);
-  height: var(--espaco-pp);
-  border-radius: var(--raio-circular);
-  background: var(--icone-inativo);
+  width: var(--space-xs);
+  height: var(--space-xs);
+  border-radius: var(--radius-full);
+  background: var(--icon-disabled);
 }
 
 .statusActive {
-  background: var(--acao-primaria);
+  background: var(--action-primary);
 }
 
 .statusLabel {
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--texto-p-weight);
-  line-height: var(--texto-p-line-height);
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--body-sm-weight);
+  line-height: var(--body-sm-line-height);
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
   /* margin-top: auto (em vez de um valor fixo) empurra as ações pro fim do card sempre
      que o card for esticado além do necessário pro próprio conteúdo (ex.: grid com
      align-items: stretch e cards vizinhos mais altos) — cria o espaço em branco entre o
      texto e o(s) botão(ões) em vez de deixá-lo sobrar embaixo dos botões. */
   margin-top: auto;
-  padding-top: var(--espaco-m);
+  padding-top: var(--space-md);
 }
 
 /* Variação ilustrada: texto à esquerda, desenho à direita */
@@ -107,7 +107,7 @@
   container-type: inline-size;
   display: flex;
   align-items: stretch;
-  gap: var(--espaco-g);
+  gap: var(--space-lg);
   height: 100%;
 }
 

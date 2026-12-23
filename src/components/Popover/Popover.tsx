@@ -27,7 +27,7 @@ export interface PopoverProps {
   /** Estado controlado (opcional) — só necessário quando o consumidor precisa fechar o painel programaticamente (ex.: após selecionar um item de menu). Sem isso, o estado é interno (padrão). */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** 'light' (padrão) = painel claro de sempre. 'dark' = fundo-invertido, pra gatilhos que já vivem numa superfície escura (ex.: CallControlBar) — o conteúdo (content) continua responsável por usar cores de texto claras, o Popover só resolve o fundo/borda do painel. */
+  /** 'light' (padrão) = painel claro de sempre. 'dark' = surface-inverse, pra gatilhos que já vivem numa superfície escura (ex.: CallControlBar) — o conteúdo (content) continua responsável por usar cores de texto claras, o Popover só resolve o fundo/borda do painel. */
   tone?: PopoverTone;
 }
 

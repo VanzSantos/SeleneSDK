@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "action",
   contractFile: "contratos/breadcrumb.contract.json",
   dependencies: ["Link", "Icon"],
-  tokensSummary: ["semantic.acao-link-texto (itens)", "semantic.texto-primario (atual)", "semantic.icone-secundario (separador)"],
+  tokensSummary: ["semantic.action-link-text (itens)", "semantic.text-primary (atual)", "semantic.icon-secondary (separador)"],
   description: "Trilha hierárquica de navegação. O último item é sempre a página atual, nunca um link, mesmo que venha com href.",
   code: `<Breadcrumb items={[
   { label: "Início", href: "/" },

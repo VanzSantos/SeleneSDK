@@ -22,7 +22,7 @@
       ],
       "default": "medium",
       "required": false,
-      "description": "Mesma escala do Icon (structural.icone-*), pra alinhar visualmente quando Spinner substitui um Icon (ex.: dentro do Button)."
+      "description": "Mesma escala do Icon (structural.icon-size-*), pra alinhar visualmente quando Spinner substitui um Icon (ex.: dentro do Button)."
     },
     {
       "name": "thickness",
@@ -39,7 +39,7 @@
       "name": "color",
       "type": "string",
       "required": true,
-      "description": "Token semântico de cor, já resolvido para um valor CSS (ex.: 'var(--acao-carregando-texto)'). Sempre explícito — mesma decisão do Icon, nunca herdado via currentColor implícito."
+      "description": "Token semântico de cor, já resolvido para um valor CSS (ex.: 'var(--action-loading-text)'). Sempre explícito — mesma decisão do Icon, nunca herdado via currentColor implícito."
     },
     {
       "name": "decorative",
@@ -62,20 +62,20 @@
   ],
   "tokensAllowed": {
     "color": [
-      "semantic.acao-carregando-texto",
-      "semantic.acao-primaria-texto",
-      "semantic.acao-neutra-texto",
-      "semantic.acao-sutil-texto",
-      "semantic.acao-destrutiva-texto",
-      "semantic.icone-secundario",
-      "semantic.texto-invertido",
-      "semantic.texto-secundario"
+      "semantic.action-loading-text",
+      "semantic.action-primary-text",
+      "semantic.action-neutral-text",
+      "semantic.action-subtle-text",
+      "semantic.action-destructive-text",
+      "semantic.icon-secondary",
+      "semantic.text-inverse",
+      "semantic.text-secondary"
     ],
     "size": [
-      "structural.icone-pequeno",
-      "structural.icone-medio",
-      "structural.icone-grande",
-      "structural.icone-extra-grande"
+      "structural.icon-size-sm",
+      "structural.icon-size-md",
+      "structural.icon-size-lg",
+      "structural.icon-size-xl"
     ]
   },
   "a11y": {
@@ -107,14 +107,14 @@
   ],
   "decisions": [
     "Extraído do Button: state=loading usava um <span> com CSS inline, sem contrato — essa dívida estava sinalizada em contratos/button.contract.json desde a auditoria de contraste. Agora Button consome este átomo.",
-    "Reaproveita a escala de tamanho do Icon (structural.icone-*) em vez de criar uma nova — Spinner substitui visualmente um Icon (ou o par leftIcon+label+rightIcon) na maioria dos usos, então faz sentido casar o tamanho.",
-    "Tamanho dentro do Button corrigido de 16px fixo (não documentado, não batia com nenhum token) para size='medium' (structural.icone-medio, 20px) — mesmo tamanho que leftIcon/rightIcon já usam no Button, resolvendo uma inconsistência visual que existia na implementação ad hoc.",
+    "Reaproveita a escala de tamanho do Icon (structural.icon-size-*) em vez de criar uma nova — Spinner substitui visualmente um Icon (ou o par leftIcon+label+rightIcon) na maioria dos usos, então faz sentido casar o tamanho.",
+    "Tamanho dentro do Button corrigido de 16px fixo (não documentado, não batia com nenhum token) para size='medium' (structural.icon-size-md, 20px) — mesmo tamanho que leftIcon/rightIcon já usam no Button, resolvendo uma inconsistência visual que existia na implementação ad hoc.",
     "Espessura do traço fixa em 2px e duração da animação fixa em 0.6s linear — não são tokens. Não existe coleção de tokens de movimento/duração no tokens.json hoje (settado 'Estrutural' só cobre raio/espaço/ícone/foco). Se o design system adotar tokens de motion no futuro (ex.: 'estrutural.duracao-*'), migrar este valor pra lá.",
     "Sem 'trilho' de fundo (ring de segunda cor por trás do arco) — mantido no mesmo desenho simples de um único tom com um segmento transparente, que já era o padrão usado (e aprovado) dentro do Button. Reavaliar se surgir um caso de uso onde isso não seja legível o bastante (ex.: fundo com pouco contraste).",
-    "REVISADO — auditoria de contratos (2026-08-28) encontrou 2 tokens fantasma na whitelist de cor (semantic.icone-primario, semantic.icone-invertido): nenhum dos 2 existe em tokens.css nem é usado em nenhum consumidor real do Spinner (grep confirma que só acao-carregando-texto é usado, dentro do Button). Removidos; semantic.texto-invertido entrou no lugar (cor real e existente pra um spinner sobre fundo escuro, ex.: dentro de um Button variant='destructive'/'primary' ou de uma superfície fundo-invertido), icone-secundario mantido como opção genérica válida.",
-    "AJUSTADO a pedido do usuário — Fase 1: removida a variante Button secondary verde antes de reutilizar o nome. Gatilhos auxiliares de DatatableDemo e ConfirmDialogDemo migrados para subtle; sem ação principal ambígua. Removidos acao-secundaria-sobreposta/pressionada/texto sem consumo restante e suas entradas em whitelists. acao-secundaria base preservado por CallControlBar; subtle e seus tokens cinza permanecem nesta fase. Histórico, onPress e type preservados.",
-    "AJUSTADO a pedido do usuário — whitelist inclui semantic.texto-secundario, já usado pelo Button no Spinner de loading sobre semantic.acao-carregando. Button passa size=large (structural.icone-grande, 24px) e mantém aria-busy no botão; Spinner permanece decorativo. Correção documental, sem alterar a implementação do Spinner compartilhado, os tokens ou o comportamento. Histórico preservado.",
-    "AJUSTADO a pedido do usuário — Button volta a size=medium (structural.icone-medio, 20px) no Spinner de loading, mantendo texto-secundario, aria-busy e dimensões do botão. Spinner compartilhado e tokens inalterados; decisão anterior preservada como histórico.",
+    "REVISADO — auditoria de contratos (2026-08-28) encontrou 2 tokens fantasma na whitelist de cor (semantic.icon-primary, semantic.icon-inverse): nenhum dos 2 existe em tokens.css nem é usado em nenhum consumidor real do Spinner (grep confirma que só action-loading-text é usado, dentro do Button). Removidos; semantic.text-inverse entrou no lugar (cor real e existente pra um spinner sobre fundo escuro, ex.: dentro de um Button variant='destructive'/'primary' ou de uma superfície surface-inverse), icon-secondary mantido como opção genérica válida.",
+    "AJUSTADO a pedido do usuário — Fase 1: removida a variante Button secondary verde antes de reutilizar o nome. Gatilhos auxiliares de DatatableDemo e ConfirmDialogDemo migrados para subtle; sem ação principal ambígua. Removidos action-secondary-hover/pressionada/texto sem consumo restante e suas entradas em whitelists. action-secondary base preservado por CallControlBar; subtle e seus tokens cinza permanecem nesta fase. Histórico, onPress e type preservados.",
+    "AJUSTADO a pedido do usuário — whitelist inclui semantic.text-secondary, já usado pelo Button no Spinner de loading sobre semantic.action-loading. Button passa size=large (structural.icon-size-lg, 24px) e mantém aria-busy no botão; Spinner permanece decorativo. Correção documental, sem alterar a implementação do Spinner compartilhado, os tokens ou o comportamento. Histórico preservado.",
+    "AJUSTADO a pedido do usuário — Button volta a size=medium (structural.icon-size-md, 20px) no Spinner de loading, mantendo text-secondary, aria-busy e dimensões do botão. Spinner compartilhado e tokens inalterados; decisão anterior preservada como histórico.",
     "AJUSTADO (aproximação ao AuroraDS, AB#168097) — o Loading circular do Aurora é um anel com trilha clara e um arco de pontas arredondadas que gira. O Spinner era um anel de 2px com um quarto transparente. Agora: SVG com trilha (a cor do spinner a 25%) e arco de pontas arredondadas que cresce e encolhe enquanto gira (1,4s). A cor continua explícita e vinda do consumidor (--spinner-color).",
     "ADOTADO — prop `thickness` (thin | medium), vinda dos estilos Thin e medium do Aurora. A espessura é em unidades do viewBox, então escala com o tamanho.",
     "ADOTADO — prefers-reduced-motion: sem o arco que cresce e encolhe, arco fixo girando a 3,2s. O carregamento continua perceptível sem a animação rápida.",
@@ -124,6 +124,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/*-texto, Ícones), Estrutural (icone-pequeno/medio/grande/extra-grande)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/*-texto, Ícones), Estrutural (icon-size-sm/medio/grande/extra-grande)"
   }
 }

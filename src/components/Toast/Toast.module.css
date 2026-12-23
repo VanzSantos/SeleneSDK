@@ -1,13 +1,13 @@
 .toast {
   display: flex;
   align-items: flex-start;
-  gap: var(--espaco-pp);
-  padding: var(--espaco-m);
-  border: var(--borda-espessura) solid transparent;
-  border-radius: var(--raio-pp);
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-xs);
   box-sizing: border-box;
   width: 360px;
-  max-width: calc(100vw - var(--espaco-gg));
+  max-width: calc(100vw - var(--space-xl));
 }
 
 .content {
@@ -15,14 +15,14 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
 }
 
 .message {
-  font-family: var(--texto-m-family);
-  font-size: var(--texto-m-size);
-  font-weight: var(--texto-m-weight);
-  line-height: var(--texto-m-line-height);
+  font-family: var(--body-md-family);
+  font-size: var(--body-md-size);
+  font-weight: var(--body-md-weight);
+  line-height: var(--body-md-line-height);
 }
 
 .action {
@@ -33,15 +33,15 @@
   cursor: pointer;
   color: inherit;
   text-decoration: underline;
-  font-family: var(--texto-rotulo-botao-family);
-  font-size: var(--texto-rotulo-botao-size);
-  font-weight: var(--texto-rotulo-botao-weight);
-  line-height: var(--texto-rotulo-botao-line-height);
+  font-family: var(--label-button-family);
+  font-size: var(--label-button-size);
+  font-weight: var(--label-button-weight);
+  line-height: var(--label-button-line-height);
 }
 
 .action:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .dismissButton {
@@ -49,10 +49,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--controle-compacto);
-  height: var(--controle-compacto);
+  width: var(--control-compact);
+  height: var(--control-compact);
   border: none;
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
   /* botão circular com fundo translúcido, como no AuroraDS */
   background: color-mix(in srgb, currentColor 12%, transparent);
   cursor: pointer;
@@ -63,38 +63,38 @@
 }
 
 .dismissButton:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .info {
-  background: var(--fundo-info-forte);
-  border-color: var(--fundo-info-forte);
-  color: var(--texto-invertido);
+  background: var(--surface-info-strong);
+  border-color: var(--surface-info-strong);
+  color: var(--text-inverse);
 }
 
 .success {
-  background: var(--fundo-sucesso-forte);
-  border-color: var(--fundo-sucesso-forte);
-  color: var(--texto-invertido);
+  background: var(--surface-success-strong);
+  border-color: var(--surface-success-strong);
+  color: var(--text-inverse);
 }
 
 .warning {
-  background: var(--borda-aviso);
+  background: var(--border-warning);
   /* o amarelo sozinho não chega a 3:1 contra a página */
-  border-color: var(--texto-aviso);
-  color: var(--texto-escuro-fixo);
+  border-color: var(--text-warning);
+  color: var(--text-fixed-dark);
 }
 
 .error {
-  background: var(--fundo-erro-forte);
-  border-color: var(--fundo-erro-forte);
-  color: var(--texto-invertido);
+  background: var(--surface-error-strong);
+  border-color: var(--surface-error-strong);
+  color: var(--text-inverse);
 }
 
 /* elevação só no tema claro (no escuro a sombra não aparece) */
 .toast {
-  box-shadow: var(--sombra-m);
+  box-shadow: var(--shadow-md);
 }
 
 :root[data-theme="dark"] .toast {

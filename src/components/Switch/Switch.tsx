@@ -87,7 +87,7 @@ export function Switch({
       {helpText && (
         <Tooltip text={helpText}>
           <button type="button" className={styles.help} aria-label={`Ajuda: ${label ?? accessibleLabel}`}>
-            <Icon name="info" size="medium" color="var(--icone-secundario)" />
+            <Icon name="info" size="medium" color="var(--icon-secondary)" />
           </button>
         </Tooltip>
       )}

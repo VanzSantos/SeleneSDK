@@ -1,9 +1,9 @@
 /* Ilustrações de exemplo da variação ilustrada do ActionCard. Só formas e tokens:
    acompanham o tema e não carregam texto. */
-const FRAME = { fill: "var(--fundo-superficie)", stroke: "var(--borda-base)", strokeWidth: 1.5 };
-const LINE = { fill: "var(--fundo-secundario)" };
-const SOFT = { fill: "var(--acao-primaria-transparente)" };
-const STRONG = { fill: "var(--acao-primaria)" };
+const FRAME = { fill: "var(--surface-default)", stroke: "var(--border-default)", strokeWidth: 1.5 };
+const LINE = { fill: "var(--surface-secondary)" };
+const SOFT = { fill: "var(--action-primary-transparent)" };
+const STRONG = { fill: "var(--action-primary)" };
 
 export function ContactsIllustration() {
   return (
@@ -12,7 +12,7 @@ export function ContactsIllustration() {
       {[36, 70, 104].map((y, i) => (
         <g key={y}>
           <circle cx="44" cy={y} r="11" {...(i === 0 ? SOFT : LINE)} />
-          <circle cx="44" cy={y} r="4" {...(i === 0 ? STRONG : { fill: "var(--borda-base)" })} />
+          <circle cx="44" cy={y} r="4" {...(i === 0 ? STRONG : { fill: "var(--border-default)" })} />
           <rect x="64" y={y - 8} width={i === 1 ? 66 : 84} height="6" rx="3" {...LINE} />
           <rect x="64" y={y + 3} width={i === 1 ? 92 : 52} height="5" rx="2.5" {...LINE} />
         </g>
@@ -28,10 +28,10 @@ export function SignatureIllustration() {
       {[28, 42, 56, 70].map((y, i) => (
         <rect key={y} x="60" y={y} width={i % 2 ? 62 : 80} height="6" rx="3" {...LINE} />
       ))}
-      <path d="M62 106c8-16 14-14 12-2 8-10 14-10 14 0 6-8 14-8 24-2" fill="none" stroke="var(--acao-primaria)" strokeWidth="2.5" strokeLinecap="round" />
-      <rect x="60" y="114" width="80" height="1.5" {...{ fill: "var(--borda-base)" }} />
+      <path d="M62 106c8-16 14-14 12-2 8-10 14-10 14 0 6-8 14-8 24-2" fill="none" stroke="var(--action-primary)" strokeWidth="2.5" strokeLinecap="round" />
+      <rect x="60" y="114" width="80" height="1.5" {...{ fill: "var(--border-default)" }} />
       <circle cx="154" cy="112" r="18" {...STRONG} />
-      <path d="M146 112l6 6 11-12" fill="none" stroke="var(--acao-primaria-texto)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M146 112l6 6 11-12" fill="none" stroke="var(--action-primary-text)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

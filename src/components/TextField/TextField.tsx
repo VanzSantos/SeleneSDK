@@ -54,7 +54,7 @@ export function TextField({
   const disabled = state === "disabled";
   const readOnly = state === "readOnly";
   const error = state === "error";
-  const iconColor = disabled ? "var(--icone-inativo)" : "var(--icone-secundario)";
+  const iconColor = disabled ? "var(--icon-disabled)" : "var(--icon-secondary)";
 
   // Também fora do contrato original: rightIcon lá é só decorativo (Icon
   // nunca é clicável por si, forbidden do contratos/icon.contract.json).
@@ -123,7 +123,7 @@ export function TextField({
         {error && (
           // sinal de erro que não depende só da cor (WCAG 1.4.1); a mensagem
           // vem do helperText, então o ícone é decorativo
-          <Icon name="warning-circle" size="medium" color="var(--icone-erro)" />
+          <Icon name="warning-circle" size="medium" color="var(--icon-error)" />
         )}
         {isPassword ? (
           <button

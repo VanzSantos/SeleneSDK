@@ -1,10 +1,10 @@
 .stack {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-m);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-m-size);
-  color: var(--texto-primario);
+  gap: var(--space-md);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-md-size);
+  color: var(--text-primary);
 }
 
 .block {
@@ -13,41 +13,41 @@
 }
 
 .h3 {
-  margin: 0 0 var(--espaco-pp);
-  font-family: var(--texto-m-family);
-  font-size: var(--texto-m-forte-size);
+  margin: 0 0 var(--space-xs);
+  font-family: var(--body-md-family);
+  font-size: var(--body-md-strong-size);
   font-weight: 700;
 }
 
 .p {
-  margin: 0 0 var(--espaco-pp);
-  color: var(--texto-secundario);
-  line-height: var(--texto-m-line-height);
+  margin: 0 0 var(--space-xs);
+  color: var(--text-secondary);
+  line-height: var(--body-md-line-height);
 }
 
 .list {
   margin: 0;
-  padding-left: var(--espaco-m);
-  color: var(--texto-secundario);
-  line-height: var(--texto-m-line-height);
+  padding-left: var(--space-md);
+  color: var(--text-secondary);
+  line-height: var(--body-md-line-height);
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--texto-p-size);
+  font-size: var(--body-sm-size);
 }
 
 .table th,
 .table td {
-  padding: var(--espaco-pp) var(--espaco-p);
+  padding: var(--space-xs) var(--space-sm);
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid var(--borda-base);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .table th {
-  color: var(--texto-secundario);
+  color: var(--text-secondary);
   font-weight: 700;
 }
 
@@ -61,9 +61,9 @@
 .table code {
   font-family: "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.9em;
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
   padding: 1px 4px;
-  border-radius: var(--raio-xp);
+  border-radius: var(--radius-2xs);
 }
 
 .table td:nth-child(2) {
@@ -74,28 +74,50 @@
 .mark {
   display: inline-block;
   vertical-align: middle;
-  width: var(--espaco-pp);
-  height: var(--espaco-pp);
+  width: var(--space-xs);
+  height: var(--space-xs);
   box-sizing: border-box;
-  border-radius: var(--raio-circular);
-  color: var(--icone-secundario);
+  border-radius: var(--radius-full);
+  color: var(--icon-secondary);
 }
 
 .markRing {
-  border: var(--borda-espessura) solid var(--icone-secundario);
+  border: var(--border-width) solid var(--icon-secondary);
 }
 
 .markDot {
-  background: var(--icone-secundario);
+  background: var(--icon-secondary);
 }
 
 .markX {
   border-radius: 0;
-  background: var(--icone-secundario);
+  background: var(--icon-secondary);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1L1 7' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1L1 7' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 
 .markNone {
-  color: var(--texto-secundario);
+  color: var(--text-secondary);
+}
+
+.examples {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+}
+
+.examples li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+}
+
+.examples li > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex: 1 1 calc(var(--space-xl) * 7);
 }

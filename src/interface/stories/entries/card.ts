@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/card.contract.json",
   dependencies: [],
-  tokensSummary: ["semantic.fundo-superficie", "semantic.borda-base", "structural.espaco-p/g/gg", "structural.sombra-pp/p/m"],
+  tokensSummary: ["semantic.surface-default", "semantic.border-default", "structural.space-sm/g/gg", "structural.shadow-xs/p/m"],
   description: "Superfície genérica que agrupa conteúdo — sem slots fixos. elevation opcional (none=só borda, o padrão; low/medium sutis; high mais perceptível).",
   code: `<Card padding="large">
   <form onSubmit={salvar}>{/* campos */}</form>

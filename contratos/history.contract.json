@@ -8,8 +8,8 @@
   "whenNotToUse": "Progresso de um fluxo em andamento (Stepper); sequência curta e puramente ilustrativa sem autor nem agrupamento por dia (Timeline); notificações para o usuário agir (NotificationCenter); logs técnicos com milhares de linhas (Datatable).",
   "anatomy": [
     "Seção com nome acessível, contendo grupos por dia: título do dia (h2–h4) + lista (<ul>) de eventos",
-    "simple — linha: marcador suave de 32px (fundo-X claro, ícone na cor texto-X) + título em negrito + horário à direita + descrição opcional + 'Realizado por @usuário'; linhas separadas por divisor",
-    "detailed — cartão (borda-base, raio-m): marcador forte de 48px (fundo-X-forte, ícone branco) + título + horário em negrito à direita + descrição + caixa de alterações (campo: antes riscado → depois em negrito) + rodapé com Avatar, 'Realizado por @usuário' e etiqueta do tipo",
+    "simple — linha: marcador suave de 32px (surface-X claro, ícone na cor text-X) + título em negrito + horário à direita + descrição opcional + 'Realizado por @usuário'; linhas separadas por divisor",
+    "detailed — cartão (border-default, radius-md): marcador forte de 48px (surface-X-strong, ícone branco) + título + horário em negrito à direita + descrição + caixa de alterações (campo: antes riscado → depois em negrito) + rodapé com Avatar, 'Realizado por @usuário' e etiqueta do tipo",
     "Filtro por tipo (só detailed, quando há mais de um tipo): Chips 'Todos' + um por tipo, seleção única",
     "Botão 'Carregar mais' (opcional) ao fim; mensagem de vazio"
   ],
@@ -85,73 +85,73 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.icone-secundario",
-      "semantic.fundo-sucesso",
-      "semantic.fundo-aviso",
-      "semantic.fundo-erro",
-      "semantic.fundo-info",
-      "semantic.fundo-sucesso-forte",
-      "semantic.fundo-aviso-forte",
-      "semantic.fundo-erro-forte",
-      "semantic.icone-info"
+      "semantic.surface-default",
+      "semantic.surface-secondary",
+      "semantic.icon-secondary",
+      "semantic.surface-success",
+      "semantic.surface-warning",
+      "semantic.surface-error",
+      "semantic.surface-info",
+      "semantic.surface-success-strong",
+      "semantic.surface-warning-strong",
+      "semantic.surface-error-strong",
+      "semantic.icon-info"
     ],
     "border": [
-      "semantic.borda-base"
+      "semantic.border-default"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario",
-      "semantic.texto-sucesso",
-      "semantic.texto-aviso",
-      "semantic.texto-erro",
-      "semantic.texto-info",
-      "semantic.texto-invertido"
+      "semantic.text-primary",
+      "semantic.text-secondary",
+      "semantic.text-success",
+      "semantic.text-warning",
+      "semantic.text-error",
+      "semantic.text-info",
+      "semantic.text-inverse"
     ],
     "iconColor": [
-      "semantic.texto-invertido",
-      "semantic.texto-primario",
-      "semantic.icone-secundario",
-      "semantic.texto-sucesso",
-      "semantic.texto-aviso",
-      "semantic.texto-erro",
-      "semantic.texto-info"
+      "semantic.text-inverse",
+      "semantic.text-primary",
+      "semantic.icon-secondary",
+      "semantic.text-success",
+      "semantic.text-warning",
+      "semantic.text-error",
+      "semantic.text-info"
     ],
     "iconSize": [
-      "structural.icone-pequeno",
-      "structural.icone-medio"
+      "structural.icon-size-sm",
+      "structural.icon-size-md"
     ],
     "radius": [
-      "structural.raio-circular",
-      "structural.raio-pp",
-      "structural.raio-m"
+      "structural.radius-full",
+      "structural.radius-xs",
+      "structural.radius-md"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-m"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-md"
     ],
     "typography": [
-      "type-style.texto-p",
-      "type-style.texto-m-forte",
-      "type-style.texto-micro"
+      "type-style.body-sm",
+      "type-style.body-md-strong",
+      "type-style.caption"
     ],
     "complementares": [
-      "type-style.texto-m",
-      "structural.peso-negrito",
-      "structural.borda-espessura",
-      "structural.icone-extra-grande",
-      "structural.espaco-xg",
-      "structural.raio-xp",
-      "structural.foco-espessura",
-      "semantic.borda-foco",
-      "structural.foco-deslocamento",
-      "structural.alvo-minimo",
-      "semantic.acao-link-texto",
-      "semantic.texto-escuro-fixo",
-      "semantic.acao-primaria"
+      "type-style.body-md",
+      "structural.font-weight-bold",
+      "structural.border-width",
+      "structural.icon-size-xl",
+      "structural.space-2xl",
+      "structural.radius-2xs",
+      "structural.focus-width",
+      "semantic.border-focus",
+      "structural.focus-offset",
+      "structural.target-min",
+      "semantic.action-link-text",
+      "semantic.text-fixed-dark",
+      "semantic.action-primary"
     ]
   },
   "a11y": {
@@ -199,13 +199,13 @@
     "NOVO (pedido do usuário) — componente de Histórico com duas versões: 'simple' para sistemas em geral (linhas compactas, baixa densidade visual) e 'detailed' (cartões do Aurora › Histórico, com autor, alterações campo a campo e filtro por tipo).",
     "Referências: Aurora › Histórico (cartões com círculo colorido, título, horário, texto e 'Realizado por @usuário'; variações cadastro/usuário/segurança) e padrões de mercado — Linear/GitHub (agrupamento por dia, 'antes → depois' nas alterações), Stripe (log de eventos com autor) e Material (listas com ícone líder). Do mercado entra: grupo por dia, diff campo a campo e filtro por tipo. Não entra: edição inline, comentários e reações (isso é CommentComposer).",
     "Diferença para Timeline: Timeline é ilustrativa (marcadores ligados por linha, anexos, caixa de valor) e já tem variant='cards'; History é de dados reais de auditoria (agrupa por dia, tem autor estruturado, alterações e filtro). Timeline continua como está.",
-    "'simple' usa marcador suave (fundo-X claro + ícone texto-X) para não competir com o conteúdo da tela; 'detailed' usa marcador forte (fundo-X-forte + ícone branco, amarelo com ícone escuro) como no Aurora e na Timeline.",
+    "'simple' usa marcador suave (surface-X claro + ícone text-X) para não competir com o conteúdo da tela; 'detailed' usa marcador forte (surface-X-strong + ícone branco, amarelo com ícone escuro) como no Aurora e na Timeline.",
     "Datas e horas chegam formatadas (date, time) e o agrupamento só junta eventos SEGUIDOS com o mesmo `date`: quem usa ordena a lista e decide o rótulo ('Hoje', 'Ontem', '12 de dezembro').",
     "Paginação fica de fora: só o gancho onLoadMore ('Carregar mais'), porque a fonte dos dados (API, cursor) é de quem usa.",
     "Status em validação: os dois visuais dependem de aprovação do usuário.",
     "2026-12-17 — conteúdo longo (descrição acima de 140 caracteres ou mais de 2 alterações) fica resumido com 'Ver mais'; nova variant 'accordion', em que o título abre e fecha descrição e alterações.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — ACESSIBILIDADE — \"Ver mais\" com altura mínima alvo-minimo (P17). Volta para Validação.",
+    "2026-12-22 — ACESSIBILIDADE — \"Ver mais\" com altura mínima target-min (P17). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
     "2026-12-22 — CONTRATO (auditoria 6): 13 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."

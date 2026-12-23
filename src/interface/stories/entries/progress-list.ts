@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/progress-list.contract.json",
   dependencies: ["ProgressBar"],
-  tokensSummary: ["semantic.texto-secundario/primario", "structural.espaco-xp/pp/p", "type-style.texto-p"],
+  tokensSummary: ["semantic.text-secondary/primario", "structural.space-2xs/pp/p", "type-style.body-sm"],
   description: "Lista de barras de progresso rotuladas — rótulo em cima, barra + contagem embaixo. Pensada pra blocos de prioridade/status num dashboard (ex.: No prazo/Atenção/Urgente/Atrasado).",
   code: `<ProgressList items={[
   { label: "No prazo", value: 50, count: "50 Qt", variant: "neutral" },

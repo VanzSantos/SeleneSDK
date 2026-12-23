@@ -1,32 +1,32 @@
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   min-height: 32px;
   box-sizing: border-box;
-  padding: 0 var(--espaco-p);
-  border: var(--borda-espessura) solid transparent;
-  border-radius: var(--raio-circular);
-  font-family: var(--texto-p-forte-family);
-  font-size: var(--texto-p-forte-size);
-  font-weight: var(--texto-p-forte-weight);
-  line-height: var(--texto-p-forte-line-height);
+  padding: 0 var(--space-sm);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--body-sm-strong-family);
+  font-size: var(--body-sm-strong-size);
+  font-weight: var(--body-sm-strong-weight);
+  line-height: var(--body-sm-strong-line-height);
   transition: background-color 0.15s ease;
 }
 
 /* Adorno à esquerda: o ícone fica mais perto da borda; o avatar (24px) encosta
    no arredondamento, com espaço-xp de cada lado dentro dos 32px de altura. */
 .withIcon {
-  padding-inline-start: var(--espaco-pp);
+  padding-inline-start: var(--space-xs);
 }
 
 .withAvatar {
-  padding-inline-start: var(--espaco-xp);
+  padding-inline-start: var(--space-2xs);
 }
 
 /* O botão de remover (24px) já traz a sua área; o espaço à direita é só o resto. */
 .withRemove {
-  padding-inline-end: var(--espaco-xp);
+  padding-inline-end: var(--space-2xs);
 }
 
 .avatar {
@@ -48,13 +48,13 @@ button.label {
   align-self: stretch;
   display: inline-flex;
   align-items: center;
-  min-height: var(--alvo-minimo);
+  min-height: var(--target-min);
 }
 
 /* O foco do rótulo selecionável circunda o chip todo (pílula), não só o texto. */
 .chip:has(button.label:focus-visible) {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 button.label:focus-visible {
@@ -66,11 +66,11 @@ button.label:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--alvo-minimo);
-  height: var(--alvo-minimo);
+  width: var(--target-min);
+  height: var(--target-min);
   background: none;
   border: none;
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
   cursor: pointer;
 }
 
@@ -79,8 +79,8 @@ button.label:focus-visible {
 }
 
 .removeButton:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .removeButton:disabled,
@@ -89,82 +89,82 @@ button.label:disabled {
 }
 
 .neutral {
-  background: var(--fundo-secundario);
-  border-color: var(--borda-campo);
-  color: var(--texto-secundario);
+  background: var(--surface-secondary);
+  border-color: var(--border-field);
+  color: var(--text-secondary);
 }
 
 .info {
-  background: var(--fundo-info-forte);
-  border-color: var(--fundo-info-forte);
-  color: var(--texto-invertido);
+  background: var(--surface-info-strong);
+  border-color: var(--surface-info-strong);
+  color: var(--text-inverse);
 }
 
 .success {
-  background: var(--fundo-sucesso-forte);
-  border-color: var(--fundo-sucesso-forte);
-  color: var(--texto-invertido);
+  background: var(--surface-success-strong);
+  border-color: var(--surface-success-strong);
+  color: var(--text-inverse);
 }
 
 /* amarelo: dá 1,9:1 contra a página clara (WCAG 1.4.11), então no claro ganha borda mais
-   escura do mesmo tom (texto-aviso, 5,1:1); no escuro já dá 11:1 e a borda fica da cor do fundo. */
+   escura do mesmo tom (text-warning, 5,1:1); no escuro já dá 11:1 e a borda fica da cor do fundo. */
 .warning {
-  background: var(--borda-aviso);
-  border-color: var(--texto-aviso);
-  color: var(--texto-escuro-fixo);
+  background: var(--border-warning);
+  border-color: var(--text-warning);
+  color: var(--text-fixed-dark);
 }
 
 :root[data-theme="dark"] .warning {
-  border-color: var(--borda-aviso);
+  border-color: var(--border-warning);
 }
 
 .error {
-  background: var(--fundo-erro-forte);
-  border-color: var(--fundo-erro-forte);
-  color: var(--texto-invertido);
+  background: var(--surface-error-strong);
+  border-color: var(--surface-error-strong);
+  color: var(--text-inverse);
 }
 
 /* Selecionado = primário (verde sólido). Hover e pressionado usam os mesmos
    tokens do Button primary. */
 .selected {
-  background: var(--acao-primaria);
-  border-color: var(--acao-primaria);
-  color: var(--acao-primaria-texto);
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+  color: var(--action-primary-text);
 }
 
 .selected.interactive:hover {
-  background: var(--acao-primaria-sobreposta);
-  border-color: var(--acao-primaria-sobreposta);
+  background: var(--action-primary-hover);
+  border-color: var(--action-primary-hover);
 }
 
 .selected.interactive:active {
-  background: var(--acao-primaria-pressionada);
-  border-color: var(--acao-primaria-pressionada);
+  background: var(--action-primary-pressed);
+  border-color: var(--action-primary-pressed);
 }
 
-/* Secundário (selecionável, ainda desligado): verde claro derivado de acao-primaria
+/* Secundário (selecionável, ainda desligado): verde claro derivado de action-primary
    sobre a superfície (12% → 20% → 27%), então acompanha os dois temas. Texto na cor
    de link (verde); 4,6:1 no pior caso (pressionado, claro) e ≥ 7:1 no escuro. */
 .secondary {
-  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
+  background: color-mix(in srgb, var(--action-primary) 12%, var(--surface-default));
   /* borda cheia: o verde claro sozinho dá ~1,2:1 (claro) e ~1,1:1 (escuro) contra a
-     página; com acao-primaria o limite do chip passa de 3:1 nos dois temas (WCAG 1.4.11). */
-  border-color: var(--acao-primaria);
-  color: var(--acao-link-texto);
+     página; com action-primary o limite do chip passa de 3:1 nos dois temas (WCAG 1.4.11). */
+  border-color: var(--action-primary);
+  color: var(--action-link-text);
 }
 
 .secondary.interactive:hover {
-  background: color-mix(in srgb, var(--acao-primaria) 20%, var(--fundo-superficie));
+  background: color-mix(in srgb, var(--action-primary) 20%, var(--surface-default));
 }
 
 .secondary.interactive:active {
-  background: color-mix(in srgb, var(--acao-primaria) 27%, var(--fundo-superficie));
+  background: color-mix(in srgb, var(--action-primary) 27%, var(--surface-default));
 }
 
 .disabled {
-  background: var(--acao-inativa);
-  border-color: var(--acao-inativa);
-  color: var(--acao-inativa-texto);
+  background: var(--action-disabled);
+  border-color: var(--action-disabled);
+  color: var(--action-disabled-text);
   cursor: not-allowed;
 }
 
@@ -173,17 +173,17 @@ button.label:disabled {
    claro) ele é verde sólido com letra branca. O fallback do Avatar é o único
    elemento com role="img" aqui dentro. */
 .selected .avatar [role="img"] {
-  background: var(--acao-primaria-texto);
-  color: var(--acao-primaria);
+  background: var(--action-primary-text);
+  color: var(--action-primary);
 }
 
 .secondary .avatar [role="img"] {
-  background: var(--acao-primaria);
-  color: var(--acao-primaria-texto);
+  background: var(--action-primary);
+  color: var(--action-primary-text);
 }
 
 /* No chip neutro o avatar sobe pra superfície, senão some no mesmo cinza. */
 .neutral .avatar [role="img"] {
-  background: var(--fundo-superficie);
-  color: var(--texto-secundario);
+  background: var(--surface-default);
+  color: var(--text-secondary);
 }

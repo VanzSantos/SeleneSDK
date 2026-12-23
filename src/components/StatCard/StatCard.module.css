@@ -1,17 +1,17 @@
 .criticalWrapper {
   /* acompanha o raio do Card */
-  border-radius: var(--raio-m);
-  box-shadow: 0 0 0 1px var(--borda-erro);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px var(--border-error);
 }
 
 .content {
   /* 16px nos quatro lados (o Card dá 24px, que ficava folgado) */
-  margin: calc(var(--espaco-pp) * -1);
+  margin: calc(var(--space-xs) * -1);
 }
 
 /* com rodapé, ele encosta na base do Card e define o próprio respiro */
 .withFooter {
-  margin-bottom: calc(var(--espaco-g) * -1);
+  margin-bottom: calc(var(--space-lg) * -1);
 }
 
 /* BUG REAL corrigido a pedido do usuário — .header era flex com
@@ -40,7 +40,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
 }
 
 .icon {
@@ -51,31 +51,31 @@
 }
 
 .label {
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--peso-regular);
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--font-weight-regular);
 }
 
 /* AJUSTADO a pedido do usuário — menos espaço entre o rótulo (topo) e o
-   valor grande. espaco-xp (4px) já era o menor token da escala estrutural
+   valor grande. space-2xs (4px) já era o menor token da escala estrutural
    — "diminua" só é possível indo além da escala (0, sem token, não uma
    escolha de tamanho — é a ausência de espaçamento extra, deixando só o
    line-height natural das duas linhas como respiro). */
 .valueRow {
   display: flex;
   align-items: baseline;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   margin-top: 0;
   flex-wrap: wrap;
 }
 
 .value {
-  color: var(--texto-primario);
-  font-family: var(--titulo-p-family);
-  font-size: var(--titulo-p-size);
-  font-weight: var(--titulo-p-weight);
-  line-height: var(--titulo-p-line-height);
+  color: var(--text-primary);
+  font-family: var(--heading-sm-family);
+  font-size: var(--heading-sm-size);
+  font-weight: var(--heading-sm-weight);
+  line-height: var(--heading-sm-line-height);
 }
 
 /* AJUSTADO a pedido do usuário — rodapé com o indicador de tendência
@@ -87,25 +87,25 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   /* anula o padding lateral do Card: a divisória vai de borda a borda */
-  margin: var(--espaco-p) calc(var(--espaco-m) * -1) 0;
-  padding: var(--espaco-p) var(--espaco-m);
-  border-top: var(--borda-espessura) solid var(--borda-base);
+  margin: var(--space-sm) calc(var(--space-md) * -1) 0;
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--border-width) solid var(--border-default);
 }
 
 .plainFooter {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-pp);
-  margin-top: var(--espaco-pp);
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
 }
 
 .footerText {
   display: flex;
   align-items: baseline;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   min-width: 0;
   flex-wrap: wrap;
 }
@@ -113,20 +113,20 @@
 .action {
   flex-shrink: 0;
   margin-left: auto;
-  font-size: var(--texto-micro-size);
-  font-weight: var(--peso-negrito);
+  font-size: var(--caption-size);
+  font-weight: var(--font-weight-bold);
 }
 
 .trend {
-  font-family: var(--texto-micro-family);
-  font-size: var(--texto-micro-size);
-  font-weight: var(--peso-negrito);
+  font-family: var(--caption-family);
+  font-size: var(--caption-size);
+  font-weight: var(--font-weight-bold);
 }
 
 .helperText {
-  color: var(--texto-secundario);
-  font-family: var(--texto-micro-family);
-  font-size: var(--texto-micro-size);
+  color: var(--text-secondary);
+  font-family: var(--caption-family);
+  font-size: var(--caption-size);
 }
 
 .footer > svg {

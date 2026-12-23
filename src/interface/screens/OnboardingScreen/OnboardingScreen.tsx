@@ -13,7 +13,7 @@ function OnboardingStep({ icon, title, description }: { icon: "star" | "upload-s
   return (
     <div className={styles.step}>
       <span className={styles.iconWrapper}>
-        <Icon name={icon} size="extraLarge" color="var(--acao-primaria)" decorative />
+        <Icon name={icon} size="extraLarge" color="var(--action-primary)" decorative />
       </span>
       <h2 className={styles.stepTitle}>{title}</h2>
       <p className={styles.stepDescription}>{description}</p>

@@ -6,80 +6,80 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--texto-p-weight);
-  line-height: var(--texto-p-line-height);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--body-sm-weight);
+  line-height: var(--body-sm-line-height);
 }
 
 .item {
   display: flex;
   align-items: center;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
 }
 
 /* alvo mínimo de 24px de altura pros links (WCAG 2.5.8) */
 .item a {
-  min-height: var(--alvo-minimo);
-  border-radius: var(--raio-circular);
-  padding: 0 var(--espaco-xp);
+  min-height: var(--target-min);
+  border-radius: var(--radius-full);
+  padding: 0 var(--space-2xs);
 }
 
 /* hover em pílula cinza, como no AuroraDS */
 .item a:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .current {
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--texto-p-weight);
-  line-height: var(--texto-p-line-height);
-  color: var(--texto-primario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--body-sm-weight);
+  line-height: var(--body-sm-line-height);
+  color: var(--text-primary);
 }
 
 .ellipsisButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--alvo-minimo);
-  height: var(--alvo-minimo);
+  width: var(--target-min);
+  height: var(--target-min);
   padding: 0;
   background: none;
   border: none;
-  border-radius: var(--raio-xp);
+  border-radius: var(--radius-2xs);
   cursor: pointer;
 }
 
 .ellipsisButton:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .ellipsisButton:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 /* font-family/size/weight/line-height explícitos aqui — bug real reportado:
    o menu é renderizado via FloatingPortal (escapa da árvore de .list), e
    Link não tem tipografia própria (herda do contexto, ver link.contract.json)
    — sem repetir aqui, os itens do dropdown caíam na fonte padrão do
-   navegador em vez do texto-p do harness. */
+   navegador em vez do body-sm do harness. */
 .menu {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
-  padding: var(--espaco-pp);
-  background: var(--fundo-superficie);
-  border: var(--borda-espessura) solid var(--borda-base);
-  border-radius: var(--raio-pp);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--texto-p-weight);
-  line-height: var(--texto-p-line-height);
+  gap: var(--space-2xs);
+  padding: var(--space-xs);
+  background: var(--surface-default);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-xs);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--body-sm-weight);
+  line-height: var(--body-sm-line-height);
   z-index: 10;
 }

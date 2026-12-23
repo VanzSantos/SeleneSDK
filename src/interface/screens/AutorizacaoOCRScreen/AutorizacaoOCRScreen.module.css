@@ -2,16 +2,16 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--fundo-secundario);
-  font-family: var(--texto-m-family);
+  background: var(--surface-secondary);
+  font-family: var(--body-md-family);
 }
 
 .pageEmbedded {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--fundo-secundario);
-  font-family: var(--texto-m-family);
+  background: var(--surface-secondary);
+  font-family: var(--body-md-family);
   overflow: hidden;
 }
 
@@ -20,7 +20,7 @@
   min-height: 0;
   display: flex;
   justify-content: center;
-  padding: var(--espaco-g);
+  padding: var(--space-lg);
   box-sizing: border-box;
   overflow-y: auto;
 }
@@ -30,51 +30,51 @@
   max-width: 720px;
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
 }
 
 .contentCard {
   width: 100%;
   box-sizing: border-box;
-  padding: var(--espaco-g);
-  background: var(--fundo-superficie);
-  /* acompanha o raio do Card (raio-m) */
-  border-radius: var(--raio-m);
+  padding: var(--space-lg);
+  background: var(--surface-default);
+  /* acompanha o raio do Card (radius-md) */
+  border-radius: var(--radius-md);
 }
 
 :root[data-theme="dark"] .contentCard {
-  background: var(--fundo-secundario);
-  border: 1px solid var(--borda-base);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-default);
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
 }
 
 .uploadHeader {
-  margin-bottom: var(--espaco-m);
+  margin-bottom: var(--space-md);
 }
 
 .uploadHeader h1 {
-  margin: 0 0 var(--espaco-xp) 0;
-  font-family: var(--texto-g-forte-family);
-  font-size: var(--texto-g-forte-size);
-  font-weight: var(--texto-g-forte-weight);
-  color: var(--texto-primario);
+  margin: 0 0 var(--space-2xs) 0;
+  font-family: var(--body-lg-strong-family);
+  font-size: var(--body-lg-strong-size);
+  font-weight: var(--body-lg-strong-weight);
+  color: var(--text-primary);
 }
 
 .uploadHeader p {
   margin: 0;
-  color: var(--texto-secundario);
+  color: var(--text-secondary);
 }
 
 .actionsRow {
   display: flex;
   justify-content: flex-end;
-  gap: var(--espaco-p);
-  margin-top: var(--espaco-p);
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
 }
 
 .processingWrapper {
@@ -82,34 +82,34 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--espaco-m);
-  padding: var(--espaco-gg) 0;
+  gap: var(--space-md);
+  padding: var(--space-xl) 0;
   text-align: center;
 }
 
 .processingWrapper p {
   margin: 0;
-  color: var(--texto-secundario);
+  color: var(--text-secondary);
 }
 
 .grupoMedico {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
 }
 
 .grupoMedicoHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   flex-wrap: wrap;
 }
 
 .medicoFields {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
   align-items: end;
 }
 
@@ -125,7 +125,7 @@
   grid-template-areas:
     "combo qty delete"
     "tuss tuss tuss";
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
   align-items: end;
 }
 
@@ -147,7 +147,7 @@
 }
 
 .grupoDivider {
-  margin: var(--espaco-m) 0;
+  margin: var(--space-md) 0;
 }
 
 .addProcedimentoRow {
@@ -159,16 +159,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   text-align: center;
-  padding: var(--espaco-g) 0;
+  padding: var(--space-lg) 0;
 }
 
 .protocolNumber {
-  font-family: var(--texto-g-forte-family);
-  font-size: var(--texto-g-forte-size);
-  font-weight: var(--texto-g-forte-weight);
-  color: var(--acao-link-texto);
+  font-family: var(--body-lg-strong-family);
+  font-size: var(--body-lg-strong-size);
+  font-weight: var(--body-lg-strong-weight);
+  color: var(--action-link-text);
 }
 
 @media (max-width: 640px) {

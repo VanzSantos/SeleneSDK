@@ -7,7 +7,7 @@
   "whenToUse": "Mostrar uma imagem pequena associada a um registro (ex.: foto do produto numa célula de Datatable) onde ver a versão grande é útil mas não merece navegar pra outra página.",
   "whenNotToUse": "Avatar de usuário/pessoa (use o átomo Avatar, que já tem fallback iniciais/ícone genérico); galeria com várias imagens navegáveis em sequência (fora de escopo — este contrato mostra 1 imagem por vez, sem next/anterior); imagem puramente decorativa de layout (isso não precisa de um componente, é só uma tag <img> do próprio consumidor).",
   "anatomy": [
-    "Miniatura — <img> com raio-pp, tamanho fixo por size, object-fit cover",
+    "Miniatura — <img> com radius-xs, tamanho fixo por size, object-fit cover",
     "Gatilho — quando clickable=true, a miniatura inteira vira um <button> (ícone de expandir sutil sobreposto no hover, ver decisions)",
     "Modal (reaproveitado) — abre com a imagem em tamanho grande, quando clickable=true"
   ],
@@ -65,31 +65,31 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-secundario"
+      "semantic.surface-secondary"
     ],
     "border": [
-      "semantic.borda-base"
+      "semantic.border-default"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.radius-xs"
     ],
     "iconColor": [
-      "semantic.texto-invertido"
+      "semantic.text-inverse"
     ],
     "iconSize": [
-      "structural.icone-pequeno"
+      "structural.icon-size-sm"
     ],
     "spacing": [
-      "structural.icone-extra-grande",
-      "structural.espaco-xg",
-      "structural.espaco-xgg"
+      "structural.icon-size-xl",
+      "structural.space-2xl",
+      "structural.space-3xl"
     ],
     "complementares": [
-      "structural.borda-espessura",
-      "structural.foco-espessura",
-      "semantic.borda-foco",
-      "structural.foco-deslocamento",
-      "semantic.fundo-invertido"
+      "structural.border-width",
+      "structural.focus-width",
+      "semantic.border-focus",
+      "structural.focus-offset",
+      "semantic.surface-inverse"
     ]
   },
   "a11y": {
@@ -138,6 +138,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, texto-invertido), Estrutural (raio-pp, icone-pequeno/grande/extra-grande)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, text-inverse), Estrutural (radius-xs, icon-size-sm/grande/extra-grande)"
   }
 }

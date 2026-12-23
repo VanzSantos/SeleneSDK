@@ -78,7 +78,7 @@ export function SegmentedControl({ items, value, onChange, state = "default", ac
               <Icon
                 name={item.icon}
                 size="small"
-                color={disabled ? "var(--texto-inativo)" : selected ? "var(--texto-primario)" : "var(--icone-secundario)"}
+                color={disabled ? "var(--text-disabled)" : selected ? "var(--text-primary)" : "var(--icon-secondary)"}
                 decorative
               />
             )}

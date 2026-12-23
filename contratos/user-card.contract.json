@@ -7,7 +7,7 @@
   "whenToUse": "Identificar o usuário logado num ponto fixo da interface que também funciona como gatilho de um menu de conta (ex.: rodapé do SideNav, mesma composição já usada em SideNavDemo/BackofficeTemplate antes de virar componente) — sempre acompanhado de um Popover por fora, com o menu de conta como content.",
   "whenNotToUse": "Exibir o usuário só como informação, sem nenhuma ação/menu (isso é só Avatar+StackedText direto, sem UserCard); avatar sozinho sem nome/e-mail (isso é Avatar puro — ex.: footerCollapsed do SideNav).",
   "anatomy": [
-    "<button> ocupando 100% da largura do container, sem borda, fundo igual ao fundo da PÁGINA ao redor (não o fundo do painel/SideNav que o contém — ver decisions), padding pp, cantos raio-p",
+    "<button> ocupando 100% da largura do container, sem borda, fundo igual ao fundo da PÁGINA ao redor (não o fundo do painel/SideNav que o contém — ver decisions), padding pp, cantos radius-sm",
     "Avatar (size='small') + StackedText (primaryText=name, secondaryText=secondaryText) à esquerda",
     "Icon 'caret-up' ou 'caret-down' à direita, conforme caretDirection (estático, não gira/anima sozinho) — indica a direção em que o menu acionado por este cartão abre"
   ],
@@ -61,26 +61,26 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-secundario",
-      "semantic.fundo-superficie"
+      "semantic.surface-secondary",
+      "semantic.surface-default"
     ],
     "border": [
-      "semantic.borda-foco"
+      "semantic.border-focus"
     ],
     "iconColor": [
-      "semantic.icone-secundario"
+      "semantic.icon-secondary"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "radius": [
-      "structural.raio-p"
+      "structural.radius-sm"
     ],
     "spacing": [
-      "structural.espaco-pp"
+      "structural.space-xs"
     ],
     "complementares": [
-      "structural.foco-deslocamento"
+      "structural.focus-offset"
     ]
   },
   "a11y": {
@@ -91,7 +91,7 @@
     "keyboard": [
       "Tab foca o botão, Enter/Espaço ativa (comportamento nativo de <button>) — abrir o menu de fato é responsabilidade do Popover por fora, que escuta esse clique via useClick"
     ],
-    "contrastMin": "Mesma régua já validada em StackedText (texto-primario/texto-secundario sobre fundo-secundario/fundo-superficie, ambos já testados em outros contratos do harness)."
+    "contrastMin": "Mesma régua já validada em StackedText (text-primary/text-secondary sobre surface-secondary/surface-default, ambos já testados em outros contratos do harness)."
   },
   "events": {
     "status": "não definido no contrato original"
@@ -117,20 +117,20 @@
     "UserCard como children de Popover sem repassar ref (é forwardRef especificamente pra isso — usar sem ref quebra o posicionamento do floating-ui, que depende do nó DOM real do gatilho)"
   ],
   "decisions": [
-    "CORRIGIDO — auditoria de contratos (2026-09-01): border (borda-foco, anel de foco do botão) e iconColor (icone-secundario, cor do caret) adicionados a tokensAllowed — usados no componente mas ausentes do contrato.",
+    "CORRIGIDO — auditoria de contratos (2026-09-01): border (border-focus, anel de foco do botão) e iconColor (icon-secondary, cor do caret) adicionados a tokensAllowed — usados no componente mas ausentes do contrato.",
     "Extraído a pedido do usuário — a composição (Avatar+StackedText+Popover+caret, sem borda, fundo igual ao fundo da página) já existia DUPLICADA como função local `ProfileFooter` em SideNavDemo.tsx e BackofficeTemplate.tsx (resultado de rodadas anteriores de ajuste do 'User Card' do SideNav). Virou componente próprio pra parar de duplicar esse padrão a cada novo consumidor do SideNav.",
     "UserCard é só o CARTÃO/gatilho, não envolve Popover internamente — mesmo racional já estabelecido em action-card.contract.json (onInfo/onSettings 'só expõe o gatilho, o que abre é responsabilidade de quem consome'): o menu de conta (itens, quantidade, texto) varia por consumidor (SideNavDemo tem 4 itens incl. 'Device management', BackofficeTemplate tem 3), então o content do Popover continua 100% livre e por fora, só o botão-gatilho virou componente.",
-    "Fundo do cartão é o par de tokens da PÁGINA (fundo-secundario no claro/fundo-superficie no escuro), não do painel/SideNav que o contém (que usa o par OPOSTO) — decisão herdada de rodadas anteriores do SideNav ('a cor de fundo do User Card deve ser igual à cor de fundo da página'), agora fixada dentro do próprio componente em vez de precisar ser reimplementada em CSS module por consumidor (era a mesma regra duplicada em Demo.module.css/.pageArea e BackofficeTemplate.module.css/.userCard).",
+    "Fundo do cartão é o par de tokens da PÁGINA (surface-secondary no claro/surface-default no escuro), não do painel/SideNav que o contém (que usa o par OPOSTO) — decisão herdada de rodadas anteriores do SideNav ('a cor de fundo do User Card deve ser igual à cor de fundo da página'), agora fixada dentro do próprio componente em vez de precisar ser reimplementada em CSS module por consumidor (era a mesma regra duplicada em Demo.module.css/.pageArea e BackofficeTemplate.module.css/.userCard).",
     "REVISADO a pedido do usuário — Ícone deixou de ser fixo 'caret-up' e virou configurável via caretDirection ('up' padrão, 'down' novo). Motivo: surgiu um segundo consumidor real com a direção OPOSTA — BackofficeTemplate, no rodapé mobile, precisa do User Card no TOPO do Drawer, com o menu expandindo PRA BAIXO como um collapse inline (não um Popover) — um caret fixo 'pra cima' ficaria semanticamente errado ali. Mesma régua já usada no resto do harness ('cresce sob demanda de um consumidor real, nunca especulativamente') aplicada aqui: a prop só foi criada quando um segundo caso real precisando do oposto apareceu, não antes.",
     "forwardRef — primeiro componente customizado do harness usado como children direto de Popover (até aqui só elementos nativos como <button> eram usados). Popover faz cloneElement injetando ref+onClick no children (ver popover.contract.json) — sem forwardRef, o ref cairia no vazio (componentes de função não aceitam ref por padrão) e o floating-ui não conseguiria medir a posição real do gatilho no DOM.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): o nome acessível era só o accessibleLabel ('Menu da conta de Ana Souza') e não continha o e-mail visível (WCAG 2.5.3). Agora aria-label = nome, secondaryText e accessibleLabel; accessibleLabel passou a descrever só a FINALIDADE ('Menu da conta'), sem repetir o nome.",
-    "MANTIDO — a linha do usuário (raio-p, fundo-secundario) é um item interno e não um cartão independente; o avatar em verde escuro foi tratado antes (contraste). Sem mudança visual.",
+    "MANTIDO — a linha do usuário (radius-sm, surface-secondary) é um item interno e não um cartão independente; o avatar em verde escuro foi tratado antes (contraste). Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — CONTRATO (auditoria 6): 1 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos), Estrutural (raio-p, foco-espessura, espaco-pp)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos), Estrutural (radius-sm, focus-width, space-xs)"
   }
 }

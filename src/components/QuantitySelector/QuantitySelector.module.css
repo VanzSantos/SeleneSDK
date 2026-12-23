@@ -1,29 +1,29 @@
 .group {
   display: inline-flex;
   align-items: center;
-  border: var(--borda-espessura) solid var(--borda-campo);
-  padding: var(--espaco-xp);
-  gap: var(--espaco-xp);
-  border-radius: var(--raio-circular);
-  background: var(--fundo-campo);
+  border: var(--border-width) solid var(--border-field);
+  padding: var(--space-2xs);
+  gap: var(--space-2xs);
+  border-radius: var(--radius-full);
+  background: var(--surface-field);
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--controle-compacto);
-  height: var(--controle-compacto);
+  width: var(--control-compact);
+  height: var(--control-compact);
   padding: 0;
   border: none;
-  border-radius: var(--raio-circular);
-  background: var(--fundo-secundario);
+  border-radius: var(--radius-full);
+  background: var(--surface-secondary);
   cursor: pointer;
 }
 
 /* aumentar: botão verde cheio, como no AuroraDS */
 .increment:not(:disabled) {
-  background: var(--acao-primaria);
+  background: var(--action-primary);
 }
 
 .button:disabled {
@@ -31,29 +31,29 @@
 }
 
 .button:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .value {
-  min-width: var(--controle-compacto);
-  padding: 0 var(--espaco-xp);
+  min-width: var(--control-compact);
+  padding: 0 var(--space-2xs);
   text-align: center;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--texto-p-weight);
-  color: var(--texto-primario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--body-sm-weight);
+  color: var(--text-primary);
 }
 
 .disabled .value {
-  color: var(--texto-inativo);
+  color: var(--text-disabled);
 }
 
 /* shape="square": mesma estrutura, cantos retos suaves em vez de pílula. */
 .square {
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
 }
 
 .square .button {
-  border-radius: var(--raio-xp);
+  border-radius: var(--radius-2xs);
 }

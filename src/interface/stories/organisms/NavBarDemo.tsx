@@ -1,3 +1,4 @@
+import { Button } from "../../../components/Button/Button";
 import { useState } from "react";
 import { NavBar } from "../../../components/NavBar/NavBar";
 import { Avatar } from "../../../components/Avatar/Avatar";
@@ -38,14 +39,7 @@ export function NavBarDemo() {
       <DemoCard title="Completa" code={COMPLETA_CODE} description="Marca, navegação (item ativo controlado de fora), busca, sino com indicador e avatar.">
         <div className={styles.row} style={{ marginBottom: 8 }}>
           {items.map((item) => (
-            <button
-              key={item.href}
-              type="button"
-              className={styles.trigger}
-              onClick={() => setRota(item.href)}
-            >
-              Simular rota: {item.label}
-            </button>
+            <Button key={item.href} variant="secondary" label={`Simular rota: ${item.label}`} onPress={() => setRota(item.href)} />
           ))}
         </div>
         <NavBar
@@ -103,7 +97,7 @@ export function NavBarDemo() {
       </DemoCard>
 
       <DemoCard title="sticky" description="Role pra ver, precisa de conteúdo rolável abaixo.">
-        <div style={{ height: 160, overflow: "auto", border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)" }}>
+        <div style={{ height: 160, overflow: "auto", border: "1px solid var(--border-default)", borderRadius: "var(--radius-xs)" }}>
           <NavBar sticky brand={<strong>Sticky</strong>} items={items.slice(0, 2)} />
           <div style={{ padding: 16 }}>
             <p>Role este bloco pra ver a NavBar grudar no topo.</p>

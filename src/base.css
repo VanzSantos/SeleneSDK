@@ -8,8 +8,8 @@
 html,
 body {
   margin: 0;
-  background: var(--fundo-superficie);
-  color: var(--texto-primario);
+  background: var(--surface-default);
+  color: var(--text-primary);
 }
 
 /* Barra de rolagem minimalista, temática nos dois modos — não é um
@@ -19,7 +19,7 @@ body {
    scrollbar-color/scrollbar-width; Chrome/Safari/Edge via ::-webkit-*. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--borda-inativo) transparent;
+  scrollbar-color: var(--border-disabled) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -32,12 +32,12 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: var(--borda-inativo);
-  border-radius: var(--raio-circular);
+  background-color: var(--border-disabled);
+  border-radius: var(--radius-full);
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: var(--icone-secundario);
+  background-color: var(--icon-secondary);
 }

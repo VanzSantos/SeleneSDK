@@ -75,36 +75,36 @@
   ],
   "tokensAllowed": {
     "text": [
-      "semantic.texto-secundario",
-      "semantic.texto-primario"
+      "semantic.text-secondary",
+      "semantic.text-primary"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-foco",
-      "semantic.borda-campo"
+      "semantic.border-default",
+      "semantic.border-focus",
+      "semantic.border-field"
     ],
     "background": [
-      "semantic.fundo-superficie"
+      "semantic.surface-default"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.radius-xs"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-m"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-md"
     ],
     "typography": [
-      "type-style.texto-p",
-      "type-style.texto-rotulo-campo"
+      "type-style.body-sm",
+      "type-style.label-field"
     ],
     "complementares": [
-      "structural.borda-espessura",
-      "structural.foco-deslocamento"
+      "structural.border-width",
+      "structural.focus-offset"
     ]
   },
   "a11y": {
@@ -149,8 +149,8 @@
     "Seletor de itens por página é opt-in via presença de onPageSizeChange (sem a prop, o controle nem renderiza) — mesmo padrão já usado em Datatable pra bulkActions/toolbarActions: a prop decide SE um pedaço da UI aparece, não um boolean redundante tipo showPageSizeSelector.",
     "totalItems + pageSize (não totalPages direto) são as props de entrada — o componente calcula totalPages internamente (Math.ceil(totalItems/pageSize)), evitando o consumidor ter que fazer essa conta toda vez e correr o risco de divergir do resumo textual.",
     "aria-live='polite' no resumo — trocar de página é uma mudança de conteúdo relevante que o usuário de leitor de tela precisa saber, sem precisar mover o foco pra lá manualmente (mesmo racional de outros textos dinâmicos do harness, ex.: contadores).",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
-    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava border-default, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a border-field, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). border-default continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (border-width/space-2xs), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para action-link-text-hover. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
     "MANTIDO — revisado contra o AuroraDS (Menu e navegação): sem equivalente específico; segue o padrão de ações e foco do sistema. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTE (pedido do usuário): com onPageSizeChange, o seletor 'Itens por página' vem PRIMEIRO, antes do resumo ('1–10 de 120') e dos controles de página. Ordem do DOM e visual iguais, então a leitura por teclado/leitor de tela segue a mesma ordem.",
@@ -161,6 +161,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Bordas), Estrutural (espaco-xp/pp/m), Tipografia Estilo (texto-p, texto-rotulo-campo)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Bordas), Estrutural (space-2xs/pp/m), Tipografia Estilo (body-sm, label-field)"
   }
 }

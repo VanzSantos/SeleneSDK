@@ -20,7 +20,7 @@
     "<tbody> com uma linha por registro de data",
     "Célula de seleção por linha (só quando selectable=true) — átomo Checkbox com hideLabel=true",
     "Célula por coluna — valor da linha (via column.accessor ou row[column.key]) ou node customizado (via column.render), substituída por um input/Select de edição quando a linha está em edição E a coluna é column.editable=true; todo conteúdo de célula centralizado verticalmente",
-    "Coluna fixa (column.sticky='right') — gruda na borda direita durante o scroll horizontal, com fundo opaco próprio, borda esquerda na MESMA cor das outras bordas da tabela (semantic.borda-base) + sombra sutil separando do conteúdo que rola por baixo (ver decisions)",
+    "Coluna fixa (column.sticky='right') — gruda na borda direita durante o scroll horizontal, com fundo opaco próprio, borda esquerda na MESMA cor das outras bordas da tabela (semantic.border-default) + sombra sutil separando do conteúdo que rola por baixo (ver decisions)",
     "Linha vazia (colSpan cobrindo todas as colunas) quando data filtrada resulta em zero linhas — reaproveita o texto de EmptyState, não o componente EmptyState inteiro (ver decisions)",
     "Linhas de esqueleto (reaproveitando Skeleton) substituindo o <tbody> inteiro quando loading=true",
     "Rodapé de paginação (só quando paginationEnabled=true) — resumo 'X–Y de Z', seletor nativo de itens por página, botões anterior/próxima do tipo link (Button variant='link', iconOnly, sem contorno)",
@@ -90,7 +90,7 @@
       ],
       "default": "compact",
       "required": false,
-      "description": "Controla o padding vertical das células — espaco-p (comfortable), espaco-xp (compact, padrão do harness) ou 0 (condensed, a mais estreita possível — praticamente sem respiro vertical, pra caber o máximo de registros na tela). O padding HORIZONTAL é sempre o mesmo (espaco-pp) nas 3 densidades — só o vertical muda (ver decisions). Quando allowDensityToggle=true, é só o valor INICIAL — depois disso o usuário controla via o botão da toolbar, que alterna somente entre compact e condensed (estado interno, ver decisions)."
+      "description": "Controla o padding vertical das células — space-sm (comfortable), space-2xs (compact, padrão do harness) ou 0 (condensed, a mais estreita possível — praticamente sem respiro vertical, pra caber o máximo de registros na tela). O padding HORIZONTAL é sempre o mesmo (space-xs) nas 3 densidades — só o vertical muda (ver decisions). Quando allowDensityToggle=true, é só o valor INICIAL — depois disso o usuário controla via o botão da toolbar, que alterna somente entre compact e condensed (estado interno, ver decisions)."
     },
     {
       "name": "allowDensityToggle",
@@ -353,60 +353,60 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.acao-primaria-transparente"
+      "semantic.surface-default",
+      "semantic.surface-secondary",
+      "semantic.action-primary-transparent"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-foco",
-      "semantic.borda-campo"
+      "semantic.border-default",
+      "semantic.border-focus",
+      "semantic.border-field"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario",
-      "semantic.texto-placeholder",
-      "semantic.texto-inativo"
+      "semantic.text-primary",
+      "semantic.text-secondary",
+      "semantic.text-placeholder",
+      "semantic.text-disabled"
     ],
     "focusRing": [
-      "structural.foco-espessura",
-      "semantic.borda-foco"
+      "structural.focus-width",
+      "semantic.border-focus"
     ],
     "radius": [
-      "structural.raio-pp",
-      "structural.raio-xp"
+      "structural.radius-xs",
+      "structural.radius-2xs"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-m",
-      "structural.espaco-g"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-md",
+      "structural.space-lg"
     ],
     "iconSize": [
-      "structural.icone-pequeno",
-      "structural.icone-medio"
+      "structural.icon-size-sm",
+      "structural.icon-size-md"
     ],
     "iconColor": [
-      "semantic.icone-secundario",
-      "semantic.icone-inativo",
-      "semantic.acao-primaria"
+      "semantic.icon-secondary",
+      "semantic.icon-disabled",
+      "semantic.action-primary"
     ],
     "typography": [
-      "type-style.texto-p",
-      "type-style.texto-micro-forte",
-      "type-style.texto-g-forte"
+      "type-style.body-sm",
+      "type-style.caption-strong",
+      "type-style.body-lg-strong"
     ],
     "complementares": [
-      "structural.borda-espessura",
-      "structural.peso-negrito",
-      "structural.foco-deslocamento",
-      "structural.alvo-minimo",
-      "structural.botao-altura",
-      "semantic.fundo-campo",
-      "type-style.texto-m",
-      "semantic.texto-escuro-fixo",
-      "semantic.acao-destrutiva-texto-invertido"
+      "structural.border-width",
+      "structural.font-weight-bold",
+      "structural.focus-offset",
+      "structural.target-min",
+      "structural.button-height",
+      "semantic.surface-field",
+      "type-style.body-md",
+      "semantic.text-fixed-dark",
+      "semantic.action-destructive-text-inverse"
     ]
   },
   "a11y": {
@@ -433,7 +433,7 @@
       "digitar no input de filtro não navega nem ordena — só filtra, Enter não faz submit de nada (não existe <form> envolvendo a tabela)",
       "dropdown de colunas visíveis e de exportação seguem o mesmo padrão de teclado do popup do Select (Esc fecha, foco volta pro botão-gatilho)"
     ],
-    "contrastMin": "AAA (7:1) como meta pro texto de célula/cabeçalho sobre fundo-superficie/fundo-secundario, mesma régua dos outros contratos deste harness.",
+    "contrastMin": "AAA (7:1) como meta pro texto de célula/cabeçalho sobre surface-default/surface-secondary, mesma régua dos outros contratos deste harness.",
     "notes": "Linha vazia (zero resultados) é uma <tr> real com um único <td colSpan={total de colunas}>, não um bloco fora da estrutura de tabela — leitor de tela navegando célula a célula continua encontrando algo coerente. Durante loading, as linhas de Skeleton preenchem o mesmo número de colunas. Os Modals de confirmação (salvar edição / habilitar-desabilitar) herdam toda a a11y já definida em modal.contract.json (focus trap, Esc, role=dialog) — não redefinida aqui. Coluna sticky continua acessível por Tab normalmente — position:sticky não afeta a ordem do DOM/tabulação, só a posição visual durante o scroll. O Alert de colunas ocultas e os Chips de filtro ativo herdam toda a a11y já definida em alert.contract.json/chip.contract.json (role=alert, botão de ação com nome acessível via texto visível, botão de remover do Chip com aria-label 'Remover {label}') — não redefinida aqui."
   },
   "events": {
@@ -498,7 +498,7 @@
     "'Selecionar todos' no cabeçalho seleciona só as linhas da página atual (quando paginationEnabled=true), não o dataset inteiro — evita o Datatable precisar conhecer todos os rowKey de páginas que talvez nunca tenham sido carregadas em modo server.",
     "totalRows só é obrigatório em paginationMode='server' — em 'client' o Datatable já tem o array data completo e deriva o total de data.length.",
     "Troca de pageSize sempre reseta page para 1 — evita ficar numa página que não existe mais depois de aumentar o tamanho da página.",
-    "structural.icone-medio (20px) em tokensAllowed.iconSize — tamanho do átomo Checkbox (definido no próprio checkbox.contract.json, não redefinido aqui). structural.espaco-g — padding generoso da célula de linha vazia (mesma escala usada em Card/Modal).",
+    "structural.icon-size-md (20px) em tokensAllowed.iconSize — tamanho do átomo Checkbox (definido no próprio checkbox.contract.json, não redefinido aqui). structural.space-lg — padding generoso da célula de linha vazia (mesma escala usada em Card/Modal).",
     "RESOLVIDO (era um conflito real documentado na v1) — checkbox.contract.json agora tem uma prop hideLabel (rótulo continua no DOM como nome acessível, só fica visualmente oculto via técnica sr-only) em vez de proibir Checkbox sem rótulo visível. Isso substituiu o <input type=\"checkbox\"> nativo que a v1 usava na coluna de seleção — agora é <Checkbox hideLabel label=\"Selecionar linha X\" .../> de verdade, seguindo a regra de que nenhum controle interativo deste componente pode existir fora de um átomo do harness.",
     "Seletor de itens por página e input de filtro continuam nativos (<select>/<input>), não usam os átomos Select/TextField — decisão preservada da v1 (peso visual desproporcional: Select é um combobox completo com popup via floating-ui, TextField carrega FieldLabel/HelperText; nenhum dos dois cabe numa célula de cabeçalho ou num controle secundário de paginação). A regra 'nada fora de um componente' pedida pelo usuário nesta revisão foi interpretada como valendo pra CONTROLES COM ESTADO VISUAL PRÓPRIO (como o Checkbox, que tem cor/ícone/borda variando por estado) — inputs de texto simples e o <select> nativo do navegador não têm essa lacuna de estilização (o CSS do harness já os estiliza igual), então continuam nativos. Se o usuário quiser estender a regra literalmente a esses dois também, é uma decisão nova a pedir.",
     "Edit control tipo 'select' (column.editControl.type='select') usa o átomo Select, não um <select> nativo — diferente do pageSize/filtro, aqui é uma escolha de valor real durante uma ação de edição (mais parecido com um campo de formulário do que com um controle secundário de UI). Select já suporta uso sem label visível (label é required:false no próprio contrato dele), então não precisa de exceção nova.",
@@ -509,23 +509,23 @@
     "Apenas colunas com editable=true viram input quando a linha entra em modo de edição — não 'todas as colunas' ao pé da letra do pedido original. Colunas computadas (ex.: 'Ações', valores derivados via accessor/render que não mapeiam 1:1 pra um campo editável) não têm como virar um input genérico sem um editControl declarado; forçar isso quebraria colunas com render customizado. Decisão do agente, documentada por não ter sido perguntada.",
     "requestSave() SEMPRE abre um Modal de confirmação interno (reaproveita o átomo Modal) antes de chamar onRowSave — pedido explícito do usuário. cancelEdit() NÃO abre modal — descarta o draft e sai do modo de edição imediatamente, porque nada foi persistido ainda (não há risco de perda de dado salvo, só de um formulário preenchido, mesmo racional de Esc não-destrutivo usado em outros contratos).",
     "requestToggleDisabled() SEMPRE abre um Modal de confirmação interno antes de chamar onDisabledRowKeysChange — pedido explícito do usuário, tanto pra habilitar quanto pra desabilitar (o pedido não distinguiu as duas direções). disabledRowKeys é controlado (mesmo padrão de selectedRowKeys) porque é um estado que faz sentido restaurar/persistir fora do Datatable (diferente da edição, que é transiente) — só o GATILHO passa pelo modal interno, a fonte da verdade do valor continua de fora.",
-    "Linha desabilitada (rowKey em disabledRowKeys) fica visualmente esmaecida — opacidade reduzida na linha inteira, texto usando semantic.texto-inativo. Não usa uma cor de fundo diferente (evita confundir com row-selected, que já usa acao-primaria-transparente).",
-    "Densidade (comfortable/compact) já cobria o pedido de 'linhas mais altas' vs 'linhas mais estreitas' desde a v1 — nenhuma prop nova precisou ser criada, só confirmado que compact (espaco-pp, 8px) é suficientemente mais estreito que comfortable (espaco-p, 12px) pro caso de 'muitos registros' citado.",
+    "Linha desabilitada (rowKey em disabledRowKeys) fica visualmente esmaecida — opacidade reduzida na linha inteira, texto usando semantic.text-disabled. Não usa uma cor de fundo diferente (evita confundir com row-selected, que já usa action-primary-transparent).",
+    "Densidade (comfortable/compact) já cobria o pedido de 'linhas mais altas' vs 'linhas mais estreitas' desde a v1 — nenhuma prop nova precisou ser criada, só confirmado que compact (space-xs, 8px) é suficientemente mais estreito que comfortable (space-sm, 12px) pro caso de 'muitos registros' citado.",
     "role=grid não foi usado — semântica nativa de <table> com elementos interativos dentro das células já cobre os requisitos deste contrato sem o custo de reimplementar navegação por seta entre células.",
     "Linha vazia usa só o texto de emptyStateTitle/emptyStateDescription dentro de uma <td colSpan>, não o componente EmptyState inteiro.",
     "Header sticky no topo do wrapper de scroll não é configurável por prop.",
-    "Cabeçalho usa type-style.texto-micro-forte (12px/bold) em vez de type-style.texto-p — mesmo par já usado em Badge pra texto pequeno com peso forte.",
+    "Cabeçalho usa type-style.caption-strong (12px/bold) em vez de type-style.body-sm — mesmo par já usado em Badge pra texto pequeno com peso forte.",
     "REVISADO — toolbar principal (title/toolbarActions/densidade/colunas/exportação) só é renderizada quando existe pelo menos 1 desses recursos ativo. Uma Datatable simples sem nenhum deles continua idêntica à v2 (sem barra vazia acima do cabeçalho) — pedido explícito do usuário, mas sem quebrar o caso de uso mais simples que já funcionava.",
     "REVISADO — funil de filtro removido: o próprio título da coluna (já era clicável desde a v2) é o único gatilho de abrir/fechar o filtro. Um ícone de lupa decorativo (aria-hidden, não é um segundo botão) aparece à direita do texto do título só no hover/focus, com o espaço dele sempre reservado no layout — não desloca nada quando aparece/some. Pedido explícito do usuário: reduzir de dois gatilhos pra um.",
     "REVISADO — ícone de ordenação (caret) sempre pinado na borda direita da célula de cabeçalho via `justify-content: space-between` no container flex (título+lupa de um lado, caret do outro), nunca encostando no texto do título mesmo em títulos curtos. Título tem `flex:1 / min-width:0` com `text-overflow: ellipsis` pra nunca espremer o caret quando o texto é longo.",
-    "REVISADO — abrir o filtro de uma coluna NUNCA muda a altura da linha de cabeçalho: o <input> e o botão-título compartilham exatamente a mesma caixa (mesmo padding/borda/altura, só a cor da borda muda de transparente pra borda-base), então trocar um pelo outro não desloca o layout. Bug real reportado pelo usuário — a v2 tinha um input com padding/borda diferentes do botão, o que fazia a linha 'pular' de altura ao abrir um filtro.",
+    "REVISADO — abrir o filtro de uma coluna NUNCA muda a altura da linha de cabeçalho: o <input> e o botão-título compartilham exatamente a mesma caixa (mesmo padding/borda/altura, só a cor da borda muda de transparente pra border-default), então trocar um pelo outro não desloca o layout. Bug real reportado pelo usuário — a v2 tinha um input com padding/borda diferentes do botão, o que fazia a linha 'pular' de altura ao abrir um filtro.",
     "REVISADO — vertical-align da célula de cabeçalho trocado de 'top' pra 'middle' (bug real reportado: rótulos/ícones do cabeçalho pareciam desalinhados pra cima) — como agora o cabeçalho é sempre uma única linha (título OU input, nunca as duas), não há mais razão pra alinhar pelo topo.",
     "REVISADO — bug real reportado: célula de cabeçalho de seleção (thSelect) não tinha a classe que aplica o padding padrão das outras células de cabeçalho, então o Checkbox 'selecionar todos' ficava colado na borda esquerda. Corrigido reaproveitando a mesma classe de padding das demais células — bug de composição de classes CSS, não uma decisão de design.",
     "Todo conteúdo de célula (cabeçalho e corpo) centralizado verticalmente (vertical-align: middle no <td>/<th>) — pedido explícito do usuário, útil principalmente pra células com controles de altura variável (QuantitySelector, Switch, ImageThumbnail, StackedText de duas linhas) ficarem alinhadas com células de texto simples de uma linha na mesma linha da tabela.",
     "Densidade com toggle pelo usuário (allowDensityToggle=true) usa estado INTERNO, inicializado a partir da prop density — mesmo racional já usado pra editingRowKey (estado transiente de UI, não faz sentido o consumidor sincronizar de fora). Quando allowDensityToggle=false (default), density continua 100% controlada pela prop, comportamento idêntico à v2.",
-    "REVISADO (pedido do usuário, confirmado por pergunta) — densidade ganhou um 3º nível. compact (que antes era só 'mais estreita que comfortable') encolheu ainda mais (de espaco-pp/8px pra espaco-xp/4px de padding vertical) e virou o DEFAULT do componente (era comfortable). condensed é novo, mais estreito que o novo compact. O botão de densidade da toolbar (allowDensityToggle) alterna só entre compact ↔ condensed — comfortable continua existindo no enum e pode ser setado via prop (density='comfortable'), mas fica fora do ciclo do botão, porque o pedido do usuário especificamente definiu o ícone do botão como uma alternância de 2 estados (ver próxima decision). Caso de borda documentado: se um consumidor setar density='comfortable' E allowDensityToggle=true, o primeiro clique já pula direto pra condensed (a lógica de toggle trata qualquer estado que não seja 'condensed' como o lado 'compact' do ciclo) — combinação incomum, não otimizada, mas não quebra nada.",
+    "REVISADO (pedido do usuário, confirmado por pergunta) — densidade ganhou um 3º nível. compact (que antes era só 'mais estreita que comfortable') encolheu ainda mais (de space-xs/8px pra space-2xs/4px de padding vertical) e virou o DEFAULT do componente (era comfortable). condensed é novo, mais estreito que o novo compact. O botão de densidade da toolbar (allowDensityToggle) alterna só entre compact ↔ condensed — comfortable continua existindo no enum e pode ser setado via prop (density='comfortable'), mas fica fora do ciclo do botão, porque o pedido do usuário especificamente definiu o ícone do botão como uma alternância de 2 estados (ver próxima decision). Caso de borda documentado: se um consumidor setar density='comfortable' E allowDensityToggle=true, o primeiro clique já pula direto pra condensed (a lógica de toggle trata qualquer estado que não seja 'condensed' como o lado 'compact' do ciclo) — combinação incomum, não otimizada, mas não quebra nada.",
     "REVISADO — bug real reportado: (1) os ícones do botão de densidade não formavam um par visualmente coerente ('equals' vs 'rows' eram de famílias visuais diferentes — um sinal de igual simples, outro um bloco de retângulos arredondados). Trocado 'rows' por 'list' (o hambúrguer clássico de 3 traços) — agora os dois ícones são da mesma família visual (traços horizontais simples), só variando a contagem (2 vs 3). (2) a diferença de padding vertical entre compact e a condensed original (4px vs 2px, depois 4px vs 1px) era pequena demais pra perceber, principalmente em linhas com controles altos (Switch/QuantitySelector/Button, que dominam a altura da linha independente do padding da célula) — condensed foi pra 0 (sem exceção de token nenhuma precisar, é ausência de padding vertical mesmo) pra maximizar a diferença perceptível e caber o máximo de registros na tela, pedido explícito do usuário.",
-    "REVISADO — bug real reportado: o padding HORIZONTAL (esquerda/direita) também encolhia com a densidade (era igual ao vertical nas 3), deixando o conteúdo colado na borda da tabela em compact/condensed. Corrigido: horizontal agora é FIXO em espaco-pp (8px) nas 3 densidades — maior que o espaco-xp (4px) que o compact usava antes — só o padding vertical (top/bottom) muda entre comfortable/compact/condensed. Mesma régua horizontal em toda densidade evita que o texto pareça 'grudado' na coluna vizinha mesmo na densidade mais compacta.",
+    "REVISADO — bug real reportado: o padding HORIZONTAL (esquerda/direita) também encolhia com a densidade (era igual ao vertical nas 3), deixando o conteúdo colado na borda da tabela em compact/condensed. Corrigido: horizontal agora é FIXO em space-xs (8px) nas 3 densidades — maior que o space-2xs (4px) que o compact usava antes — só o padding vertical (top/bottom) muda entre comfortable/compact/condensed. Mesma régua horizontal em toda densidade evita que o texto pareça 'grudado' na coluna vizinha mesmo na densidade mais compacta.",
     "REVISADO — mapeamento ícone↔estado estava invertido (bug real reportado). Correto: 'equals' (2 traços horizontais) aparece quando a densidade atual é condensed (a mais estreita, mais registros cabem na tela — 2 traços simboliza 'poucas linhas de espaço por registro'); 'list' (3 traços, hambúrguer) aparece quando a densidade atual é compact (o padrão, menos registros visíveis por vez — 3 traços simboliza 'mais linhas de espaço por registro'). O ícone reflete o ESTADO ATUAL (não a ação que o clique vai fazer) — mesma convenção de ícones de tema claro/escuro (mostra o que está ativo agora).",
     "Colunas ocultas (columnVisibilityEnabled=true) também usam estado interno (hiddenColumnKeys), mesmo racional de densidade — é preferência de visualização da sessão atual, não dado de negócio que precise ser controlado/persistido de fora nesta versão. Se surgir necessidade real de lembrar a preferência entre sessões, isso é responsabilidade do consumidor observar via um futuro onVisibleColumnsChange (não implementado agora, decisão nova se pedida).",
     "AJUSTADO a pedido do usuário — indicador de colunas ocultas trocado de Badge (variant='neutral', ex.: '3 ocultas', ao lado do botão de colunas) pra um Alert (intent='warning') entre a toolbar e a tabela, com texto 'Atenção: você tem N coluna(s) com visualização oculta.' + ação embutida 'Restaurar' (usa a nova prop action do Alert, ver contratos/alert.contract.json). Clicar na ação chama a mesma função que zeraria hiddenColumnKeys, equivalente a marcar de volta todos os checkboxes do dropdown de colunas — não abre o dropdown pra fazer isso manualmente, restaura direto. Motivo do usuário: um Badge pequeno ao lado de um botão de ícone é fácil de não notar; um Alert entre o header e a tabela é impossível de não ver, e já embute a ação de corrigir no mesmo lugar que avisa do problema.",
@@ -538,19 +538,19 @@
     "Exportação é só UI + callback (onExport), decisão explícita do usuário — Datatable nunca importa lib de PDF/planilha (jspdf, sheetjs etc.), mantém o bundle do harness leve pra quem não usa a feature. CSV também passa pelo callback, mesmo sendo tecnicamente gerável sem dependência nenhuma — manter os 3 formatos no mesmo caminho evita um comportamento 'CSV mágico, PDF/XLSX manuais' inconsistente.",
     "Botões de paginação (anterior/próxima) trocados de variant='neutral' outlined pra variant='link' iconOnly — pedido explícito do usuário de remover o contorno visível, mesmo padrão de 'clean' já usado nos botões da coluna de ações.",
     "RESOLVIDO — bug real reportado: a coluna de ações podia ficar mais estreita que o conjunto de ícones lado a lado, empilhando-os em duas linhas. Causa raiz: o exemplo do Playground reaproveitava uma classe utilitária genérica (Demo.module.css .row) que tem flex-wrap:wrap por padrão, sem sobrescrever pra nowrap. Corrigido no exemplo (flexWrap:'nowrap' explícito) e reforçado no próprio Datatable com `.td { white-space: nowrap }` — nenhuma célula (não só a de ações) quebra texto/conteúdo em múltiplas linhas por conta própria; o layout de tabela auto (table-layout:auto, já em uso) sempre cresce a coluna pra caber o conteúdo em vez de cortar. Trade-off aceito: colunas com texto muito longo ficam largas em vez de quebrar linha — mitigado pelo scroll horizontal que a Datatable já tem.",
-    "structural.raio-xp entrou em tokensAllowed.radius — raio menor (4px) usado na caixa compartilhada título/input de filtro (headerControl), mais discreto que o raio-pp (8px) já usado no resto da tabela, apropriado pro tamanho pequeno desse controle.",
-    "REVISADO — borda superior do rodapé de paginação removida, a pedido do usuário. O `.wrapper` externo já tem borda própria contornando a tabela inteira; a linha extra entre corpo e rodapé era redundante/poluição visual, o espaçamento (padding do rodapé + borda-base entre linhas do tbody) já separa visualmente as duas áreas o bastante.",
+    "structural.radius-2xs entrou em tokensAllowed.radius — raio menor (4px) usado na caixa compartilhada título/input de filtro (headerControl), mais discreto que o radius-xs (8px) já usado no resto da tabela, apropriado pro tamanho pequeno desse controle.",
+    "REVISADO — borda superior do rodapé de paginação removida, a pedido do usuário. O `.wrapper` externo já tem borda própria contornando a tabela inteira; a linha extra entre corpo e rodapé era redundante/poluição visual, o espaçamento (padding do rodapé + border-default entre linhas do tbody) já separa visualmente as duas áreas o bastante.",
     "AJUSTADO a pedido do usuário — filtros ativos (aplicados via input do cabeçalho de coluna) agora ficam visíveis numa linha própria de Chips (removable) entre o Alert de colunas ocultas (ou a toolbar, se não houver) e a tabela, uma por coluna com valor de filtro não vazio, label 'Nome da coluna: valor digitado'. Remover um Chip individual chama onFilterChange(columnKey, '') só daquela coluna (o mesmo callback que já existia, sem API nova pro consumidor). Um Button variant='link' 'Limpar todos' ao final chama onFilterChange('', '') pra cada filtro ativo em sequência. Motivo do usuário: antes, um filtro aplicado só ficava visível voltando a abrir o input daquele cabeçalho especificamente — não havia visão geral de 'quais filtros estão ativos agora' nem forma rápida de remover um sem reabrir a coluna certa.",
-    "AJUSTADO a pedido do usuário (histórico) — borda esquerda da coluna sticky (column.sticky='right') trocada de semantic.borda-base (cinza claro, quase invisível durante o scroll) pra semantic.borda-inativo (cinza mais escuro) + uma sombra sutil (box-shadow horizontal, mesma técnica usada em outros lugares do harness pra simular elevação sem introduzir um token de sombra novo pro caso). Motivo: com conteúdo rolando por baixo da coluna fixa, a borda-base original não destacava o suficiente onde a coluna fixa termina e o conteúdo rolável começa.",
-    "REVISADO a pedido do usuário — a decisão anterior foi revertida: 'o border esquerdo da coluna de ação, quando estiver fixada, deve ser cinza, na mesma cor das bordas da tabela'. borda-inativo (#9ca3af, mais escura) trocada de volta por borda-base (#d1d5db), a mesma cor usada em todas as outras bordas da tabela (linhas, wrapper externo). A sombra sutil (box-shadow) que já existia foi MANTIDA — ela sozinha já cumpre o papel de separar visualmente a coluna fixa do conteúdo que rola por baixo, sem precisar de uma cor de borda destoante do resto da tabela. Confirmado no navegador via getComputedStyle (borderLeft: '1px solid rgb(209, 213, 219)', exatamente borda-base).",
+    "AJUSTADO a pedido do usuário (histórico) — borda esquerda da coluna sticky (column.sticky='right') trocada de semantic.border-default (cinza claro, quase invisível durante o scroll) pra semantic.border-disabled (cinza mais escuro) + uma sombra sutil (box-shadow horizontal, mesma técnica usada em outros lugares do harness pra simular elevação sem introduzir um token de sombra novo pro caso). Motivo: com conteúdo rolando por baixo da coluna fixa, a border-default original não destacava o suficiente onde a coluna fixa termina e o conteúdo rolável começa.",
+    "REVISADO a pedido do usuário — a decisão anterior foi revertida: 'o border esquerdo da coluna de ação, quando estiver fixada, deve ser cinza, na mesma cor das bordas da tabela'. border-disabled (#9ca3af, mais escura) trocada de volta por border-default (#d1d5db), a mesma cor usada em todas as outras bordas da tabela (linhas, wrapper externo). A sombra sutil (box-shadow) que já existia foi MANTIDA — ela sozinha já cumpre o papel de separar visualmente a coluna fixa do conteúdo que rola por baixo, sem precisar de uma cor de borda destoante do resto da tabela. Confirmado no navegador via getComputedStyle (borderLeft: '1px solid rgb(209, 213, 219)', exatamente border-default).",
     "AJUSTADO a pedido do usuário — no exemplo completo do Playground (não uma mudança no componente Datatable em si, já que a coluna de ações é sempre column.render livre), o controle de habilitar/desabilitar via helpers.requestToggleDisabled trocou de Switch pra um Button variant='link' iconOnly com ícone 'eye'/'eye-slash' (visível/oculto), a mesma dupla de ícones já usada nos botões de ativar/desativar em lote (bulkActions). Motivo: os dois controles (linha individual e lote) faziam a mesma ação com linguagens visuais diferentes (Switch vs Icon) — agora usam o mesmo par de ícones, reforçando visualmente que é a mesma operação em escalas diferentes.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava border-default, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a border-field, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). border-default continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.5.8 — alvo mínimo de 24×24 px): o botão de ordenação do cabeçalho tinha 16×16; ganhou min 24×24. Os botões de densidade e colunas herdam o fix do Button link.",
-    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
-    "ADOTADO (aproximação ao AuroraDS, Tabela) — cabeçalho em pílula cinza, com as pontas arredondadas (raio-m) sobre fundo-secundario; linhas, densidades e seleção seguem iguais.",
+    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (border-width/space-2xs), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para action-link-text-hover. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
+    "ADOTADO (aproximação ao AuroraDS, Tabela) — cabeçalho em pílula cinza, com as pontas arredondadas (radius-md) sobre surface-secondary; linhas, densidades e seleção seguem iguais.",
     "NÃO ADOTADO — célula de avatar em círculo verde claro e menu de ações em popover: o Selene já tem tipos de célula próprios; fica como proposta.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "CORRIGIDO (pedido do usuário): o cabeçalho cinza (fundo-secundario) estava com as pontas muito arredondadas (pílula, raio-m). Agora não tem raio próprio: segue o contêiner da tabela (raio-pp, overflow hidden). Só o cinza do cabeçalho muda; linhas, densidades e seleção seguem iguais.",
+    "CORRIGIDO (pedido do usuário): o cabeçalho cinza (surface-secondary) estava com as pontas muito arredondadas (pílula, radius-md). Agora não tem raio próprio: segue o contêiner da tabela (radius-xs, overflow hidden). Só o cinza do cabeçalho muda; linhas, densidades e seleção seguem iguais.",
     "AJUSTADO a pedido do usuário — o rodapé de paginação passa a ser o componente Pagination, em vez de uma cópia interna.",
     "AJUSTADO a pedido do usuário — cabeçalho com a seta de ordenação junto do nome.",
     "AJUSTADO a pedido do usuário — rowActions: poucos dados mostram ícones; tabela apertada mostra o menu '…', com as destrutivas separadas em vermelho e navegação por setas.",
@@ -565,6 +565,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp/p/m/g, icone-pequeno/medio), Tipografia Estilo (texto-p, texto-micro-forte, texto-g-forte)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (radius-xs, focus-width, space-2xs/pp/p/m/g, icon-size-sm/medio), Tipografia Estilo (body-sm, caption-strong, body-lg-strong)"
   }
 }

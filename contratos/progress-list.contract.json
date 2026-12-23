@@ -8,7 +8,7 @@
   "whenNotToUse": "Uma única barra de progresso isolada (isso é ProgressBar direto, sem a lista); gráfico com proporção relativa entre categorias que precisa somar 100% visualmente (isso seria um gráfico de pizza/rosca, explicitamente fora de escopo do harness — ver ROADMAP.md); lista de itens sem noção de progresso/proporção (isso é uma lista comum).",
   "anatomy": [
     "Lista (<ul>) — um item por linha, sem marcador visual",
-    "Por item: rótulo (linha de cima, texto-secundario) + linha de baixo com ProgressBar (flex, ocupa o espaço disponível) + contagem numérica (texto-primario, negrito, alinhada à direita, largura mínima fixa pra não pular quando o número muda de dígitos)"
+    "Por item: rótulo (linha de cima, text-secondary) + linha de baixo com ProgressBar (flex, ocupa o espaço disponível) + contagem numérica (text-primary, negrito, alinhada à direita, largura mínima fixa pra não pular quando o número muda de dígitos)"
   ],
   "dependencies": [
     "ProgressBar"
@@ -27,19 +27,19 @@
   ],
   "tokensAllowed": {
     "text": [
-      "semantic.texto-secundario",
-      "semantic.texto-primario"
+      "semantic.text-secondary",
+      "semantic.text-primary"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm"
     ],
     "typography": [
-      "type-style.texto-p"
+      "type-style.body-sm"
     ],
     "complementares": [
-      "structural.peso-negrito"
+      "structural.font-weight-bold"
     ]
   },
   "a11y": {
@@ -50,7 +50,7 @@
     "keyboard": [
       "nenhuma — lista puramente informativa, mesmo padrão do ProgressBar isolado (não focável)"
     ],
-    "contrastMin": "Herda os números já validados em progress-bar.contract.json pra cada variant de barra; rótulo (texto-secundario) e contagem (texto-primario) seguem a mesma régua AA/AAA já usada em StackedText/DataField.",
+    "contrastMin": "Herda os números já validados em progress-bar.contract.json pra cada variant de barra; rótulo (text-secondary) e contagem (text-primary) seguem a mesma régua AA/AAA já usada em StackedText/DataField.",
     "notes": "A contagem (count) é sempre texto visível ao lado da barra — nunca só a largura da barra comunica o valor, reforçando pra quem enxerga a régua sem precisar comparar proporções visualmente."
   },
   "events": {
@@ -91,6 +91,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos), Estrutural (espaco-xp/pp/p), Tipografia Estilo (texto-p)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos), Estrutural (space-2xs/pp/p), Tipografia Estilo (body-sm)"
   }
 }

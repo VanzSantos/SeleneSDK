@@ -4,32 +4,32 @@
 }
 
 .item {
-  border-radius: var(--raio-circular);
-  border: 2px solid var(--fundo-superficie);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--surface-default);
 }
 
 .item + .item {
-  margin-left: calc(-1 * var(--espaco-pp));
+  margin-left: calc(-1 * var(--space-xs));
 }
 
 .small {
-  width: var(--icone-grande);
-  height: var(--icone-grande);
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
 }
 
 .medium {
-  width: var(--icone-extra-grande);
-  height: var(--icone-extra-grande);
+  width: var(--icon-size-xl);
+  height: var(--icon-size-xl);
 }
 
 .large {
-  width: var(--espaco-xg);
-  height: var(--espaco-xg);
+  width: var(--space-2xl);
+  height: var(--space-2xl);
 }
 
 .xlarge {
-  width: var(--espaco-xgg);
-  height: var(--espaco-xgg);
+  width: var(--space-3xl);
+  height: var(--space-3xl);
 }
 
 /* "+N" no verde escuro (tom primary, padrão) ou cinza (neutral), com a tipografia
@@ -40,32 +40,32 @@
   justify-content: center;
   box-sizing: border-box;
   /* padrão (tom primary): verde escuro com letra clara, o mesmo critério de contraste do avatar */
-  background: var(--acao-primaria-pressionada);
-  color: var(--acao-primaria-texto);
-  font-family: var(--texto-micro-forte-family);
-  font-size: var(--texto-micro-forte-size);
-  font-weight: var(--texto-micro-forte-weight);
+  background: var(--action-primary-pressed);
+  color: var(--action-primary-text);
+  font-family: var(--caption-strong-family);
+  font-size: var(--caption-strong-size);
+  font-weight: var(--caption-strong-weight);
 }
 
-/* no escuro acao-primaria-pressionada dava 1,9:1 contra o fundo e o +N sumia;
-   com acao-primaria passa de 3:1 (3,7:1), como os avatares do grupo */
+/* no escuro action-primary-pressed dava 1,9:1 contra o fundo e o +N sumia;
+   com action-primary passa de 3:1 (3,7:1), como os avatares do grupo */
 :root[data-theme="dark"] .overflow:not(.overflowNeutral) {
-  background: var(--acao-primaria);
+  background: var(--action-primary);
 }
 
 .overflowNeutral {
-  background: var(--fundo-secundario);
-  color: var(--texto-secundario);
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
 }
 
 .medium.overflow {
-  font-size: var(--texto-p-forte-size);
+  font-size: var(--body-sm-strong-size);
 }
 
 .large.overflow {
-  font-size: var(--texto-m-forte-size);
+  font-size: var(--body-md-strong-size);
 }
 
 .xlarge.overflow {
-  font-size: var(--texto-g-forte-size);
+  font-size: var(--body-lg-strong-size);
 }

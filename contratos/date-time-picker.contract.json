@@ -160,63 +160,63 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.acao-primaria",
-      "semantic.fundo-campo"
+      "semantic.surface-default",
+      "semantic.surface-secondary",
+      "semantic.action-primary",
+      "semantic.surface-field"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-erro",
-      "semantic.borda-inativo",
-      "semantic.borda-foco",
-      "semantic.borda-campo"
+      "semantic.border-default",
+      "semantic.border-error",
+      "semantic.border-disabled",
+      "semantic.border-focus",
+      "semantic.border-field"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-placeholder",
-      "semantic.texto-inativo",
-      "semantic.acao-primaria-texto",
-      "semantic.texto-secundario"
+      "semantic.text-primary",
+      "semantic.text-placeholder",
+      "semantic.text-disabled",
+      "semantic.action-primary-text",
+      "semantic.text-secondary"
     ],
     "iconColor": [
-      "semantic.icone-secundario",
-      "semantic.icone-inativo"
+      "semantic.icon-secondary",
+      "semantic.icon-disabled"
     ],
     "radius": [
-      "structural.raio-pp",
-      "structural.raio-p",
-      "structural.raio-circular"
+      "structural.radius-xs",
+      "structural.radius-sm",
+      "structural.radius-full"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-m"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-md"
     ],
     "typography": [
-      "type-style.texto-m",
-      "type-style.texto-p",
-      "type-style.texto-micro",
-      "type-style.texto-micro-forte"
+      "type-style.body-md",
+      "type-style.body-sm",
+      "type-style.caption",
+      "type-style.caption-strong"
     ],
     "shadow": [
-      "structural.sombra-p"
+      "structural.shadow-sm"
     ],
     "icon": [
-      "semantic.icone-erro"
+      "semantic.icon-error"
     ],
     "complementares": [
-      "structural.botao-altura",
-      "structural.borda-espessura",
-      "structural.raio-m",
-      "type-style.texto-rotulo-botao",
-      "structural.controle-medio",
-      "structural.foco-deslocamento",
-      "structural.peso-negrito"
+      "structural.button-height",
+      "structural.border-width",
+      "structural.radius-md",
+      "type-style.label-button",
+      "structural.control-medium",
+      "structural.focus-offset",
+      "structural.font-weight-bold"
     ]
   },
   "a11y": {
@@ -264,7 +264,7 @@
   ],
   "decisions": [
     "2026-12-17 — status movido de Validação para Rascunho a pedido do Design.",
-    "CORRIGIDO — auditoria de contratos (2026-09-01): texto-secundario adicionado a text — usado no componente (provavelmente rótulo/legenda auxiliar) mas ausente da whitelist.",
+    "CORRIGIDO — auditoria de contratos (2026-09-01): text-secondary adicionado a text — usado no componente (provavelmente rótulo/legenda auxiliar) mas ausente da whitelist.",
     "UM só popover com Calendar + colunas de Hora/Minuto juntos, ancorado num ÚNICO gatilho — decisão explícita pra diferenciar este componente de simplesmente usar DatePicker + TimePicker lado a lado (que já é possível hoje sem este contrato). DateTimePicker existe pro caso onde data+horário são conceitualmente UM valor só, não dois campos.",
     "value/onChange mudam de formato conforme range, mesmo padrão de discriminated union já usado em DatePicker/TimePicker/Select.",
     "value ausente/parcial é resolvido com defaults sensatos: escolher uma data sem hora ainda escolhida assume horário 00:00 (mesmo texto que apareceria formatado); escolher hora/minuto sem data ainda escolhida assume a data de hoje. Isso evita ter um terceiro estado 'meio selecionado' que não é nem null nem uma data-hora válida — o valor emitido por onChange é sempre um ISO completo (ou null antes de qualquer interação).",
@@ -276,9 +276,9 @@
     "BUG REAL corrigido em teste no navegador (mesma causa raiz do DatePicker/TimePicker) — onChange/onBlur do input eram sobrescritos silenciosamente pelo spread de getReferenceProps() do floating-ui. Corrigido passando os handlers como argumento — getReferenceProps({ onChange, onBlur }).",
     "AJUSTADO a pedido do usuário — nova prop 'showPicker' (default true), mesma implementação e racional do DatePicker/TimePicker: hooks useClick/useFocus/useDismiss desabilitados via { enabled: showPicker } quando false.",
     "AJUSTADO a pedido do usuário — colunas de Hora/Minuto dentro do popover combinado receberam o mesmo retrabalho visual do TimePicker (cabeçalho fixo por coluna, opções circulares de 40px, box-shadow no popover) — reaproveita a decisão já tomada lá em vez de inventar uma segunda linguagem visual pro mesmo tipo de coluna.",
-    "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.fundo-superficie pra semantic.fundo-campo (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro fundo-campo é idêntico a fundo-superficie (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (fundo-campo um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
+    "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.surface-default pra semantic.surface-field (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro surface-field é idêntico a surface-default (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (surface-field um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
     "AJUSTADO a pedido do usuário — novo Icon 'calendar' fixo à esquerda do trigger (antes o DateTimePicker não tinha ícone nenhum à esquerda, só o caret-down à direita), com nova prop showIcon (default true) pra permitir escondê-lo. Reaproveita o mesmo ícone 'calendar' do DatePicker em vez de um ícone combinado data+hora (não existe um no registro fechado do Icon, e criar um agora seria antecipar sem um pedido explícito por ele) — mesmo pedido de uma vez pros três pickers de data/hora do harness (ver decisions do DatePicker/TimePicker).",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava border-default, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a border-field, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). border-default continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
     "MANTIDO — revisado contra o AuroraDS: combina Calendário e Horário, herdando as mudanças dos dois. Sem mudança própria.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-17 — um único cartão envolve calendário e seleção de hora; cabeçalhos alinhados.",
@@ -287,6 +287,6 @@
     "2026-12-22 — CONTRATO (auditoria 6): 7 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-pp/p/circular, foco-espessura, espaco-xp/pp/p/m, sombra-p), Tipografia Estilo (texto-m, texto-p, texto-micro, texto-micro-forte)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (radius-xs/p/circular, focus-width, space-2xs/pp/p/m, shadow-sm), Tipografia Estilo (body-md, body-sm, caption, caption-strong)"
   }
 }

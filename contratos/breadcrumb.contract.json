@@ -44,36 +44,36 @@
   ],
   "tokensAllowed": {
     "text": [
-      "semantic.acao-link-texto",
-      "semantic.acao-link-texto-sobreposto",
-      "semantic.texto-secundario",
-      "semantic.texto-primario"
+      "semantic.action-link-text",
+      "semantic.action-link-text-hover",
+      "semantic.text-secondary",
+      "semantic.text-primary"
     ],
     "separatorColor": [
-      "semantic.icone-secundario"
+      "semantic.icon-secondary"
     ],
     "spacing": [
-      "structural.espaco-xp"
+      "structural.space-2xs"
     ],
     "iconSize": [
-      "structural.icone-pequeno"
+      "structural.icon-size-sm"
     ],
     "typography": [
-      "type-style.texto-p"
+      "type-style.body-sm"
     ],
     "complementares": [
-      "structural.alvo-minimo",
-      "structural.raio-circular",
-      "semantic.fundo-secundario",
-      "structural.raio-xp",
-      "structural.foco-espessura",
-      "semantic.borda-foco",
-      "structural.foco-deslocamento",
-      "structural.espaco-pp",
-      "semantic.fundo-superficie",
-      "structural.borda-espessura",
-      "semantic.borda-base",
-      "structural.raio-pp"
+      "structural.target-min",
+      "structural.radius-full",
+      "semantic.surface-secondary",
+      "structural.radius-2xs",
+      "structural.focus-width",
+      "semantic.border-focus",
+      "structural.focus-offset",
+      "structural.space-xs",
+      "semantic.surface-default",
+      "structural.border-width",
+      "semantic.border-default",
+      "structural.radius-xs"
     ]
   },
   "a11y": {
@@ -88,7 +88,7 @@
       "Tab navega entre os links (comportamento nativo de <a>, via Link — não reimplementado)",
       "Enter/Espaço no botão de reticências abre o popover com os itens ocultos; Esc fecha e devolve o foco pro botão (mesmo padrão de popover já usado em Select/Datatable, via @floating-ui/react)"
     ],
-    "contrastMin": "Herda os números já validados em link.contract.json pros itens navegáveis (7.13:1 AAA); o item atual usa texto-primario (mesmo par de alto contraste do resto do harness)."
+    "contrastMin": "Herda os números já validados em link.contract.json pros itens navegáveis (7.13:1 AAA); o item atual usa text-primary (mesmo par de alto contraste do resto do harness)."
   },
   "events": {
     "status": "não definido no contrato original"
@@ -121,12 +121,12 @@
     "Separador é Icon 'caret-right' (Phosphor CaretRight, adicionado agora ao registro fechado — Breadcrumb é o primeiro consumidor real, mesma disciplina de crescimento sob demanda já usada nos outros ícones), sempre aria-hidden — a ordem do DOM/<ol> já comunica a hierarquia pra quem usa leitor de tela, o separador visual é redundante pra acessibilidade.",
     "RESOLVIDO — truncamento de trilhas longas implementado a pedido do usuário. Padrão: primeiro item + reticências (clicáveis, abrem popover) + últimos 2 itens (pai imediato + página atual), a partir de items.length > collapseThreshold (default 3, ou seja, colapsa com 4+ níveis — número literal que o usuário usou como exemplo). collapseThreshold é configurável por instância pra quem tiver uma hierarquia tipicamente mais profunda e não quiser colapsar tão cedo ('podem ser mais, se for interessante e usual').",
     "Reticências abrem um popover (não um <select> ou navegação inline) com @floating-ui/react — mesmo padrão já usado em Select/Tooltip/Datatable (colunas visíveis, exportação), não introduz uma terceira forma de resolver 'elemento ancorado que não pode sair da viewport'. Sem sombra, só borda, mesma convenção flat do resto do harness.",
-    "RESOLVIDO — bug real reportado: texto dos itens dentro do popover de reticências não herdava a fonte do harness (caía no padrão do navegador). Causa: FloatingPortal renderiza o popover fora da árvore de .list (escapa do <nav>), e Link não tem tipografia própria — depende inteiramente de herdar font-family/size do contexto (ver link.contract.json). Corrigido declarando type-style.texto-p explicitamente em .menu, já que o contexto herdado real (fora do portal) não é mais o do Breadcrumb.",
+    "RESOLVIDO — bug real reportado: texto dos itens dentro do popover de reticências não herdava a fonte do harness (caía no padrão do navegador). Causa: FloatingPortal renderiza o popover fora da árvore de .list (escapa do <nav>), e Link não tem tipografia própria — depende inteiramente de herdar font-family/size do contexto (ver link.contract.json). Corrigido declarando type-style.body-sm explicitamente em .menu, já que o contexto herdado real (fora do portal) não é mais o do Breadcrumb.",
     "Sempre mostra EXATAMENTE 2 itens depois das reticências (pai imediato + atual), não 1 — dá contexto de onde a página atual está aninhada sem precisar abrir o popover pra descobrir. Mostrar só a página atual sozinha depois de '...' perderia informação útil que cabe tranquilamente no espaço.",
     "firstItemIcon é uma prop de nome de ícone (IconName), não fixada em 'house' — pedido explícito do usuário ('pode ser uma casinha ou outro que o usuário escolha'). Sem valor default: a maioria das trilhas não precisa de ícone no primeiro item, forçar um ícone fixo (mesmo que 'house') seria decidir por produtos que talvez não usem esse padrão visual.",
     "<ol> em vez de <ul> — a ordem dos itens carrega significado hierárquico real (não é uma lista de opções intercambiáveis), mesma lógica que já rege outras decisões de semântica HTML no harness (ex.: Divider usa role=separator explícito em vez de depender de estilo).",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.5.8 — alvo mínimo de 24×24 px): os links tinham 19–20px de altura; ganharam min-height de 24px.",
-    "ADOTADO (aproximação ao AuroraDS, Breadcrumbs) — link com hover em pílula cinza (fundo-secundario), mantendo o alvo mínimo de 24px.",
+    "ADOTADO (aproximação ao AuroraDS, Breadcrumbs) — link com hover em pílula cinza (surface-secondary), mantendo o alvo mínimo de 24px.",
     "NÃO ADOTADO — itens sempre em pílula cinza: o Selene mantém os links como texto e usa a pílula só no hover/foco.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
@@ -134,6 +134,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Link, Textos), Estrutural (espaco-xp, icone-pequeno), Tipografia Estilo (texto-p)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Link, Textos), Estrutural (space-2xs, icon-size-sm), Tipografia Estilo (body-sm)"
   }
 }

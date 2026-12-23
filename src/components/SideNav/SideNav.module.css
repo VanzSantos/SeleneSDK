@@ -2,22 +2,22 @@
    header/lista/footer); a separação visual do conteúdo ao lado vem só da cor
    de fundo. REVISADO — o SideNav precisa ser sempre a superfície mais CLARA
    das duas (ele vs. a página), mas qual token é "mais claro" se inverte entre
-   os temas (fundo-secundario é mais escuro que fundo-superficie no modo claro,
+   os temas (surface-secondary é mais escuro que surface-default no modo claro,
    mais claro no modo escuro — mesmo comportamento documentado no fix do
    Avatar.fallback) — por isso o par de regras abaixo, não um token só. */
 .nav {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: var(--fundo-superficie);
+  background: var(--surface-default);
   box-sizing: border-box;
   overflow-y: auto;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 :root[data-theme="dark"] .nav {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .small {
@@ -33,7 +33,7 @@
 }
 
 .header {
-  padding: var(--espaco-m);
+  padding: var(--space-md);
   flex-shrink: 0;
 }
 
@@ -46,7 +46,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
 }
 
 .body {
@@ -56,15 +56,15 @@
      ficar fixo no rodapé do painel) saía da tela junto. */
   min-height: 0;
   overflow-y: auto;
-  padding: var(--espaco-m);
+  padding: var(--space-md);
   box-sizing: border-box;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  color: var(--texto-primario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  color: var(--text-primary);
 }
 
 .footer {
-  padding: var(--espaco-m);
+  padding: var(--space-md);
   flex-shrink: 0;
 }
 
@@ -73,14 +73,14 @@
    aplica padding='small' no conteúdo inteiro, ver SideNav.tsx), só o
    espaçamento pra separar da árvore de itens logo abaixo. */
 .footerMobile {
-  margin-bottom: var(--espaco-m);
+  margin-bottom: var(--space-md);
   flex-shrink: 0;
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -89,12 +89,12 @@
 .item {
   display: flex;
   flex-direction: column;
-  border-radius: var(--raio-p);
+  border-radius: var(--radius-sm);
 }
 
 /* AJUSTADO a pedido do usuário — hover E selecionado (ativo) usam o MESMO
-   tratamento: fundo verde sólido (acao-primaria, não mais transparente) com
-   texto/ícone branco fixo (texto-invertido, não muda entre os temas — mesmo
+   tratamento: fundo verde sólido (action-primary, não mais transparente) com
+   texto/ícone branco fixo (text-inverse, não muda entre os temas — mesmo
    token já usado em Badge/CallControlBar no modo escuro). O fundo agora vive
    no próprio <a> (width:100%, preenche a linha toda), não mais no <li>
    (.itemActive) — hover e aria-current="page" acionam a mesma regra, então
@@ -103,27 +103,27 @@
    passado pelo Icon/Phosphor) tem prioridade mais baixa que QUALQUER regra de
    CSS normal, então nem precisa de !important pra vencer. */
 /* AJUSTADO a pedido do usuário — mais espaço entre o ícone e o texto (Link
-   usa espaco-xp/4px por padrão, gap reaplicado aqui igual foi feito com a
+   usa space-2xs/4px por padrão, gap reaplicado aqui igual foi feito com a
    cor — Link continua intacto, só o contexto do SideNav pede mais respiro). */
 .item a {
   display: flex;
   align-items: center;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   width: 100%;
   box-sizing: border-box;
-  padding: var(--espaco-p);
-  border-radius: var(--raio-p);
-  color: var(--texto-primario);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
 }
 
 .item a svg {
-  fill: var(--texto-primario);
+  fill: var(--text-primary);
 }
 
 .item a:hover,
 .item a[aria-current="page"] {
-  background: var(--acao-primaria);
-  color: var(--texto-invertido);
+  background: var(--action-primary);
+  color: var(--text-inverse);
   /* AJUSTADO a pedido do usuário — sem sublinhado no hover. Link sublinha por
      padrão no :hover (link.contract.json); aqui o item já ganha destaque de
      fundo+cor sólidos, o sublinhado por cima ficava redundante/poluído. */
@@ -132,39 +132,39 @@
 
 .item a:hover svg,
 .item a[aria-current="page"] svg {
-  fill: var(--texto-invertido);
+  fill: var(--text-inverse);
 }
 
 .groupHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   width: 100%;
   background: none;
   border: none;
-  border-radius: var(--raio-p);
-  padding: var(--espaco-p);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm);
   cursor: pointer;
   text-align: left;
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 /* AJUSTADO a pedido do usuário — item "pai" (com submenu) também recebe o
    hover verde+branco, mesmo tratamento dos itens-folha (ver .item a acima). */
 .groupHeader:hover {
-  background: var(--acao-primaria);
-  color: var(--texto-invertido);
+  background: var(--action-primary);
+  color: var(--text-inverse);
 }
 
 .groupHeader:hover svg {
-  fill: var(--texto-invertido);
+  fill: var(--text-inverse);
 }
 
 .groupHeader:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline: var(--focus-width) solid var(--border-focus);
   outline-offset: -2px;
 }
 
@@ -174,7 +174,7 @@
 .groupLabel {
   display: inline-flex;
   align-items: center;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   min-width: 0;
 }
 
@@ -199,15 +199,15 @@
   z-index: 40;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-m);
-  height: calc(var(--controle-medio) + var(--espaco-m));
-  padding: 0 var(--espaco-p) 0 var(--espaco-m);
+  gap: var(--space-md);
+  height: calc(var(--control-medium) + var(--space-md));
+  padding: 0 var(--space-sm) 0 var(--space-md);
   box-sizing: border-box;
-  background: var(--fundo-superficie);
-  border-bottom: var(--borda-espessura) solid var(--borda-base);
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  background: var(--surface-default);
+  border-bottom: var(--border-width) solid var(--border-default);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 .mobileLogo {
@@ -220,21 +220,21 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: var(--controle-medio);
-  height: var(--controle-medio);
+  width: var(--control-medium);
+  height: var(--control-medium);
   background: none;
   border: none;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
   cursor: pointer;
 }
 
 .hamburger:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .hamburger:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .mobilePanel {
@@ -254,31 +254,31 @@
 /* o "Fechar" fica no lugar do botão de menu */
 .mobilePanel button[aria-label="Fechar"] {
   position: absolute;
-  top: calc(var(--espaco-xg) - var(--espaco-xp));
-  right: var(--espaco-p);
-  width: var(--controle-medio);
-  height: var(--controle-medio);
+  top: calc(var(--space-2xl) - var(--space-2xs));
+  right: var(--space-sm);
+  width: var(--control-medium);
+  height: var(--control-medium);
 }
 
 .collapseToggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--controle-compacto);
-  height: var(--controle-compacto);
+  width: var(--control-compact);
+  height: var(--control-compact);
   background: none;
   border: none;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
   cursor: pointer;
 }
 
 .collapseToggle:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .collapseToggle:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 /* Trilho recolhido — só ícones, 64px fixo. Reserva espaço real no layout da
@@ -297,23 +297,23 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   width: 64px;
   height: 100%;
-  padding: var(--espaco-m) 0;
-  background: var(--fundo-superficie);
+  padding: var(--space-md) 0;
+  background: var(--surface-default);
   box-sizing: border-box;
 }
 
 :root[data-theme="dark"] .rail {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .railList {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -324,9 +324,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--controle-medio);
-  height: var(--controle-medio);
-  border-radius: var(--raio-p);
+  width: var(--control-medium);
+  height: var(--control-medium);
+  border-radius: var(--radius-sm);
   text-decoration: none;
   border: none;
   padding: 0;
@@ -336,19 +336,19 @@
 }
 
 .railItem:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline: var(--focus-width) solid var(--border-focus);
 }
 
 /* AJUSTADO a pedido do usuário — mesmo tratamento hover/ativo (verde sólido +
    ícone branco) do painel expandido, aplicado também ao trilho recolhido. */
 .railItem:hover,
 .railItem[aria-current="page"] {
-  background: var(--acao-primaria);
+  background: var(--action-primary);
 }
 
 .railItem:hover svg,
 .railItem[aria-current="page"] svg {
-  fill: var(--texto-invertido);
+  fill: var(--text-inverse);
 }
 
 /* AJUSTADO a pedido do usuário — headerCollapsed (tipicamente só o ícone da
@@ -367,7 +367,7 @@
    header/body/footer do painel expandido pra manter o rodapé sempre embaixo. */
 .railFooter {
   margin-top: auto;
-  padding-top: var(--espaco-m);
+  padding-top: var(--space-md);
   display: flex;
   justify-content: center;
 }
@@ -381,7 +381,7 @@
   top: 0;
   left: 0;
   z-index: 50;
-  box-shadow: var(--sombra-p);
+  box-shadow: var(--shadow-sm);
 }
 
 @media (max-width: 768px) {
@@ -397,13 +397,13 @@
   /* a barra é fixa: o contêiner do SideNav reserva a altura dela */
   *:has(> .mobileBar) {
     box-sizing: border-box;
-    padding-top: calc(var(--controle-medio) + var(--espaco-m));
+    padding-top: calc(var(--control-medium) + var(--space-md));
   }
 }
 
 .groupHeader:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 @media (prefers-reduced-motion: reduce) {

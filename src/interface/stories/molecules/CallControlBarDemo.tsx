@@ -32,7 +32,7 @@ export function CallControlBarDemo() {
   return (
     <div className={styles.cards}>
       <DemoCard title="Completo" description="Chevron de dispositivo no microfone/câmera + configurações (alto-falante, desfoque de fundo).">
-        <div style={{ padding: 32, background: "var(--fundo-secundario)", borderRadius: 8, display: "flex", justifyContent: "center" }}>
+        <div style={{ padding: 32, background: "var(--surface-secondary)", borderRadius: 8, display: "flex", justifyContent: "center" }}>
           <CallControlBar
             micOn={micOn}
             onToggleMic={() => setMicOn((v) => !v)}
@@ -55,7 +55,7 @@ export function CallControlBarDemo() {
       </DemoCard>
 
       <DemoCard title="Mínimo" description="Sem seleção de dispositivo nem configurações (microfone e câmera desligados).">
-        <div style={{ padding: 32, background: "var(--fundo-secundario)", borderRadius: 8, display: "flex", justifyContent: "center" }}>
+        <div style={{ padding: 32, background: "var(--surface-secondary)", borderRadius: 8, display: "flex", justifyContent: "center" }}>
           <CallControlBar
             micOn={micOn2}
             onToggleMic={() => setMicOn2((v) => !v)}

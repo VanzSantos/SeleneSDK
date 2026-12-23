@@ -120,7 +120,7 @@ export function Otp({
             onPaste={(event) => handlePaste(index, event)}
           />
         ))}
-        {error && <Icon name="warning-circle" size="medium" color="var(--icone-erro)" decorative />}
+        {error && <Icon name="warning-circle" size="medium" color="var(--icon-error)" decorative />}
       </div>
 
       {name && <input type="hidden" name={name} value={value} />}

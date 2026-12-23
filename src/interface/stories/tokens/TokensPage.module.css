@@ -1,31 +1,31 @@
 .source {
-  margin: var(--espaco-pp) 0 0;
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  margin: var(--space-xs) 0 0;
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 .source code {
   font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: var(--texto-micro-size);
+  font-size: var(--caption-size);
 }
 
 .table {
-  border: 1px solid var(--borda-base);
-  border-radius: var(--raio-pp);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs);
   overflow: hidden;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  color: var(--texto-primario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  color: var(--text-primary);
 }
 
 .row {
   display: grid;
   grid-template-columns: minmax(200px, 280px) minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   align-items: center;
-  padding: var(--espaco-pp) var(--espaco-p);
-  border-bottom: 1px solid var(--borda-base);
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .row:last-child {
@@ -33,18 +33,18 @@
 }
 
 .head {
-  background: var(--fundo-secundario);
-  font-size: var(--texto-micro-size);
+  background: var(--surface-secondary);
+  font-size: var(--caption-size);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--texto-secundario);
+  color: var(--text-secondary);
 }
 
 .cellName {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-2xs);
   min-width: 0;
   word-break: break-all;
 }
@@ -52,14 +52,14 @@
 .cellName code,
 .row code {
   font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: var(--texto-micro-size);
+  font-size: var(--caption-size);
 }
 
 .cellValue {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   min-width: 0;
 }
 
@@ -71,19 +71,19 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--espaco-xp) var(--espaco-pp);
+  gap: var(--space-2xs) var(--space-xs);
 }
 
 .contrast {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--espaco-pp);
-  font-size: var(--texto-micro-size);
+  gap: var(--space-xs);
+  font-size: var(--caption-size);
 }
 
 .muted {
-  color: var(--texto-secundario);
+  color: var(--text-secondary);
 }
 
 /* telas estreitas: Token / Valor / Usado por empilham */
@@ -91,7 +91,7 @@
   .row {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: var(--espaco-xp);
+    gap: var(--space-2xs);
   }
 
   .head {
@@ -103,13 +103,19 @@
 .primGroup {
   display: inline-flex;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
 }
 
 .primSwatch {
-  width: var(--espaco-g);
-  height: var(--espaco-g);
+  width: var(--space-lg);
+  height: var(--space-lg);
   box-sizing: border-box;
-  border: var(--borda-espessura) solid var(--borda-base);
-  border-radius: var(--raio-xp);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-2xs);
+}
+
+.tokenName {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--caption-size);
+  white-space: nowrap;
 }

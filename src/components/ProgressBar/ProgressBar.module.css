@@ -1,50 +1,50 @@
 .wrapper {
   display: flex;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   width: 100%;
 }
 
 .track {
   flex: 1;
-  height: var(--espaco-pp);
-  border-radius: var(--raio-circular);
-  background: var(--fundo-secundario);
+  height: var(--space-xs);
+  border-radius: var(--radius-full);
+  background: var(--surface-secondary);
   overflow: hidden;
 }
 
 .fill {
   height: 100%;
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
   transition: width 0.2s ease;
 }
 
 .primary {
-  background: var(--acao-primaria);
+  background: var(--action-primary);
 }
 
-/* Cores do preenchimento medidas contra a trilha (fundo-secundario), mínimo 3:1 nos
-   dois temas (WCAG 1.4.11). warning, critical e neutral trocaram de token: borda-aviso
-   dava 1,7:1 no claro, acao-destrutiva-pressionada 1,9:1 no escuro e borda-inativo
+/* Cores do preenchimento medidas contra a trilha (surface-secondary), mínimo 3:1 nos
+   dois temas (WCAG 1.4.11). warning, critical e neutral trocaram de token: border-warning
+   dava 1,7:1 no claro, action-destructive-pressed 1,9:1 no escuro e border-disabled
    2,3:1 nos dois. */
 .success {
-  background: var(--borda-sucesso);
+  background: var(--border-success);
 }
 
 .error {
-  background: var(--borda-erro);
+  background: var(--border-error);
 }
 
 .warning {
-  background: var(--icone-aviso);
+  background: var(--icon-warning);
 }
 
 .critical {
-  background: var(--acao-destrutiva);
+  background: var(--action-destructive);
 }
 
 .neutral {
-  background: var(--icone-secundario);
+  background: var(--icon-secondary);
 }
 
 /* Indeterminado: um segmento de 40% corre da esquerda para a direita; no movimento
@@ -87,11 +87,11 @@
 
 .value {
   flex-shrink: 0;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--texto-p-weight);
-  line-height: var(--texto-p-line-height);
-  color: var(--texto-secundario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--body-sm-weight);
+  line-height: var(--body-sm-line-height);
+  color: var(--text-secondary);
   min-width: 3ch;
   text-align: right;
 }

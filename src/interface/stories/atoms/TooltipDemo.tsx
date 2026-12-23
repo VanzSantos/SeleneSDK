@@ -56,7 +56,7 @@ export function TooltipDemo() {
         title="Dentro de um contêiner que corta o conteúdo"
         description="O balão sai do contêiner (portal) em vez de ser cortado por overflow: hidden."
       >
-        <div style={{ overflow: "hidden", width: "9rem", padding: "var(--espaco-pp)", border: "var(--borda-espessura) solid var(--borda-base)", borderRadius: "var(--raio-pp)" }}>
+        <div style={{ overflow: "hidden", width: "9rem", padding: "var(--space-xs)", border: "var(--border-width) solid var(--border-default)", borderRadius: "var(--radius-xs)" }}>
           <Tooltip text="Não fica cortado, mesmo o contêiner sendo estreito." placement="bottom">
             <button className={styles.trigger} type="button">Dica</button>
           </Tooltip>

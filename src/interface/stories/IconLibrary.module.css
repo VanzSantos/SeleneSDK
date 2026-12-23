@@ -1,39 +1,39 @@
 .wrapper {
-  padding: calc(var(--espaco-m) * 2) calc(var(--espaco-m) * 2.5);
+  padding: calc(var(--space-md) * 2) calc(var(--space-md) * 2.5);
 }
 
 .header {
   display: flex;
   align-items: baseline;
-  gap: var(--espaco-pp);
-  margin-bottom: var(--espaco-xp);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-2xs);
 }
 
 .title {
   margin: 0;
-  font-family: var(--texto-m-family);
-  font-size: var(--titulo-m-size);
+  font-family: var(--body-md-family);
+  font-size: var(--heading-md-size);
   font-weight: 600;
-  color: var(--texto-primario);
+  color: var(--text-primary);
 }
 
 .count {
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  color: var(--texto-secundario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  color: var(--text-secondary);
 }
 
 .description {
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-m-size);
-  color: var(--texto-secundario);
-  margin: 0 0 calc(var(--espaco-m) * 1.5);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-md-size);
+  color: var(--text-secondary);
+  margin: 0 0 calc(var(--space-md) * 1.5);
 }
 
 .description code {
   font-family: "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.9em;
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
   padding: 1px 4px;
   border-radius: 4px;
 }
@@ -41,23 +41,47 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.card {
+.item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--espaco-pp);
-  padding: var(--espaco-m);
-  background: var(--fundo-secundario);
-  border: 1px solid var(--borda-base);
-  border-radius: var(--raio-pp);
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-2xs);
+  /* são 1.500 itens: o navegador só desenha os que estão perto da tela */
+  content-visibility: auto;
+  contain-intrinsic-size: auto calc(var(--space-4xl) + var(--space-md));
 }
 
 .name {
   font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: var(--texto-micro-size);
-  color: var(--texto-secundario);
+  font-size: var(--caption-size);
+  color: var(--text-secondary);
   text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+/* a busca ocupa o que sobra, e a espessura fica encostada à direita */
+.search {
+  flex: 1;
+  min-width: calc(var(--space-4xl) * 2);
+}
+
+.icon {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  color: var(--text-primary);
 }

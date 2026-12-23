@@ -205,7 +205,7 @@ export function KanbanTemplate({ embedded = false }: KanbanTemplateProps) {
             }
           >
             <button type="button" className={styles.filterTrigger}>
-              <Icon name="funnel" size="small" color="var(--icone-secundario)" decorative />
+              <Icon name="funnel" size="small" color="var(--icon-secondary)" decorative />
               <span className={styles.filterLabel}>Filtrar</span>
               {activeFilterCount > 0 && (
                 <span className={styles.filterBadge}>

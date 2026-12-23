@@ -95,7 +95,7 @@ function buildUsage(): Map<string, TokenUser[]> {
   return usage;
 }
 
-/** Componentes que declaram o token (nome sem namespace: "espaco-p", "texto-p", "acao-primaria"). */
+/** Componentes que declaram o token (nome sem namespace: "space-sm", "body-sm", "action-primary"). */
 export function usersOf(name: string): TokenUser[] {
   usageCache ??= buildUsage();
   return usageCache.get(name) ?? [];

@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/empty-state.contract.json",
   dependencies: ["Icon", "Button"],
-  tokensSummary: ["semantic.texto-primario/secundario", "semantic.icone-secundario", "structural.icone-extra-grande"],
+  tokensSummary: ["semantic.text-primary/secundario", "semantic.icon-secondary", "structural.icon-size-xl"],
   description: "Lista/busca sem conteúdo, com ação opcional pra sair do estado. Diferente do Skeleton (carregando) e do Alert (erro real).",
   code: `<EmptyState
   icon="info"

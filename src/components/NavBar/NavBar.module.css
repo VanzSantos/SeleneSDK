@@ -6,14 +6,14 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: var(--espaco-g);
-  padding: var(--espaco-p) var(--espaco-g);
-  background: var(--fundo-superficie);
-  border-bottom: var(--borda-espessura) solid var(--borda-base);
+  gap: var(--space-lg);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--surface-default);
+  border-bottom: var(--border-width) solid var(--border-default);
   box-sizing: border-box;
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 .sticky {
@@ -38,7 +38,7 @@
 .list {
   display: flex;
   align-items: center;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -52,32 +52,32 @@
 .itemButton {
   display: inline-flex;
   align-items: center;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   background: none;
   border: none;
   padding: 0;
-  min-height: var(--alvo-minimo);
+  min-height: var(--target-min);
   cursor: pointer;
-  color: var(--texto-primario);
-  font-family: var(--texto-rotulo-botao-family);
-  font-size: var(--texto-rotulo-botao-size);
-  font-weight: var(--texto-rotulo-botao-weight);
+  color: var(--text-primary);
+  font-family: var(--label-button-family);
+  font-size: var(--label-button-size);
+  font-weight: var(--label-button-weight);
 }
 
 .itemButton.active {
-  color: var(--acao-link-texto);
+  color: var(--action-link-text);
 }
 
 .itemButton:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 /* AJUSTADO a pedido do usuário — item de navegação em repouso usa
-   texto-primario (branco no modo escuro, onde o fundo já é escuro; tom
+   text-primary (branco no modo escuro, onde o fundo já é escuro; tom
    neutro escuro no modo claro, onde branco puro sumiria contra o fundo
-   claro) em vez das cores de Link (acao-link-texto/-sobreposto); ativo usa
-   acao-primaria (verde) — mesma cor nos dois temas. Os itens que são Link de
+   claro) em vez das cores de Link (action-link-text/-sobreposto); ativo usa
+   action-primary (verde) — mesma cor nos dois temas. Os itens que são Link de
    verdade (sem filhos) têm essa cor sobrescrita via seletor de maior
    especificidade abaixo (`.desktopList a`), sem alterar o átomo Link em si — Link
    continua 100% intacto (href, foco, aria-current, hover nativo), só a COR
@@ -89,50 +89,50 @@
 .mobileList a {
   display: inline-flex;
   align-items: center;
-  min-height: var(--alvo-minimo);
-  color: var(--texto-primario);
+  min-height: var(--target-min);
+  color: var(--text-primary);
 }
 
 .brand a:hover,
 .desktopList a:hover,
 .mobileList a:hover {
-  color: var(--acao-link-texto);
+  color: var(--action-link-text);
 }
 
 .brand a[aria-current="page"],
 .desktopList a[aria-current="page"],
 .mobileList a[aria-current="page"] {
-  color: var(--acao-link-texto);
+  color: var(--action-link-text);
 }
 
 .dropdown {
-  background: var(--fundo-superficie);
-  border: var(--borda-espessura) solid var(--borda-base);
-  border-radius: var(--raio-pp);
-  box-shadow: var(--sombra-p);
-  padding: var(--espaco-pp);
+  background: var(--surface-default);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-xs);
   min-width: 200px;
   box-sizing: border-box;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 .dropdown a {
-  color: var(--texto-primario);
+  color: var(--text-primary);
 }
 
 .dropdown a:hover {
-  color: var(--acao-link-texto);
+  color: var(--action-link-text);
 }
 
 .dropdown a[aria-current="page"] {
-  color: var(--acao-link-texto);
+  color: var(--action-link-text);
 }
 
 .dropdownList {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -154,24 +154,24 @@
   height: 36px;
   background: none;
   border: none;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .hamburger:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .hamburger:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
   flex-shrink: 0;
   margin-left: auto;
 }
@@ -180,30 +180,30 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--controle-medio);
-  height: var(--controle-medio);
+  width: var(--control-medium);
+  height: var(--control-medium);
   padding: 0;
   background: none;
   border: none;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
   cursor: pointer;
 }
 
 .searchTrigger:hover,
 .searchTrigger[aria-expanded="true"] {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .searchTrigger:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .search {
   display: flex;
   align-items: center;
-  gap: var(--espaco-pp);
-  width: min(400px, calc(100vw - 2 * var(--espaco-m)));
+  gap: var(--space-xs);
+  width: min(400px, calc(100vw - 2 * var(--space-md)));
 }
 
 .searchField {
@@ -217,13 +217,13 @@
 .mobileList {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  color: var(--texto-primario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  color: var(--text-primary);
 }
 
 .mobileGroup {
@@ -235,20 +235,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   width: 100%;
   background: none;
   border: none;
-  padding: var(--espaco-p) 0;
+  padding: var(--space-sm) 0;
   cursor: pointer;
   text-align: left;
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 .mobileGroupHeader:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline: var(--focus-width) solid var(--border-focus);
   outline-offset: -2px;
 }
 
@@ -258,7 +258,7 @@
 }
 
 .mobileGroupPanel {
-  padding-left: var(--espaco-m);
+  padding-left: var(--space-md);
 }
 
 @media (max-width: 768px) {
@@ -275,11 +275,11 @@
   .nav {
     /* se ainda faltar espaço, as ações descem para a linha de baixo */
     flex-wrap: wrap;
-    gap: var(--espaco-pp);
-    padding-inline: var(--espaco-p);
+    gap: var(--space-xs);
+    padding-inline: var(--space-sm);
   }
 
   .actions {
-    gap: var(--espaco-pp);
+    gap: var(--space-xs);
   }
 }

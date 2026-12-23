@@ -69,47 +69,47 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.acao-primaria"
+      "semantic.surface-default",
+      "semantic.surface-secondary",
+      "semantic.action-primary"
     ],
     "border": [
-      "semantic.borda-base"
+      "semantic.border-default"
     ],
     "radius": [
-      "structural.raio-pp",
-      "structural.raio-m"
+      "structural.radius-xs",
+      "structural.radius-md"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario",
-      "semantic.texto-inativo"
+      "semantic.text-primary",
+      "semantic.text-secondary",
+      "semantic.text-disabled"
     ],
     "iconColor": [
-      "semantic.icone-secundario",
-      "semantic.texto-inativo",
-      "semantic.acao-primaria"
+      "semantic.icon-secondary",
+      "semantic.text-disabled",
+      "semantic.action-primary"
     ],
     "iconSize": [
-      "structural.icone-pequeno",
-      "structural.icone-medio"
+      "structural.icon-size-sm",
+      "structural.icon-size-md"
     ],
     "focusRing": [
-      "structural.foco-espessura",
-      "semantic.borda-foco"
+      "structural.focus-width",
+      "semantic.border-focus"
     ],
     "spacing": [
-      "structural.espaco-p",
-      "structural.espaco-m"
+      "structural.space-sm",
+      "structural.space-md"
     ],
     "typography": [
-      "type-style.texto-m-forte",
-      "type-style.texto-p",
-      "type-style.texto-rotulo-botao"
+      "type-style.body-md-strong",
+      "type-style.body-sm",
+      "type-style.label-button"
     ],
     "complementares": [
-      "structural.borda-espessura",
-      "structural.peso-regular"
+      "structural.border-width",
+      "structural.font-weight-regular"
     ]
   },
   "a11y": {
@@ -162,18 +162,18 @@
     "Animação de altura via CSS grid-template-rows (0fr fechado → 1fr aberto) na própria linha do grid do painel, em vez de max-height fixo ou JS medindo scrollHeight — funciona com conteúdo de altura variável/dinâmica sem gambiarra de altura hardcoded nem ResizeObserver.",
     "Painel sempre montado no DOM (visualmente colapsado via CSS), nunca desmontado enquanto fechado — mesmo racional do TabPanel de Tabs: preserva scroll/estado de formulário dentro do conteúdo entre um toggle e outro.",
     "Ícone caret-down (já existente no registro do Icon) gira 180° via CSS transform conforme o estado aberto/fechado, em vez de trocar entre caret-down/caret-up — evita duas entradas de ícone pra comunicar a mesma coisa, mesma técnica já usada implicitamente noutros togglers do harness (ex.: nenhum componente troca o glyph do Icon só pra indicar orientação quando rotacionar resolve).",
-    "BUG REAL corrigido em revisão pedida pelo usuário — o cabeçalho usava type-style.texto-p (14px) com font-weight:700 hardcoded (não um token real, um mix improvisado de tamanho normal + peso manual). Isso destoava do resto do harness, onde todo 'título clicável/de destaque' equivalente (título de Modal, de Drawer, de Alert, nome em Avatar, título de EmptyState) usa consistentemente type-style.texto-m-forte (16px/700, via variável, não peso hardcoded). Corrigido pra texto-m-forte no cabeçalho — o painel de conteúdo continua em texto-p (14px/400), que é o tamanho de corpo de texto correto e já estava certo.",
-    "ADOTADO (aproximação ao AuroraDS, Acordeão) — seta em verde (acao-primaria: 7,1:1 no claro e 3,7:1 no escuro contra a superfície) e cantos maiores (raio-m), como nos cartões.",
+    "BUG REAL corrigido em revisão pedida pelo usuário — o cabeçalho usava type-style.body-sm (14px) com font-weight:700 hardcoded (não um token real, um mix improvisado de tamanho normal + peso manual). Isso destoava do resto do harness, onde todo 'título clicável/de destaque' equivalente (título de Modal, de Drawer, de Alert, nome em Avatar, título de EmptyState) usa consistentemente type-style.body-md-strong (16px/700, via variável, não peso hardcoded). Corrigido pra body-md-strong no cabeçalho — o painel de conteúdo continua em body-sm (14px/400), que é o tamanho de corpo de texto correto e já estava certo.",
+    "ADOTADO (aproximação ao AuroraDS, Acordeão) — seta em verde (action-primary: 7,1:1 no claro e 3,7:1 no escuro contra a superfície) e cantos maiores (radius-md), como nos cartões.",
     "NÃO ADOTADO — cabeçalho em cinza (o Aurora preenche o cabeçalho): o Selene mantém a superfície branca com divisórias, que separa melhor os itens.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "REVISÃO (artigo da Muzli e leitura do código), aprovada pelo usuário — correções: painel fechado com visibility: hidden (antes, links e campos fechados recebiam foco e eram lidos); seta cinza no item desabilitado; ids únicos por instância; botão dentro de um título (headingLevel); sem animação com 'reduzir movimento'.",
-    "REVISÃO — adicionados hover (fundo-secundario), pressionado (12% de acao-primaria), subtítulo, ícone à esquerda e badge/status antes da seta, todos opcionais por item.",
+    "REVISÃO — adicionados hover (surface-secondary), pressionado (12% de action-primary), subtítulo, ícone à esquerda e badge/status antes da seta, todos opcionais por item.",
     "NÃO ADOTADO na revisão — controles dentro do cabeçalho, reordenar por arraste, accordion aninhado, imagem, sombra, texto centralizado, ícone +/−, tamanhos P/M/G e botão de expandir/recolher todos.",
     "STATUS — passa de Validação para Pronto, aprovado por Vangelis Santos depois da revisão.",
     "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (fundo-superficie, borda-base, Textos, ícone-secundario), Estrutural (espaco-p/m, foco-espessura, icone-pequeno), Tipografia Estilo (texto-p, texto-rotulo-botao)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (surface-default, border-default, Textos, ícone-secundario), Estrutural (space-sm/m, focus-width, icon-size-sm), Tipografia Estilo (body-sm, label-button)"
   }
 }

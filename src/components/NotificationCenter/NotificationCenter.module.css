@@ -7,14 +7,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--controle-medio);
-  height: var(--controle-medio);
-  border-radius: var(--raio-pp);
+  width: var(--control-medium);
+  height: var(--control-medium);
+  border-radius: var(--radius-xs);
   cursor: pointer;
 }
 
 .trigger:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 /* AJUSTADO a pedido do usuário — o Badge precisa SOBREPOR o ícone do sino,
@@ -26,8 +26,8 @@
 .iconBox {
   position: relative;
   display: inline-flex;
-  width: var(--icone-grande);
-  height: var(--icone-grande);
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
   align-items: center;
   justify-content: center;
 }
@@ -35,7 +35,7 @@
 .panel {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   height: 100%;
 }
 
@@ -50,27 +50,27 @@
   align-items: center;
   flex-wrap: wrap;
   justify-content: space-between;
-  min-height: var(--botao-altura);
+  min-height: var(--button-height);
   /* os três botões cabem numa linha nos 560px; em tela estreita, quebram */
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   flex-shrink: 0;
-  padding-top: var(--espaco-m);
-  border-top: var(--borda-espessura) solid var(--borda-base);
+  padding-top: var(--space-md);
+  border-top: var(--border-width) solid var(--border-default);
 }
 
 .groupTitle {
   margin: 0;
-  padding: var(--espaco-p) var(--espaco-p) var(--espaco-pp);
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--peso-negrito);
+  padding: var(--space-sm) var(--space-sm) var(--space-xs);
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--font-weight-bold);
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -80,7 +80,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   margin-left: auto;
 }
 
@@ -90,8 +90,8 @@
 }
 
 .drawerHost h2 {
-  font-family: var(--titulo-pp-family);
-  font-size: var(--titulo-pp-size);
-  font-weight: var(--titulo-pp-weight);
-  line-height: var(--titulo-pp-line-height);
+  font-family: var(--heading-xs-family);
+  font-size: var(--heading-xs-size);
+  font-weight: var(--heading-xs-weight);
+  line-height: var(--heading-xs-line-height);
 }

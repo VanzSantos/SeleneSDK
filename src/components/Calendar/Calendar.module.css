@@ -1,12 +1,12 @@
 .calendar {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
   width: 280px;
-  padding: var(--espaco-p);
-  border: var(--borda-espessura) solid var(--borda-base);
-  border-radius: var(--raio-pp);
-  background: var(--fundo-superficie);
+  padding: var(--space-sm);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-xs);
+  background: var(--surface-default);
 }
 
 .header {
@@ -14,50 +14,50 @@
   align-items: center;
   justify-content: space-between;
   /* divisor sob o cabeçalho, como no AuroraDS */
-  padding-bottom: var(--espaco-pp);
-  border-bottom: var(--borda-espessura) solid var(--borda-base);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--border-width) solid var(--border-default);
 }
 
 .navButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--controle-compacto);
-  height: var(--controle-compacto);
+  width: var(--control-compact);
+  height: var(--control-compact);
   background: none;
   border: none;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
   cursor: pointer;
 }
 
 .navButton:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .navButton:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .monthLabel {
   background: none;
   border: none;
   cursor: pointer;
-  padding: var(--espaco-xp) var(--espaco-pp);
-  border-radius: var(--raio-pp);
-  color: var(--texto-primario);
-  font-family: var(--texto-rotulo-botao-family);
-  font-size: var(--texto-rotulo-botao-size);
-  font-weight: var(--texto-rotulo-botao-weight);
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  font-family: var(--label-button-family);
+  font-size: var(--label-button-size);
+  font-weight: var(--label-button-weight);
 }
 
 .monthLabel:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .monthLabel:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .weekdays {
@@ -69,11 +69,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: var(--controle-compacto);
-  color: var(--texto-secundario);
-  font-family: var(--texto-micro-family);
-  font-size: var(--texto-micro-size);
-  font-weight: var(--peso-negrito);
+  height: var(--control-compact);
+  color: var(--text-secondary);
+  font-family: var(--caption-family);
+  font-size: var(--caption-size);
+  font-weight: var(--font-weight-bold);
 }
 
 .daysGrid {
@@ -90,22 +90,22 @@
   aspect-ratio: 1;
   background: none;
   border: none;
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
   cursor: pointer;
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--texto-p-weight);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--body-sm-weight);
 }
 
 .day:hover:not(:disabled):not(.daySelected) {
-  /* hover em verde claro, como no AuroraDS; o texto segue em texto-primario */
-  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
+  /* hover em verde claro, como no AuroraDS; o texto segue em text-primary */
+  background: color-mix(in srgb, var(--action-primary) 12%, var(--surface-default));
 }
 
 .day:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .day:disabled {
@@ -113,86 +113,86 @@
 }
 
 .dayAdjacent {
-  color: var(--texto-secundario);
+  color: var(--text-secondary);
 }
 
 .dayDisabled {
-  color: var(--texto-inativo);
+  color: var(--text-disabled);
 }
 
 .dayToday:not(.daySelected) {
-  color: var(--acao-link-texto);
-  font-weight: var(--peso-negrito);
+  color: var(--action-link-text);
+  font-weight: var(--font-weight-bold);
 }
 
 .daySelected {
-  background: var(--acao-primaria);
-  color: var(--acao-primaria-texto);
-  font-weight: var(--peso-negrito);
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  font-weight: var(--font-weight-bold);
 }
 
 .monthPicker {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
 }
 
 .yearNav {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
 }
 
 .yearLabel {
-  color: var(--texto-primario);
-  font-family: var(--texto-rotulo-botao-family);
-  font-size: var(--texto-rotulo-botao-size);
-  font-weight: var(--texto-rotulo-botao-weight);
+  color: var(--text-primary);
+  font-family: var(--label-button-family);
+  font-size: var(--label-button-size);
+  font-weight: var(--label-button-weight);
 }
 
 .monthsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
 }
 
 .monthOption {
-  padding: var(--espaco-pp) 0;
+  padding: var(--space-xs) 0;
   background: none;
   border: none;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
   cursor: pointer;
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 .monthOption:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .monthOption:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .monthOptionSelected {
-  background: var(--acao-primaria);
-  color: var(--acao-primaria-texto);
-  font-weight: var(--peso-negrito);
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  font-weight: var(--font-weight-bold);
 }
 
 /* hoje: círculo verde claro (o mesmo do hover); hoje indisponível: círculo cinza claro */
 .dayToday:not(.daySelected):not(:disabled) {
-  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
+  background: color-mix(in srgb, var(--action-primary) 12%, var(--surface-default));
 }
 
 .dayToday:not(.daySelected):hover:not(:disabled) {
-  background: color-mix(in srgb, var(--acao-primaria) 20%, var(--fundo-superficie));
+  background: color-mix(in srgb, var(--action-primary) 20%, var(--surface-default));
 }
 
 .dayToday:not(.daySelected):disabled {
-  background: var(--fundo-secundario);
-  color: var(--texto-inativo);
+  background: var(--surface-secondary);
+  color: var(--text-disabled);
 }

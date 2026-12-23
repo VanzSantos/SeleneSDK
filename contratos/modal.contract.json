@@ -56,7 +56,7 @@
       ],
       "default": "medium",
       "required": false,
-      "description": "small=400px, medium=560px, large=720px de largura máxima (sempre limitada a 100vw - 2×espaco-g, responsivo)."
+      "description": "small=400px, medium=560px, large=720px de largura máxima (sempre limitada a 100vw - 2×space-lg, responsivo)."
     },
     {
       "name": "padding",
@@ -68,7 +68,7 @@
       ],
       "default": "large",
       "required": false,
-      "description": "Mesma escala e mesmos tokens do Card (small=espaco-p, medium=espaco-g, large=espaco-gg) — aplicado uniformemente ao redor do cabeçalho+corpo juntos, não duas paddings independentes. Ver decisions."
+      "description": "Mesma escala e mesmos tokens do Card (small=space-sm, medium=space-lg, large=space-xl) — aplicado uniformemente ao redor do cabeçalho+corpo juntos, não duas paddings independentes. Ver decisions."
     },
     {
       "name": "dismissible",
@@ -99,47 +99,47 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.fundo-sobreposicao"
+      "semantic.surface-default",
+      "semantic.surface-secondary",
+      "semantic.surface-overlay"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-foco"
+      "semantic.border-default",
+      "semantic.border-focus"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario"
+      "semantic.text-primary",
+      "semantic.text-secondary"
     ],
     "radius": [
-      "structural.raio-pp",
-      "structural.raio-xp",
-      "structural.raio-m"
+      "structural.radius-xs",
+      "structural.radius-2xs",
+      "structural.radius-md"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "spacing": [
-      "structural.espaco-p",
-      "structural.espaco-g",
-      "structural.espaco-gg",
-      "structural.espaco-m"
+      "structural.space-sm",
+      "structural.space-lg",
+      "structural.space-xl",
+      "structural.space-md"
     ],
     "iconSize": [
-      "structural.icone-pequeno"
+      "structural.icon-size-sm"
     ],
     "typography": [
-      "type-style.texto-m-forte",
-      "type-style.texto-p"
+      "type-style.body-md-strong",
+      "type-style.body-sm"
     ],
     "shadow": [
-      "structural.sombra-m"
+      "structural.shadow-md"
     ],
     "complementares": [
-      "structural.borda-espessura",
-      "structural.controle-compacto",
-      "structural.raio-circular",
-      "structural.foco-deslocamento"
+      "structural.border-width",
+      "structural.control-compact",
+      "structural.radius-full",
+      "structural.focus-offset"
     ]
   },
   "a11y": {
@@ -153,7 +153,7 @@
       "Esc fecha quando dismissible=true (também nativo — bloqueado via preventDefault no evento 'cancel' quando dismissible=false)",
       "foco retorna pro elemento que abriu o Modal ao fechar (comportamento nativo do close() em navegadores modernos)"
     ],
-    "contrastMin": "Herda os pares já validados em outros contratos (texto-primario/secundario sobre fundo-superficie).",
+    "contrastMin": "Herda os pares já validados em outros contratos (text-primary/secundario sobre surface-default).",
     "notes": "dismissible=false não é uma prisão sem saída — WCAG exige algum mecanismo de escape por teclado; quando dismissible=false, é responsabilidade de quem consome colocar um Button real (ex.: 'Cancelar') dentro de children, alcançável por Tab, satisfazendo o requisito mesmo com Esc bloqueado."
   },
   "events": {
@@ -179,23 +179,23 @@
     "aplicar display:flex incondicional em .dialog sem o seletor [open] — sobrescreve a regra do user-agent 'dialog:not([open]) { display:none }' e o modal fica visível fora do top-layer mesmo fechado (bug real já documentado internamente, ver decisions)"
   ],
   "decisions": [
-    "CORRIGIDO — BUG REAL encontrado testando no navegador, fora do contexto da DS Playground (2026-09-02): .dialog declarava color mas não font-family — o conteúdo livre (children) caía pra fonte padrão do navegador (serif) sempre que o Modal não estivesse aninhado, por acidente, dentro de algo que já definisse a fonte (ex.: .canvas da própria DS Playground — funcionava lá só por coincidência de contexto, quebrava em consumidores reais como o ProtoTable). Adicionado font-family/font-size:texto-p em .dialog (typography ganhou texto-p na whitelist).",
-    "CORRIGIDO — auditoria de contratos (2026-09-01): raio-xp (botão X), focusRing (foco-espessura) e borda-foco (border) adicionados — o botão de fechar usa um anel de foco visível (outline foco-espessura + borda-foco), mesma convenção já usada em TextField/Checkbox, mas tokensAllowed não declarava essas categorias.",
+    "CORRIGIDO — BUG REAL encontrado testando no navegador, fora do contexto da DS Playground (2026-09-02): .dialog declarava color mas não font-family — o conteúdo livre (children) caía pra fonte padrão do navegador (serif) sempre que o Modal não estivesse aninhado, por acidente, dentro de algo que já definisse a fonte (ex.: .canvas da própria DS Playground — funcionava lá só por coincidência de contexto, quebrava em consumidores reais como o ProtoTable). Adicionado font-family/font-size:body-sm em .dialog (typography ganhou body-sm na whitelist).",
+    "CORRIGIDO — auditoria de contratos (2026-09-01): radius-2xs (botão X), focusRing (focus-width) e border-focus (border) adicionados — o botão de fechar usa um anel de foco visível (outline focus-width + border-focus), mesma convenção já usada em TextField/Checkbox, mas tokensAllowed não declarava essas categorias.",
     "<dialog> NATIVO (showModal()/close()) em vez de <div role=\"dialog\"> customizado — decisão do agente, apoiada num precedente que já existe e funciona neste mesmo projeto: o Playground já usa exatamente esse padrão pro diálogo 'Ver contrato' (src/interface/stories/ContractDialog.tsx), incluindo dois problemas reais já resolvidos lá que este contrato herda a solução: (1) CSS de autor só aplica display:flex sob o seletor [open], senão sobrescreve a regra padrão do navegador e o dialog fica visível fora do top-layer mesmo fechado; (2) clique no backdrop nativo dispara onClick com event.target === o próprio elemento <dialog> (não existe um evento dedicado de 'clique fora'), então é assim que se detecta.",
     "RESOLVIDO — dismissible é UMA prop só, amarrando as 3 vias de fechamento implícito (backdrop, X, Esc) juntas, em vez de 3 props independentes (closeOnBackdropClick, showCloseButton, closeOnEscape). Motivo: um Modal que bloqueia decisão explícita (ex.: 'você precisa escolher Salvar ou Descartar') normalmente quer bloquear TODAS as saídas implícitas de uma vez, não uma combinação arbitrária — 3 props independentes multiplicariam estados que nenhum caso de uso real pediu. Se surgir uma combinação real (ex.: bloquear só o backdrop mas manter Esc), vira decisão nova.",
     "Esc bloqueado via preventDefault no evento nativo 'cancel' do <dialog> quando dismissible=false — não é uma prisão sem saída: WCAG exige um mecanismo de escape por teclado, que fica sendo o(s) Button(s) que quem consome coloca dentro de children (ex.: 'Cancelar'), alcançável por Tab. Modal não inventa um botão de cancelar sozinho porque não sabe qual é a ação certa (voltar? descartar? um terceiro estado?) — isso é decisão de quem consome, mesmo espírito de Card não ter opinião sobre o conteúdo.",
     "Sem slot fixo de footer/actions — mesma decisão já tomada no Card (children livre, sem título/corpo/rodapé como props separadas). Motivo adicional aqui: forçar um layout fixo de 'botão à direita, botão à esquerda' não bate com todo caso real (ex.: um Modal de formulário pode ter só um botão, ou um link de ajuda ao lado dos botões) — quem consome já tem Button/layout próprios pra montar isso.",
     "RESOLVIDO com o usuário — cabeçalho SEM linha divisória (border-bottom) separando do corpo; cabeçalho e corpo formam uma superfície visualmente contínua, uma única área com uma padding só ao redor de tudo (ver decisão de padding abaixo), não duas regiões com estilos próprios.",
-    "RESOLVIDO com o usuário — padding segue a MESMA escala e os MESMOS tokens do Card (small=espaco-p, medium=espaco-g, large=espaco-gg, default 'large' igual ao Card), aplicada como UMA padding só ao redor do conjunto cabeçalho+corpo (implementado como um wrapper interno único com essa padding, não duas paddings independentes em header/body) — consistente com o pedido de 'funcionar na mesma lógica dos Cards'.",
+    "RESOLVIDO com o usuário — padding segue a MESMA escala e os MESMOS tokens do Card (small=space-sm, medium=space-lg, large=space-xl, default 'large' igual ao Card), aplicada como UMA padding só ao redor do conjunto cabeçalho+corpo (implementado como um wrapper interno único com essa padding, não duas paddings independentes em header/body) — consistente com o pedido de 'funcionar na mesma lógica dos Cards'.",
     "RESOLVIDO com o usuário — cabeçalho tem 4 variações possíveis, resultado direto de cruzar title (agora opcional) com dismissible (já existia): título+X (title definido, dismissible=true), só título (title definido, dismissible=false), só X (title omitido, dismissible=true), ou nenhum cabeçalho (title omitido, dismissible=false — corpo começa direto no topo da padding). Não são 4 valores de um enum novo — emergem da combinação das duas props já existentes, sem inflar a API com uma prop 'headerVariant' redundante.",
     "title deixou de ser obrigatório; quando omitido, accessibleLabel assume o papel de nome acessível do <dialog> (aria-label em vez de aria-labelledby) — mesmo padrão já usado em Icon/Avatar/Badge pra 'texto visível OU rótulo acessível explícito, nunca nenhum dos dois'.",
     "CONSIDERADO E DESCARTADO — variações de footer com contagem fixa de botões (1/2/3), sugeridas pelo usuário com ressalva de que talvez não fosse necessário. Decisão: não implementar como prop/slot. Motivo: children já é livre (ver decisão de 'sem slot fixo de footer' acima) — 1, 2 ou 3 Button's dentro de um <div style={{display:'flex', gap:...}}> já resolve isso sem nenhuma API nova; uma prop 'footerVariant' seria uma reimplementação mais rígida do que já existe de graça via composição. Se surgir um padrão visual realmente repetitivo entre Modals reais (não hipotético), reconsiderar como um componente auxiliar (ex.: 'ModalActions'), não como prop do Modal.",
     "role=alertdialog como prop opcional (não o padrão) — a maioria dos Modals deste harness provavelmente é do tipo 'fluxo/edição', não 'alerta crítico'; forçar alertdialog sempre anunciaria com urgência exagerada casos que não precisam disso. Quem abre um Modal de confirmação destrutiva passa role='alertdialog' explicitamente.",
-    "Tamanhos (small=400/medium=560/large=720px) sempre com teto de calc(100vw - espaco-g×2) — mesmo padrão responsivo já usado no ContractDialog interno, garante que o Modal nunca estoura a viewport em telas pequenas mesmo no tamanho 'large'.",
+    "Tamanhos (small=400/medium=560/large=720px) sempre com teto de calc(100vw - space-lg×2) — mesmo padrão responsivo já usado no ContractDialog interno, garante que o Modal nunca estoura a viewport em telas pequenas mesmo no tamanho 'large'.",
     "Sem prop 'initialFocusRef' ou similar pra customizar o elemento que recebe foco ao abrir — o comportamento nativo do showModal() (foca o primeiro elemento focável, ou o próprio <dialog> se não houver nenhum) já é adequado pra maioria dos casos; se um caso real pedir foco customizado, é decisão nova.",
     "Foco retorna pro elemento que abriu o Modal ao fechar — comportamento nativo do close() em navegadores modernos, não precisou de nenhuma lógica adicional pra implementar.",
-    "BUG REAL corrigido em teste no navegador (modo escuro) — .dialog nunca declarava background/color próprios; o <dialog> nativo tem um fundo branco (ou 'Canvas', dependendo do navegador) no user-agent stylesheet por padrão, então o Modal continuava com o card claro mesmo no tema escuro, mesmo com o resto da página já correto. Adicionado `background: var(--fundo-superficie); color: var(--texto-primario)` explícitos em .dialog — os dois já eram tokens corretos, só faltava declará-los (o :root[data-theme] já cuidava do valor certo por tema, o componente só não estava lendo).",
-    "ADOTADO (aproximação ao AuroraDS, Modal) — cantos mais arredondados (raio-m, 16px; o Aurora usa 24px) e sombra de elevação (sombra-m); botão de fechar circular. O contorno borda-base continua, para separar o modal do fundo no tema escuro.",
+    "BUG REAL corrigido em teste no navegador (modo escuro) — .dialog nunca declarava background/color próprios; o <dialog> nativo tem um fundo branco (ou 'Canvas', dependendo do navegador) no user-agent stylesheet por padrão, então o Modal continuava com o card claro mesmo no tema escuro, mesmo com o resto da página já correto. Adicionado `background: var(--surface-default); color: var(--text-primary)` explícitos em .dialog — os dois já eram tokens corretos, só faltava declará-los (o :root[data-theme] já cuidava do valor certo por tema, o componente só não estava lendo).",
+    "ADOTADO (aproximação ao AuroraDS, Modal) — cantos mais arredondados (radius-md, 16px; o Aurora usa 24px) e sombra de elevação (shadow-md); botão de fechar circular. O contorno border-default continua, para separar o modal do fundo no tema escuro.",
     "NÃO ADOTADO — ícone circular colorido no topo e botões em pílula (o Aurora monta isso nos modais de decisão): o Selene mantém o conteúdo livre (children) e os botões do Button.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
@@ -203,6 +203,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (fundo-superficie, fundo-secundario, fundo-sobreposicao, borda-base, textos), Estrutural (raio-pp, espaco-pp/m/g, icone-pequeno)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (surface-default, surface-secondary, surface-overlay, border-default, textos), Estrutural (radius-xs, space-xs/m/g, icon-size-sm)"
   }
 }

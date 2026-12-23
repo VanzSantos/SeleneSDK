@@ -1,8 +1,8 @@
 .tablist {
   display: flex;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   /* linha por sombra interna: com rolagem horizontal, uma borda criaria rolagem vertical */
-  box-shadow: inset 0 calc(-1 * var(--borda-espessura)) 0 var(--borda-base);
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-default);
   overflow-x: auto;
 }
 
@@ -10,43 +10,43 @@
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
-  padding: var(--espaco-pp);
-  border-radius: var(--raio-pp) var(--raio-pp) 0 0;
+  padding: var(--space-xs);
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
   cursor: pointer;
-  color: var(--texto-secundario);
-  font-family: var(--texto-rotulo-botao-family);
-  font-size: var(--texto-rotulo-botao-size);
-  font-weight: var(--texto-rotulo-botao-weight);
-  line-height: var(--texto-rotulo-botao-line-height);
+  color: var(--text-secondary);
+  font-family: var(--label-button-family);
+  font-size: var(--label-button-size);
+  font-weight: var(--label-button-weight);
+  line-height: var(--label-button-line-height);
 }
 
 /* hover em cinza claro, como no AuroraDS */
 .tab:hover:not(:disabled):not(.selected) {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .tab:disabled {
-  color: var(--texto-inativo);
+  color: var(--text-disabled);
   cursor: not-allowed;
 }
 
 .tab.selected {
-  color: var(--acao-link-texto);
-  border-bottom-color: var(--acao-link-texto);
+  color: var(--action-link-text);
+  border-bottom-color: var(--action-link-text);
   /* negrito no selecionado (o Aurora também): o estado não depende só da cor */
-  font-weight: var(--peso-negrito);
+  font-weight: var(--font-weight-bold);
 }
 
 .tab:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline: var(--focus-width) solid var(--border-focus);
   /* por dentro, para a rolagem não cortar o anel */
-  outline-offset: calc(-1 * var(--foco-espessura));
+  outline-offset: calc(-1 * var(--focus-width));
 }
 
 .panel {
-  padding-top: var(--espaco-m);
+  padding-top: var(--space-md);
 }

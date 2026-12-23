@@ -204,7 +204,7 @@ function TimePickerField({
 
       <div className={`${styles.trigger} ${styles[state]}`}>
         {showIcon && (
-          <Icon name="clock" size="small" color={disabled ? "var(--icone-inativo)" : "var(--icone-secundario)"} decorative />
+          <Icon name="clock" size="small" color={disabled ? "var(--icon-disabled)" : "var(--icon-secondary)"} decorative />
         )}
         <input
           ref={mergedTriggerRef}
@@ -227,10 +227,10 @@ function TimePickerField({
         />
         {error && (
           // erro sem depender só da cor da borda; à esquerda do caret, como no Select
-          <Icon name="warning-circle" size="small" color="var(--icone-erro)" decorative />
+          <Icon name="warning-circle" size="small" color="var(--icon-error)" decorative />
         )}
         {showPicker && (
-          <Icon name="caret-down" size="small" color={disabled ? "var(--icone-inativo)" : "var(--icone-secundario)"} decorative />
+          <Icon name="caret-down" size="small" color={disabled ? "var(--icon-disabled)" : "var(--icon-secondary)"} decorative />
         )}
       </div>
 

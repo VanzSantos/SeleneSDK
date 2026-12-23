@@ -58,7 +58,7 @@ export function FileUploadDemo() {
       </DemoCard>
 
       {rejeitados.length > 0 && (
-        <p style={{ fontSize: 13, color: "var(--texto-erro)" }}>
+        <p style={{ fontSize: 13, color: "var(--text-error)" }}>
           Rejeitados: {rejeitados.map((r) => `${r.file.name} (${r.reason})`).join(", ")}
         </p>
       )}

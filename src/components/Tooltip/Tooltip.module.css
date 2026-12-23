@@ -1,37 +1,37 @@
 .tooltip {
-  background: var(--fundo-invertido);
-  color: var(--texto-invertido);
-  border-radius: var(--raio-pp);
-  padding: var(--espaco-xp) var(--espaco-pp);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--texto-p-weight);
-  line-height: var(--texto-p-line-height);
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  border-radius: var(--radius-xs);
+  padding: var(--space-2xs) var(--space-xs);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--body-sm-weight);
+  line-height: var(--body-sm-line-height);
   /* largura flexível: acompanha o texto e só quebra ao chegar no máximo */
   width: max-content;
-  max-width: min(240px, calc(100vw - var(--espaco-m) * 2));
+  max-width: min(240px, calc(100vw - var(--space-md) * 2));
   z-index: 1000;
   animation: tooltip-in 0.12s ease-out;
-  /* sombra pra manter definição no modo escuro — fundo-invertido é uma
+  /* sombra pra manter definição no modo escuro — surface-inverse é uma
      superfície fixa 'sempre escura' (não muda de tema), então no dark mode
      ela fica próxima do tom da própria página; a sombra garante que o
      tooltip continue lendo como algo flutuando por cima, não fundido nela */
-  box-shadow: var(--sombra-p);
+  box-shadow: var(--shadow-sm);
 }
 
 .arrow {
-  fill: var(--fundo-invertido);
+  fill: var(--surface-inverse);
   stroke: transparent;
 }
 
 /* Tema escuro: o balão (#111) dá ~1,1:1 contra o fundo e a forma some, sobrando só o
-   texto. Contorno de 1px em borda-campo (4,8:1) em volta do balão e da seta (WCAG 1.4.11). */
+   texto. Contorno de 1px em border-field (4,8:1) em volta do balão e da seta (WCAG 1.4.11). */
 :root[data-theme="dark"] .tooltip {
-  box-shadow: var(--sombra-p), 0 0 0 var(--borda-espessura) var(--borda-campo);
+  box-shadow: var(--shadow-sm), 0 0 0 var(--border-width) var(--border-field);
 }
 
 :root[data-theme="dark"] .arrow {
-  stroke: var(--borda-campo);
+  stroke: var(--border-field);
 }
 
 @keyframes tooltip-in {

@@ -7,219 +7,219 @@
  */
 :root {
   /* Ações / Primárias */
-  --acao-primaria: #006631;
-  --acao-primaria-sobreposta: #005328;
-  --acao-primaria-pressionada: #00401e;
-  --acao-primaria-transparente: #0066311a;
-  --acao-primaria-texto: #ffffff;
+  --action-primary: #006631;
+  --action-primary-hover: #005328;
+  --action-primary-pressed: #00401e;
+  --action-primary-transparent: #0066311a;
+  --action-primary-text: #ffffff;
 
   /* Ações / Secundárias */
-  --acao-secundaria: #95c11f;
+  --action-secondary: #95c11f;
 
   /* Ações / Neutras */
-  --acao-neutra: #111827;
-  --acao-neutra-sobreposta: #1f2937;
-  --acao-neutra-pressionada: #374151;
-  --acao-neutra-texto: #ffffff;
+  --action-neutral: #111827;
+  --action-neutral-hover: #1f2937;
+  --action-neutral-pressed: #374151;
+  --action-neutral-text: #ffffff;
 
   /* Ações / Sutis */
-  --acao-sutil: #f3f4f6;
-  --acao-sutil-sobreposta: #e5e7eb;
-  --acao-sutil-pressionada: #d1d5db;
-  --acao-sutil-texto: #111827;
+  --action-subtle: #f3f4f6;
+  --action-subtle-hover: #e5e7eb;
+  --action-subtle-pressed: #d1d5db;
+  --action-subtle-text: #111827;
 
   /* Ações / Destrutivas */
-  --acao-destrutiva: #ca3434;
-  --acao-destrutiva-sobreposta: #972424;
-  --acao-destrutiva-pressionada: #6b1717;
-  --acao-destrutiva-transparente: #ca34341a;
-  --acao-destrutiva-texto: #ffffff;
+  --action-destructive: #ca3434;
+  --action-destructive-hover: #972424;
+  --action-destructive-pressed: #6b1717;
+  --action-destructive-transparent: #ca34341a;
+  --action-destructive-text: #ffffff;
 
   /* Ações / Link */
-  --acao-link: #00000000;
-  --acao-link-texto: #006631;
-  --acao-link-texto-sobreposto: #00401e;
+  --action-link: #00000000;
+  --action-link-text: #006631;
+  --action-link-text-hover: #00401e;
 
   /* Ações / Universais */
-  --acao-inativa: #e5e7eb;
-  --acao-inativa-texto: #9ca3af;
-  --acao-carregando: #e5e7eb;
-  --acao-carregando-texto: #9ca3af;
+  --action-disabled: #e5e7eb;
+  --action-disabled-text: #9ca3af;
+  --action-loading: #e5e7eb;
+  --action-loading-text: #9ca3af;
 
   /* Fundos e Superfícies */
-  --fundo-superficie: #ffffff;
-  --fundo-secundario: #f3f4f6;
+  --surface-default: #ffffff;
+  --surface-secondary: #f3f4f6;
   /* AJUSTADO a pedido do usuário — neutralizado (era azul-ardósia, #111827);
      não muda de valor entre temas (ver nota no bloco dark), então precisa
      ser neutro nos dois — reaproveitado exatamente o tom mais escuro da
      escala neutra pedida pro modo escuro (#111111), consistência entre os
      dois "pretos" do sistema. */
-  --fundo-invertido: #111111;
-  --fundo-sobreposicao: #00000080;
+  --surface-inverse: #111111;
+  --surface-overlay: #00000080;
   /* Fundo de CAMPOS de formulário (TextField/Select/Checkbox/Radio/etc.) —
-     igual a fundo-superficie no modo claro (branco sobre branco com borda já
+     igual a surface-default no modo claro (branco sobre branco com borda já
      é o padrão estabelecido), mas fica um degrau mais escuro que a página no
      modo escuro (ver dark override), pra criar contraste entre 'isto é um
      campo' e 'isto é a página' sem depender só da borda. */
-  --fundo-campo: var(--fundo-superficie);
+  --surface-field: var(--surface-default);
 
   /* Fundos e Superfícies / Sinalização */
-  --fundo-erro: #fcf1f1;
-  --fundo-sucesso: #dff9ea;
-  --fundo-aviso: #fdfbe9;
-  --fundo-info: #eff8ff;
-  --fundo-apoio-1: #f4f0fa;
-  --fundo-apoio-2: #ffeed4;
-  --fundo-apoio-3: #fbfdf2;
+  --surface-error: #fcf1f1;
+  --surface-success: #dff9ea;
+  --surface-warning: #fdfbe9;
+  --surface-info: #eff8ff;
+  --surface-accent-1: #f4f0fa;
+  --surface-accent-2: #ffeed4;
+  --surface-accent-3: #fbfdf2;
 
   /* Fundos e Superfícies / Sinalização — "forte", pra superfícies sólidas (Toast,
      Badge/Chip/Timeline nas variantes success/warning/error) que precisam de mais
-     contraste-de-atenção que um fundo claro sem ficar tão escuras quanto texto-X (que
+     contraste-de-atenção que um fundo claro sem ficar tão escuras quanto text-X (que
      foi desenhado pra TEXTO pequeno sobre fundo claro, não pra fundo sólido grande).
      Ainda não existem como token semântico no Figma — trazidos da escala primitiva
-     (Vermelho/Verde/Amarelo-600, um degrau abaixo de texto-erro/sucesso/aviso) só pra
+     (Vermelho/Verde/Amarelo-600, um degrau abaixo de text-error/sucesso/aviso) só pra
      viabilizar essa necessidade real; ver contratos/toast.contract.json e
-     contratos/badge.contract.json, decisions. --fundo-aviso-forte (Amarelo-600, #C2870C)
+     contratos/badge.contract.json, decisions. --surface-warning-strong (Amarelo-600, #C2870C)
      falha contraste AA com texto branco em cima (3.10:1, abaixo do mínimo 4.5:1 pra texto
      normal) — em Badge/Chip/Timeline, onde o rótulo é texto pequeno, o texto/ícone em
-     cima de fundo-aviso-forte usa semantic.texto-primario (preto, ~6.6:1) em vez de
-     texto-invertido (branco) — única exceção das 3 cores nesses componentes, ver
+     cima de surface-warning-strong usa semantic.text-primary (preto, ~6.6:1) em vez de
+     text-inverse (branco) — única exceção das 3 cores nesses componentes, ver
      decisions nos respectivos contratos. */
-  --fundo-erro-forte: #ca3434;
-  --fundo-sucesso-forte: #1e7744;
-  --fundo-aviso-forte: #c2870c;
-  --fundo-info-forte: #1c63d9;
+  --surface-error-strong: #ca3434;
+  --surface-success-strong: #1e7744;
+  --surface-warning-strong: #c2870c;
+  --surface-info-strong: #1c63d9;
 
   /* Fundos e Superfícies / Apoio — "forte", mesmo racional/nomenclatura do bloco acima,
      mas pras 3 cores de categoria (apoio-1=roxo, apoio-2=laranja, apoio-3=kiwi) do Badge
-     (accent1/2/3). Um degrau mais claro que texto-apoio-N (que Badge usava antes como
+     (accent1/2/3). Um degrau mais claro que text-accent-N (que Badge usava antes como
      fundo sólido) — trazidos agora da escala primitiva (Roxo/Laranja-600) só pro Badge
      clarear essas 2 variantes; ver contratos/badge.contract.json, decisions. apoio-3/kiwi
      não precisou de token novo — clareou direto pra Kiwi-500, que já existe como
-     borda-apoio-3, só que ali com texto-primario (preto) em vez de texto-invertido,
+     border-accent-3, só que ali com text-primary (preto) em vez de text-inverse,
      porque kiwi-500 falha contraste AA com texto branco (2.02:1) e passa bem com preto
      (8.38:1). apoio-1/roxo e apoio-2/laranja pararam em 600 (não desceram até o 500, como
-     kiwi) porque o pedido do usuário foi mantê-los com texto branco: laranja-500 com
+     kiwi) porque o pedido do usuário foi mantê-los com texto branco: orange-500 com
      branco cai pra 3.26:1 (abaixo do mínimo AA 4.5:1), então 600 (4.80:1) é o degrau mais
      claro ainda seguro sem trocar a cor do texto. */
-  --fundo-apoio-1-forte: #643bb3;
-  --fundo-apoio-2-forte: #c64208;
+  --surface-accent-1-strong: #643bb3;
+  --surface-accent-2-strong: #c64208;
 
   /* Bordas */
-  --borda-base: #d1d5db;
-  --borda-campo: #6b7280;
-  --borda-foco: #0d8f4f;
-  --borda-erro: #eb5757;
-  --borda-inativo: #9ca3af;
+  --border-default: #d1d5db;
+  --border-field: #6b7280;
+  --border-focus: #0d8f4f;
+  --border-error: #eb5757;
+  --border-disabled: #9ca3af;
 
   /* Bordas / Sinalização */
-  --borda-sucesso: #219653;
-  --borda-aviso: #ebb612;
-  --borda-info: #3a97f7;
-  --borda-apoio-1: #7d50cd;
-  --borda-apoio-2: #ef5b07;
-  --borda-apoio-3: #95c11f;
+  --border-success: #219653;
+  --border-warning: #ebb612;
+  --border-info: #3a97f7;
+  --border-accent-1: #7d50cd;
+  --border-accent-2: #ef5b07;
+  --border-accent-3: #95c11f;
 
   /* Textos */
-  --texto-primario: #111827;
-  --texto-placeholder: #6b7280;
-  --texto-inativo: #9ca3af;
-  --texto-secundario: #4b5563;
-  --texto-obrigatorio: #ca3434;
-  --texto-erro: #972424;
-  --texto-invertido: #f9fafb;
-  /* Contraparte fixa de texto-invertido: texto SEMPRE escuro, não troca de
+  --text-primary: #111827;
+  --text-placeholder: #6b7280;
+  --text-disabled: #9ca3af;
+  --text-secondary: #4b5563;
+  --text-required: #ca3434;
+  --text-error: #972424;
+  --text-inverse: #f9fafb;
+  /* Contraparte fixa de text-inverse: texto SEMPRE escuro, não troca de
      valor entre temas — pro caso de fundos sólidos/saturados que continuam
      claros o bastante pra precisar de texto escuro em QUALQUER tema (ex.:
      Badge/Chip/Toast variant='warning' e accent1/kiwi, cujo fundo é um
      amarelo/lima vivo tanto no claro quanto no escuro). Ver decisions em
      badge.contract.json/chip.contract.json/toast.contract.json. */
-  --texto-escuro-fixo: #111827;
+  --text-fixed-dark: #111827;
 
   /* Textos / Sinalização */
-  --texto-sucesso: #1c5f3a;
-  --texto-aviso: #9b610d;
-  --texto-info: #1d51b0;
-  --texto-apoio-1: #4f2694;
-  --texto-apoio-2: #9d350f;
-  --texto-apoio-3: #587615;
+  --text-success: #1c5f3a;
+  --text-warning: #9b610d;
+  --text-info: #1d51b0;
+  --text-accent-1: #4f2694;
+  --text-accent-2: #9d350f;
+  --text-accent-3: #587615;
 
   /* Ícones */
-  --icone-secundario: #6b7280;
-  --icone-inativo: #9ca3af;
+  --icon-secondary: #6b7280;
+  --icon-disabled: #9ca3af;
 
   /* Ícones / Sinalização */
-  --icone-erro: #972424;
-  --icone-sucesso: #1c5f3a;
-  --icone-aviso: #9b610d;
-  --icone-info: #1d51b0;
-  --icone-apoio-1: #4f2694;
-  --icone-apoio-2: #9d350f;
-  --icone-apoio-3: #587615;
+  --icon-error: #972424;
+  --icon-success: #1c5f3a;
+  --icon-warning: #9b610d;
+  --icon-info: #1d51b0;
+  --icon-accent-1: #4f2694;
+  --icon-accent-2: #9d350f;
+  --icon-accent-3: #587615;
 
   /* Ações / Primárias — complemento do Figma */
-  --acao-primaria-texto-invertido: #006631;
+  --action-primary-text-inverse: #006631;
 
   /* Ações / Secundárias — complemento do Figma */
-  --acao-secundaria-sobreposta: #759b15;
-  --acao-secundaria-pressionada: #587615;
-  --acao-secundaria-texto: #00401e;
-  --acao-secundaria-texto-invertido: #759b15;
-  --acao-secundaria-transparente: #95c11f1a;
+  --action-secondary-hover: #759b15;
+  --action-secondary-pressed: #587615;
+  --action-secondary-text: #00401e;
+  --action-secondary-text-inverse: #759b15;
+  --action-secondary-transparent: #95c11f1a;
 
   /* Ações / Neutras — complemento do Figma */
-  --acao-neutra-texto-invertido: #111827;
-  --acao-neutra-transparente: #1118271a;
+  --action-neutral-text-inverse: #111827;
+  --action-neutral-transparent: #1118271a;
 
   /* Ações / Sutis — complemento do Figma */
-  --acao-sutil-texto-invertido: #4b5563;
-  --acao-sutil-transparente: #f3f4f61a;
+  --action-subtle-text-inverse: #4b5563;
+  --action-subtle-transparent: #f3f4f61a;
 
   /* Ações / Destrutivas — complemento do Figma */
-  --acao-destrutiva-texto-invertido: #ca3434;
+  --action-destructive-text-inverse: #ca3434;
 
   /* Ações / Apoio — complemento do Figma */
-  /* Valores do Figma (roxo/laranja). Os mesmos nos dois temas, menos o "texto-invertido"
+  /* Valores do Figma (roxo/laranja). Os mesmos nos dois temas, menos o "text-inverse"
      (texto colorido sobre a superfície), que clareia no escuro. ATENÇÃO de contraste:
-     acao-apoio-2 (#ef5b07) com texto branco dá 3,26:1, abaixo de AA (4,5:1) — por isso
-     os fundos "forte" de apoio-2 usam o degrau 600. Antes de usar acao-apoio-2 como fundo
+     action-accent-2 (#ef5b07) com texto branco dá 3,26:1, abaixo de AA (4,5:1) — por isso
+     os fundos "forte" de apoio-2 usam o degrau 600. Antes de usar action-accent-2 como fundo
      de botão com texto, avaliar o par. */
-  --acao-apoio-1: #7d50cd;
-  --acao-apoio-1-sobreposta: #643bb3;
-  --acao-apoio-1-pressionada: #4f2694;
-  --acao-apoio-1-texto: #ffffff;
-  --acao-apoio-1-texto-invertido: #643bb3;
-  --acao-apoio-1-transparente: #7d50cd1a;
-  --acao-apoio-2: #ef5b07;
-  --acao-apoio-2-sobreposta: #c64208;
-  --acao-apoio-2-pressionada: #9d350f;
-  --acao-apoio-2-texto: #ffffff;
-  --acao-apoio-2-texto-invertido: #c64208;
-  --acao-apoio-2-transparente: #ef5b071a;
+  --action-accent-1: #7d50cd;
+  --action-accent-1-hover: #643bb3;
+  --action-accent-1-pressed: #4f2694;
+  --action-accent-1-text: #ffffff;
+  --action-accent-1-text-inverse: #643bb3;
+  --action-accent-1-transparent: #7d50cd1a;
+  --action-accent-2: #ef5b07;
+  --action-accent-2-hover: #c64208;
+  --action-accent-2-pressed: #9d350f;
+  --action-accent-2-text: #ffffff;
+  --action-accent-2-text-inverse: #c64208;
+  --action-accent-2-transparent: #ef5b071a;
 
   /* Fundos e Superfícies — complemento do Figma */
-  --fundo-base: #f9fafb;
-  --fundo-destaque: #e5e7eb;
+  --surface-base: #f9fafb;
+  --surface-highlight: #e5e7eb;
 
   /* Bordas — complemento do Figma */
-  --borda-forte: #374151;
+  --border-strong: #374151;
 
   /* Ícones — complemento do Figma */
-  --icone-primario: #1f2937;
-  --icone-invertido: #f9fafb;
+  --icon-primary: #1f2937;
+  --icon-inverse: #f9fafb;
 
   /* Cores primitivas / Verde Medsenior — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
-  --verde-medsenior-50: #ecfdf3;
-  --verde-medsenior-100: #d1f4e0;
-  --verde-medsenior-200: #a7e7c5;
-  --verde-medsenior-300: #78d6a6;
-  --verde-medsenior-400: #4cc287;
-  --verde-medsenior-500: #22ab65;
-  --verde-medsenior-600: #0d8f4f;
-  --verde-medsenior-700: #006631;
-  --verde-medsenior-800: #005328;
-  --verde-medsenior-900: #00401e;
-  --verde-medsenior-950: #002612;
+  --medsenior-green-50: #ecfdf3;
+  --medsenior-green-100: #d1f4e0;
+  --medsenior-green-200: #a7e7c5;
+  --medsenior-green-300: #78d6a6;
+  --medsenior-green-400: #4cc287;
+  --medsenior-green-500: #22ab65;
+  --medsenior-green-600: #0d8f4f;
+  --medsenior-green-700: #006631;
+  --medsenior-green-800: #005328;
+  --medsenior-green-900: #00401e;
+  --medsenior-green-950: #002612;
 
   /* Cores primitivas / Kiwi — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
   --kiwi-50: #fbfdf2;
@@ -235,246 +235,246 @@
   --kiwi-950: #1f2c07;
 
   /* Cores primitivas / Cinza — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
-  --cinza-50: #f9fafb;
-  --cinza-100: #f3f4f6;
-  --cinza-200: #e5e7eb;
-  --cinza-300: #d1d5db;
-  --cinza-400: #9ca3af;
-  --cinza-500: #6b7280;
-  --cinza-600: #4b5563;
-  --cinza-700: #374151;
-  --cinza-800: #1f2937;
-  --cinza-900: #111827;
-  --cinza-950: #030712;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --gray-950: #030712;
 
   /* Cores primitivas / Verde — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
-  --verde-50: #dff9ea;
-  --verde-100: #c0f2d4;
-  --verde-200: #8ee7b3;
-  --verde-300: #56d28a;
-  --verde-400: #2fbb69;
-  --verde-500: #219653;
-  --verde-600: #1e7744;
-  --verde-700: #1c5f3a;
-  --verde-800: #194e31;
-  --verde-900: #082b19;
-  --verde-950: #020617;
+  --green-50: #dff9ea;
+  --green-100: #c0f2d4;
+  --green-200: #8ee7b3;
+  --green-300: #56d28a;
+  --green-400: #2fbb69;
+  --green-500: #219653;
+  --green-600: #1e7744;
+  --green-700: #1c5f3a;
+  --green-800: #194e31;
+  --green-900: #082b19;
+  --green-950: #020617;
 
   /* Cores primitivas / Vermelho — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
-  --vermelho-50: #fcf1f1;
-  --vermelho-100: #f9dfdf;
-  --vermelho-200: #f5c3c3;
-  --vermelho-300: #f0a1a1;
-  --vermelho-400: #ed8181;
-  --vermelho-500: #eb5757;
-  --vermelho-600: #ca3434;
-  --vermelho-700: #972424;
-  --vermelho-800: #6b1717;
-  --vermelho-900: #3e0909;
-  --vermelho-950: #2d0505;
+  --red-50: #fcf1f1;
+  --red-100: #f9dfdf;
+  --red-200: #f5c3c3;
+  --red-300: #f0a1a1;
+  --red-400: #ed8181;
+  --red-500: #eb5757;
+  --red-600: #ca3434;
+  --red-700: #972424;
+  --red-800: #6b1717;
+  --red-900: #3e0909;
+  --red-950: #2d0505;
 
   /* Cores primitivas / Azul — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
-  --azul-50: #eff8ff;
-  --azul-100: #dbeefe;
-  --azul-200: #bfe2fe;
-  --azul-300: #92d1fe;
-  --azul-400: #5fb7fb;
-  --azul-500: #3a97f7;
-  --azul-600: #2f80ed;
-  --azul-700: #1c63d9;
-  --azul-800: #1d51b0;
-  --azul-900: #1d468b;
-  --azul-950: #172c54;
+  --blue-50: #eff8ff;
+  --blue-100: #dbeefe;
+  --blue-200: #bfe2fe;
+  --blue-300: #92d1fe;
+  --blue-400: #5fb7fb;
+  --blue-500: #3a97f7;
+  --blue-600: #2f80ed;
+  --blue-700: #1c63d9;
+  --blue-800: #1d51b0;
+  --blue-900: #1d468b;
+  --blue-950: #172c54;
 
   /* Cores primitivas / Amarelo — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
-  --amarelo-50: #fdfbe9;
-  --amarelo-100: #fcf7c5;
-  --amarelo-200: #f9ec8f;
-  --amarelo-300: #f6db4e;
-  --amarelo-400: #f1c61e;
-  --amarelo-500: #ebb612;
-  --amarelo-600: #c2870c;
-  --amarelo-700: #9b610d;
-  --amarelo-800: #804d13;
-  --amarelo-900: #6d3f16;
-  --amarelo-950: #402008;
+  --yellow-50: #fdfbe9;
+  --yellow-100: #fcf7c5;
+  --yellow-200: #f9ec8f;
+  --yellow-300: #f6db4e;
+  --yellow-400: #f1c61e;
+  --yellow-500: #ebb612;
+  --yellow-600: #c2870c;
+  --yellow-700: #9b610d;
+  --yellow-800: #804d13;
+  --yellow-900: #6d3f16;
+  --yellow-950: #402008;
 
   /* Cores primitivas / Roxo — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
-  --roxo-50: #f4f0fa;
-  --roxo-100: #e5d9f4;
-  --roxo-200: #d0bbe4;
-  --roxo-300: #b095d8;
-  --roxo-400: #9471d1;
-  --roxo-500: #7d50cd;
-  --roxo-600: #643bb3;
-  --roxo-700: #4f2694;
-  --roxo-800: #3e1c78;
-  --roxo-900: #2a1157;
-  --roxo-950: #1b0a3a;
+  --purple-50: #f4f0fa;
+  --purple-100: #e5d9f4;
+  --purple-200: #d0bbe4;
+  --purple-300: #b095d8;
+  --purple-400: #9471d1;
+  --purple-500: #7d50cd;
+  --purple-600: #643bb3;
+  --purple-700: #4f2694;
+  --purple-800: #3e1c78;
+  --purple-900: #2a1157;
+  --purple-950: #1b0a3a;
 
   /* Cores primitivas / Laranja — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
-  --laranja-50: #ffeed4;
-  --laranja-100: #ffd8a8;
-  --laranja-200: #ffbc71;
-  --laranja-300: #ff8f2d;
-  --laranja-400: #fb7614;
-  --laranja-500: #ef5b07;
-  --laranja-600: #c64208;
-  --laranja-700: #9d350f;
-  --laranja-800: #7e2e10;
-  --laranja-900: #441406;
-  --laranja-950: #2e0e05;
+  --orange-50: #ffeed4;
+  --orange-100: #ffd8a8;
+  --orange-200: #ffbc71;
+  --orange-300: #ff8f2d;
+  --orange-400: #fb7614;
+  --orange-500: #ef5b07;
+  --orange-600: #c64208;
+  --orange-700: #9d350f;
+  --orange-800: #7e2e10;
+  --orange-900: #441406;
+  --orange-950: #2e0e05;
 
   /* Cores primitivas / Base — escala do Figma. Não usar direto nos componentes: só os tokens semânticos. */
-  --branco: #ffffff;
-  --preto: #000000;
-  --transparente: #00000000;
+  --white: #ffffff;
+  --black: #000000;
+  --transparent: #00000000;
 
   /* Estrutural / Sombras — ainda não existe como coleção no Figma (tokens.json não
      tem "Sombras" hoje). Criados agora pra desbloquear Card com elevação, seguindo
      a mesma convenção de nomenclatura xp, pp, p, m, g, gg já usada em raio- e espaco-.
-     Cor base é texto-primario (#111827, cinza quase preto do próprio harness) em vez
+     Cor base é text-primary (#111827, cinza quase preto do próprio harness) em vez
      de preto puro — mesma disciplina de nunca introduzir uma cor crua nova sem motivo.
      Ver contratos/card.contract.json, decisions, pra reconciliar com o Figma depois. */
-  --sombra-pp: 0 1px 2px 0 rgba(17, 24, 39, 0.05);
-  --sombra-p: 0 1px 3px 0 rgba(17, 24, 39, 0.1), 0 1px 2px -1px rgba(17, 24, 39, 0.1);
-  --sombra-m: 0 4px 6px -1px rgba(17, 24, 39, 0.1), 0 2px 4px -2px rgba(17, 24, 39, 0.1);
+  --shadow-xs: 0 1px 2px 0 rgba(17, 24, 39, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(17, 24, 39, 0.1), 0 1px 2px -1px rgba(17, 24, 39, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(17, 24, 39, 0.1), 0 2px 4px -2px rgba(17, 24, 39, 0.1);
 
   /* Estrutural */
   /* Formalização das medidas atuais do Button e de sua demo, sem mudar layout.
      Valores compartilhados entre Claro e Escuro, consumidos pelo Button/demo. */
-  --botao-altura: 44px;
-  --borda-espessura: 1px;
-  --foco-deslocamento: 2px;
-  --alvo-minimo: 24px;
+  --button-height: 44px;
+  --border-width: 1px;
+  --focus-offset: 2px;
+  --target-min: 24px;
   /* Tamanhos de controle: botões pequenos (fechar, copiar, navegar) e alvos de ícone ou horário. */
-  --controle-compacto: 28px;
-  --controle-medio: 40px;
-  --raio-nenhum: 0px;
-  --raio-xp: 4px;
-  --raio-pp: 8px;
-  --raio-p: 12px;
-  --raio-m: 16px;
-  --raio-g: 24px;
-  --raio-gg: 32px;
-  --raio-circular: 9999px;
-  --foco-espessura: 3px;
-  --espaco-nenhum: 0px;
-  --espaco-xp: 4px;
-  --espaco-pp: 8px;
-  --espaco-p: 12px;
-  --espaco-m: 16px;
-  --espaco-g: 24px;
-  --espaco-gg: 32px;
-  --espaco-xg: 48px;
-  --espaco-xgg: 64px;
-  --espaco-xxgg: 96px;
-  --icone-medio: 20px;
-  --icone-pequeno: 16px;
-  --icone-grande: 24px;
-  --icone-extra-grande: 32px;
+  --control-compact: 28px;
+  --control-medium: 40px;
+  --radius-none: 0px;
+  --radius-2xs: 4px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+  --focus-width: 3px;
+  --space-none: 0px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --icon-size-md: 20px;
+  --icon-size-sm: 16px;
+  --icon-size-lg: 24px;
+  --icon-size-xl: 32px;
 
   /* Pontos de quebra — largura mínima da tela (usar em @media (min-width: …)) */
-  --tela-p: 0px;
-  --tela-m: 768px;
-  --tela-g: 1024px;
-  --tela-gg: 1440px;
+  --screen-sm: 0px;
+  --screen-md: 768px;
+  --screen-lg: 1024px;
+  --screen-xl: 1440px;
 
-  /* Tipografia Estilo/titulo-xg */
-  --titulo-xg-family: Roboto, sans-serif;
-  --titulo-xg-size: 64px;
-  --titulo-xg-weight: 700;
-  --titulo-xg-line-height: 1.1;
+  /* Tipografia Estilo/heading-2xl */
+  --heading-2xl-family: Roboto, sans-serif;
+  --heading-2xl-size: 64px;
+  --heading-2xl-weight: 700;
+  --heading-2xl-line-height: 1.1;
 
-  /* Tipografia Estilo/titulo-gg */
-  --titulo-gg-family: Roboto, sans-serif;
-  --titulo-gg-size: 48px;
-  --titulo-gg-weight: 700;
-  --titulo-gg-line-height: 1.2;
+  /* Tipografia Estilo/heading-xl */
+  --heading-xl-family: Roboto, sans-serif;
+  --heading-xl-size: 48px;
+  --heading-xl-weight: 700;
+  --heading-xl-line-height: 1.2;
 
-  /* Tipografia Estilo/titulo-g */
-  --titulo-g-family: Roboto, sans-serif;
-  --titulo-g-size: 40px;
-  --titulo-g-weight: 700;
-  --titulo-g-line-height: 1.2;
+  /* Tipografia Estilo/heading-lg */
+  --heading-lg-family: Roboto, sans-serif;
+  --heading-lg-size: 40px;
+  --heading-lg-weight: 700;
+  --heading-lg-line-height: 1.2;
 
-  /* Tipografia Estilo/titulo-m */
-  --titulo-m-family: Roboto, sans-serif;
-  --titulo-m-size: 32px;
-  --titulo-m-weight: 700;
-  --titulo-m-line-height: 1.2;
+  /* Tipografia Estilo/heading-md */
+  --heading-md-family: Roboto, sans-serif;
+  --heading-md-size: 32px;
+  --heading-md-weight: 700;
+  --heading-md-line-height: 1.2;
 
-  /* Tipografia Estilo/titulo-p */
-  --titulo-p-family: Roboto, sans-serif;
-  --titulo-p-size: 24px;
-  --titulo-p-weight: 700;
-  --titulo-p-line-height: 1.3;
+  /* Tipografia Estilo/heading-sm */
+  --heading-sm-family: Roboto, sans-serif;
+  --heading-sm-size: 24px;
+  --heading-sm-weight: 700;
+  --heading-sm-line-height: 1.3;
 
-  /* Tipografia Estilo/titulo-pp */
-  --titulo-pp-family: Roboto, sans-serif;
-  --titulo-pp-size: 20px;
-  --titulo-pp-weight: 700;
-  --titulo-pp-line-height: 1.3;
+  /* Tipografia Estilo/heading-xs */
+  --heading-xs-family: Roboto, sans-serif;
+  --heading-xs-size: 20px;
+  --heading-xs-weight: 700;
+  --heading-xs-line-height: 1.3;
 
-  /* Tipografia Estilo/texto-g */
-  --texto-g-family: Roboto, sans-serif;
-  --texto-g-size: 18px;
-  --texto-g-weight: 400;
-  --texto-g-line-height: 1.5;
+  /* Tipografia Estilo/body-lg */
+  --body-lg-family: Roboto, sans-serif;
+  --body-lg-size: 18px;
+  --body-lg-weight: 400;
+  --body-lg-line-height: 1.5;
 
-  /* Tipografia Estilo/texto-m */
-  --texto-m-family: Roboto, sans-serif;
-  --texto-m-size: 16px;
-  --texto-m-weight: 400;
-  --texto-m-line-height: 1.5;
+  /* Tipografia Estilo/body-md */
+  --body-md-family: Roboto, sans-serif;
+  --body-md-size: 16px;
+  --body-md-weight: 400;
+  --body-md-line-height: 1.5;
 
-  /* Tipografia Estilo/texto-m-forte */
-  --texto-m-forte-family: Roboto, sans-serif;
-  --texto-m-forte-size: 16px;
-  --texto-m-forte-weight: 700;
-  --texto-m-forte-line-height: 1.5;
+  /* Tipografia Estilo/body-md-strong */
+  --body-md-strong-family: Roboto, sans-serif;
+  --body-md-strong-size: 16px;
+  --body-md-strong-weight: 700;
+  --body-md-strong-line-height: 1.5;
 
-  /* Tipografia Estilo/texto-rotulo-botao */
-  --texto-rotulo-botao-family: Roboto, sans-serif;
-  --texto-rotulo-botao-size: 16px;
-  --texto-rotulo-botao-weight: 500;
-  --texto-rotulo-botao-line-height: 1.5;
+  /* Tipografia Estilo/label-button */
+  --label-button-family: Roboto, sans-serif;
+  --label-button-size: 16px;
+  --label-button-weight: 500;
+  --label-button-line-height: 1.5;
 
-  /* Tipografia Estilo/texto-rotulo-campo */
-  --texto-rotulo-campo-family: Roboto, sans-serif;
-  --texto-rotulo-campo-size: 16px;
-  --texto-rotulo-campo-weight: 500;
-  --texto-rotulo-campo-line-height: 1.5;
+  /* Tipografia Estilo/label-field */
+  --label-field-family: Roboto, sans-serif;
+  --label-field-size: 16px;
+  --label-field-weight: 500;
+  --label-field-line-height: 1.5;
 
-  /* Tipografia Estilo/texto-p */
-  --texto-p-family: Roboto, sans-serif;
-  --texto-p-size: 14px;
-  --texto-p-weight: 400;
-  --texto-p-line-height: 1.4;
+  /* Tipografia Estilo/body-sm */
+  --body-sm-family: Roboto, sans-serif;
+  --body-sm-size: 14px;
+  --body-sm-weight: 400;
+  --body-sm-line-height: 1.4;
 
-  /* Tipografia Estilo/texto-p-forte */
-  --texto-p-forte-family: Roboto, sans-serif;
-  --texto-p-forte-size: 14px;
-  --texto-p-forte-weight: 700;
-  --texto-p-forte-line-height: 1.4;
+  /* Tipografia Estilo/body-sm-strong */
+  --body-sm-strong-family: Roboto, sans-serif;
+  --body-sm-strong-size: 14px;
+  --body-sm-strong-weight: 700;
+  --body-sm-strong-line-height: 1.4;
 
-  /* Tipografia Estilo/texto-micro */
-  --texto-micro-family: Roboto, sans-serif;
-  --texto-micro-size: 12px;
-  --texto-micro-weight: 400;
-  --texto-micro-line-height: 1.4;
+  /* Tipografia Estilo/caption */
+  --caption-family: Roboto, sans-serif;
+  --caption-size: 12px;
+  --caption-weight: 400;
+  --caption-line-height: 1.4;
 
-  /* Tipografia Estilo/texto-micro-forte */
-  --texto-micro-forte-family: Roboto, sans-serif;
-  --texto-micro-forte-size: 12px;
-  --texto-micro-forte-weight: 700;
-  --texto-micro-forte-line-height: 1.4;
+  /* Tipografia Estilo/caption-strong */
+  --caption-strong-family: Roboto, sans-serif;
+  --caption-strong-size: 12px;
+  --caption-strong-weight: 700;
+  --caption-strong-line-height: 1.4;
 
-  /* Tipografia Estilo/texto-g-forte */
-  --texto-g-forte-family: Roboto, sans-serif;
-  --texto-g-forte-size: 18px;
-  --texto-g-forte-weight: 700;
-  --texto-g-forte-line-height: 1.5;
+  /* Tipografia Estilo/body-lg-strong */
+  --body-lg-strong-family: Roboto, sans-serif;
+  --body-lg-strong-size: 18px;
+  --body-lg-strong-weight: 700;
+  --body-lg-strong-line-height: 1.5;
 
   /* Gráficos: séries categóricas SEMPRE em cor lisa, sem padrão. Ordem como no quadro "Charts
      Medsênior" do AuroraDS: verde da marca, laranja, roxo e azul primeiro (matizes bem distintos,
@@ -483,47 +483,47 @@
      menta, laranja e amarelo ficam mais escuros que os tons de marca. Fatias e barras vizinhas ficam
      separadas por uma borda na cor da superfície, e a ordem usada é escolhida para que cores de
      baixo contraste não fiquem lado a lado (ver chartTokens.ts). Pendente de sync com tokens.json/Figma. */
-  --grafico-serie-1: #006631;
-  --grafico-serie-2: #1c63d9;
-  --grafico-serie-3: #6c9013;
-  --grafico-serie-4: #9471d1;
-  --grafico-serie-5: #b07a0a;
-  --grafico-serie-6: #0d8f4f;
-  --grafico-serie-7: #2f80ed;
-  --grafico-serie-8: #6b7280;
+  --chart-series-1: #006631;
+  --chart-series-2: #1c63d9;
+  --chart-series-3: #6c9013;
+  --chart-series-4: #9471d1;
+  --chart-series-5: #b07a0a;
+  --chart-series-6: #0d8f4f;
+  --chart-series-7: #2f80ed;
+  --chart-series-8: #6b7280;
 
   /* Tipografia Primitiva — escala do Figma; os estilos acima são combinações dela */
-  --familia-base: Roboto, sans-serif;
-  --tamanho-12: 12px;
-  --tamanho-14: 14px;
-  --tamanho-16: 16px;
-  --tamanho-18: 18px;
-  --tamanho-20: 20px;
-  --tamanho-24: 24px;
-  --tamanho-32: 32px;
-  --tamanho-40: 40px;
-  --tamanho-48: 48px;
-  --tamanho-64: 64px;
-  --peso-regular: 400;
-  --peso-medio: 500;
-  --peso-negrito: 700;
-  --entrelinha-110: 1.1;
-  --entrelinha-120: 1.2;
-  --entrelinha-130: 1.3;
-  --entrelinha-140: 1.4;
-  --entrelinha-150: 1.5;
+  --font-family-base: Roboto, sans-serif;
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-18: 18px;
+  --font-size-20: 20px;
+  --font-size-24: 24px;
+  --font-size-32: 32px;
+  --font-size-40: 40px;
+  --font-size-48: 48px;
+  --font-size-64: 64px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-110: 1.1;
+  --line-height-120: 1.2;
+  --line-height-130: 1.3;
+  --line-height-140: 1.4;
+  --line-height-150: 1.5;
 
   /* Cartão selecionável (SelectableCard): apontam para as cores dos tokens; iguais nos dois temas */
-  --cartao-texto: var(--branco);
-  --cartao-texto-secundario: var(--cinza-200);
-  --cartao-primario-inicio: var(--verde-700);
-  --cartao-primario-fim: var(--verde-900);
-  --cartao-escuro-inicio: var(--fundo-invertido);
-  --cartao-escuro-fim: var(--preto);
-  --cartao-escuro-destaque: var(--amarelo-300);
-  --cartao-azul-inicio: var(--azul-900);
-  --cartao-azul-fim: var(--azul-950);
-  --cartao-azul-selo: var(--azul-950);
+  --card-text: var(--white);
+  --card-text-secondary: var(--gray-200);
+  --card-primary-start: var(--green-700);
+  --card-primary-end: var(--green-900);
+  --card-dark-start: var(--surface-inverse);
+  --card-dark-end: var(--black);
+  --card-dark-highlight: var(--yellow-300);
+  --card-blue-start: var(--blue-900);
+  --card-blue-end: var(--blue-950);
+  --card-blue-badge: var(--blue-950);
 }
 
 /*
@@ -534,24 +534,24 @@
  * agora seguindo a mesma disciplina de contraste AA do modo claro — ver
  * decisions em cada contrato que documenta um ajuste específico de dark mode.
  *
- * Decisão de fundo-invertido/texto-invertido: os dois NÃO trocam de valor
- * entre temas — fundo-invertido representa uma superfície propositalmente
+ * Decisão de surface-inverse/text-inverse: os dois NÃO trocam de valor
+ * entre temas — surface-inverse representa uma superfície propositalmente
  * escura em qualquer tema (ex.: cápsula do CallControlBar, Badge
  * variant="dark"), não "o oposto do tema atual". Mesmo racional de uma barra
  * de chamada de vídeo continuar escura em apps com tema claro OU escuro.
  */
 :root[data-theme="dark"] {
   /* Ações / Primárias — brilho um degrau acima do modo claro (#006631 direto
-     sobre fundo escuro, como em acao-link-texto, cairia abaixo do contraste
-     mínimo — ver borda-foco/acao-link-texto abaixo) */
-  --acao-primaria: #16814a;
-  --acao-primaria-sobreposta: #12693b;
-  --acao-primaria-pressionada: #0d5030;
-  --acao-primaria-transparente: #16814a26;
-  --acao-primaria-texto: #ffffff;
+     sobre fundo escuro, como em action-link-text, cairia abaixo do contraste
+     mínimo — ver border-focus/action-link-text abaixo) */
+  --action-primary: #16814a;
+  --action-primary-hover: #12693b;
+  --action-primary-pressed: #0d5030;
+  --action-primary-transparent: #16814a26;
+  --action-primary-text: #ffffff;
 
   /* Ações / Secundárias */
-  --acao-secundaria: #a8d43e;
+  --action-secondary: #a8d43e;
 
   /* Ações / Neutras — AJUSTADO a pedido do usuário: 'a variante neutral
      preenchido deve ter o fundo bem mais claro e as letras escuras'. Papel
@@ -559,163 +559,163 @@
      quase-branco aqui) — mesmo padrão de botão 'cinza claro' já visto em
      apps com dark mode maduro; um neutral escuro ficaria indistinguível do
      próprio fundo da página. O texto permanece escuro sobre esse fundo claro. */
-  --acao-neutra: #e5e4e1;
-  --acao-neutra-sobreposta: #d4d3cf;
-  --acao-neutra-pressionada: #c2c1bc;
-  --acao-neutra-texto: #111827;
+  --action-neutral: #e5e4e1;
+  --action-neutral-hover: #d4d3cf;
+  --action-neutral-pressed: #c2c1bc;
+  --action-neutral-text: #111827;
 
   /* Ações / Sutis — AJUSTADO a pedido do usuário: 'precisa do fundo apenas
      um nível mais claro' (que a página, não tão claro quanto o neutral) */
-  --acao-sutil: #3a3937;
-  --acao-sutil-sobreposta: #454340;
-  --acao-sutil-pressionada: #504e4a;
-  --acao-sutil-texto: #f3f4f6;
+  --action-subtle: #3a3937;
+  --action-subtle-hover: #454340;
+  --action-subtle-pressed: #504e4a;
+  --action-subtle-text: #f3f4f6;
 
   /* Ações / Destrutivas */
-  --acao-destrutiva: #c93f3f;
-  --acao-destrutiva-sobreposta: #b23a3a;
-  --acao-destrutiva-pressionada: #8a2c2c;
-  --acao-destrutiva-transparente: #c93f3f26;
-  --acao-destrutiva-texto: #ffffff;
+  --action-destructive: #c93f3f;
+  --action-destructive-hover: #b23a3a;
+  --action-destructive-pressed: #8a2c2c;
+  --action-destructive-transparent: #c93f3f26;
+  --action-destructive-text: #ffffff;
 
   /* Ações / Link — #006631 (modo claro) direto sobre fundo escuro reprova
      contraste AA; clareado pra um verde bem mais vivo */
-  --acao-link-texto: #3ecf82;
-  --acao-link-texto-sobreposto: #6fe0a3;
+  --action-link-text: #3ecf82;
+  --action-link-text-hover: #6fe0a3;
 
   /* Ações / Universais */
-  --acao-inativa: #3a3937;
-  --acao-inativa-texto: #7a7972;
-  --acao-carregando: #3a3937;
-  --acao-carregando-texto: #7a7972;
+  --action-disabled: #3a3937;
+  --action-disabled-text: #7a7972;
+  --action-loading: #3a3937;
+  --action-loading-text: #7a7972;
 
   /* Fundos e Superfícies — REVISADO a pedido do usuário, 2 rodadas: (1) a
      primeira versão usava azul-ardósia (slate), trocada por uma escala
      neutra; (2) 'as cores escolhidas para o fundo ainda estão muito claras'
      — valores exatos pedidos pelo usuário pros 3 níveis: mais escuro
-     (fundo-campo) #111111, intermediário (fundo-superficie) #161616, menos
-     escuro (fundo-secundario) #20201F. fundo-campo é o fundo de CAMPOS de
+     (surface-field) #111111, intermediário (surface-default) #161616, menos
+     escuro (surface-secondary) #20201F. surface-field é o fundo de CAMPOS de
      formulário, um degrau mais escuro que a própria página (no claro os
      dois são iguais — branco com borda já bastava). */
-  --fundo-superficie: #161616;
-  --fundo-secundario: #20201f;
-  --fundo-campo: #111111;
-  --fundo-sobreposicao: #000000b3;
+  --surface-default: #161616;
+  --surface-secondary: #20201f;
+  --surface-field: #111111;
+  --surface-overlay: #000000b3;
 
   /* Fundos e Superfícies / Sinalização — tints escuros (não mais quase-branco)
      pareados com as cores de texto/ícone claras abaixo */
-  --fundo-erro: #3a1f22;
-  --fundo-sucesso: #163828;
-  --fundo-aviso: #3a3116;
-  --fundo-info: #17293f;
-  --fundo-apoio-1: #241c3a;
-  --fundo-apoio-2: #3a2414;
-  --fundo-apoio-3: #263a16;
+  --surface-error: #3a1f22;
+  --surface-success: #163828;
+  --surface-warning: #3a3116;
+  --surface-info: #17293f;
+  --surface-accent-1: #241c3a;
+  --surface-accent-2: #3a2414;
+  --surface-accent-3: #263a16;
 
   /* Fundos e Superfícies / Sinalização — "forte" (Badge/Toast sólidos),
      levemente mais claras que o modo claro pra manter o "pop" sobre página
-     escura; aviso continua a única que usa texto-primario por cima (ver
-     badge.contract.json) — reavaliado: #d99a1f com texto-primario escuro
+     escura; aviso continua a única que usa text-primary por cima (ver
+     badge.contract.json) — reavaliado: #d99a1f com text-primary escuro
      (agora #111827) seguem passando AA */
-  --fundo-erro-forte: #db2828;
-  --fundo-sucesso-forte: #27814c;
-  --fundo-aviso-forte: #d99a1f;
-  --fundo-info-forte: #226ce5;
-  --fundo-apoio-1-forte: #7c53d1;
-  --fundo-apoio-2-forte: #b9531a;
+  --surface-error-strong: #db2828;
+  --surface-success-strong: #27814c;
+  --surface-warning-strong: #d99a1f;
+  --surface-info-strong: #226ce5;
+  --surface-accent-1-strong: #7c53d1;
+  --surface-accent-2-strong: #b9531a;
 
   /* Bordas — AJUSTADO a pedido do usuário: neutralizadas junto dos fundos
      (eram azul-ardósia) */
-  --borda-base: #46453f;
-  --borda-campo: #85847c;
-  --borda-foco: #22c55e;
-  --borda-erro: #f27272;
-  --borda-inativo: #5c5b54;
+  --border-default: #46453f;
+  --border-field: #85847c;
+  --border-focus: #22c55e;
+  --border-error: #f27272;
+  --border-disabled: #5c5b54;
 
   /* Bordas / Sinalização */
-  --borda-sucesso: #3ecc7a;
-  --borda-aviso: #f0c94a;
-  --borda-info: #5fb0ff;
-  --borda-apoio-1: #9c7ae0;
-  --borda-apoio-2: #f2823f;
-  --borda-apoio-3: #b6da5a;
+  --border-success: #3ecc7a;
+  --border-warning: #f0c94a;
+  --border-info: #5fb0ff;
+  --border-accent-1: #9c7ae0;
+  --border-accent-2: #f2823f;
+  --border-accent-3: #b6da5a;
 
   /* Textos */
-  --texto-primario: #f3f4f6;
-  --texto-placeholder: #93928c;
-  --texto-inativo: #7a7972;
-  --texto-secundario: #b5b4ad;
-  --texto-obrigatorio: #f27272;
-  --texto-erro: #f28b8b;
+  --text-primary: #f3f4f6;
+  --text-placeholder: #93928c;
+  --text-disabled: #7a7972;
+  --text-secondary: #b5b4ad;
+  --text-required: #f27272;
+  --text-error: #f28b8b;
 
   /* Textos / Sinalização */
-  --texto-sucesso: #6fd19a;
-  --texto-aviso: #e0b955;
-  --texto-info: #7db2f5;
-  --texto-apoio-1: #b79ce8;
-  --texto-apoio-2: #f0a373;
-  --texto-apoio-3: #b6da5a;
+  --text-success: #6fd19a;
+  --text-warning: #e0b955;
+  --text-info: #7db2f5;
+  --text-accent-1: #b79ce8;
+  --text-accent-2: #f0a373;
+  --text-accent-3: #b6da5a;
 
   /* Ícones */
-  --icone-secundario: #a3a29b;
-  --icone-inativo: #63625b;
+  --icon-secondary: #a3a29b;
+  --icon-disabled: #63625b;
 
   /* Ícones / Sinalização */
-  --icone-erro: #f28b8b;
-  --icone-sucesso: #6fd19a;
-  --icone-aviso: #e0b955;
-  --icone-info: #7db2f5;
-  --icone-apoio-1: #b79ce8;
-  --icone-apoio-2: #f0a373;
-  --icone-apoio-3: #b6da5a;
+  --icon-error: #f28b8b;
+  --icon-success: #6fd19a;
+  --icon-warning: #e0b955;
+  --icon-info: #7db2f5;
+  --icon-accent-1: #b79ce8;
+  --icon-accent-2: #f0a373;
+  --icon-accent-3: #b6da5a;
 
   /* Ações / Primárias — complemento do Figma */
-  --acao-primaria-texto-invertido: #3ecf82;
+  --action-primary-text-inverse: #3ecf82;
 
   /* Ações / Secundárias — complemento do Figma */
-  --acao-secundaria-sobreposta: #b5dd3e;
-  --acao-secundaria-pressionada: #cceb6b;
-  --acao-secundaria-texto-invertido: #b5dd3e;
+  --action-secondary-hover: #b5dd3e;
+  --action-secondary-pressed: #cceb6b;
+  --action-secondary-text-inverse: #b5dd3e;
 
   /* Ações / Neutras — complemento do Figma */
-  --acao-neutra-texto-invertido: #f3f4f6;
-  --acao-neutra-transparente: #f3f4f61a;
+  --action-neutral-text-inverse: #f3f4f6;
+  --action-neutral-transparent: #f3f4f61a;
 
   /* Ações / Sutis — complemento do Figma */
-  --acao-sutil-texto-invertido: #b5b4ad;
-  --acao-sutil-transparente: #3a39371a;
+  --action-subtle-text-inverse: #b5b4ad;
+  --action-subtle-transparent: #3a39371a;
 
   /* Ações / Destrutivas — complemento do Figma */
-  --acao-destrutiva-texto-invertido: #f28b8b;
+  --action-destructive-text-inverse: #f28b8b;
 
   /* Ações / Apoio — complemento do Figma */
-  --acao-apoio-1-texto-invertido: #b79ce8;
-  --acao-apoio-2-texto-invertido: #f0a373;
+  --action-accent-1-text-inverse: #b79ce8;
+  --action-accent-2-text-inverse: #f0a373;
 
   /* Fundos e Superfícies — complemento do Figma */
-  --fundo-base: #111111;
-  --fundo-destaque: #3a3937;
+  --surface-base: #111111;
+  --surface-highlight: #3a3937;
 
   /* Bordas — complemento do Figma */
-  --borda-forte: #c2c1bc;
+  --border-strong: #c2c1bc;
 
   /* Ícones — complemento do Figma */
-  --icone-primario: #f3f4f6;
-  --icone-invertido: #111111;
+  --icon-primary: #f3f4f6;
+  --icon-inverse: #111111;
 
   /* Estrutural / Sombras — mais escuras/opacas que o modo claro, senão somem
      contra um fundo que já é escuro */
-  --sombra-pp: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-  --sombra-p: 0 1px 3px 0 rgba(0, 0, 0, 0.45), 0 1px 2px -1px rgba(0, 0, 0, 0.45);
-  --sombra-m: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.45), 0 1px 2px -1px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
 
   /* Gráficos no escuro: tons que contrastam com a superfície escura, alternando claro e escuro para que séries vizinhas se distingam. */
-  --grafico-serie-1: #22ab65;
-  --grafico-serie-2: #3a97f7;
-  --grafico-serie-3: #95c11f;
-  --grafico-serie-4: #b095d8;
-  --grafico-serie-5: #ebb612;
-  --grafico-serie-6: #78d6a6;
-  --grafico-serie-7: #92d1fe;
-  --grafico-serie-8: #9ca3af;
+  --chart-series-1: #22ab65;
+  --chart-series-2: #3a97f7;
+  --chart-series-3: #95c11f;
+  --chart-series-4: #b095d8;
+  --chart-series-5: #ebb612;
+  --chart-series-6: #78d6a6;
+  --chart-series-7: #92d1fe;
+  --chart-series-8: #9ca3af;
 }

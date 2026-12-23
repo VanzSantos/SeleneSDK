@@ -36,9 +36,9 @@ export function Checkbox({
   const inputRef = useRef<HTMLInputElement>(null);
   const disabled = state === "disabled";
   const error = state === "error";
-  // Desabilitado usa icone-inativo (mesmo tom de borda-inativo) — evita o
-  // check branco quase invisível sobre o fundo cinza-claro de acao-inativa.
-  const checkColor = disabled ? "var(--icone-inativo)" : "var(--acao-primaria-texto)";
+  // Desabilitado usa icon-disabled (mesmo tom de border-disabled) — evita o
+  // check branco quase invisível sobre o fundo cinza-claro de action-disabled.
+  const checkColor = disabled ? "var(--icon-disabled)" : "var(--action-primary-text)";
 
   // indeterminate é propriedade DOM, não atributo HTML — precisa de ref
   // (contratos/checkbox.contract.json, decisions).
@@ -112,7 +112,7 @@ export function Checkbox({
       {helpText && !hideLabel && (
         <Tooltip text={helpText}>
           <button type="button" className={styles.help} aria-label={`Ajuda: ${label}`}>
-            <Icon name="info" size="medium" color="var(--icone-secundario)" />
+            <Icon name="info" size="medium" color="var(--icon-secondary)" />
           </button>
         </Tooltip>
       )}

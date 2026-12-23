@@ -63,16 +63,16 @@ function targets(ctx: Ctx): Mark[] | null {
 
 const ROWS: TableRow[] = [
   { measure: "Altura mínima", tokens: [], value: () => "32px", usage: "Valor fixo no CSS; cresce se o texto quebrar ou for ampliado." },
-  { measure: "Padding lateral", tokens: ["espaco-p"], value: (t) => t("espaco-p"), usage: "Entre a borda e o conteúdo; no lado do adorno ou do botão de remover o padding é menor (linhas abaixo)." },
-  { measure: "Padding com ícone", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Do lado do ícone. O ícone é medium (20px)." },
-  { measure: "Padding com avatar ou botão de remover", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "Do lado do avatar (24px) e do lado do botão de remover (24px): os dois encostam no arredondamento." },
-  { measure: "Espaço entre rótulo e botão de remover", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "Só quando o chip é removível." },
-  { measure: "Botão de remover", tokens: [], value: () => "24px × 24px", usage: "Valor fixo no CSS, igual ao alvo mínimo (alvo-minimo) da WCAG 2.5.8." },
-  { measure: "Ícone de remover", tokens: ["icone-pequeno"], value: (t) => `${t("icone-pequeno")} × ${t("icone-pequeno")}`, usage: "Decorativo, dentro do botão." },
-  { measure: "Raio dos cantos", tokens: ["raio-circular"], value: () => "pílula", usage: "Totalmente arredondado." },
-  { measure: "Borda", tokens: ["borda-espessura"], value: (t) => t("borda-espessura"), usage: "Mesma cor do fundo, exceto no neutral (borda-campo) e no secundário (tom mais forte do verde)." },
-  { measure: "Anel de foco: espessura", tokens: ["foco-espessura"], value: (t) => t("foco-espessura"), usage: "Em volta do chip inteiro (pílula) quando o rótulo selecionável recebe foco, e do botão de remover. Cor borda-foco." },
-  { measure: "Rótulo: tipografia", tokens: ["texto-p-forte"], value: (t) => typeValue(t, "texto-p-forte"), usage: "Fonte, tamanho / entrelinha / peso. Sempre negrito, então ligar e desligar não muda a largura." },
+  { measure: "Padding lateral", tokens: ["space-sm"], value: (t) => t("space-sm"), usage: "Entre a borda e o conteúdo; no lado do adorno ou do botão de remover o padding é menor (linhas abaixo)." },
+  { measure: "Padding com ícone", tokens: ["space-xs"], value: (t) => t("space-xs"), usage: "Do lado do ícone. O ícone é medium (20px)." },
+  { measure: "Padding com avatar ou botão de remover", tokens: ["space-2xs"], value: (t) => t("space-2xs"), usage: "Do lado do avatar (24px) e do lado do botão de remover (24px): os dois encostam no arredondamento." },
+  { measure: "Espaço entre rótulo e botão de remover", tokens: ["space-2xs"], value: (t) => t("space-2xs"), usage: "Só quando o chip é removível." },
+  { measure: "Botão de remover", tokens: [], value: () => "24px × 24px", usage: "Valor fixo no CSS, igual ao alvo mínimo (target-min) da WCAG 2.5.8." },
+  { measure: "Ícone de remover", tokens: ["icon-size-sm"], value: (t) => `${t("icon-size-sm")} × ${t("icon-size-sm")}`, usage: "Decorativo, dentro do botão." },
+  { measure: "Raio dos cantos", tokens: ["radius-full"], value: () => "pílula", usage: "Totalmente arredondado." },
+  { measure: "Borda", tokens: ["border-width"], value: (t) => t("border-width"), usage: "Mesma cor do fundo, exceto no neutral (border-field) e no secundário (tom mais forte do verde)." },
+  { measure: "Anel de foco: espessura", tokens: ["focus-width"], value: (t) => t("focus-width"), usage: "Em volta do chip inteiro (pílula) quando o rótulo selecionável recebe foco, e do botão de remover. Cor border-focus." },
+  { measure: "Rótulo: tipografia", tokens: ["body-sm-strong"], value: (t) => typeValue(t, "body-sm-strong"), usage: "Fonte, tamanho / entrelinha / peso. Sempre negrito, então ligar e desligar não muda a largura." },
 ];
 
 export function ChipMeasures() {

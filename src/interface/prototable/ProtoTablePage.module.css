@@ -5,22 +5,22 @@
   min-width: 0;
   overflow-y: auto;
   /* mesmo par de fundos do App.module.css: página mais escura que o SideNav */
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 :root[data-theme="dark"] .main {
-  background: var(--fundo-superficie);
+  background: var(--surface-default);
 }
 
 .breadcrumbRow {
-  margin-bottom: var(--espaco-pp);
+  margin-bottom: var(--space-xs);
 }
 
 .rowActions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
 }
 
 .rowLink {
@@ -31,7 +31,7 @@
   border: none;
   padding: 0;
   cursor: pointer;
-  color: var(--texto-primario);
+  color: var(--text-primary);
   font: inherit;
 }
 
@@ -40,13 +40,13 @@
 }
 
 .rowLink:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline: var(--focus-width) solid var(--border-focus);
   outline-offset: 2px;
 }
 
 .rowDescription {
-  font-size: var(--texto-p-size);
-  color: var(--texto-secundario);
+  font-size: var(--body-sm-size);
+  color: var(--text-secondary);
   margin: 2px 0 0;
 }
 
@@ -60,14 +60,14 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--espaco-m);
-  padding: var(--espaco-m);
-  border: 1px solid var(--borda-base);
-  border-radius: var(--raio-pp);
-  background: var(--fundo-superficie);
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 /* Renderizada dentro do Drawer (que agora também declara sua própria fonte,
@@ -77,16 +77,16 @@
 .commitList {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-p);
-  font-family: var(--texto-p-family);
+  gap: var(--space-sm);
+  font-family: var(--body-sm-family);
 }
 
 .commitItem {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-bottom: var(--espaco-p);
-  border-bottom: 1px solid var(--borda-base);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .commitItem:last-child {
@@ -95,13 +95,13 @@
 }
 
 .commitMessage {
-  color: var(--texto-primario);
+  color: var(--text-primary);
   font-weight: 600;
 }
 
 .commitMeta {
-  color: var(--texto-secundario);
-  font-size: var(--texto-p-size);
+  color: var(--text-secondary);
+  font-size: var(--body-sm-size);
 }
 
 .main:focus {

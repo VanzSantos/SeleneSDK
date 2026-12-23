@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/skeleton.contract.json",
   dependencies: [],
-  tokensSummary: ["semantic.acao-inativa", "structural.raio-xp/pp/circular"],
+  tokensSummary: ["semantic.action-disabled", "structural.radius-2xs/pp/circular"],
   description: "Silhueta do formato do conteúdo carregando — diferente do Spinner. Sempre aria-hidden; animação respeita prefers-reduced-motion.",
   code: `<Skeleton shape="circle" />
 <Skeleton shape="text" width="60%" />
