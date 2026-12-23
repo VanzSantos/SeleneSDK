@@ -1,9 +1,10 @@
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import { Link } from "../../components/Link/Link";
 import { buildItems, hrefForStory, ICON_LIBRARY_ID, OVERVIEW } from "../nav/menu";
-import { OnThisPage, scrollToSection } from "./OnThisPage";
+import { OnThisPage, scrollToSection, type TocItem } from "./OnThisPage";
 import { SectionCard } from "./SectionCard";
 import detail from "./StoryDetail.module.css";
+import { accessibilityCards } from "./accessibilityContent";
 import styles from "./AboutPage.module.css";
 import { Block, card, Examples, P, PageList, Topics, type Section } from "./sectionParts";
 import { LOCAL } from "../nav/local";
@@ -226,13 +227,7 @@ const SECTIONS: Record<string, Section> = {
   __acessibilidade__: {
     title: "Acessibilidade",
     intro: "O que toda tela precisa atender para ser usada por mais pessoas.",
-    cards: () => [
-      card("o-que-vai-entrar", "O que vai entrar", <Topics items={[
-        ["Perfil Padrão", "O checklist para os sistemas internos."],
-        ["Perfil Sênior", "O checklist para clientes, a partir de 45 anos."],
-        ["Resultado por componente", "O que já foi conferido e o que falta."],
-      ]} />),
-    ],
+    cards: accessibilityCards,
   },
 };
 
@@ -256,10 +251,18 @@ export function SectionPage({ id, initialSection }: { id: string; initialSection
           </header>
           <p className={detail.description}>{intro}</p>
         </div>
-        {list.map((item) => <SectionCard key={item.id} id={item.id} title={item.title}>{item.content}</SectionCard>)}
+        {list.map((item, i) => (
+          <Fragment key={item.id}>
+            {item.group && item.group.id !== list[i - 1]?.group?.id && <h2 id={item.group.id} className={styles.groupTitle}>{item.group.title}</h2>}
+            <SectionCard id={item.id} title={item.title} headingLevel={item.group ? 3 : 2}>{item.content}</SectionCard>
+          </Fragment>
+        ))}
       </div>
       <aside className={detail.toc}>
-        <OnThisPage storyId={id} items={list.map((item) => ({ id: item.id, label: item.title }))} />
+        <OnThisPage storyId={id} items={list.flatMap((item, i): TocItem[] => {
+          const own: TocItem = { id: item.id, label: item.title, level: item.group ? 2 : 1 };
+          return item.group && item.group.id !== list[i - 1]?.group?.id ? [{ id: item.group.id, label: item.group.title }, own] : [own];
+        })} />
       </aside>
     </div>
   );

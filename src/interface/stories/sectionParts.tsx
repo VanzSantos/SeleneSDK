@@ -8,6 +8,8 @@ export interface Card {
   id: string;
   title: string;
   content: ReactNode;
+  /** título de grupo acima do cartão (ex.: perfil), também no menu "Nesta página" */
+  group?: { id: string; title: string };
 }
 
 export interface Section {
