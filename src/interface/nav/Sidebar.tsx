@@ -43,9 +43,12 @@ function statusMarkCss() {
         : `background:${markColor};border-radius:0;-webkit-mask:${X_MASK} center/contain no-repeat;mask:${X_MASK} center/contain no-repeat`;
       const onGreen = links.flatMap((link) => [`${link}:hover::before`, `${link}[aria-current="page"]::before`]).join(",");
       const onGreenPaint = mark === "ring" ? "border-color:var(--text-inverse)" : "background:var(--text-inverse)";
+      // o nome também fica branco sobre o verde: sem isto, o cinza do status vence o hover do SideNav
+      const onGreenText = links.flatMap((link) => [`${link}:hover`, `${link}[aria-current="page"]`]).join(",");
       return `${links.join(",")}{gap:var(--space-xs);${dim ? `color:var(${faded ? "--text-placeholder" : "--text-secondary"});` : ""}}
 ${links.map((link) => `${link}::before`).join(",")}{content:"" / "${text}";flex-shrink:0;${MARK_SIZE};${paint}}
 ${onGreen}{${onGreenPaint}}
+${onGreenText}{color:var(--text-inverse)}
 `;
     })
     .join("\n");
