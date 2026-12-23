@@ -70,8 +70,8 @@ export function Toast({
   // fundo é sólido/escuro em todas as variantes (ver Toast.module.css) — ícone e botão de
   // fechar acompanham a MESMA cor de texto que .message/.action já usam por intent: branco
   // pras 3 saturadas o bastante pra continuar escuras em qualquer tema (info/success/error),
-  // escuro-fixo pro warning (fundo-aviso-forte continua um amarelo claro em qualquer tema).
-  const iconColor = intent === "warning" ? "var(--texto-escuro-fixo)" : "var(--texto-invertido)";
+  // escuro-fixo pro warning (surface-warning-strong continua um amarelo claro em qualquer tema).
+  const iconColor = intent === "warning" ? "var(--text-fixed-dark)" : "var(--text-inverse)";
 
   return (
     <div

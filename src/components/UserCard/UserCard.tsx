@@ -46,7 +46,7 @@ export const UserCard = forwardRef<HTMLButtonElement, UserCardProps>(function Us
         <Avatar name={name} src={avatarSrc} size="small" />
         <StackedText primaryText={name} secondaryText={secondaryText} />
       </span>
-      <Icon name={caretDirection === "down" ? "caret-down" : "caret-up"} size="small" color="var(--icone-secundario)" decorative />
+      <Icon name={caretDirection === "down" ? "caret-down" : "caret-up"} size="small" color="var(--icon-secondary)" decorative />
     </button>
   );
 });

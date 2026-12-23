@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "page",
   contractFile: "sem contrato — template, não componente",
   dependencies: ["NavBar", "FilterBar", "Select", "DatePicker", "StatCard", "Datatable", "Badge"],
-  tokensSummary: ["semantic.fundo-secundario/superficie", "structural.espaco-g/m/p"],
+  tokensSummary: ["semantic.surface-secondary/superficie", "structural.space-lg/m/p"],
   description: "NavBar + FilterBar (Select de status + DatePicker de período, com Chips de filtro ativo e 'Limpar tudo') + grid de StatCard + Datatable — layout reaproveitável pra qualquer painel de resumo com filtro. Sem gráficos (barra/linha/pizza), fora de escopo por pedido explícito do usuário.",
   code: `import { DashboardTemplate } from "./interface/screens/DashboardTemplate/DashboardTemplate";
 

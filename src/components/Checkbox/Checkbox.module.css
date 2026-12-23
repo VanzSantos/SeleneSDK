@@ -5,37 +5,37 @@
   align-items: center;
   width: fit-content;
   max-width: 100%;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
 }
 
 .row:not(.disabled):hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .row:not(.disabled):active {
-  background: var(--acao-sutil-sobreposta);
+  background: var(--action-subtle-hover);
 }
 
 .row.selected:not(.disabled):hover {
-  background: var(--acao-primaria-transparente);
+  background: var(--action-primary-transparent);
 }
 
 /* pressionado = duas camadas do mesmo token transparente, um degrau acima do hover */
 .row.selected:not(.disabled):active {
   background:
-    linear-gradient(var(--acao-primaria-transparente), var(--acao-primaria-transparente)),
-    var(--acao-primaria-transparente);
+    linear-gradient(var(--action-primary-transparent), var(--action-primary-transparent)),
+    var(--action-primary-transparent);
 }
 
 /* mesmo anel de foco do Button, em volta da linha toda */
 .row:has(.input:focus-visible) {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 /* erro vence o foco (regra já registrada no contrato) */
 .row.invalid:has(.input:focus-visible) {
-  outline-color: var(--borda-erro);
+  outline-color: var(--border-error);
 }
 
 .target {
@@ -45,11 +45,11 @@
   grid-template-columns: auto auto;
   align-content: center;
   align-items: center;
-  column-gap: var(--espaco-pp);
+  column-gap: var(--space-xs);
   box-sizing: border-box;
-  min-height: var(--botao-altura);
+  min-height: var(--button-height);
   min-width: 0;
-  padding: var(--espaco-pp);
+  padding: var(--space-xs);
   cursor: pointer;
 }
 
@@ -61,7 +61,7 @@
 .bare .target {
   grid-template-columns: auto;
   justify-content: center;
-  width: var(--botao-altura);
+  width: var(--button-height);
   padding: 0;
 }
 
@@ -84,35 +84,35 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--icone-medio);
-  height: var(--icone-medio);
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
   box-sizing: border-box;
-  border: calc(var(--borda-espessura) * 2) solid var(--borda-campo);
-  border-radius: var(--raio-xp);
-  background: var(--fundo-campo);
+  border: calc(var(--border-width) * 2) solid var(--border-field);
+  border-radius: var(--radius-2xs);
+  background: var(--surface-field);
 }
 
 .marked {
-  background: var(--acao-primaria);
-  border-color: var(--acao-primaria);
+  background: var(--action-primary);
+  border-color: var(--action-primary);
 }
 
 .invalid .box:not(.marked) {
-  border-color: var(--borda-erro);
+  border-color: var(--border-error);
 }
 
 .disabled .box {
-  background: var(--acao-inativa);
-  border-color: var(--borda-inativo);
+  background: var(--action-disabled);
+  border-color: var(--border-disabled);
 }
 
 .labelText {
   display: inline-grid;
-  font-family: var(--texto-m-family);
-  font-size: var(--texto-m-size);
-  font-weight: var(--texto-m-weight);
-  line-height: var(--texto-m-line-height);
-  color: var(--texto-primario);
+  font-family: var(--body-md-family);
+  font-size: var(--body-md-size);
+  font-weight: var(--body-md-weight);
+  line-height: var(--body-md-line-height);
+  color: var(--text-primary);
 }
 
 .labelText::after {
@@ -120,20 +120,20 @@
   height: 0;
   overflow: hidden;
   visibility: hidden;
-  font-weight: var(--texto-m-forte-weight);
+  font-weight: var(--body-md-strong-weight);
 }
 
 .selected .labelText {
-  font-weight: var(--texto-m-forte-weight);
-  color: var(--acao-link-texto);
+  font-weight: var(--body-md-strong-weight);
+  color: var(--action-link-text);
 }
 
 .disabled .labelText {
-  color: var(--texto-inativo);
+  color: var(--text-disabled);
 }
 
 .required {
-  color: var(--texto-obrigatorio);
+  color: var(--text-required);
 }
 
 /* o texto de apoio alinha com o rótulo: segunda coluna da grade */
@@ -146,26 +146,26 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--icone-extra-grande);
-  height: var(--icone-extra-grande);
-  margin-right: var(--espaco-xp);
+  width: var(--icon-size-xl);
+  height: var(--icon-size-xl);
+  margin-right: var(--space-2xs);
   padding: 0;
   border: 0;
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
   background: transparent;
   cursor: pointer;
 }
 
 .help:hover {
-  background: var(--acao-primaria-transparente);
+  background: var(--action-primary-transparent);
 }
 
 .help:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 /* desabilitado: subtexto na mesma cor do rótulo */
 .disabled .helper > * {
-  color: var(--texto-inativo);
+  color: var(--text-disabled);
 }

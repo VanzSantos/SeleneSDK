@@ -51,12 +51,12 @@ export function Stepper({ items, currentStep, accessibleLabel, onStepClick, vari
               name={item.icon}
               size="small"
               color={
-                status === "pending" ? "var(--icone-secundario)" : "var(--acao-primaria-texto)"
+                status === "pending" ? "var(--icon-secondary)" : "var(--action-primary-text)"
               }
               decorative
             />
           ) : status === "completed" ? (
-            <Icon name="check" size="small" color="var(--acao-primaria-texto)" decorative />
+            <Icon name="check" size="small" color="var(--action-primary-text)" decorative />
           ) : (
             <span>{index + 1}</span>
           );

@@ -109,7 +109,7 @@ export function Button({
       {loading && (
         <>
           <span className={styles.loadingIndicator}>
-            <Spinner size="medium" color="var(--texto-secundario)" />
+            <Spinner size="medium" color="var(--text-secondary)" />
           </span>
           {!iconOnly && <span className={styles.srOnly}>{visibleLabel ? label : accessibleLabel}{countText !== undefined && <> {countText}</>}</span>}
         </>

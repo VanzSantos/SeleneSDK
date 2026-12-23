@@ -5,16 +5,16 @@
 .bar {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-pp);
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  gap: var(--space-xs);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 .mainRow {
   display: flex;
   align-items: center;
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
   flex-wrap: wrap;
 }
 
@@ -27,14 +27,14 @@
 .filters {
   display: flex;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   flex-wrap: wrap;
 }
 
 .activeRow {
   display: flex;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   flex-wrap: wrap;
 }
 
@@ -43,10 +43,10 @@
   border: none;
   cursor: pointer;
   padding: 0;
-  color: var(--acao-link-texto);
-  font-family: var(--texto-rotulo-botao-family);
-  font-size: var(--texto-rotulo-botao-size);
-  font-weight: var(--texto-rotulo-botao-weight);
+  color: var(--action-link-text);
+  font-family: var(--label-button-family);
+  font-size: var(--label-button-size);
+  font-weight: var(--label-button-weight);
 }
 
 .clearAll:hover {

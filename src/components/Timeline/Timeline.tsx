@@ -34,18 +34,18 @@ export interface TimelineProps {
 }
 
 const TONE_COLOR_VAR: Record<TimelineTone, string> = {
-  neutral: "var(--icone-secundario)",
-  success: "var(--fundo-sucesso-forte)",
-  warning: "var(--fundo-aviso-forte)",
-  error: "var(--fundo-erro-forte)",
-  info: "var(--icone-info)",
+  neutral: "var(--icon-secondary)",
+  success: "var(--surface-success-strong)",
+  warning: "var(--surface-warning-strong)",
+  error: "var(--surface-error-strong)",
+  info: "var(--icon-info)",
 };
 
 // warning é a única tone cujo marcador preenchido não passa contraste AA com o
-// glyph branco (fundo-aviso-forte = Amarelo-600) — usa texto-primario (preto) em vez de
-// texto-invertido só nesse caso. Ver tokens/tokens.css e contratos/timeline.contract.json.
+// glyph branco (surface-warning-strong = Amarelo-600) — usa text-primary (preto) em vez de
+// text-inverse só nesse caso. Ver tokens/tokens.css e contratos/timeline.contract.json.
 const TONE_ICON_COLOR_VAR: Partial<Record<TimelineTone, string>> = {
-  warning: "var(--texto-primario)",
+  warning: "var(--text-primary)",
 };
 
 const TONE_DEFAULT_ICON: Partial<Record<TimelineTone, IconName>> = {
@@ -56,19 +56,19 @@ const TONE_DEFAULT_ICON: Partial<Record<TimelineTone, IconName>> = {
 };
 
 const TONE_VALUE_BG_VAR: Record<TimelineTone, string> = {
-  neutral: "var(--fundo-secundario)",
-  success: "var(--fundo-sucesso)",
-  warning: "var(--fundo-aviso)",
-  error: "var(--fundo-erro)",
-  info: "var(--fundo-info)",
+  neutral: "var(--surface-secondary)",
+  success: "var(--surface-success)",
+  warning: "var(--surface-warning)",
+  error: "var(--surface-error)",
+  info: "var(--surface-info)",
 };
 
 const TONE_VALUE_TEXT_VAR: Record<TimelineTone, string> = {
-  neutral: "var(--texto-primario)",
-  success: "var(--texto-sucesso)",
-  warning: "var(--texto-aviso)",
-  error: "var(--texto-erro)",
-  info: "var(--texto-info)",
+  neutral: "var(--text-primary)",
+  success: "var(--text-success)",
+  warning: "var(--text-warning)",
+  error: "var(--text-error)",
+  info: "var(--text-info)",
 };
 
 export function Timeline({ items, accessibleLabel = "Linha do tempo", variant = "line" }: TimelineProps) {
@@ -83,7 +83,7 @@ export function Timeline({ items, accessibleLabel = "Linha do tempo", variant = 
       {items.map((item, index) => {
         const tone = item.tone ?? "neutral";
         const color = TONE_COLOR_VAR[tone];
-        const iconColor = TONE_ICON_COLOR_VAR[tone] ?? "var(--texto-invertido)";
+        const iconColor = TONE_ICON_COLOR_VAR[tone] ?? "var(--text-inverse)";
         const icon = item.icon ?? TONE_DEFAULT_ICON[tone];
         const isLast = index === items.length - 1;
 

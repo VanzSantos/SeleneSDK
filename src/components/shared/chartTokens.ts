@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
    própria, então um var(--token) não troca sozinho com o tema. Aqui os tokens são lidos do
    :root com getComputedStyle e relidos quando o data-theme do <html> muda. */
 
-/** Quantas séries a paleta suporta (grafico-serie-1…8). Passando disso as cores se repetem:
+/** Quantas séries a paleta suporta (chart-series-1…8). Passando disso as cores se repetem:
     nesse caso o gráfico deve agrupar o excedente em "Outros" (série 8). */
 export const SERIES_COUNT = 8;
 
@@ -12,7 +12,7 @@ export const SERIES_COUNT = 8;
 export const MIN_ADJACENT_CONTRAST = 3;
 
 export interface ChartTokens {
-  /** Cor lisa de cada série, na ordem da paleta (grafico-serie-1…8). */
+  /** Cor lisa de cada série, na ordem da paleta (chart-series-1…8). */
   palette: string[];
   text: string;
   textStrong: string;
@@ -21,7 +21,7 @@ export interface ChartTokens {
   surface: string;
   fontFamily: string;
   fontSize: number;
-  /** Raio dos cantos de barras e fatias (raio-xp). */
+  /** Raio dos cantos de barras e fatias (radius-2xs). */
   radius: number;
 }
 
@@ -31,14 +31,14 @@ function read(name: string) {
 
 function snapshot(): ChartTokens {
   return {
-    palette: Array.from({ length: SERIES_COUNT }, (_, i) => read(`grafico-serie-${i + 1}`)),
-    text: read("texto-secundario"),
-    textStrong: read("texto-primario"),
-    grid: read("borda-base"),
-    surface: read("fundo-superficie"),
-    fontFamily: read("texto-p-family"),
-    fontSize: parseFloat(read("texto-p-size")) || 14,
-    radius: parseFloat(read("raio-xp")) || 4,
+    palette: Array.from({ length: SERIES_COUNT }, (_, i) => read(`chart-series-${i + 1}`)),
+    text: read("text-secondary"),
+    textStrong: read("text-primary"),
+    grid: read("border-default"),
+    surface: read("surface-default"),
+    fontFamily: read("body-sm-family"),
+    fontSize: parseFloat(read("body-sm-size")) || 14,
+    radius: parseFloat(read("radius-2xs")) || 4,
   };
 }
 

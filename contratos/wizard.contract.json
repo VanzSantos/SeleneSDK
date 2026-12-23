@@ -112,21 +112,21 @@
   ],
   "tokensAllowed": {
     "spacing": [
-      "structural.espaco-m",
-      "structural.espaco-g",
-      "structural.espaco-xp"
+      "structural.space-md",
+      "structural.space-lg",
+      "structural.space-2xs"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario"
+      "semantic.text-primary",
+      "semantic.text-secondary"
     ],
     "typography": [
-      "type-style.texto-p",
-      "type-style.texto-m"
+      "type-style.body-sm",
+      "type-style.body-md"
     ],
     "complementares": [
-      "structural.peso-negrito",
-      "structural.espaco-gg"
+      "structural.font-weight-bold",
+      "structural.space-xl"
     ]
   },
   "a11y": {
@@ -168,7 +168,7 @@
     "cor fora da whitelist de tokensAllowed"
   ],
   "decisions": [
-    "CORRIGIDO — BUG REAL encontrado testando no navegador (2026-09-02): .wizard não declarava font-family/color nenhum — o conteúdo livre de cada etapa (steps[].content) caía pra fonte padrão do navegador (serif) sem um ancestral que já resolvesse isso por acidente. Adicionado color:texto-primario + font-family/font-size:texto-p em .wizard, e as categorias text/typography (ausentes) no tokensAllowed.",
+    "CORRIGIDO — BUG REAL encontrado testando no navegador (2026-09-02): .wizard não declarava font-family/color nenhum — o conteúdo livre de cada etapa (steps[].content) caía pra fonte padrão do navegador (serif) sem um ancestral que já resolvesse isso por acidente. Adicionado color:text-primary + font-family/font-size:body-sm em .wizard, e as categorias text/typography (ausentes) no tokensAllowed.",
     "Reaproveita Stepper como indicador (mesmo componente, mesma decisão já registrada em stepper.contract.json: 'Wizard reaproveita Stepper como indicador visual, mas Stepper nunca sabe o que está sendo validado ou quando avançar') — Wizard é quem decide a lógica de navegação/validação, Stepper só reflete currentStep.",
     "validateStep aceita retorno síncrono OU Promise — cobre tanto validação local instantânea (ex.: campos obrigatórios preenchidos) quanto validação que depende de uma chamada de rede (ex.: verificar disponibilidade de um e-mail) sem precisar de duas APIs diferentes.",
     "Falha de validateStep (retorna/resolve false) só IMPEDE o avanço — Wizard não sabe nem mostra POR QUE falhou; a etapa atual (content) é responsável por exibir seus próprios erros (ex.: HelperText de erro no campo problemático), mesmo racional de FileUpload's onReject: quem sabe o motivo é quem consome, não o orquestrador.",
@@ -190,6 +190,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Estrutural (espaco-m/g) — a maior parte do visual vem dos componentes reaproveitados (Stepper, Button)"
+    "tokensFile": "tokens/tokens.json — Estrutural (space-md/g) — a maior parte do visual vem dos componentes reaproveitados (Stepper, Button)"
   }
 }

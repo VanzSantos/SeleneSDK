@@ -11,7 +11,7 @@ const story: StoryMeta = {
   category: "data-entry",
   contractFile: "contratos/text-field.contract.json",
   dependencies: ["FieldLabel", "HelperText", "Icon", "Tooltip (indireto)"],
-  tokensSummary: ["semantic.borda-*", "semantic.fundo-superficie", "type-style.texto-m"],
+  tokensSummary: ["semantic.border-*", "semantic.surface-default", "type-style.body-md"],
   description: "Campo de texto com rótulo, mensagem de apoio e ícones internos. type=password embute toggle de mostrar/ocultar.",
   code: `<TextField label="Sem ícone" value={texto} onChange={setTexto} />
 <TextField label="Ícone à esquerda" leftIcon="info" value={v} onChange={setV} />

@@ -1,5 +1,5 @@
 /* A página precisa ser sempre mais ESCURA que o SideNav ao lado, nos dois
-   temas. SideNav usa fundo-superficie no claro/fundo-secundario no escuro
+   temas. SideNav usa surface-default no claro/surface-secondary no escuro
    (ver SideNav.module.css); a página usa exatamente o par oposto — mesma
    técnica de par de regras por tema já usada em SideNav.module.css e no
    .pageArea de Demo.module.css.
@@ -11,15 +11,15 @@
 .page {
   min-height: 100vh;
   display: flex;
-  background: var(--fundo-secundario);
-  font-family: var(--texto-m-family);
+  background: var(--surface-secondary);
+  font-family: var(--body-md-family);
 }
 
 .pageEmbedded {
   height: 100%;
   display: flex;
-  background: var(--fundo-secundario);
-  font-family: var(--texto-m-family);
+  background: var(--surface-secondary);
+  font-family: var(--body-md-family);
   overflow: hidden;
 }
 
@@ -35,7 +35,7 @@
 
 :root[data-theme="dark"] .page,
 :root[data-theme="dark"] .pageEmbedded {
-  background: var(--fundo-superficie);
+  background: var(--surface-default);
 }
 
 .main {
@@ -46,7 +46,7 @@
   height: 100%;
 }
 
-/* Não é NavBar (que sempre vem com fundo-superficie + borda inferior,
+/* Não é NavBar (que sempre vem com surface-default + borda inferior,
    comportamento fixo do próprio contrato do NavBar). É um <header> simples,
    sem borda nenhuma, com a MESMA cor de fundo da página ao redor (par de
    regras por tema idêntico ao de `.page` acima) — some visualmente dentro
@@ -54,28 +54,28 @@
 .topBar {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
   flex-shrink: 0;
-  padding: var(--espaco-m) var(--espaco-g);
+  padding: var(--space-md) var(--space-lg);
   box-sizing: border-box;
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 :root[data-theme="dark"] .topBar {
-  background: var(--fundo-superficie);
+  background: var(--surface-default);
 }
 
 .topRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
 }
 
 .topBarActions {
   display: flex;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
 }
 
 /* No mobile, o logo do produto aparece na linha de cima do header, à
@@ -122,16 +122,16 @@
   height: 36px;
   background: none;
   border: none;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
   cursor: pointer;
 }
 
 .mobileMenuButton:hover {
-  background: var(--fundo-superficie);
+  background: var(--surface-default);
 }
 
 .mobileMenuButton:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline: var(--focus-width) solid var(--border-focus);
   outline-offset: 2px;
 }
 
@@ -144,7 +144,7 @@
 .body {
   flex: 1;
   min-height: 0;
-  padding: 0 var(--espaco-g) var(--espaco-g);
+  padding: 0 var(--space-lg) var(--space-lg);
   box-sizing: border-box;
   overflow-y: auto;
 }
@@ -158,24 +158,24 @@
 .menuRow {
   display: flex;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   width: 100%;
-  padding: var(--espaco-p);
+  padding: var(--space-sm);
   border: none;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
   background: none;
-  color: var(--texto-primario);
+  color: var(--text-primary);
   cursor: pointer;
   text-align: left;
   font: inherit;
 }
 
 .menuRow:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .menuRow:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
+  outline: var(--focus-width) solid var(--border-focus);
   outline-offset: -2px;
 }
 
@@ -188,5 +188,5 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: var(--espaco-xp) 0;
+  padding: var(--space-2xs) 0;
 }

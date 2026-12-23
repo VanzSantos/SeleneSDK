@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "overlay",
   contractFile: "contratos/confirm-dialog.contract.json",
   dependencies: ["Modal", "Button"],
-  tokensSummary: ["semantic.fundo-superficie/sobreposicao", "type-style.texto-p"],
+  tokensSummary: ["semantic.surface-default/sobreposicao", "type-style.body-sm"],
   description: "Formaliza o Modal pequeno de título+texto+Cancelar/Confirmar que Datatable já reimplementava ad hoc. Não fecha sozinho após onConfirm — quem consome decide quando (útil pra aguardar uma chamada assíncrona).",
   code: `<ConfirmDialog
   open={aberto} onCancel={() => setAberto(false)} onConfirm={excluir}

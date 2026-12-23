@@ -38,11 +38,11 @@ pelo menos uma das 3 gerações as violou:
 - **Todo componente sempre em arquivo separado**, nunca dois componentes num único arquivo,
   mesmo em exemplos rápidos.
 - **CSS custom properties seguem `tokens/token-notation.md`** — nome do token sem prefixo de
-  camada (`--borda-erro`, nunca `--semantic-borda-erro`). Os valores já resolvidos vivem em
+  camada (`--border-error`, nunca `--semantic-borda-erro`). Os valores já resolvidos vivem em
   `tokens/tokens.css`, importado uma única vez no bootstrap da aplicação
   (`src/main.tsx`) — componentes nunca duplicam esses valores, só consomem `var(--...)`.
-- **Nunca passe o nome do token como string literal** (`'semantic.icone-secundario'`) onde
-  se espera um valor CSS de verdade — resolva sempre para `var(--icone-secundario)` ou o
+- **Nunca passe o nome do token como string literal** (`'semantic.icon-secondary'`) onde
+  se espera um valor CSS de verdade — resolva sempre para `var(--icon-secondary)` ou o
   hex correspondente, nunca deixe o "caminho do token" como se fosse a cor em si.
 
 ## Ao gerar código

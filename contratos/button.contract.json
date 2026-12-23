@@ -44,7 +44,7 @@
       ],
       "default": "default",
       "required": false,
-      "description": "União discriminada: variantes preenchidas aceitam cinco estados; link só default/hover/disabled. Link textual mantém sublinhado em default/hover/disabled; hover forçado muda texto e ícones para acao-link-texto-sobreposto, sem fundo. iconOnly não é sublinhado. pressed/loading são proibidos no tipo para link e avisados em dev, com fallback default. Preenchidos preservam loading protegido de hover/active."
+      "description": "União discriminada: variantes preenchidas aceitam cinco estados; link só default/hover/disabled. Link textual mantém sublinhado em default/hover/disabled; hover forçado muda texto e ícones para action-link-text-hover, sem fundo. iconOnly não é sublinhado. pressed/loading são proibidos no tipo para link e avisados em dev, com fallback default. Preenchidos preservam loading protegido de hover/active."
     },
     {
       "name": "showLabel",
@@ -130,76 +130,76 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.acao-primaria",
-      "semantic.acao-primaria-sobreposta",
-      "semantic.acao-primaria-pressionada",
-      "semantic.acao-neutra",
-      "semantic.acao-neutra-sobreposta",
-      "semantic.acao-neutra-pressionada",
-      "semantic.acao-sutil",
-      "semantic.acao-sutil-sobreposta",
-      "semantic.acao-sutil-pressionada",
-      "semantic.acao-destrutiva",
-      "semantic.acao-destrutiva-sobreposta",
-      "semantic.acao-destrutiva-pressionada",
-      "semantic.acao-link",
-      "semantic.acao-inativa",
-      "semantic.acao-carregando",
+      "semantic.action-primary",
+      "semantic.action-primary-hover",
+      "semantic.action-primary-pressed",
+      "semantic.action-neutral",
+      "semantic.action-neutral-hover",
+      "semantic.action-neutral-pressed",
+      "semantic.action-subtle",
+      "semantic.action-subtle-hover",
+      "semantic.action-subtle-pressed",
+      "semantic.action-destructive",
+      "semantic.action-destructive-hover",
+      "semantic.action-destructive-pressed",
+      "semantic.action-link",
+      "semantic.action-disabled",
+      "semantic.action-loading",
       "transparent (palavra-chave CSS — 'Base/transparente' é primitiva, não exposta pelo pipeline de tokens)",
-      "semantic.acao-primaria-texto (fundo da pílula do contador no primary)",
-      "semantic.acao-neutra-texto (fundo da pílula do contador no neutral)",
-      "semantic.acao-sutil-texto (fundo da pílula do contador no secondary)",
-      "semantic.acao-destrutiva-texto (fundo da pílula do contador no destructive)",
-      "semantic.texto-secundario (fundo da pílula do contador no disabled)"
+      "semantic.action-primary-text (fundo da pílula do contador no primary)",
+      "semantic.action-neutral-text (fundo da pílula do contador no neutral)",
+      "semantic.action-subtle-text (fundo da pílula do contador no secondary)",
+      "semantic.action-destructive-text (fundo da pílula do contador no destructive)",
+      "semantic.text-secondary (fundo da pílula do contador no disabled)"
     ],
     "text": [
-      "semantic.acao-primaria-texto",
-      "semantic.acao-neutra-texto",
-      "semantic.acao-sutil-texto",
-      "semantic.acao-destrutiva-texto",
-      "semantic.acao-link-texto",
-      "semantic.acao-link-texto-sobreposto",
-      "semantic.acao-inativa-texto",
-      "semantic.texto-primario",
-      "semantic.texto-secundario",
-      "semantic.acao-primaria (número do contador no primary)",
-      "semantic.acao-neutra (número do contador no neutral)",
-      "semantic.acao-sutil (número do contador no secondary)",
-      "semantic.acao-destrutiva (número do contador no destructive)",
-      "semantic.fundo-superficie (número do contador no disabled)"
+      "semantic.action-primary-text",
+      "semantic.action-neutral-text",
+      "semantic.action-subtle-text",
+      "semantic.action-destructive-text",
+      "semantic.action-link-text",
+      "semantic.action-link-text-hover",
+      "semantic.action-disabled-text",
+      "semantic.text-primary",
+      "semantic.text-secondary",
+      "semantic.action-primary (número do contador no primary)",
+      "semantic.action-neutral (número do contador no neutral)",
+      "semantic.action-subtle (número do contador no secondary)",
+      "semantic.action-destructive (número do contador no destructive)",
+      "semantic.surface-default (número do contador no disabled)"
     ],
     "radius": [
-      "structural.raio-pp",
-      "structural.raio-circular"
+      "structural.radius-xs",
+      "structural.radius-full"
     ],
     "focusRing": [
-      "structural.foco-espessura",
-      "semantic.borda-foco",
-      "structural.foco-deslocamento"
+      "structural.focus-width",
+      "semantic.border-focus",
+      "structural.focus-offset"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-m",
-      "structural.espaco-g"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-md",
+      "structural.space-lg"
     ],
     "iconSize": [
-      "structural.icone-medio",
-      "structural.icone-pequeno"
+      "structural.icon-size-md",
+      "structural.icon-size-sm"
     ],
     "typography": [
-      "type-style.texto-rotulo-botao",
-      "type-style.texto-micro-forte",
-      "type-style.texto-p",
-      "type-style.texto-m-forte"
+      "type-style.label-button",
+      "type-style.caption-strong",
+      "type-style.body-sm",
+      "type-style.body-md-strong"
     ],
     "border": [
-      "semantic.borda-base",
-      "structural.borda-espessura"
+      "semantic.border-default",
+      "structural.border-width"
     ],
     "dimensions": [
-      "structural.botao-altura",
-      "structural.alvo-minimo"
+      "structural.button-height",
+      "structural.target-min"
     ]
   },
   "variantStates": {
@@ -255,12 +255,12 @@
     ]
   },
   "variantTokenMap": {
-    "note": "Determinismo extra: tabela de tradução variant→sufixo do token (primary→acao-primaria, secondary→acao-sutil, neutral→acao-neutra e destructive→acao-destrutiva; secondary agora é cinza, enquanto acao-secundaria verde pertence ao CallControlBar). Não assumir que o nome da prop bate direto com o token.",
-    "primary": "acao-primaria",
-    "neutral": "acao-neutra",
-    "secondary": "acao-sutil",
-    "destructive": "acao-destrutiva",
-    "link": "acao-link"
+    "note": "Determinismo extra: tabela de tradução variant→sufixo do token (primary→action-primary, secondary→action-subtle, neutral→action-neutral e destructive→action-destructive; secondary agora é cinza, enquanto action-secondary verde pertence ao CallControlBar). Não assumir que o nome da prop bate direto com o token.",
+    "primary": "action-primary",
+    "neutral": "action-neutral",
+    "secondary": "action-subtle",
+    "destructive": "action-destructive",
+    "link": "action-link"
   },
   "a11y": {
     "role": "button nativo (<button> web / Pressable React Native)",
@@ -276,7 +276,7 @@
       "loading permanece focável — diferente de disabled, o contrato não pede sair do foco durante carregamento"
     ],
     "contrastMin": "Perfil PADRÃO: texto e ícones nos estados ativos ≥4,5:1 (texto grande ≥3:1); indicador de carregamento e foco ≥3:1. Controles disabled têm exceção de contraste; contador permanece legível.",
-    "notes": "Perfil PADRÃO (operadores), sem requisitos S01–S27. Foco visível e alvo mínimo de 24×24 CSS px no desktop. botao-altura define altura mínima, não limite fixo: rótulo pode quebrar e botão cresce com texto ampliado/espaçamento. iconOnly exige nome e um ícone; ícones decorativos são aria-hidden. Texto e contador formam o nome, inclusive em loading; 0 mantém o número e 99+ recebe descrição adicional, sem aria-label substituindo o conteúdo textual. Loading é focável, aria-busy e aria-disabled, bloqueia onPress. O Spinner local para a rotação em prefers-reduced-motion. Resultados programáticos não substituem teste com leitor de tela. Link: sem fundo em todos os estados, sem contador/pressed/loading. Rótulo textual sublinhado em default/hover/disabled com borda-espessura e espaco-xp, sem decoração nos ícones. Hover muda texto e ícones para acao-link-texto-sobreposto. iconOnly permanece sem sublinhado. Marcador permanente permite reconhecer o controle textual sem depender só da cor."
+    "notes": "Perfil PADRÃO (operadores), sem requisitos S01–S27. Foco visível e alvo mínimo de 24×24 CSS px no desktop. button-height define altura mínima, não limite fixo: rótulo pode quebrar e botão cresce com texto ampliado/espaçamento. iconOnly exige nome e um ícone; ícones decorativos são aria-hidden. Texto e contador formam o nome, inclusive em loading; 0 mantém o número e 99+ recebe descrição adicional, sem aria-label substituindo o conteúdo textual. Loading é focável, aria-busy e aria-disabled, bloqueia onPress. O Spinner local para a rotação em prefers-reduced-motion. Resultados programáticos não substituem teste com leitor de tela. Link: sem fundo em todos os estados, sem contador/pressed/loading. Rótulo textual sublinhado em default/hover/disabled com border-width e space-2xs, sem decoração nos ícones. Hover muda texto e ícones para action-link-text-hover. iconOnly permanece sem sublinhado. Marcador permanente permite reconhecer o controle textual sem depender só da cor."
   },
   "events": {
     "status": "não definido no contrato original"
@@ -316,52 +316,52 @@
     "Altura fixa 44px (não é token — mesma altura do TextField, para alinhar botões e campos em formulários).",
     "Ícone e rótulo sempre no tamanho 'medium' do Icon (~20px), alinhado à altura de 44px do TextField.",
     "Contraste do outlined revisto: borda/texto usam o tom '-pressionada'/'-sobreposta' em vez do tom base, exceto neutral e link (que servem de referência e não mudam).",
-    "AUDITORIA DE CONTRASTE (WCAG, medido contra fundo branco, motivada por relato de que subtle-outlined estava ilegível): primary-outlined 9.26:1 (AAA), secondary-outlined 3.25:1 com '-sobreposta' — falhava até o AA de texto (4.5:1) — corrigido pra '-pressionada' (5.23:1, AA; não alcança AAA porque é um verde-amarelado, hue com luminância alta mesmo escurecido — é o tom mais escuro que a família secundária tem), neutral-outlined 17.74:1 (AAA), destructive-outlined 8.10:1 (AAA), subtle-outlined tinha 1.47:1 (acao-sutil-pressionada, cinza-300 — praticamente invisível).",
-    "RESOLVIDO — outlined=true com variant='subtle' foi REMOVIDO (não é mais uma combinação válida; Button lança erro em tempo de execução se for usada). Tentativa anterior: usar semantic.texto-secundario (cinza-600, 7.56:1 contra branco, AAA) pro texto/borda, no lugar de acao-sutil-pressionada (cinza-300, 1.47:1, ilegível). Mas medir o contraste ENTRE os dois botões (não cada um contra o branco) mostrou só 2.35:1 de diferença — abaixo do mínimo de 3:1 que o WCAG pede pra distinguir componentes de UI entre si (SC 1.4.11), confirmado visualmente por revisão humana. Testada a régua de cinza inteira: cinza-500 chega a 3.67:1 de distinção do neutral mas só 4.83:1 contra branco (AA, não AAA); cinza-400 tem 6.99:1 de distinção mas só 2.54:1 contra branco (reprovado até no AA). Não existe tom na paleta atual que seja simultaneamente legível o bastante e distinto o bastante do neutral — é uma limitação estrutural da família 'sutil' (só tem tons claros de fundo, cinza-100/200/300; o único tom escuro nativo, acao-sutil-texto/cinza-900, é idêntico ao neutral). subtle continua existindo normalmente como variante preenchida, onde a diferença de fundo (cinza-100 claro vs. quase-preto do neutral) já é bem distinta.",
+    "AUDITORIA DE CONTRASTE (WCAG, medido contra fundo branco, motivada por relato de que subtle-outlined estava ilegível): primary-outlined 9.26:1 (AAA), secondary-outlined 3.25:1 com '-sobreposta' — falhava até o AA de texto (4.5:1) — corrigido pra '-pressionada' (5.23:1, AA; não alcança AAA porque é um verde-amarelado, hue com luminância alta mesmo escurecido — é o tom mais escuro que a família secundária tem), neutral-outlined 17.74:1 (AAA), destructive-outlined 8.10:1 (AAA), subtle-outlined tinha 1.47:1 (action-subtle-pressed, gray-300 — praticamente invisível).",
+    "RESOLVIDO — outlined=true com variant='subtle' foi REMOVIDO (não é mais uma combinação válida; Button lança erro em tempo de execução se for usada). Tentativa anterior: usar semantic.text-secondary (gray-600, 7.56:1 contra branco, AAA) pro texto/borda, no lugar de action-subtle-pressed (gray-300, 1.47:1, ilegível). Mas medir o contraste ENTRE os dois botões (não cada um contra o branco) mostrou só 2.35:1 de diferença — abaixo do mínimo de 3:1 que o WCAG pede pra distinguir componentes de UI entre si (SC 1.4.11), confirmado visualmente por revisão humana. Testada a régua de cinza inteira: gray-500 chega a 3.67:1 de distinção do neutral mas só 4.83:1 contra branco (AA, não AAA); gray-400 tem 6.99:1 de distinção mas só 2.54:1 contra branco (reprovado até no AA). Não existe tom na paleta atual que seja simultaneamente legível o bastante e distinto o bastante do neutral — é uma limitação estrutural da família 'sutil' (só tem tons claros de fundo, gray-100/200/300; o único tom escuro nativo, action-subtle-text/gray-900, é idêntico ao neutral). subtle continua existindo normalmente como variante preenchida, onde a diferença de fundo (gray-100 claro vs. quase-preto do neutral) já é bem distinta.",
     "Combinações válidas de ícone+label (não são variantes novas, são os estados já previstos nas props leftIcon/rightIcon/showLabel/iconOnly): (1) só label; (2) ícone esquerda + label; (3) ícone direita + label; (4) ícone esquerda + label + ícone direita; (5) iconOnly=true — visualmente só o ícone, mas accessibleLabel é obrigatório e funciona como o 'label' pra leitor de tela (ausência já é erro em tempo de execução, ver forbidden).",
     "type ('button'/'submit') adicionado retroativamente — só web, sinalizado em vez de decidido em silêncio.",
-    "RESOLVIDO — spinner de state=loading extraído para o átomo Spinner (contratos/spinner.contract.json). Button consome com size='medium' (structural.icone-medio, 20px — antes eram 16px fixos sem token, inconsistente com o tamanho que leftIcon/rightIcon já usam) e color='var(--acao-carregando-texto)' explícito (antes herdava via currentColor implícito, prática que o próprio Icon já proíbe). decorative=true porque o <button> já expõe aria-busy — Spinner com role='status' próprio duplicaria o anúncio pro leitor de tela.",
-    "AJUSTADO a pedido do usuário (modo escuro) — o papel visual de variant='neutral' e variant='subtle' se INVERTE no tema escuro, só nos VALORES dos tokens (semantic.acao-neutra/acao-sutil), sem nenhuma mudança de código/CSS em Button: 'a variante neutral preenchido deve ter o fundo bem mais claro e as letras escuras' — acao-neutra virou um cinza quase-branco (#e5e4e1) com acao-neutra-texto escuro (#111827) só no dark override; no claro continuam #111827/branco, sem mudança. 'a variante subtle preenchido, precisa do fundo apenas um nível mais claro' (que a página, não tão claro quanto o neutral) — acao-sutil virou #3a3937 (um degrau acima de fundo-secundario) só no escuro. 'a variante neutral outlined precisa que tanto o texto, quanto a borda e os ícones sejam bem claros, quase brancos' — resolvido de graça pela MESMA troca de acao-neutra: outlined.neutral reaproveita a variável diretamente pra border-color E --btn-text (nenhum token extra), então virando #e5e4e1 no escuro, ficou automaticamente 'quase branco' nos três (texto/borda/ícone, que usa --btn-text via textColorVar no Button.tsx) sem precisar de nenhuma lógica nova no componente.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): na variante secondary o texto (acao-secundaria-texto) ficava com 3,68:1 no hover e 2,29:1 no pressed no claro (4,35:1 no pressed escuro); texto escuro sobre um fundo que escurece a cada estado não fecha 4,5:1. Texto do claro mais escuro (#06240f) e hover/pressed menos escuros (claro #86ad1a/#779a16, escuro #98c235/#86ad2d) — todos os estados ≥ 5,07:1.",
+    "RESOLVIDO — spinner de state=loading extraído para o átomo Spinner (contratos/spinner.contract.json). Button consome com size='medium' (structural.icon-size-md, 20px — antes eram 16px fixos sem token, inconsistente com o tamanho que leftIcon/rightIcon já usam) e color='var(--action-loading-text)' explícito (antes herdava via currentColor implícito, prática que o próprio Icon já proíbe). decorative=true porque o <button> já expõe aria-busy — Spinner com role='status' próprio duplicaria o anúncio pro leitor de tela.",
+    "AJUSTADO a pedido do usuário (modo escuro) — o papel visual de variant='neutral' e variant='subtle' se INVERTE no tema escuro, só nos VALORES dos tokens (semantic.action-neutral/action-subtle), sem nenhuma mudança de código/CSS em Button: 'a variante neutral preenchido deve ter o fundo bem mais claro e as letras escuras' — action-neutral virou um cinza quase-branco (#e5e4e1) com action-neutral-text escuro (#111827) só no dark override; no claro continuam #111827/branco, sem mudança. 'a variante subtle preenchido, precisa do fundo apenas um nível mais claro' (que a página, não tão claro quanto o neutral) — action-subtle virou #3a3937 (um degrau acima de surface-secondary) só no escuro. 'a variante neutral outlined precisa que tanto o texto, quanto a borda e os ícones sejam bem claros, quase brancos' — resolvido de graça pela MESMA troca de action-neutral: outlined.neutral reaproveita a variável diretamente pra border-color E --btn-text (nenhum token extra), então virando #e5e4e1 no escuro, ficou automaticamente 'quase branco' nos três (texto/borda/ícone, que usa --btn-text via textColorVar no Button.tsx) sem precisar de nenhuma lógica nova no componente.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): na variante secondary o texto (action-secondary-text) ficava com 3,68:1 no hover e 2,29:1 no pressed no claro (4,35:1 no pressed escuro); texto escuro sobre um fundo que escurece a cada estado não fecha 4,5:1. Texto do claro mais escuro (#06240f) e hover/pressed menos escuros (claro #86ad1a/#779a16, escuro #98c235/#86ad2d) — todos os estados ≥ 5,07:1.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): com state='loading' o rótulo dava lugar ao Spinner e o botão ficava sem nome acessível (só aria-busy). O rótulo agora continua no DOM como texto só pra leitor de tela (.srOnly); iconOnly já tinha aria-label.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.5.8 — alvo mínimo de 24×24 px): a variante link (height:auto, padding:0) deixava os botões só de ícone com 22×22 (paginação, barra do Datatable, sino de notificações). Agora min-width/min-height de 24px na variante link; o ícone não muda de tamanho.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): (1) outlined.primary/destructive no modo escuro usavam acao-primaria-sobreposta/acao-destrutiva-sobreposta como texto e borda (2,68:1 e 3,07:1); no escuro passam a acao-link-texto e texto-erro. (2) outlined.secondary usava acao-secundaria-pressionada como texto — o token mudou de valor (ver decisão da variante secondary) e deixaria de passar; agora usa texto-apoio-3 (#587615 no claro = 5,23:1; #b6da5a no escuro).",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): (1) outlined.primary/destructive no modo escuro usavam action-primary-hover/action-destructive-hover como texto e borda (2,68:1 e 3,07:1); no escuro passam a action-link-text e text-error. (2) outlined.secondary usava action-secondary-pressed como texto — o token mudou de valor (ver decisão da variante secondary) e deixaria de passar; agora usa text-accent-3 (#587615 no claro = 5,23:1; #b6da5a no escuro).",
     "EXTENSÃO — count opcional atende ao formato solicitado: inteiro finito não negativo, zero visível, limite 99+, omitido com aviso em dev se inválido. Reutiliza tokens e padrão visual do Badge info, sem reimplementar o componente Badge nem introduzir paleta nova; posição antes do ícone direito e conteúdo textual acessível.",
     "AJUSTADO a pedido do usuário — iconOnly usa união discriminada, exige nome acessível e exatamente um ícone, proíbe label/count. Botões textuais exigem label ou accessibleLabel; showLabel=false fora de iconOnly é proibido. Validação em dev cobre entradas JS e strings vazias.",
     "REVISADO — meta atual passa ao perfil PADRÃO, AA, por decisão explícita. As decisões históricas sobre público 60+/AAA permanecem registradas, mas não definem a meta deste trabalho.",
-    "CORRIGIDO — hover/pressed forçados agora têm data-state e seletores próprios; loading é protegido de hover/active. Texto e ícone compartilham a cor resolvida do estado, corrigindo link. Spinner usa texto-secundario para contraste, preservando o token compartilhado acao-carregando-texto.",
-    "AJUSTADO a pedido do usuário — link usa aliases de fundo hover/pressed, texto/ícone claros no pressed, disabled transparente e raio-pp. outlined permanece deprecated e compatível até a Etapa 5; não houve migração de consumidores nesta etapa.",
-    "EXTENSÃO — formalizadas medidas do Button/demo e aliases de link em tokens.css na Etapa 1, documentados em token-notation.md para reconciliação com Figma. Incluídos tokens de contador, borda-foco, texto-apoio-3 e texto-erro na whitelist; consumo completo de dimensões será tratado na Etapa 3.",
+    "CORRIGIDO — hover/pressed forçados agora têm data-state e seletores próprios; loading é protegido de hover/active. Texto e ícone compartilham a cor resolvida do estado, corrigindo link. Spinner usa text-secondary para contraste, preservando o token compartilhado action-loading-text.",
+    "AJUSTADO a pedido do usuário — link usa aliases de fundo hover/pressed, texto/ícone claros no pressed, disabled transparente e radius-xs. outlined permanece deprecated e compatível até a Etapa 5; não houve migração de consumidores nesta etapa.",
+    "EXTENSÃO — formalizadas medidas do Button/demo e aliases de link em tokens.css na Etapa 1, documentados em token-notation.md para reconciliação com Figma. Incluídos tokens de contador, border-focus, text-accent-3 e text-error na whitelist; consumo completo de dimensões será tratado na Etapa 3.",
     "AJUSTADO a pedido do usuário — preservadas cores compartilhadas das cinco variantes preenchidas. Referência clara AuroraDS difere em hover/pressed primário, cinzas neutral/subtle e vermelho destructive; secondary ausente da imagem. Não copiar vermelho claro que falha 4,5:1.",
-    "AJUSTADO a pedido do usuário — Etapa 3: altura, borda, offset de foco e alvo mínimo consomem botao-altura, borda-espessura, foco-deslocamento e alvo-minimo. O utilitário srOnly usa a espessura de borda como dimensão mínima, sem px fixo. Todas as variantes preservam raio-pp; botao-link-raio removido por ficar sem uso, inclusive no outlined deprecated.",
-    "AJUSTADO a pedido do usuário — disabled dos preenchidos reutiliza borda-base para contorno leve sobre acao-inativa, sem criar paleta nova. Link disabled fica transparente; fundos hover/pressed e cores seguem os aliases aprovados. Cores das cinco variantes preenchidas permanecem atuais nos dois temas.",
-    "CORRIGIDO — loading mantém o conteúdo original no layout, invisível e aria-hidden, e sobrepõe Spinner decorativo com texto-secundario. Mantém largura/altura, foco, aria-busy e nome textual com contador sem duplicação. Hover/pressed não alteram seu fundo; onPress e type não foram modificados.",
+    "AJUSTADO a pedido do usuário — Etapa 3: altura, borda, offset de foco e alvo mínimo consomem button-height, border-width, focus-offset e target-min. O utilitário srOnly usa a espessura de borda como dimensão mínima, sem px fixo. Todas as variantes preservam radius-xs; botao-link-raio removido por ficar sem uso, inclusive no outlined deprecated.",
+    "AJUSTADO a pedido do usuário — disabled dos preenchidos reutiliza border-default para contorno leve sobre action-disabled, sem criar paleta nova. Link disabled fica transparente; fundos hover/pressed e cores seguem os aliases aprovados. Cores das cinco variantes preenchidas permanecem atuais nos dois temas.",
+    "CORRIGIDO — loading mantém o conteúdo original no layout, invisível e aria-hidden, e sobrepõe Spinner decorativo com text-secondary. Mantém largura/altura, foco, aria-busy e nome textual com contador sem duplicação. Hover/pressed não alteram seu fundo; onPress e type não foram modificados.",
     "EXTENSÃO — demo local com matriz 6 formatos × 6 variantes × 5 estados (180 combinações por tema), usando o tema global do Playground para claro/escuro. Estilos locais usam apenas tokens e preservam espaço para o anel de foco; exemplos outlined mantidos até a Etapa 5.",
-    "CORRIGIDO — Etapa 4, perfil PADRÃO: texto a 200% produzia linha de 48px em botão de altura fixa 44px. botao-altura passa a min-height, com altura automática, padding vertical espaco-pp e quebra do conteúdo/rótulo. Contador não encolhe e mantém número inteiro na mesma linha; nenhum valor visual fixo foi criado.",
+    "CORRIGIDO — Etapa 4, perfil PADRÃO: texto a 200% produzia linha de 48px em botão de altura fixa 44px. button-height passa a min-height, com altura automática, padding vertical space-xs e quebra do conteúdo/rótulo. Contador não encolhe e mantém número inteiro na mesma linha; nenhum valor visual fixo foi criado.",
     "CORRIGIDO — loading agora comunica aria-disabled além de aria-busy, mantendo foco e bloqueio existente de onPress. Sem alterações em onPress/type. count 99+ mantém o texto visível no nome e recebe aria-description Mais de 99 itens.; zero permanece explícito.",
     "AJUSTADO a pedido do usuário — preferência de movimento reduzido atendida localmente no Button: Spinner continua visível, sem rotação, mantendo estado sem depender só de cor. O componente compartilhado Spinner não foi alterado.",
     "AUDITORIA — Etapa 4: matriz de 180 combinações por tema, nomes/ícones/estados/alvos verificados programaticamente. Contraste mínimo de texto/ícone ativo: 5,07:1 claro e 4,91:1 escuro; contador 5,24:1/4,63:1; indicador loading 6,10:1/5,55:1. Foco contra superfícies: mínimo 3,77:1 claro/7,16:1 escuro. Disabled registrado como exceção, não como falha. Mantida meta PADRÃO.",
     "AUDITORIA — teclado: 108 combinações ativas por tema acionadas por Enter e Espaço; 36 loading por tema sem acionamento e 36 disabled fora da tabulação. Foco verificado em 144 combinações focáveis por tema, sem cortes no Playground. Texto 200%, espaçamento e reflow emulado 200% verificados; demo isolada a 320 CSS px sem overflow horizontal. Leitor de tela e zoom nativo continuam como validação manual complementar.",
     "REVISADO — Etapa 5: outlined removido da API, runtime, CSS e demo; decisões antigas preservadas apenas como histórico. Cancelar/Anterior/Voltar e Sidebar migraram de neutral contornado para subtle; FileUpload field e logins alternativos de DividerDemo usam neutral preenchido. ActionCard secundário tem default subtle; gatilho link do FileUpload preservado. onPress/type e callbacks não foram alterados.",
-    "REVISADO — whitelist remove tokens usados exclusivamente pelo estilo contornado do Button. Tokens globais acao-primaria-transparente/acao-destrutiva-transparente e texto-apoio-3/texto-erro preservados por outros consumidores. acao-secundaria-transparente/acao-neutra-transparente/acao-sutil-transparente removidos de tokens.css por ausência de consumo executável restante; exportação Figma tokens.json preservada.",
+    "REVISADO — whitelist remove tokens usados exclusivamente pelo estilo contornado do Button. Tokens globais action-primary-transparent/action-destructive-transparent e text-accent-3/text-error preservados por outros consumidores. action-secondary-transparent/action-neutral-transparent/action-subtle-transparent removidos de tokens.css por ausência de consumo executável restante; exportação Figma tokens.json preservada.",
     "REVISADO — README-traducao.md deixa de apresentar contorno→outlined como API atual. A tradução antiga permanece documentada nesta decisão e nas decisões anteriores, sem instruir novos consumidores a usar prop removida.",
     "AJUSTADO a pedido do usuário — Etapa 6: guia de migração publicado em entries/button.ts. Breaking change: Button.outlined, ActionCard.secondaryOutlined e FileUpload.buttonOutlined removidos. Cancelar/Voltar/Anterior e Sidebar usam subtle; FileUpload field e logins alternativos usam neutral; ActionCard secundário tem default subtle e gatilhos link preservam buttonVariant='link'. Guia também explicita seis formatos, seis variantes, limites de count e exigências de iconOnly. Comentários dos tokens refletem seu consumo atual; histórico anterior preservado.",
-    "CORRIGIDO — revisão final: tokensAllowed inclui texto-primario, já consumido pelos títulos da demo Button. Nenhum token ou valor novo criado; whitelist alinhada ao consumo real.",
-    "AJUSTADO a pedido do usuário — Fase 1: removida a variante Button secondary verde antes de reutilizar o nome. Gatilhos auxiliares de DatatableDemo e ConfirmDialogDemo migrados para subtle; sem ação principal ambígua. Removidos acao-secundaria-sobreposta/pressionada/texto sem consumo restante e suas entradas em whitelists. acao-secundaria base preservado por CallControlBar; subtle e seus tokens cinza permanecem nesta fase. Histórico, onPress e type preservados.",
-    "AJUSTADO a pedido do usuário — Fase 2: subtle renomeado para secondary cinza na API, CSS, consumidores e documentação; secondary verde não existe mais no Button. Mesmo visual, estados, nomes acessíveis e comportamento de clique. Variantes finais: primary, secondary, neutral, destructive, link; matriz 5×5×6 = 150 combinações por tema, 300 nos dois temas. Tokens acao-sutil-* mantidos para evitar colisão com acao-secundaria verde ainda consumido por CallControlBar. ActionCard secundário e cancelar/voltar/Sidebar passam a secondary. Histórico anterior preservado; breaking change documentada.",
-    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (borda-espessura/espaco-xp), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para acao-link-texto-sobreposto. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
+    "CORRIGIDO — revisão final: tokensAllowed inclui text-primary, já consumido pelos títulos da demo Button. Nenhum token ou valor novo criado; whitelist alinhada ao consumo real.",
+    "AJUSTADO a pedido do usuário — Fase 1: removida a variante Button secondary verde antes de reutilizar o nome. Gatilhos auxiliares de DatatableDemo e ConfirmDialogDemo migrados para subtle; sem ação principal ambígua. Removidos action-secondary-hover/pressionada/texto sem consumo restante e suas entradas em whitelists. action-secondary base preservado por CallControlBar; subtle e seus tokens cinza permanecem nesta fase. Histórico, onPress e type preservados.",
+    "AJUSTADO a pedido do usuário — Fase 2: subtle renomeado para secondary cinza na API, CSS, consumidores e documentação; secondary verde não existe mais no Button. Mesmo visual, estados, nomes acessíveis e comportamento de clique. Variantes finais: primary, secondary, neutral, destructive, link; matriz 5×5×6 = 150 combinações por tema, 300 nos dois temas. Tokens action-subtle-* mantidos para evitar colisão com action-secondary verde ainda consumido por CallControlBar. ActionCard secundário e cancelar/voltar/Sidebar passam a secondary. Histórico anterior preservado; breaking change documentada.",
+    "AJUSTADO a pedido do usuário — Button link agora aceita só default/hover/disabled e cinco formatos, sem count, pressed ou loading. Hover textual apenas sublinha (border-width/space-2xs), sem fundo nem mudança de cor; exceção iconOnly muda só o ícone para action-link-text-hover. Disabled nativo permanece sem fundo/sublinhado. União discriminada e avisos dev validam a API; consumidores válidos mantidos sem mudança de onPress/type. Foco, alvo e raio mantidos; removidos três aliases de fundo/texto pressed sem outros consumidores. Matriz final 135 por tema, 270 total. Histórico preservado.",
     "AUDITORIA — novo link no perfil PADRÃO: matriz 135 por tema, 15 amostras válidas de link; contraste texto 7,13:1 claro/9,01:1 escuro no Playground, iconOnly hover 11,99:1/11,09:1. Disabled como exceção. Alvo iconOnly 24×24, foco visível com tokens preservados. Texto 200% e espaçamento ampliado emulados, conteúdo e sublinhado sem corte na demo. Teste temporário confirmou erros de tipo para link com count/pressed/loading e foi descartado. Sem sublinhado permanente, link textual isolado tem identificação visual dependente de contexto; ressalva mantida sem alterar especificação. Leitor real e zoom nativo permanecem pendentes.",
-    "AJUSTADO a pedido do usuário — espaço entre ícone esquerdo, rótulo, contador e ícone direito passa de espaco-xp (4px) para espaco-pp (8px), aproximando a referência AuroraDS com conteúdo mais folgado. Token espaco-pp já consta em tokensAllowed; espaco-xp permanece para padding do contador e offset do sublinhado do link. Padding externo, altura mínima, ícones, raio, foco, iconOnly e padding interno do chip permanecem iguais. Loading conserva a largura do conteúdo; onPress/type e histórico preservados.",
-    "AJUSTADO a pedido do usuário — ícones esquerdo/direito e Spinner do Button usam size=large (structural.icone-grande, 24px nos dois temas), sem alterar icone-medio compartilhado. iconOnly preenchido usa largura botao-altura e padding zero, ficando 44×44 com margem geométrica de 10px ao redor do ícone. Link iconOnly mantém alvo-minimo como piso: a caixa de 24px mais borda-espessura em cada lado resulta em 26×26; foco externo com overflow visível não exige ampliar para botao-altura. SVG não encolhe em conteúdo quebrado. Altura textual mínima, gap, chip, onPress e type preservados.",
-    "AJUSTADO a pedido do usuário — link textual mantém sublinhado apenas no rótulo em default, hover e disabled, usando borda-espessura/espaco-xp. Hover real e forçado mudam texto e ícones para acao-link-texto-sobreposto; disabled mantém acao-inativa-texto sem resposta ao hover. iconOnly permanece sem sublinhado. Substitui a decisão visual anterior de sublinhar apenas no hover, reduzindo dependência de cor. Tokens existentes, estados, formatos, foco, alvos, onPress e type preservados.",
+    "AJUSTADO a pedido do usuário — espaço entre ícone esquerdo, rótulo, contador e ícone direito passa de space-2xs (4px) para space-xs (8px), aproximando a referência AuroraDS com conteúdo mais folgado. Token space-xs já consta em tokensAllowed; space-2xs permanece para padding do contador e offset do sublinhado do link. Padding externo, altura mínima, ícones, raio, foco, iconOnly e padding interno do chip permanecem iguais. Loading conserva a largura do conteúdo; onPress/type e histórico preservados.",
+    "AJUSTADO a pedido do usuário — ícones esquerdo/direito e Spinner do Button usam size=large (structural.icon-size-lg, 24px nos dois temas), sem alterar icon-size-md compartilhado. iconOnly preenchido usa largura button-height e padding zero, ficando 44×44 com margem geométrica de 10px ao redor do ícone. Link iconOnly mantém target-min como piso: a caixa de 24px mais border-width em cada lado resulta em 26×26; foco externo com overflow visível não exige ampliar para button-height. SVG não encolhe em conteúdo quebrado. Altura textual mínima, gap, chip, onPress e type preservados.",
+    "AJUSTADO a pedido do usuário — link textual mantém sublinhado apenas no rótulo em default, hover e disabled, usando border-width/space-2xs. Hover real e forçado mudam texto e ícones para action-link-text-hover; disabled mantém action-disabled-text sem resposta ao hover. iconOnly permanece sem sublinhado. Substitui a decisão visual anterior de sublinhar apenas no hover, reduzindo dependência de cor. Tokens existentes, estados, formatos, foco, alvos, onPress e type preservados.",
     "AJUSTADO a pedido do usuário — descrição da página resumida; guia atual preservado em Decisões: outlined removido, cancelar/voltar/anterior e Sidebar usam secondary, FileUpload field e logins alternativos usam neutral. ActionCard.secondaryOutlined e FileUpload.buttonOutlined removidos; ActionCard usa secondaryVariant=secondary por padrão, e FileUpload preserva buttonVariant=link nos gatilhos link. subtle passa a secondary cinza; o secondary verde foi removido do Button e seus gatilhos auxiliares usam secondary cinza. Link não aceita count, pressed nem loading: migre count para uma variante preenchida como secondary; remova pressed/loading ou use variante preenchida. Regras de count/iconOnly continuam em Props, Acessibilidade e Proibido; dimensões/tokens/visual permanecem nas decisões anteriores. Histórico preservado.",
-    "AJUSTADO a pedido do usuário e validado com a liderança — ícones esquerdo/direito e Spinner voltam a size=medium (structural.icone-medio, 20px nos dois temas). Tokens compartilhados inalterados. iconOnly preenchido permanece 44×44 via botao-altura, com margem geométrica de 12px ao redor do ícone; link iconOnly usa alvo-minimo e permanece 24×24, com foco externo. Gap espaco-pp (8px), contador, estados, onPress e type preservados. Substitui a decisão de tamanho 24px; histórico preservado.",
-    "AJUSTADO a pedido do usuário — contador deixa de ser azul (fundo-info-forte, que não contrastava bem com a maioria das cores) e passa a ser o inverso do botão: pílula na cor do texto do botão (branca em primary e destructive) e número na cor do fundo dele; em secondary e disabled a pílula é cinza escuro (cinza claro no tema escuro). No neutral o par também inverte entre os temas. Nenhum token novo foi criado: reaproveita acao-*-texto, acao-*, texto-secundario e fundo-superficie, que já trocam de valor entre temas. Contraste medido no navegador: texto/pílula entre 4,91:1 e 17,74:1 e pílula/fundo entre 4,91:1 e 17,74:1 em default/hover/pressed; disabled 7,56:1 (claro) e 8,70:1 (escuro). Removidos fundo-info-forte e texto-invertido da whitelist. Demo: matriz sem largura máxima (token botao-demo-largura-maxima removido), estados em uma linha quando cabem e quebram só sem espaço.",
+    "AJUSTADO a pedido do usuário e validado com a liderança — ícones esquerdo/direito e Spinner voltam a size=medium (structural.icon-size-md, 20px nos dois temas). Tokens compartilhados inalterados. iconOnly preenchido permanece 44×44 via button-height, com margem geométrica de 12px ao redor do ícone; link iconOnly usa target-min e permanece 24×24, com foco externo. Gap space-xs (8px), contador, estados, onPress e type preservados. Substitui a decisão de tamanho 24px; histórico preservado.",
+    "AJUSTADO a pedido do usuário — contador deixa de ser azul (surface-info-strong, que não contrastava bem com a maioria das cores) e passa a ser o inverso do botão: pílula na cor do texto do botão (branca em primary e destructive) e número na cor do fundo dele; em secondary e disabled a pílula é cinza escuro (cinza claro no tema escuro). No neutral o par também inverte entre os temas. Nenhum token novo foi criado: reaproveita action-*-text, action-*, text-secondary e surface-default, que já trocam de valor entre temas. Contraste medido no navegador: texto/pílula entre 4,91:1 e 17,74:1 e pílula/fundo entre 4,91:1 e 17,74:1 em default/hover/pressed; disabled 7,56:1 (claro) e 8,70:1 (escuro). Removidos surface-info-strong e text-inverse da whitelist. Demo: matriz sem largura máxima (token botao-demo-largura-maxima removido), estados em uma linha quando cabem e quebram só sem espaço.",
     "STATUS — Pronto (stable): é a referência da revisão de UI do SDK (aproximação ao AuroraDS) e já foi validado nas interfaces. Sem tag no catálogo.",
     "2026-12-22 — CONTRATO (auditoria 6): variant é opcional (padrão 'primary'). Sem mudança de código ou visual; status mantido com aprovação do usuário.",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (grupo Ações, todas as famílias), Estrutural (raio-pp, foco-espessura, espaco-*, icone-medio), Tipografia Estilo (texto-rotulo-botao)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (grupo Ações, todas as famílias), Estrutural (radius-xs, focus-width, space-*, icon-size-md), Tipografia Estilo (label-button)"
   }
 }

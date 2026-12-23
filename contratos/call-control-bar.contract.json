@@ -7,9 +7,9 @@
   "whenToUse": "Tela de videochamada/telemedicina (entrevista qualificada, avaliação de saúde, teleconsulta) precisa de um controle padrão de encerrar/mutar/câmera, normalmente fixado na parte inferior da área de vídeo. Padrão identificado na análise de sistemas legados (analise-sistemas-legados.md, item 1.9) — repetido em pelo menos 4 telas do mesmo fluxo de videochamada.",
   "whenNotToUse": "Qualquer ação isolada fora do contexto de uma chamada em andamento (isso é só Button); controles de mídia que não sejam de uma CHAMADA (ex.: player de vídeo gravado) — semântica diferente, fora deste contrato.",
   "anatomy": [
-    "Cápsula escura (fundo-invertido, raio-circular) envolvendo os controles",
-    "Botão encerrar chamada — sempre vermelho (acao-destrutiva), sempre presente, primeiro da fileira",
-    "Botão microfone — círculo translúcido, ícone troca entre microphone/microphone-slash conforme micOn; chevron adjacente (opcional, só quando micDevices é fornecido) abre um Popover tone='dark' (role='menu', placement='top') listando os dispositivos, item ativo marcado com ícone check. Botão principal + chevron formam uma cápsula única contínua (gap de 2px entre os dois, cantos internos retos, cantos externos arredondados — raio-circular de cada lado — pra parecer uma elipse partida ao meio, não dois controles soltos)",
+    "Cápsula escura (surface-inverse, radius-full) envolvendo os controles",
+    "Botão encerrar chamada — sempre vermelho (action-destructive), sempre presente, primeiro da fileira",
+    "Botão microfone — círculo translúcido, ícone troca entre microphone/microphone-slash conforme micOn; chevron adjacente (opcional, só quando micDevices é fornecido) abre um Popover tone='dark' (role='menu', placement='top') listando os dispositivos, item ativo marcado com ícone check. Botão principal + chevron formam uma cápsula única contínua (gap de 2px entre os dois, cantos internos retos, cantos externos arredondados — radius-full de cada lado — pra parecer uma elipse partida ao meio, não dois controles soltos)",
     "Botão câmera — mesmo padrão do microfone (toggle de ícone + chevron adjacente opcional pra escolher câmera, só quando cameraDevices é fornecido, mesma cápsula contínua)",
     "Botão configurações (opcional, só quando há pelo menos uma opção de configuração pertinente — speakerDevices ou onToggleBackgroundBlur, ver decisions) — abre um Popover tone='dark' (role='dialog', placement='top-end') com as opções: lista de alto-falante (mesmo padrão de lista com check do chevron de dispositivo) e/ou Switch 'Desfoque de fundo'"
   ],
@@ -117,46 +117,46 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-invertido",
-      "semantic.acao-destrutiva",
-      "semantic.acao-destrutiva-sobreposta",
-      "semantic.fundo-secundario"
+      "semantic.surface-inverse",
+      "semantic.action-destructive",
+      "semantic.action-destructive-hover",
+      "semantic.surface-secondary"
     ],
     "border": [
-      "semantic.borda-foco"
+      "semantic.border-focus"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario"
+      "semantic.text-primary",
+      "semantic.text-secondary"
     ],
     "iconColor": [
-      "semantic.texto-invertido",
-      "semantic.acao-secundaria"
+      "semantic.text-inverse",
+      "semantic.action-secondary"
     ],
     "iconSize": [
-      "structural.icone-medio",
-      "structural.icone-pequeno"
+      "structural.icon-size-md",
+      "structural.icon-size-sm"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "radius": [
-      "structural.raio-circular",
-      "structural.raio-xp"
+      "structural.radius-full",
+      "structural.radius-2xs"
     ],
     "spacing": [
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-xp"
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-2xs"
     ],
     "typography": [
-      "type-style.texto-p"
+      "type-style.body-sm"
     ],
     "complementares": [
-      "structural.botao-altura",
-      "structural.foco-deslocamento",
-      "structural.controle-compacto",
-      "structural.peso-negrito"
+      "structural.button-height",
+      "structural.focus-offset",
+      "structural.control-compact",
+      "structural.font-weight-bold"
     ]
   },
   "a11y": {
@@ -171,7 +171,7 @@
       "Enter/Espaço ativa qualquer botão, comportamento nativo de <button>",
       "Esc fecha qualquer popover aberto (chevron ou configurações) e devolve o foco pro gatilho, mesmo comportamento herdado do Popover"
     ],
-    "contrastMin": "texto-invertido (ícones) sobre fundo-invertido (cápsula) e sobre acao-destrutiva (botão de encerrar) — os dois pares de maior contraste já validados no harness (mesmos usados em Badge variant='dark'/Button variant='destructive').",
+    "contrastMin": "text-inverse (ícones) sobre surface-inverse (cápsula) e sobre action-destructive (botão de encerrar) — os dois pares de maior contraste já validados no harness (mesmos usados em Badge variant='dark'/Button variant='destructive').",
     "notes": "O estado mudo/câmera-desligada NUNCA depende só da troca de ícone sozinha pra quem usa leitor de tela — aria-pressed e aria-label dinâmico comunicam o estado em texto, o ícone é reforço visual pra quem enxerga."
   },
   "events": {
@@ -194,7 +194,7 @@
   },
   "forbidden": [
     "onHangUp chamado sem confirmação embutida no PRÓPRIO CallControlBar — o componente não implementa um dialog de confirmação interno (mesmo racional de qualquer callback do harness que pode ter consequência séria: quem decide se confirma antes é o consumidor, não o átomo/molécula)",
-    "trocar a cor do botão de encerrar chamada — sempre acao-destrutiva, nunca configurável (é a única cor fixa e não-neutra da barra, por design)",
+    "trocar a cor do botão de encerrar chamada — sempre action-destructive, nunca configurável (é a única cor fixa e não-neutra da barra, por design)",
     "reimplementar Icon/Popover/Switch inline em vez de reaproveitar os átomos",
     "cor fora da whitelist de tokensAllowed",
     "omitir aria-pressed/aria-label dinâmico nos botões de microfone/câmera — o estado mudo precisa ser sempre anunciável, nunca só visual",
@@ -202,27 +202,27 @@
     "botão de Configurações renderizando sem nenhuma opção pertinente dentro do painel — precisa de pelo menos speakerDevices ou onToggleBackgroundBlur pra existir"
   ],
   "decisions": [
-    "CORRIGIDO — auditoria de contratos (2026-09-01): border (borda-foco, anel de foco dos botões) e typography (texto-p, rótulo 'Alto-falante'/'Desfoque de fundo' no painel de configurações) adicionados a tokensAllowed — categorias usadas no CSS mas não declaradas.",
+    "CORRIGIDO — auditoria de contratos (2026-09-01): border (border-focus, anel de foco dos botões) e typography (body-sm, rótulo 'Alto-falante'/'Desfoque de fundo' no painel de configurações) adicionados a tokensAllowed — categorias usadas no CSS mas não declaradas.",
     "Nasceu da análise de sistemas legados (analise-sistemas-legados.md, item 1.9) — fileira de botões circulares (encerrar/microfone/câmera/configurações) repetida em pelo menos 4 telas do fluxo de videochamada (Entrevista qualificada, Avaliação, Notas). Telemedicina entrou no roadmap do harness (confirmado com o usuário em 2026-08-23) antes deste componente ser construído.",
     "Microfone/câmera comunicam mudo/desligado TROCANDO O ÍCONE (microphone↔microphone-slash, video-camera↔video-camera-slash), não trocando a cor do botão — reflete fielmente o padrão observado nos prints legados (os botões de microfone/câmera mudo continuavam com o mesmo estilo visual escuro/translúcido dos demais, só o glifo mudava). Evita inventar uma segunda convenção de cor (ex.: vermelho quando mudo) que os prints reais não usam.",
-    "Botão de encerrar chamada é SEMPRE vermelho (acao-destrutiva) e sempre o primeiro da fileira — não é toggle (não tem um estado 'ligado/desligado' como mic/câmera), é uma ação destrutiva de uma via só. Cor fixa por design, não exposta como prop — é o único elemento não-neutro da barra inteira, existe pra se destacar visualmente das outras 3 ações.",
+    "Botão de encerrar chamada é SEMPRE vermelho (action-destructive) e sempre o primeiro da fileira — não é toggle (não tem um estado 'ligado/desligado' como mic/câmera), é uma ação destrutiva de uma via só. Cor fixa por design, não exposta como prop — é o único elemento não-neutro da barra inteira, existe pra se destacar visualmente das outras 3 ações.",
     "onHangUp não pede confirmação sozinho — CallControlBar segue o mesmo padrão de responsabilidade do resto do harness (ex.: Datatable pede confirmação via Modal INTERNO pra ações que ela mesma define como arriscadas, tipo excluir/desabilitar, mas isso é uma decisão de CADA contrato, não uma regra universal). Aqui, decidiu-se deixar a confirmação (se houver) por conta de quem consome, porque nem toda chamada precisa desse atrito (ex.: uma chamada de teste rápida) — se o caso de uso real pedir confirmação sempre, é decisão nova.",
     "micOn/cameraOn são props controladas (booleans), sem estado interno — mesmo padrão de todo o resto do harness (TextField/value, Checkbox/checked). CallControlBar nunca decide sozinho se o mic está ligado, só reflete o que recebe e avisa quando o usuário pede pra mudar.",
     "5 novos ícones adicionados ao registro do Icon (phone-x, microphone, microphone-slash, video-camera, video-camera-slash) — nenhum ícone existente cobria controles de chamada; CallControlBar é o primeiro consumidor real desse domínio.",
     "AJUSTADO a pedido do usuário — onSettings (callback simples, sem UI própria) substituído por um painel de configurações REAL, aberto num Popover (role='dialog', placement='top-end') com opções pertinentes: escolha de alto-falante (speakerDevices, mesmo padrão de lista com check dos chevrons de mic/câmera) e um Switch 'Desfoque de fundo' (backgroundBlurEnabled/onToggleBackgroundBlur). O botão de Configurações só aparece se pelo menos uma dessas seções tiver conteúdo — nunca um botão vazio. Alto-falante e desfoque de fundo foram escolhidos como as 'opções pertinentes' porque são configurações de CHAMADA em si (não de microfone/câmera, que já ganharam seus próprios chevrons) — mesmo racional de outros apps de chamada (Zoom/Meet) que agrupam esse tipo de ajuste no ícone de engrenagem.",
     "AJUSTADO a pedido do usuário — botões de microfone e câmera ganharam um chevron adjacente (ícone caret-up, 24×44px, dentro da mesma cápsula visual) que abre um Popover (role='menu', placement='top') com a lista de dispositivos disponíveis (micDevices/cameraDevices), item ativo marcado com um ícone check. Presença do array de devices (+ callback onSelect) ativa o chevron; ausência = só o botão de toggle, sem chevron — mesmo padrão de 'presença de prop ativa a feature' usado em todo o resto do harness. Chevron aponta pra cima (caret-up) porque o CallControlBar normalmente fica ancorado na parte INFERIOR da tela de chamada — o menu de dispositivo abre pra cima, sempre visível.",
     "Chevron implementado como um botão IRMÃO do botão de toggle (dentro de um wrapper .cluster), não uma extensão visual do mesmo <button> — mantém cada controle com seu próprio alvo de clique/foco/aria-label, evitando problemas de acessibilidade de 'split button' mal implementado (um único elemento fazendo duas coisas).",
-    "AJUSTADO a pedido do usuário — botão de toggle (mic/câmera) + chevron adjacente agora formam uma cápsula visualmente única: gap reduzido pra 2px, o botão principal perde o arredondamento do lado que encosta no chevron (raio-circular só do lado externo) e o chevron perde o arredondamento do lado que encosta no botão (raio-circular só do lado externo, oposto) — juntos leem como uma elipse partida ao meio por uma linha fininha, em vez de dois controles soltos com um respiro visível entre eles. Cada um continua sendo um <button> nativo independente (mesmo racional de acessibilidade já documentado), só a geometria dos cantos mudou.",
-    "EXTENSÃO no contrato do Popover (contratos/popover.contract.json) — nova prop tone ('light' padrão | 'dark'), usada aqui nos 3 popovers (chevron de mic, chevron de câmera, configurações) porque o painel branco padrão destoava de um gatilho que já vive numa cápsula escura. Popover.tone só resolve fundo/borda do painel; as cores de TEXTO dentro do conteúdo continuam responsabilidade de CallControlBar — .deviceItem trocou de texto-primario pra texto-invertido, hover de fundo-secundario pra um overlay translúcido de texto-invertido (mesma técnica já usada nos botões da cápsula), .settingsLabel virou um texto-invertido a 70% de opacidade (color-mix) pro rótulo secundário 'Alto-falante'/'Desfoque de fundo', e o ícone de check do item selecionado trocou de acao-primaria (verde escuro, baixo contraste sobre fundo quase preto) pra acao-secundaria (verde-limão, alto contraste sobre fundo-invertido).",
+    "AJUSTADO a pedido do usuário — botão de toggle (mic/câmera) + chevron adjacente agora formam uma cápsula visualmente única: gap reduzido pra 2px, o botão principal perde o arredondamento do lado que encosta no chevron (radius-full só do lado externo) e o chevron perde o arredondamento do lado que encosta no botão (radius-full só do lado externo, oposto) — juntos leem como uma elipse partida ao meio por uma linha fininha, em vez de dois controles soltos com um respiro visível entre eles. Cada um continua sendo um <button> nativo independente (mesmo racional de acessibilidade já documentado), só a geometria dos cantos mudou.",
+    "EXTENSÃO no contrato do Popover (contratos/popover.contract.json) — nova prop tone ('light' padrão | 'dark'), usada aqui nos 3 popovers (chevron de mic, chevron de câmera, configurações) porque o painel branco padrão destoava de um gatilho que já vive numa cápsula escura. Popover.tone só resolve fundo/borda do painel; as cores de TEXTO dentro do conteúdo continuam responsabilidade de CallControlBar — .deviceItem trocou de text-primary pra text-inverse, hover de surface-secondary pra um overlay translúcido de text-inverse (mesma técnica já usada nos botões da cápsula), .settingsLabel virou um text-inverse a 70% de opacidade (color-mix) pro rótulo secundário 'Alto-falante'/'Desfoque de fundo', e o ícone de check do item selecionado trocou de action-primary (verde escuro, baixo contraste sobre fundo quase preto) pra action-secondary (verde-limão, alto contraste sobre surface-inverse).",
     "MANTIDO — a página do AuroraDS não traz quadro isolado equivalente para comparação direta; o componente segue os tokens e já respeita os contrastes. Sem mudança visual; recomendada revisão lado a lado com o Figma.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "APROXIMAÇÃO AO AURORA (Vídeo chamada › Barra de controle, Teams): MANTIDO. O Aurora usa botões retangulares com rótulo embaixo e encerrar em retângulo vermelho-escuro; o Selene tem botões circulares, menu de dispositivos por seta e painel de configurações, que o Aurora não cobre. Os dois já compartilham o essencial: fundo escuro, encerrar em vermelho destrutivo e ícones brancos. Variante com rótulos/retângulos fica como proposta, só se o produto pedir.",
-    "CORREÇÃO (pedido do usuário): no painel de configurações escuro, o Switch 'Desfoque de fundo' ganhava um fundo CLARO ao passar o mouse (herdava fundo-secundario/acao-sutil-sobreposta do tema claro). Esses dois tokens são redefinidos só no escopo da linha (.settingsRow) com o mesmo véu translúcido dos itens do menu de dispositivos.",
+    "CORREÇÃO (pedido do usuário): no painel de configurações escuro, o Switch 'Desfoque de fundo' ganhava um fundo CLARO ao passar o mouse (herdava surface-secondary/action-subtle-hover do tema claro). Esses dois tokens são redefinidos só no escopo da linha (.settingsRow) com o mesmo véu translúcido dos itens do menu de dispositivos.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Destrutiva, Fundos, Textos), Estrutural (raio-circular, foco-espessura, espaco-pp/p, icone-medio)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Destrutiva, Fundos, Textos), Estrutural (radius-full, focus-width, space-xs/p, icon-size-md)"
   }
 }

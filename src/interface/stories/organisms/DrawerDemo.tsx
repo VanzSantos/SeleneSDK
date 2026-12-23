@@ -50,8 +50,8 @@ export function DrawerDemo() {
             marginTop: 8,
             width: "100%",
             height: 320,
-            border: "1px solid var(--borda-base)",
-            borderRadius: "var(--raio-pp)",
+            border: "1px solid var(--border-default)",
+            borderRadius: "var(--radius-xs)",
             overflow: "hidden",
           }}
         >

@@ -18,19 +18,19 @@ const LEVEL_LABEL: Record<PasswordStrengthLevel, string> = {
 };
 
 const LEVEL_COLOR_VAR: Record<PasswordStrengthLevel, string> = {
-  empty: "var(--borda-base)",
-  weak: "var(--acao-destrutiva)",
-  fair: "var(--borda-aviso)",
-  good: "var(--borda-info)",
-  strong: "var(--borda-sucesso)",
+  empty: "var(--border-default)",
+  weak: "var(--action-destructive)",
+  fair: "var(--border-warning)",
+  good: "var(--border-info)",
+  strong: "var(--border-success)",
 };
 
 const LEVEL_TEXT_COLOR_VAR: Record<PasswordStrengthLevel, string> = {
-  empty: "var(--texto-secundario)",
-  weak: "var(--texto-erro)",
-  fair: "var(--texto-aviso)",
-  good: "var(--texto-info)",
-  strong: "var(--texto-sucesso)",
+  empty: "var(--text-secondary)",
+  weak: "var(--text-error)",
+  fair: "var(--text-warning)",
+  good: "var(--text-info)",
+  strong: "var(--text-success)",
 };
 
 interface Requirement {
@@ -71,7 +71,7 @@ export function PasswordStrengthMeter({ value, accessibleLabel = "Força da senh
           <span
             key={index}
             className={styles.segment}
-            style={{ background: index < filledSegments ? color : "var(--borda-base)" }}
+            style={{ background: index < filledSegments ? color : "var(--border-default)" }}
           />
         ))}
       </div>
@@ -86,7 +86,7 @@ export function PasswordStrengthMeter({ value, accessibleLabel = "Força da senh
               <Icon
                 name={requirement.met ? "check" : "x"}
                 size="small"
-                color={requirement.met ? "var(--icone-sucesso)" : "var(--icone-inativo)"}
+                color={requirement.met ? "var(--icon-success)" : "var(--icon-disabled)"}
                 decorative
               />
               <span className={requirement.met ? styles.requirementMet : styles.requirementPending}>

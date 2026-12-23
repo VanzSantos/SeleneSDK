@@ -97,7 +97,7 @@ export function NavBarDemo() {
       </DemoCard>
 
       <DemoCard title="sticky" description="Role pra ver, precisa de conteúdo rolável abaixo.">
-        <div style={{ height: 160, overflow: "auto", border: "1px solid var(--borda-base)", borderRadius: "var(--raio-pp)" }}>
+        <div style={{ height: 160, overflow: "auto", border: "1px solid var(--border-default)", borderRadius: "var(--radius-xs)" }}>
           <NavBar sticky brand={<strong>Sticky</strong>} items={items.slice(0, 2)} />
           <div style={{ padding: 16 }}>
             <p>Role este bloco pra ver a NavBar grudar no topo.</p>

@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "action",
   contractFile: "contratos/link.contract.json",
   dependencies: ["Icon"],
-  tokensSummary: ["semantic.acao-link-texto", "semantic.acao-link-texto-sobreposto", "structural.icone-pequeno", "structural.borda-espessura", "structural.foco-deslocamento"],
+  tokensSummary: ["semantic.action-link-text", "semantic.action-link-text-hover", "structural.icon-size-sm", "structural.border-width", "structural.focus-offset"],
   description: "Âncora semântica (<a href>) pra navegação real — diferente do Button variant='link', que é uma ação, não uma URL.",
   code: `<Link href="/termos" label="termos de uso" />
 <Link href="/saiba-mais" label="Sempre sublinhado" underline />

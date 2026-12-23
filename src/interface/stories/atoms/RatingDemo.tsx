@@ -11,12 +11,12 @@ export function RatingDemo() {
     <div className={styles.cards}>
       <DemoCard title="Interativo" description="Só inteiros.">
         <Rating value={nota} onChange={setNota} accessibleLabel="Avalie sua experiência" />
-        <p style={{ marginTop: 8, fontSize: 13, color: "var(--texto-secundario)" }}>Nota: {nota}</p>
+        <p style={{ marginTop: 8, fontSize: 13, color: "var(--text-secondary)" }}>Nota: {nota}</p>
       </DemoCard>
 
       <DemoCard title="Interativo" description="Com meio-ponto (clique na metade esquerda/direita da estrela).">
         <Rating value={notaComMeio} onChange={setNotaComMeio} allowHalf accessibleLabel="Avalie o atendimento" />
-        <p style={{ marginTop: 8, fontSize: 13, color: "var(--texto-secundario)" }}>Nota: {notaComMeio}</p>
+        <p style={{ marginTop: 8, fontSize: 13, color: "var(--text-secondary)" }}>Nota: {notaComMeio}</p>
       </DemoCard>
 
       <DemoCard title="Só leitura" description="Nota média de um produto.">

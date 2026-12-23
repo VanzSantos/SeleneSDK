@@ -115,54 +115,54 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.fundo-campo"
+      "semantic.surface-default",
+      "semantic.surface-secondary",
+      "semantic.surface-field"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-foco",
-      "semantic.borda-erro",
-      "semantic.borda-inativo",
-      "semantic.borda-campo"
+      "semantic.border-default",
+      "semantic.border-focus",
+      "semantic.border-error",
+      "semantic.border-disabled",
+      "semantic.border-field"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-placeholder",
-      "semantic.texto-inativo",
-      "semantic.texto-secundario"
+      "semantic.text-primary",
+      "semantic.text-placeholder",
+      "semantic.text-disabled",
+      "semantic.text-secondary"
     ],
     "optionHighlight": [
-      "semantic.fundo-secundario",
-      "semantic.acao-primaria-transparente"
+      "semantic.surface-secondary",
+      "semantic.action-primary-transparent"
     ],
     "radius": [
-      "structural.raio-pp",
-      "structural.raio-xp"
+      "structural.radius-xs",
+      "structural.radius-2xs"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp"
+      "structural.space-2xs",
+      "structural.space-xs"
     ],
     "iconSize": [
-      "structural.icone-medio",
-      "structural.icone-pequeno"
+      "structural.icon-size-md",
+      "structural.icon-size-sm"
     ],
     "iconColor": [
-      "semantic.icone-secundario",
-      "semantic.icone-inativo",
-      "semantic.acao-primaria",
-      "semantic.icone-erro"
+      "semantic.icon-secondary",
+      "semantic.icon-disabled",
+      "semantic.action-primary",
+      "semantic.icon-error"
     ],
     "typography": [
-      "type-style.texto-m"
+      "type-style.body-md"
     ],
     "complementares": [
-      "structural.botao-altura",
-      "structural.borda-espessura"
+      "structural.button-height",
+      "structural.border-width"
     ]
   },
   "a11y": {
@@ -214,7 +214,7 @@
     "reimplementar FieldLabel, HelperText, Icon ou Tooltip inline — mesma regra do TextField/Textarea"
   ],
   "decisions": [
-    "CORRIGIDO — auditoria de contratos (2026-09-01): raio-xp adicionado a radius. O popup usa raio-pp, mas o botão-gatilho (Select.module.css) usa raio-xp — tokensAllowed estava subdeclarado, o CSS já usava o token corretamente.",
+    "CORRIGIDO — auditoria de contratos (2026-09-01): radius-2xs adicionado a radius. O popup usa radius-xs, mas o botão-gatilho (Select.module.css) usa radius-2xs — tokensAllowed estava subdeclarado, o CSS já usava o token corretamente.",
     "Combobox customizado em vez de <select> nativo estilizado: decisão explícita do usuário, mesmo depois de eu sinalizar o custo/risco de a11y maior (a11y de um <select> nativo é de graça; aqui precisa implementar toda a navegação por teclado e ARIA manualmente). Motivo do usuário: visual 100% consistente com os tokens do harness e espaço pra evoluir (ícone por opção, etc.) — algo que o <select> nativo não permite.",
     "multiple=true desde a v1 (não ficou pra depois): decisão explícita do usuário. value/onChange mudam de formato conforme multiple — string vs string[]. O schema de contrato deste harness (v2) não expressa union types, então o prop 'value' está documentado como string mas o texto da description explica a variação real; TypeScript na implementação usa union discriminada de verdade.",
     "Seleção múltipla NÃO mostra chips removíveis dentro do gatilho: o gatilho é um <button> nativo (decisão abaixo), e HTML não permite elemento interativo (botão de remover) aninhado dentro de outro elemento interativo (o próprio button). Remover uma seleção é reabrir o popup e desmarcar. Revisitar só se um caso real pedir remoção sem reabrir.",
@@ -226,16 +226,16 @@
     "Esc nunca limpa o value, só fecha o popup — evita perda de dado acidental, prioridade do público 60+ (que já é tratada como não-negociável em todos os outros contratos de data-entry deste harness).",
     "name gera um <input type='hidden'> espelhando o value (ou múltiplos hidden inputs quando multiple=true, um por valor selecionado) — sem isso, um combobox customizado é invisível pra FormData/submit nativo de formulário, porque não é um <select> de verdade.",
     "Erro + foco: erro vence visualmente — mesma regra já fixada em text-field.contract.json, aplicada aqui por consistência entre contratos de data-entry.",
-    "Popup sem sombra (box-shadow) — só borda (semantic.borda-base), mesma convenção 100% flat/bordered do resto do harness (mesma decisão já tomada em card.contract.json, que também não tem token de sombra disponível).",
+    "Popup sem sombra (box-shadow) — só borda (semantic.border-default), mesma convenção 100% flat/bordered do resto do harness (mesma decisão já tomada em card.contract.json, que também não tem token de sombra disponível).",
     "Popup renderizado via FloatingPortal (@floating-ui/react) — escapa de qualquer overflow:hidden/auto de ancestrais (ex.: o canvas da DS Playground), mesmo padrão de robustez que outras bibliotecas de overlay usam.",
     "RESOLVIDO — cada option recebe um id real (`${fieldId}-option-${index}`), pra aria-activedescendant no botão apontar pra algo de verdade. Bug real encontrado testando com JS no navegador: o destaque visual da opção ativa funcionava (state do React), mas aria-activedescendant ficava vazio, porque nenhum elemento tinha id — leitor de tela não teria como saber qual opção está em foco virtual.",
     "RESOLVIDO — Enter/Espaço para confirmar a seleção são tratados no onKeyDown do botão-gatilho, não da opção. Bug real encontrado testando: como o foco real nunca sai do botão (navegação virtual), um onKeyDown na <div> da opção nunca dispara — keydown só chega no elemento que de fato está focado no DOM.",
     "RESOLVIDO — foco real de teclado nunca sai do botão-gatilho, mesmo durante navegação (padrão 'virtual' do useListNavigation: aria-activedescendant simula o foco, o DOM focus fica parado). Bug real encontrado ao testar no navegador (não só inspeção de código): clique do mouse numa opção movia o foco do DOM pro <div> dela (mesmo com tabIndex=-1) — quando o popup fechava e a opção sumia do DOM, o foco se perdia e voltava pro topo da página. onMouseDown={e => e.preventDefault()} sozinho não foi suficiente (confirmado testando — algum handler interno ainda focava a opção). Fix definitivo: guardar um ref pro próprio botão-gatilho e chamar .focus() nele explicitamente ao fim de toda seleção (única ou múltipla), independente da causa exata do desvio de foco.",
-    "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.fundo-superficie pra semantic.fundo-campo (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro fundo-campo é idêntico a fundo-superficie (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (fundo-campo um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
-    "ADOTADO (aproximação ao AuroraDS, páginas Input - select e Input - autocomplete) — estado de erro com ícone de aviso (warning-circle, icone-erro) antes da seta, como no Aurora. Resolve também WCAG 1.4.1: o erro não depende só da cor da borda. O ícone é decorativo; a mensagem continua no helperText (aria-describedby).",
-    "ADOTADO — seta em acao-primaria (verde) em repouso e foco, e invertida (caret-up) com a lista aberta, como no Aurora; em erro a seta fica em icone-secundario e desabilitado em icone-inativo. acao-primaria dá 7,1:1 no claro e 3,7:1 no escuro contra a superfície.",
-    "MANTIDO — altura de 44px (alinhada ao Button e ao TextField; o Aurora usa 56px), borda em borda-campo (4,8:1, o Aurora usa um cinza de ~1,5:1 que não passa WCAG 1.4.11), valor em peso normal (o Aurora usa negrito) e lista com borda-base.",
+    "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.surface-default pra semantic.surface-field (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro surface-field é idêntico a surface-default (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (surface-field um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava border-default, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a border-field, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). border-default continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "ADOTADO (aproximação ao AuroraDS, páginas Input - select e Input - autocomplete) — estado de erro com ícone de aviso (warning-circle, icon-error) antes da seta, como no Aurora. Resolve também WCAG 1.4.1: o erro não depende só da cor da borda. O ícone é decorativo; a mensagem continua no helperText (aria-describedby).",
+    "ADOTADO — seta em action-primary (verde) em repouso e foco, e invertida (caret-up) com a lista aberta, como no Aurora; em erro a seta fica em icon-secondary e desabilitado em icon-disabled. action-primary dá 7,1:1 no claro e 3,7:1 no escuro contra a superfície.",
+    "MANTIDO — altura de 44px (alinhada ao Button e ao TextField; o Aurora usa 56px), borda em border-field (4,8:1, o Aurora usa um cinza de ~1,5:1 que não passa WCAG 1.4.11), valor em peso normal (o Aurora usa negrito) e lista com border-default.",
     "NÃO ADOTADO — seleção múltipla com chips dentro do campo (o Aurora mostra um chip por valor): o Selene resume a seleção em texto com reticências, mais estável em colunas estreitas. Fica como proposta, já que o Chip removível existe.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTE (pedido do usuário): nova prop menuWidth='field' — o cartão de opções tem a mesma largura do campo (middleware size do floating-ui, recalculado a cada reposicionamento/resize). Padrão 'content' mantém o comportamento anterior. Sem cor nova: sem impacto no contraste.",
@@ -244,6 +244,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno/medio), Tipografia Estilo (texto-m)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (radius-xs, focus-width, space-2xs/pp, icon-size-sm/medio), Tipografia Estilo (body-md)"
   }
 }

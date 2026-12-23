@@ -4,6 +4,6 @@
 }
 
 .slice:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }

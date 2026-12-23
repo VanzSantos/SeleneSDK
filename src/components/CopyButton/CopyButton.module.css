@@ -2,21 +2,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--controle-compacto);
-  height: var(--controle-compacto);
+  width: var(--control-compact);
+  height: var(--control-compact);
   background: none;
   border: none;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
   cursor: pointer;
 }
 
 .button:hover:not(:disabled) {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .button:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .button:disabled {

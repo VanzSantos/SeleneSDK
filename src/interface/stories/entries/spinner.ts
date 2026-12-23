@@ -10,10 +10,10 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/spinner.contract.json",
   dependencies: [],
-  tokensSummary: ["semantic.acao-*-texto / semantic.icone-*", "structural.icone-*"],
+  tokensSummary: ["semantic.action-*-text / semantic.icon-*", "structural.icon-size-*"],
   description: "Indicador de carregamento em andamento. Cor sempre explícita, nunca herdada — mesma regra do Icon.",
-  code: `<Spinner size="medium" color="var(--acao-primaria)" />
-<Spinner color="var(--acao-destrutiva)" decorative={false} accessibleLabel="Carregando" />`,
+  code: `<Spinner size="medium" color="var(--action-primary)" />
+<Spinner color="var(--action-destructive)" decorative={false} accessibleLabel="Carregando" />`,
   previewAsCards: true,
   Demo: SpinnerDemo,
 };

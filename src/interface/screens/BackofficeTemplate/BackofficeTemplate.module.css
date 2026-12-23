@@ -1,16 +1,16 @@
 /* AJUSTADO a pedido do usuário — precisa ser mais CLARO que o fundo da
    página nos dois temas (mesmo par de regras do SideNav — BUG real:
-   fundo-superficie fixo batia com o fundo-superficie da página no modo
+   surface-default fixo batia com o surface-default da página no modo
    escuro, mesma cor, sem contraste nenhum). */
 .emptyCard {
   width: 100%;
   height: 100%;
-  background: var(--fundo-superficie);
-  /* acompanha o raio do Card (raio-m) */
-  border-radius: var(--raio-m);
+  background: var(--surface-default);
+  /* acompanha o raio do Card (radius-md) */
+  border-radius: var(--radius-md);
   box-sizing: border-box;
 }
 
 :root[data-theme="dark"] .emptyCard {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }

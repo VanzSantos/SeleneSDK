@@ -1,7 +1,7 @@
 .composer {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   width: 100%;
 }
 
@@ -9,11 +9,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
 }
 
 .utilities {
   display: flex;
   align-items: center;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
 }

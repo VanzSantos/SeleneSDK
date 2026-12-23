@@ -1,19 +1,19 @@
 .skeleton {
   display: inline-block;
-  background: var(--acao-inativa);
+  background: var(--action-disabled);
   animation: skeleton-pulse 1.4s ease-in-out infinite;
 }
 
 .text {
-  border-radius: var(--raio-xp);
+  border-radius: var(--radius-2xs);
 }
 
 .circle {
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
 }
 
 .rect {
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
 }
 
 @keyframes skeleton-pulse {

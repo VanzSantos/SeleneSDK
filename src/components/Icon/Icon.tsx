@@ -153,16 +153,16 @@ export type IconSize = "small" | "medium" | "large" | "extraLarge";
 export type IconWeight = "thin" | "light" | "regular" | "bold" | "fill" | "duotone";
 
 const SIZE_VAR: Record<IconSize, string> = {
-  small: "var(--icone-pequeno)",
-  medium: "var(--icone-medio)",
-  large: "var(--icone-grande)",
-  extraLarge: "var(--icone-extra-grande)",
+  small: "var(--icon-size-sm)",
+  medium: "var(--icon-size-md)",
+  large: "var(--icon-size-lg)",
+  extraLarge: "var(--icon-size-xl)",
 };
 
 export interface IconProps {
   name: IconName;
   size?: IconSize;
-  /** Token semântico de cor, já resolvido para um valor CSS (ex.: "var(--icone-secundario)"). */
+  /** Token semântico de cor, já resolvido para um valor CSS (ex.: "var(--icon-secondary)"). */
   color: string;
   weight?: IconWeight;
   decorative?: boolean;

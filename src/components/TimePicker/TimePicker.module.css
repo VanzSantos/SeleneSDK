@@ -1,14 +1,14 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   width: 100%;
 }
 
 .rangeWrapper {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
 }
 
 .rangeWrapper .field {
@@ -20,19 +20,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   width: 100%;
-  height: var(--botao-altura);
-  padding: 0 var(--espaco-pp);
-  background: var(--fundo-campo);
-  border: var(--borda-espessura) solid var(--borda-campo);
-  border-radius: var(--raio-pp);
+  height: var(--button-height);
+  padding: 0 var(--space-xs);
+  background: var(--surface-field);
+  border: var(--border-width) solid var(--border-field);
+  border-radius: var(--radius-xs);
   box-sizing: border-box;
 }
 
 .trigger:focus-within {
-  border-color: var(--borda-foco);
-  box-shadow: 0 0 0 var(--foco-espessura) color-mix(in srgb, var(--borda-foco) 30%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 var(--focus-width) color-mix(in srgb, var(--border-focus) 30%, transparent);
 }
 
 .triggerInput {
@@ -42,43 +42,43 @@
   outline: none;
   background: none;
   padding: 0;
-  font-family: var(--texto-m-family);
-  font-size: var(--texto-m-size);
-  font-weight: var(--texto-m-weight);
-  line-height: var(--texto-m-line-height);
-  color: var(--texto-primario);
+  font-family: var(--body-md-family);
+  font-size: var(--body-md-size);
+  font-weight: var(--body-md-weight);
+  line-height: var(--body-md-line-height);
+  color: var(--text-primary);
 }
 
 .triggerInput::placeholder {
-  color: var(--texto-placeholder);
+  color: var(--text-placeholder);
 }
 
 .error {
-  border-color: var(--borda-erro);
+  border-color: var(--border-error);
 }
 
 .error:focus-within {
-  border-color: var(--borda-erro);
-  box-shadow: 0 0 0 var(--foco-espessura) color-mix(in srgb, var(--borda-erro) 30%, transparent);
+  border-color: var(--border-error);
+  box-shadow: 0 0 0 var(--focus-width) color-mix(in srgb, var(--border-error) 30%, transparent);
 }
 
 .disabled {
-  background: var(--fundo-secundario);
-  border-color: var(--borda-inativo);
+  background: var(--surface-secondary);
+  border-color: var(--border-disabled);
 }
 
 .disabled .triggerInput {
-  color: var(--texto-inativo);
+  color: var(--text-disabled);
   cursor: not-allowed;
 }
 
 .popover {
   z-index: 1000;
   display: flex;
-  border: var(--borda-espessura) solid var(--borda-base);
-  border-radius: var(--raio-p);
-  background: var(--fundo-superficie);
-  box-shadow: var(--sombra-p);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--surface-default);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 
@@ -93,29 +93,29 @@
 }
 
 .column + .column {
-  border-left: var(--borda-espessura) solid var(--borda-base);
+  border-left: var(--border-width) solid var(--border-default);
 }
 
 .columnHeader {
   flex-shrink: 0;
   /* mesma altura e aparência do cabeçalho do Calendar (DatePicker) */
-  padding: calc(var(--espaco-p) + var(--espaco-xp)) 0 calc(var(--espaco-pp) + var(--espaco-xp));
-  color: var(--texto-primario);
-  font-family: var(--texto-rotulo-botao-family);
-  font-size: var(--texto-rotulo-botao-size);
-  font-weight: var(--texto-rotulo-botao-weight);
+  padding: calc(var(--space-sm) + var(--space-2xs)) 0 calc(var(--space-xs) + var(--space-2xs));
+  color: var(--text-primary);
+  font-family: var(--label-button-family);
+  font-size: var(--label-button-size);
+  font-weight: var(--label-button-weight);
   text-align: center;
-  border-bottom: var(--borda-espessura) solid var(--borda-base);
+  border-bottom: var(--border-width) solid var(--border-default);
 }
 
 .columnList {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   max-height: 232px;
   overflow-y: auto;
-  padding: var(--espaco-pp);
+  padding: var(--space-xs);
 }
 
 .option {
@@ -123,40 +123,40 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--controle-medio);
-  height: var(--controle-medio);
+  width: var(--control-medium);
+  height: var(--control-medium);
   padding: 0;
   background: none;
   border: none;
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
   cursor: pointer;
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
   text-align: center;
   transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .option:hover:not(:disabled):not(.optionSelected) {
-  background: color-mix(in srgb, var(--acao-primaria) 12%, var(--fundo-superficie));
+  background: color-mix(in srgb, var(--action-primary) 12%, var(--surface-default));
 }
 
 .option:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .option:disabled {
-  color: var(--texto-inativo);
+  color: var(--text-disabled);
   cursor: not-allowed;
 }
 
 .optionSelected {
-  background: var(--acao-primaria);
-  color: var(--acao-primaria-texto);
-  font-weight: var(--peso-negrito);
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  font-weight: var(--font-weight-bold);
 }
 
 .optionSelected:hover:not(:disabled) {
-  background: var(--acao-primaria);
+  background: var(--action-primary);
 }

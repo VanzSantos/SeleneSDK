@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "overlay",
   contractFile: "contratos/toast.contract.json",
   dependencies: ["Icon"],
-  tokensSummary: ["semantic.fundo-*-forte (novo, um tom mais claro que o Badge) + texto-aviso", "semantic.texto-invertido", "type-style.texto-m/texto-rotulo-botao"],
+  tokensSummary: ["semantic.surface-*-strong (novo, um tom mais claro que o Badge) + text-warning", "semantic.text-inverse", "type-style.body-md/label-button"],
   description: "Sistema completo (ToastProvider + useToast()) — notificação transiente, empilha até 3, some sozinha com pausa em hover/foco. Fundo sólido (mais claro que o Badge, pela área maior). Diferente do Alert, que é persistente.",
   code: `const { toast } = useToast();
 toast({ intent: "success", message: "Item salvo." });

@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/stepper.contract.json",
   dependencies: ["Icon"],
-  tokensSummary: ["semantic.acao-primaria (etapa atual/concluída)", "semantic.borda-base (pendente)", "structural.raio-circular", "type-style.texto-p/texto-micro"],
+  tokensSummary: ["semantic.action-primary (etapa atual/concluída)", "semantic.border-default (pendente)", "structural.radius-full", "type-style.body-sm/caption"],
   description: "Indicador horizontal de progresso por etapas nomeadas — número ou ícone por etapa, texto principal + secundário. Só mostra o progresso; a navegação real entre telas é do organismo Wizard.",
   code: `<Stepper
   items={[

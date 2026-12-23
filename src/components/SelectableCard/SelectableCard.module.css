@@ -2,13 +2,13 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   width: 100%;
   box-sizing: border-box;
-  padding: var(--espaco-m);
-  background: var(--fundo-superficie);
-  border: var(--borda-espessura) solid var(--borda-base);
-  border-radius: var(--raio-m);
+  padding: var(--space-md);
+  background: var(--surface-default);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-md);
   cursor: pointer;
 }
 
@@ -33,12 +33,12 @@
 
 .input:focus-visible ~ .header,
 .input:focus-visible ~ .title {
-  margin-top: var(--espaco-pp);
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--peso-negrito);
-  line-height: var(--texto-p-line-height);
+  margin-top: var(--space-xs);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--body-sm-line-height);
 }
 
 .header {
@@ -52,69 +52,69 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--icone-medio);
-  height: var(--icone-medio);
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
   box-sizing: border-box;
-  border: 2px solid var(--borda-campo);
-  border-radius: var(--raio-circular);
-  background: var(--fundo-superficie);
+  border: 2px solid var(--border-field);
+  border-radius: var(--radius-full);
+  background: var(--surface-default);
 }
 
 .circleMarked {
-  border-color: var(--acao-primaria);
+  border-color: var(--action-primary);
 }
 
 .dot {
   width: 10px;
   height: 10px;
-  border-radius: var(--raio-circular);
-  background: var(--acao-primaria);
+  border-radius: var(--radius-full);
+  background: var(--action-primary);
 }
 
 .title {
-  margin-top: var(--espaco-pp);
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--peso-negrito);
-  line-height: var(--texto-p-line-height);
+  margin-top: var(--space-xs);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--body-sm-line-height);
 }
 
 .description {
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--texto-p-weight);
-  line-height: var(--texto-p-line-height);
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--body-sm-weight);
+  line-height: var(--body-sm-line-height);
 }
 
 .price {
-  color: var(--texto-primario);
-  font-family: var(--texto-g-forte-family);
-  font-size: var(--texto-g-forte-size);
-  font-weight: var(--texto-g-forte-weight);
-  line-height: var(--texto-g-forte-line-height);
+  color: var(--text-primary);
+  font-family: var(--body-lg-strong-family);
+  font-size: var(--body-lg-strong-size);
+  font-weight: var(--body-lg-strong-weight);
+  line-height: var(--body-lg-strong-line-height);
 }
 
 .prices {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--espaco-pp);
-  margin-top: var(--espaco-pp);
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
 }
 
 .oldPrice {
-  color: var(--texto-secundario);
-  font-family: var(--texto-micro-family);
-  font-size: var(--texto-micro-size);
+  color: var(--text-secondary);
+  font-family: var(--caption-family);
+  font-size: var(--caption-size);
 }
 
 .seals {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   margin-left: auto;
 }
 
@@ -123,7 +123,7 @@
 }
 
 .card:not(.disabled):hover {
-  border-color: var(--acao-primaria);
+  border-color: var(--action-primary);
 }
 
 /* Selecionado: o tom define o fundo */
@@ -132,34 +132,34 @@
 }
 
 .toneDefault {
-  background: color-mix(in srgb, var(--acao-primaria) 8%, var(--fundo-superficie));
+  background: color-mix(in srgb, var(--action-primary) 8%, var(--surface-default));
 }
 
 .toneDefault .title,
 .toneDefault .price {
-  color: var(--acao-link-texto);
+  color: var(--action-link-text);
 }
 
 .tonePrimary,
 .toneDark,
 .toneInfo {
-  color: var(--cartao-texto);
+  color: var(--card-text);
 }
 
 .tonePrimary {
-  background: linear-gradient(135deg, var(--cartao-primario-inicio), var(--cartao-primario-fim));
+  background: linear-gradient(135deg, var(--card-primary-start), var(--card-primary-end));
 }
 
 .toneDark {
-  background: linear-gradient(135deg, var(--cartao-escuro-inicio), var(--cartao-escuro-fim));
+  background: linear-gradient(135deg, var(--card-dark-start), var(--card-dark-end));
 }
 
 /* as duas elipses imitam as ondas do cartão azul do AuroraDS */
 .toneInfo {
   background:
-    radial-gradient(70% 45% at 85% 115%, var(--cartao-azul-fim) 98%, transparent 100%),
+    radial-gradient(70% 45% at 85% 115%, var(--card-blue-end) 98%, transparent 100%),
     radial-gradient(110% 90% at 0% -20%, transparent 68%, #ffffff14 69%, transparent 100%),
-    linear-gradient(160deg, var(--cartao-azul-inicio), var(--cartao-azul-fim));
+    linear-gradient(160deg, var(--card-blue-start), var(--card-blue-end));
 }
 
 .tonePrimary .title,
@@ -168,7 +168,7 @@
 .toneDark .price,
 .toneInfo .title,
 .toneInfo .price {
-  color: var(--cartao-texto);
+  color: var(--card-text);
 }
 
 .tonePrimary .description,
@@ -177,53 +177,53 @@
 .toneDark .oldPrice,
 .toneInfo .description,
 .toneInfo .oldPrice {
-  color: var(--cartao-texto-secundario);
+  color: var(--card-text-secondary);
 }
 
 .tonePrimary .circle,
 .toneDark .circle,
 .toneInfo .circle {
   background: transparent;
-  border-color: var(--cartao-texto);
+  border-color: var(--card-text);
 }
 
 .tonePrimary .dot,
 .toneDark .dot,
 .toneInfo .dot {
-  background: var(--cartao-texto);
+  background: var(--card-text);
 }
 
 /* Selos: ajustam a cor do Badge ao tom, sem criar variantes novas no átomo */
 .card .sealPrimary > span {
-  background: var(--fundo-sucesso);
-  border-color: var(--fundo-sucesso);
-  color: var(--texto-sucesso);
+  background: var(--surface-success);
+  border-color: var(--surface-success);
+  color: var(--text-success);
 }
 
 .card.tonePrimary:not(.discounted) .sealPrimary > span {
-  background: var(--fundo-sucesso-forte);
-  border-color: var(--fundo-sucesso-forte);
-  color: var(--texto-invertido);
+  background: var(--surface-success-strong);
+  border-color: var(--surface-success-strong);
+  color: var(--text-inverse);
 }
 
 .card .sealDark > span {
-  background: var(--cartao-escuro-fim);
-  border-color: var(--cartao-escuro-fim);
-  color: var(--cartao-texto);
+  background: var(--card-dark-end);
+  border-color: var(--card-dark-end);
+  color: var(--card-text);
 }
 
 .sealDark svg {
-  fill: var(--cartao-escuro-destaque);
+  fill: var(--card-dark-highlight);
 }
 
 .card .sealInfo > span {
-  background: var(--cartao-azul-selo);
-  border-color: var(--cartao-azul-selo);
-  color: var(--cartao-texto);
+  background: var(--card-blue-badge);
+  border-color: var(--card-blue-badge);
+  color: var(--card-text);
 }
 
 .card.toneInfo:not(.discounted) .sealInfo > span {
-  background: var(--cartao-texto);
-  border-color: var(--cartao-texto);
-  color: var(--cartao-azul-selo);
+  background: var(--card-text);
+  border-color: var(--card-text);
+  color: var(--card-blue-badge);
 }

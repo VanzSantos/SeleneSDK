@@ -80,12 +80,12 @@ function sectionsFor(page: NonNullable<StoryMeta["tokenPage"]>): SectionDef[] {
     const primitiveRows = (prefix: string) =>
       primitives.filter((n) => n.startsWith(prefix)).map((name) => ({ name, ns: "primitive" as const }));
     return [
-      { id: "titulos", title: "Títulos", rows: styleRows(bases.filter((n) => n.startsWith("titulo-"))) },
-      { id: "estilos-de-texto", title: "Estilos de texto", rows: styleRows(bases.filter((n) => !n.startsWith("titulo-"))) },
-      { id: "familia", title: "Família", rows: primitiveRows("familia-") },
-      { id: "tamanhos", title: "Escala de tamanhos", rows: primitiveRows("tamanho-") },
-      { id: "pesos", title: "Pesos", rows: primitiveRows("peso-") },
-      { id: "entrelinhas", title: "Entrelinhas", rows: primitiveRows("entrelinha-") },
+      { id: "titulos", title: "Títulos", rows: styleRows(bases.filter((n) => n.startsWith("heading-"))) },
+      { id: "estilos-de-texto", title: "Estilos de texto", rows: styleRows(bases.filter((n) => !n.startsWith("heading-"))) },
+      { id: "familia", title: "Família", rows: primitiveRows("font-family-") },
+      { id: "tamanhos", title: "Escala de tamanhos", rows: primitiveRows("font-size-") },
+      { id: "pesos", title: "Pesos", rows: primitiveRows("font-weight-") },
+      { id: "entrelinhas", title: "Entrelinhas", rows: primitiveRows("line-height-") },
     ];
   }
 
@@ -94,22 +94,22 @@ function sectionsFor(page: NonNullable<StoryMeta["tokenPage"]>): SectionDef[] {
 
   if (page === "espacamento") {
     return [
-      { id: "espacamento", title: "Espaçamento", rows: rowsOf("espaco-", structural) },
-      { id: "raios", title: "Raios de borda", rows: rowsOf("raio-", structural) },
-      { id: "tamanhos-de-icone", title: "Tamanhos de ícone", rows: rowsOf("icone-", structural) },
-      { id: "pontos-de-quebra", title: "Pontos de quebra", rows: rowsOf("tela-", structural) },
+      { id: "espacamento", title: "Espaçamento", rows: rowsOf("space-", structural) },
+      { id: "raios", title: "Raios de borda", rows: rowsOf("radius-", structural) },
+      { id: "tamanhos-de-icone", title: "Tamanhos de ícone", rows: rowsOf("icon-size-", structural) },
+      { id: "pontos-de-quebra", title: "Pontos de quebra", rows: rowsOf("screen-", structural) },
     ];
   }
 
   const allNames = groups.flatMap((g) => g.names);
   return [
-    { id: "sombras", title: "Sombras de elevação", rows: rowsOf("sombra-", allNames) },
+    { id: "sombras", title: "Sombras de elevação", rows: rowsOf("shadow-", allNames) },
     {
       id: "foco",
       title: "Foco do teclado",
       rows: [
-        { name: "foco-espessura", ns: "structural" as const },
-        { name: "borda-foco", ns: "semantic" as const },
+        { name: "focus-width", ns: "structural" as const },
+        { name: "border-focus", ns: "semantic" as const },
       ],
     },
   ];
@@ -134,15 +134,15 @@ function UsedBy({ name }: { name: string }) {
 }
 
 /** Textos feitos pra cor de fundo fixa (não pra superfície): não têm contraste útil contra ela. */
-const NO_SURFACE_CONTRAST = new Set(["texto-invertido", "texto-escuro-fixo"]);
+const NO_SURFACE_CONTRAST = new Set(["text-inverse", "text-fixed-dark"]);
 
-/** Textos de sinalização têm fundo próprio (texto-erro sobre fundo-erro). Os demais ("secundário",
+/** Textos de sinalização têm fundo próprio (text-error sobre surface-error). Os demais ("secundário",
     "obrigatório"…) são texto sobre a superfície — o nome não é um par de fundo. */
-const SIGNAL_TEXT = /^texto-(erro|sucesso|aviso|info|apoio-\d)$/;
+const SIGNAL_TEXT = /^text-(error|success|warning|info|accent-\d)$/;
 
 function backgroundFor(name: string): string {
-  const pair = `fundo-${name.replace(/^texto-/, "")}`;
-  return SIGNAL_TEXT.test(name) && isColor(resolveCssVar(pair).light) ? pair : "fundo-superficie";
+  const pair = `surface-${name.replace(/^text-/, "")}`;
+  return SIGNAL_TEXT.test(name) && isColor(resolveCssVar(pair).light) ? pair : "surface-default";
 }
 
 type Mode = "light" | "dark";
@@ -153,8 +153,8 @@ function ModeValue({ row, mode }: { row: RowDef; mode: Mode }) {
   const value = isPrimitiveColor(row) ? token.light : token[mode];
   const bgName = backgroundFor(row.name);
   const ratio = row.contrast && !NO_SURFACE_CONTRAST.has(row.name) ? contrastRatio(value, resolveCssVar(bgName)[mode]) : null;
-  // texto-inativo é só pra elementos desabilitados, que a WCAG isenta de contraste mínimo
-  const disabledOnly = row.name === "texto-inativo";
+  // text-disabled é só pra elementos desabilitados, que a WCAG isenta de contraste mínimo
+  const disabledOnly = row.name === "text-disabled";
   return (
     <span className={styles.cellValue}>
       <span className={styles.primGroup}>

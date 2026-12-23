@@ -41,7 +41,7 @@ export function LoginScreen({ embedded = false }: LoginScreenProps) {
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.brandMarkForm}>
             <span className={styles.brandIconSolid}>
-              <Icon name="sparkle" size="medium" color="var(--acao-primaria-texto)" decorative />
+              <Icon name="sparkle" size="medium" color="var(--action-primary-text)" decorative />
             </span>
             <span className={styles.brandWordmark}>Portal</span>
           </div>

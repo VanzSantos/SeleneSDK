@@ -190,7 +190,7 @@ export function FileUpload({
         onDragLeave={() => setDragOver(false)}
         onDrop={handleDrop}
       >
-        <Icon name="upload-simple" size="large" color={disabled ? "var(--icone-inativo)" : "var(--icone-secundario)"} decorative />
+        <Icon name="upload-simple" size="large" color={disabled ? "var(--icon-disabled)" : "var(--icon-secondary)"} decorative />
         <span className={styles.dropzoneText}>{dropzoneLabel}</span>
       </button>
       {fileList}

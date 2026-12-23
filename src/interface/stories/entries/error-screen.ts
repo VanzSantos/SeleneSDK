@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "page",
   contractFile: "sem contrato — página, não componente",
   dependencies: ["Button", "Icon"],
-  tokensSummary: ["semantic.fundo-superficie", "semantic.icone-secundario", "structural.espaco-m"],
+  tokensSummary: ["semantic.surface-default", "semantic.icon-secondary", "structural.space-md"],
   description: "404/500 — troca de mensagem via prop code, mesmo layout pros dois casos.",
   code: `import { ErrorScreen } from "./interface/screens/ErrorScreen/ErrorScreen";
 

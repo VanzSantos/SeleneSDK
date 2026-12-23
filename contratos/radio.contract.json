@@ -7,9 +7,9 @@
   "whenToUse": "Usuário precisa escolher exatamente uma opção entre um grupo pequeno e visível de alternativas (2 a ~6). Radios do mesmo grupo compartilham o atributo name — é isso que dá a exclusividade mútua e a navegação por seta do teclado nativamente, sem JS extra.",
   "whenNotToUse": "Mais de uma opção pode estar marcada ao mesmo tempo (use Checkbox); lista longa de opções (considerar Select, a construir); só 2 opções onde uma delas é o estado 'desligado' de uma configuração instantânea (considerar Switch, fora deste harness por enquanto).",
   "anatomy": [
-    "Linha (superfície que reage a hover, pressionado e foco; raio-pp)",
+    "Linha (superfície que reage a hover, pressionado e foco; radius-xs)",
     "<label> como área clicável: círculo, rótulo e subtexto (htmlFor/id)",
-    "Círculo externo (borda, raio-circular)",
+    "Círculo externo (borda, radius-full)",
     "Círculo interno preenchido (só quando checked)",
     "Texto do rótulo (em negrito e verde quando marcado)",
     "HelperText como subtexto descritivo da opção (opcional)",
@@ -84,53 +84,53 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.acao-inativa",
-      "semantic.fundo-campo",
-      "semantic.fundo-secundario",
-      "semantic.acao-sutil-sobreposta",
-      "semantic.acao-primaria-transparente"
+      "semantic.surface-default",
+      "semantic.action-disabled",
+      "semantic.surface-field",
+      "semantic.surface-secondary",
+      "semantic.action-subtle-hover",
+      "semantic.action-primary-transparent"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-foco",
-      "semantic.borda-erro",
-      "semantic.borda-inativo",
-      "semantic.borda-campo"
+      "semantic.border-default",
+      "semantic.border-focus",
+      "semantic.border-error",
+      "semantic.border-disabled",
+      "semantic.border-field"
     ],
     "dotColor": [
-      "semantic.acao-primaria",
-      "semantic.icone-inativo"
+      "semantic.action-primary",
+      "semantic.icon-disabled"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-inativo",
-      "semantic.acao-link-texto"
+      "semantic.text-primary",
+      "semantic.text-disabled",
+      "semantic.action-link-text"
     ],
     "radius": [
-      "structural.raio-circular",
-      "structural.raio-pp"
+      "structural.radius-full",
+      "structural.radius-xs"
     ],
     "focusRing": [
-      "structural.foco-espessura",
-      "structural.foco-deslocamento"
+      "structural.focus-width",
+      "structural.focus-offset"
     ],
     "spacing": [
-      "structural.espaco-pp",
-      "structural.espaco-xp"
+      "structural.space-xs",
+      "structural.space-2xs"
     ],
     "typography": [
-      "type-style.texto-m",
-      "type-style.texto-m-forte"
+      "type-style.body-md",
+      "type-style.body-md-strong"
     ],
     "helpIcon": [
-      "semantic.icone-secundario"
+      "semantic.icon-secondary"
     ],
     "size": [
-      "structural.icone-medio",
-      "structural.icone-extra-grande",
-      "structural.botao-altura",
-      "structural.borda-espessura"
+      "structural.icon-size-md",
+      "structural.icon-size-xl",
+      "structural.button-height",
+      "structural.border-width"
     ]
   },
   "a11y": {
@@ -180,21 +180,21 @@
     "name é obrigatório (diferente do Checkbox, onde é opcional) — sem ele, múltiplos Radios na mesma tela não têm como o navegador saber que pertencem ao mesmo grupo; a exclusividade mútua depende inteiramente disso.",
     "state=error existe no contrato mesmo sem RadioGroup, pensando em quando ele existir: nesse momento, RadioGroup provavelmente vai repassar o mesmo state pra todos os radios do grupo. Um Radio isolado decidir sozinho que está errado é raro, mas a prop já fica pronta em vez de precisar voltar depois e mexer no contrato de novo.",
     "Sem dependência de HelperText (diferente do Checkbox): erro/ajuda em radios tipicamente é do GRUPO inteiro ('selecione uma opção'), não de uma opção isolada — cabe a um futuro RadioGroup montar o HelperText uma vez, não a cada Radio repetir a mesma mensagem.",
-    "Sem dependência de Icon: o 'dot' interno de seleção é só uma cor de fundo (semantic.acao-primaria) num círculo menor — não precisa de nenhum glifo do Phosphor.",
-    "raio-circular (9999) pro círculo externo e interno — reaproveita token estrutural existente, mesmo family de decisão do Checkbox usar raio-xp.",
-    "Alvo de toque 44×44px com o círculo visual em structural.icone-medio (20px) centralizado — mesma decisão do Checkbox, mesmo motivo (público 60+).",
+    "Sem dependência de Icon: o 'dot' interno de seleção é só uma cor de fundo (semantic.action-primary) num círculo menor — não precisa de nenhum glifo do Phosphor.",
+    "radius-full (9999) pro círculo externo e interno — reaproveita token estrutural existente, mesmo family de decisão do Checkbox usar radius-2xs.",
+    "Alvo de toque 44×44px com o círculo visual em structural.icon-size-md (20px) centralizado — mesma decisão do Checkbox, mesmo motivo (público 60+).",
     "Borda fixa em 2px — não é token, mesma constante não-tokenizada usada no Checkbox/Spinner.",
     "Erro + foco: erro vence visualmente — mesma regra já fixada em text-field.contract.json/checkbox.contract.json, aplicada aqui por consistência.",
-    "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.fundo-superficie pra semantic.fundo-campo (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro fundo-campo é idêntico a fundo-superficie (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (fundo-campo um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
-    "AJUSTADO a pedido do usuário — WIT 168090, aproximação ao AuroraDS (RadioButton v2, página Toogles), no mesmo padrão aprovado no Checkbox (WIT 168088): linha reage a hover e pressionado, rótulo marcado em negrito e verde (acao-link-texto), anel de foco sólido do Button em volta da linha. Diferenças propositais do Aurora: borda borda-campo (a de lá fica abaixo de 3:1), subtexto em texto-secundario e foco sólido em vez de tracejado. Seleção exclusiva, callbacks e navegação por setas seguem nativos.",
+    "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.surface-default pra semantic.surface-field (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro surface-field é idêntico a surface-default (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (surface-field um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava border-default, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a border-field, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). border-default continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "AJUSTADO a pedido do usuário — WIT 168090, aproximação ao AuroraDS (RadioButton v2, página Toogles), no mesmo padrão aprovado no Checkbox (WIT 168088): linha reage a hover e pressionado, rótulo marcado em negrito e verde (action-link-text), anel de foco sólido do Button em volta da linha. Diferenças propositais do Aurora: borda border-field (a de lá fica abaixo de 3:1), subtexto em text-secondary e foco sólido em vez de tracejado. Seleção exclusiva, callbacks e navegação por setas seguem nativos.",
     "EXTENSÃO — helperText e helpText (props novas e opcionais; mudança de API não prevista no WIT 168090, aprovada por Vanz na definição da direção). REVISADO: o Radio passa a depender de HelperText, mas só para descrever a opção; a mensagem de erro continua sendo do grupo, como na decisão original.",
-    "AJUSTADO — medidas fixas trocadas por tokens: 44px vira botao-altura, borda de 2px vira 2x borda-espessura e o ponto de 10px vira metade de icone-medio. Nenhum token novo.",
+    "AJUSTADO — medidas fixas trocadas por tokens: 44px vira button-height, borda de 2px vira 2x border-width e o ponto de 10px vira metade de icon-size-md. Nenhum token novo.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos, Textos), Estrutural (raio-circular, foco-espessura, espaco-pp, icone-medio), Tipografia Estilo (texto-m)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Primárias, Bordas, Fundos, Textos), Estrutural (radius-full, focus-width, space-xs, icon-size-md), Tipografia Estilo (body-md)"
   }
 }

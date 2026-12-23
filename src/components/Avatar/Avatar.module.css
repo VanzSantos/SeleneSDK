@@ -5,23 +5,23 @@
 }
 
 .small {
-  width: var(--icone-grande);
-  height: var(--icone-grande);
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
 }
 
 .medium {
-  width: var(--icone-extra-grande);
-  height: var(--icone-extra-grande);
+  width: var(--icon-size-xl);
+  height: var(--icon-size-xl);
 }
 
 .large {
-  width: var(--espaco-xg);
-  height: var(--espaco-xg);
+  width: var(--space-2xl);
+  height: var(--space-2xl);
 }
 
 .xlarge {
-  width: var(--espaco-xgg);
-  height: var(--espaco-xgg);
+  width: var(--space-3xl);
+  height: var(--space-3xl);
 }
 
 .frame {
@@ -31,11 +31,11 @@
 }
 
 .circle {
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
 }
 
 .square {
-  border-radius: var(--raio-p);
+  border-radius: var(--radius-sm);
 }
 
 .image {
@@ -57,49 +57,49 @@
    neutral = cinza. Só tons que passam de 3:1 contra o fundo nos dois temas: o verde
    claro (secondary) do AuroraDS dava 1,2:1 no claro e 1,1:1 no escuro e foi removido. */
 .primary .fallback {
-  background: var(--acao-primaria);
-  color: var(--acao-primaria-texto);
+  background: var(--action-primary);
+  color: var(--action-primary-text);
 }
 
 .neutral .fallback {
-  /* fundo-secundario funciona no claro; no escuro ficou claro demais perto da
-     página e troca pra borda-inativo (ajuste a pedido do usuário, mantido). */
-  background: var(--fundo-secundario);
-  color: var(--texto-secundario);
+  /* surface-secondary funciona no claro; no escuro ficou claro demais perto da
+     página e troca pra border-disabled (ajuste a pedido do usuário, mantido). */
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
 }
 
 :root[data-theme="dark"] .neutral .fallback {
-  background: var(--borda-inativo);
-  color: var(--texto-primario);
+  background: var(--border-disabled);
+  color: var(--text-primary);
 }
 
 /* iniciais em negrito (como no AuroraDS), proporcionais ao tamanho */
 .small .fallback {
-  font-family: var(--texto-micro-forte-family);
-  font-size: var(--texto-micro-forte-size);
-  font-weight: var(--texto-micro-forte-weight);
-  line-height: var(--texto-micro-forte-line-height);
+  font-family: var(--caption-strong-family);
+  font-size: var(--caption-strong-size);
+  font-weight: var(--caption-strong-weight);
+  line-height: var(--caption-strong-line-height);
 }
 
 .medium .fallback {
-  font-family: var(--texto-p-forte-family);
-  font-size: var(--texto-p-forte-size);
-  font-weight: var(--texto-p-forte-weight);
-  line-height: var(--texto-p-forte-line-height);
+  font-family: var(--body-sm-strong-family);
+  font-size: var(--body-sm-strong-size);
+  font-weight: var(--body-sm-strong-weight);
+  line-height: var(--body-sm-strong-line-height);
 }
 
 .large .fallback {
-  font-family: var(--texto-m-forte-family);
-  font-size: var(--texto-m-forte-size);
-  font-weight: var(--texto-m-forte-weight);
-  line-height: var(--texto-m-forte-line-height);
+  font-family: var(--body-md-strong-family);
+  font-size: var(--body-md-strong-size);
+  font-weight: var(--body-md-strong-weight);
+  line-height: var(--body-md-strong-line-height);
 }
 
 .xlarge .fallback {
-  font-family: var(--texto-g-forte-family);
-  font-size: var(--texto-g-forte-size);
-  font-weight: var(--texto-g-forte-weight);
-  line-height: var(--texto-g-forte-line-height);
+  font-family: var(--body-lg-strong-family);
+  font-size: var(--body-lg-strong-size);
+  font-weight: var(--body-lg-strong-weight);
+  line-height: var(--body-lg-strong-line-height);
 }
 
 .statusDot {
@@ -107,13 +107,13 @@
   bottom: 0;
   right: 0;
   box-sizing: border-box;
-  border-radius: var(--raio-circular);
-  border: 2px solid var(--fundo-superficie);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--surface-default);
 }
 
 .small .statusDot {
-  width: var(--espaco-pp);
-  height: var(--espaco-pp);
+  width: var(--space-xs);
+  height: var(--space-xs);
 }
 
 .medium .statusDot {
@@ -132,13 +132,13 @@
 }
 
 .online {
-  background: var(--borda-sucesso);
+  background: var(--border-success);
 }
 
 .away {
-  background: var(--borda-aviso);
+  background: var(--border-warning);
 }
 
 .offline {
-  background: var(--borda-inativo);
+  background: var(--border-disabled);
 }

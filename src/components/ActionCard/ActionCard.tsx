@@ -12,9 +12,9 @@ export interface ActionCardStatus {
 }
 
 const ICON_TONE_COLOR: Record<ActionCardIconTone, string> = {
-  default: "var(--acao-primaria)",
-  destructive: "var(--acao-destrutiva)",
-  neutral: "var(--icone-secundario)",
+  default: "var(--action-primary)",
+  destructive: "var(--action-destructive)",
+  neutral: "var(--icon-secondary)",
 };
 
 export interface ActionCardProps {
@@ -104,12 +104,12 @@ export function ActionCard({
           <div className={styles.utilities}>
             {onInfo && (
               <button type="button" className={styles.utilityButton} onClick={onInfo} aria-label={`Mais informações sobre ${title}`}>
-                <Icon name="info" size="small" color="var(--icone-secundario)" decorative />
+                <Icon name="info" size="small" color="var(--icon-secondary)" decorative />
               </button>
             )}
             {onSettings && (
               <button type="button" className={styles.utilityButton} onClick={onSettings} aria-label={`Configurar ${title}`}>
-                <Icon name="gear" size="small" color="var(--icone-secundario)" decorative />
+                <Icon name="gear" size="small" color="var(--icon-secondary)" decorative />
               </button>
             )}
           </div>

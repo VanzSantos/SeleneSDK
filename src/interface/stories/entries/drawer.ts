@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "overlay",
   contractFile: "contratos/drawer.contract.json",
   dependencies: ["Icon"],
-  tokensSummary: ["semantic.fundo-superficie/sobreposicao", "semantic.borda-base", "structural.espaco-p/g/gg (padding, igual Modal/Card)", "type-style.texto-m-forte"],
+  tokensSummary: ["semantic.surface-default/sobreposicao", "semantic.border-default", "structural.space-sm/g/gg (padding, igual Modal/Card)", "type-style.body-md-strong"],
   description: "Painel deslizante da borda direita — reaproveita a base do Modal (<dialog>). modal=true bloqueia (showModal), modal=false fica persistente ao lado do conteúdo (show). Animação nativa via @starting-style.",
   code: `<Drawer open={aberto} onClose={() => setAberto(false)} title="Detalhes do item" size="medium">
   <p>Conteúdo do painel.</p>

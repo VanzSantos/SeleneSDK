@@ -22,7 +22,7 @@ export function CalendarDemo() {
     <div className={styles.cards}>
       <DemoCard title="Livre" description="Clique no rótulo do mês pra pular direto.">
         <Calendar value={data} onChange={setData} accessibleLabel="Data do evento" />
-        <p style={{ marginTop: 8, fontSize: 13, color: "var(--texto-secundario)" }}>
+        <p style={{ marginTop: 8, fontSize: 13, color: "var(--text-secondary)" }}>
           Selecionado: {data ?? "nenhuma"}
         </p>
       </DemoCard>
@@ -36,7 +36,7 @@ export function CalendarDemo() {
           disabledDate={(iso) => iso.endsWith("-15")}
           accessibleLabel="Data com restrições"
         />
-        <p style={{ marginTop: 8, fontSize: 13, color: "var(--texto-secundario)" }}>
+        <p style={{ marginTop: 8, fontSize: 13, color: "var(--text-secondary)" }}>
           Selecionado: {dataComLimites ?? "nenhuma"}
         </p>
       </DemoCard>

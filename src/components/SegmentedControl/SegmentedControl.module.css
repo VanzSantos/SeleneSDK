@@ -1,10 +1,10 @@
 .group {
   display: inline-flex;
-  padding: var(--espaco-xp);
-  background: var(--fundo-secundario);
-  border: var(--borda-espessura) solid var(--borda-campo);
-  border-radius: var(--raio-pp);
-  gap: var(--espaco-xp);
+  padding: var(--space-2xs);
+  background: var(--surface-secondary);
+  border: var(--border-width) solid var(--border-field);
+  border-radius: var(--radius-xs);
+  gap: var(--space-2xs);
 }
 
 .groupDisabled {
@@ -14,30 +14,30 @@
 .segment {
   display: flex;
   align-items: center;
-  gap: var(--espaco-xp);
-  padding: var(--espaco-xp) var(--espaco-pp);
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-xs);
   background: none;
   border: none;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
   cursor: pointer;
-  color: var(--texto-secundario);
-  font-family: var(--texto-rotulo-botao-family);
-  font-size: var(--texto-rotulo-botao-size);
-  font-weight: var(--texto-rotulo-botao-weight);
-  line-height: var(--texto-rotulo-botao-line-height);
+  color: var(--text-secondary);
+  font-family: var(--label-button-family);
+  font-size: var(--label-button-size);
+  font-weight: var(--label-button-weight);
+  line-height: var(--label-button-line-height);
 }
 
 .segment:disabled {
-  color: var(--texto-inativo);
+  color: var(--text-disabled);
   cursor: not-allowed;
 }
 
 .segment.selected {
-  background: var(--fundo-superficie);
-  color: var(--texto-primario);
+  background: var(--surface-default);
+  color: var(--text-primary);
 }
 
 .segment:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }

@@ -21,7 +21,7 @@ export function ErrorScreen({ embedded = false, code = 404, onGoHome }: ErrorScr
   return (
     <div className={embedded ? styles.pageEmbedded : styles.page}>
       <div className={styles.content}>
-        <Icon name="warning-circle" size="extraLarge" color="var(--icone-secundario)" decorative />
+        <Icon name="warning-circle" size="extraLarge" color="var(--icon-secondary)" decorative />
         <span className={styles.code}>{code}</span>
         <h1 className={styles.title}>{message.title}</h1>
         <p className={styles.description}>{message.description}</p>

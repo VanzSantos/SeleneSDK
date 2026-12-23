@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "action",
   contractFile: "contratos/filter-bar.contract.json",
   dependencies: ["TextField", "Chip"],
-  tokensSummary: ["semantic.acao-link-texto ('Limpar tudo')", "semantic.borda-base", "structural.espaco-p/m"],
+  tokensSummary: ["semantic.action-link-text ('Limpar tudo')", "semantic.border-default", "structural.space-sm/m"],
   description: "Busca opcional + slot livre de filtros (Select, DatePicker, SegmentedControl, etc.) + resumo dos filtros ativos via Chip removível. Só apresentação — não filtra dados sozinha.",
   code: `<FilterBar
   searchValue={busca} onSearchChange={setBusca}

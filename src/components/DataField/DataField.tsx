@@ -12,7 +12,7 @@ export function DataField({ label, value, icon }: DataFieldProps) {
     <div className={styles.field}>
       <span className={styles.label}>{label}</span>
       <span className={styles.value}>
-        {icon && <Icon name={icon} size="small" color="var(--icone-secundario)" decorative />}
+        {icon && <Icon name={icon} size="small" color="var(--icon-secondary)" decorative />}
         {value}
       </span>
     </div>

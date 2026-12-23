@@ -60,7 +60,7 @@ export function Radio({ checked, label, value, name, state = "default", helperTe
       {helpText && (
         <Tooltip text={helpText}>
           <button type="button" className={styles.help} aria-label={`Ajuda: ${label}`}>
-            <Icon name="info" size="medium" color="var(--icone-secundario)" />
+            <Icon name="info" size="medium" color="var(--icon-secondary)" />
           </button>
         </Tooltip>
       )}

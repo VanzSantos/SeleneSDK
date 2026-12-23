@@ -71,30 +71,30 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-invertido"
+      "semantic.surface-inverse"
     ],
     "text": [
-      "semantic.texto-invertido"
+      "semantic.text-inverse"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.radius-xs"
     ],
     "shadow": [
-      "structural.sombra-p"
+      "structural.shadow-sm"
     ],
     "typography": [
-      "type-style.texto-p"
+      "type-style.body-sm"
     ],
     "spacing": [
-      "structural.espaco-m",
-      "structural.espaco-pp",
-      "structural.espaco-xp"
+      "structural.space-md",
+      "structural.space-xs",
+      "structural.space-2xs"
     ],
     "border": [
-      "semantic.borda-campo"
+      "semantic.border-field"
     ],
     "complementares": [
-      "structural.borda-espessura"
+      "structural.border-width"
     ]
   },
   "a11y": {
@@ -105,7 +105,7 @@
     "keyboard": [
       "Esc fecha o balão quando aberto"
     ],
-    "contrastMin": "WCAG AA — texto-invertido sobre fundo-invertido já dá contraste alto",
+    "contrastMin": "WCAG AA — text-inverse sobre surface-inverse já dá contraste alto",
     "notes": "Os TRÊS gatilhos de abertura são obrigatórios, não opcionais: hover (mouse), foco (teclado) e toque. Hover não existe em telas de toque; foco é o que torna a dica acessível via teclado. Requisito central do componente, especialmente crítico para o público 60+."
   },
   "events": {
@@ -130,14 +130,14 @@
     "Motor de posicionamento: @floating-ui/react — resolve auto-ajuste (flip), manter na viewport (shift) e a seta (arrow), funciona em web e não antecipa a decisão em aberto de base de componentes.",
     "role='tooltip' adicionado (padrão WAI-ARIA) mesmo sem estar explícito no contrato original.",
     "children clonado via cloneElement (não getElementById, que não existe em React Native) — funciona nas duas plataformas.",
-    "AJUSTADO a pedido do usuário — fundo-invertido (usado como bg do balão) foi neutralizado no token (era azul-ardósia). Como fundo-invertido não muda de valor entre temas por design, no modo escuro ele fica próximo do tom da própria página — adicionado box-shadow (structural.sombra-p) só pra manter o tooltip lendo como algo flutuando por cima, já que a diferença de cor sozinha deixou de bastar pra separação visual nesse tema.",
+    "AJUSTADO a pedido do usuário — surface-inverse (usado como bg do balão) foi neutralizado no token (era azul-ardósia). Como surface-inverse não muda de valor entre temas por design, no modo escuro ele fica próximo do tom da própria página — adicionado box-shadow (structural.shadow-sm) só pra manter o tooltip lendo como algo flutuando por cima, já que a diferença de cor sozinha deixou de bastar pra separação visual nesse tema.",
     "AJUSTADO (aproximação ao AuroraDS, AB#168096) — o balão do Aurora (fundo escuro, seta, sombra, raio pequeno, quatro posições) já era o do Selene; o frame do Aurora só traz posição (cima, baixo, esquerda, direita) e estados enable e hover, e a nota de uso 'recomendado para ações com processamento acima de 1 segundo'. As mudanças abaixo são de comportamento e robustez, não de aparência.",
     "ADOTADO — o balão é renderizado num portal (FloatingPortal, no fim do body). Antes ele ficava no mesmo lugar do gatilho e era cortado por qualquer ancestral com overflow: hidden ou criava problema de empilhamento. A correção veio do protótipo de gráficos (branch local prototipo/graficos-nivo), onde o balão era cortado; a demo 'Dentro de um contêiner que corta o conteúdo' prova o caso. Tokens e estilo não mudam: o tema vem do <html>.",
     "ADOTADO — hover conforme WCAG 1.4.13: o ponteiro pode ir do gatilho até o balão sem ele fechar (safePolygon), e o balão fecha com Esc (já fechava). Abertura com 150ms de atraso no hover, para não piscar quando o ponteiro só cruza a tela; foco por teclado e toque abrem na hora.",
-    "ADOTADO — largura flexível: width max-content com máximo de 240px limitado à tela (min(240px, 100vw - 2×espaco-m)), então texto curto não vira uma caixa larga e texto longo quebra ao chegar no máximo. O 240px continua um valor fixo no CSS (não há token de largura de balão).",
+    "ADOTADO — largura flexível: width max-content com máximo de 240px limitado à tela (min(240px, 100vw - 2×space-md)), então texto curto não vira uma caixa larga e texto longo quebra ao chegar no máximo. O 240px continua um valor fixo no CSS (não há token de largura de balão).",
     "ADOTADO — entrada com fade de 120ms; desligada com prefers-reduced-motion.",
-    "MANTIDO — tipografia texto-p (14px). O balão do Aurora usa um texto menor, mas o SDK tem o perfil sênior (45+) e 12px num balão que aparece por tempo curto seria uma perda de legibilidade sem ganho.",
-    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — conferido no tema escuro: o balão (fundo-invertido, #111) dá 1,1:1 contra o fundo da página e a forma desaparece, sobrando só o texto (que dá 18:1). No escuro ganha contorno de 1px em borda-campo (4,8:1) no balão e na seta. No claro nada muda (balão escuro sobre fundo claro).",
+    "MANTIDO — tipografia body-sm (14px). O balão do Aurora usa um texto menor, mas o SDK tem o perfil sênior (45+) e 12px num balão que aparece por tempo curto seria uma perda de legibilidade sem ganho.",
+    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — conferido no tema escuro: o balão (surface-inverse, #111) dá 1,1:1 contra o fundo da página e a forma desaparece, sobrando só o texto (que dá 18:1). No escuro ganha contorno de 1px em border-field (4,8:1) no balão e na seta. No claro nada muda (balão escuro sobre fundo claro).",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
     "2026-12-22 — EXTENSÃO — prop followCursor, para os gráficos: o balão acompanha o ponteiro; no foco por teclado continua preso ao elemento. Contrapartida: com followCursor o ponteiro não entra no balão (WCAG 1.4.13); o mesmo dado está na tabela do gráfico.",
@@ -145,6 +145,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (fundo-invertido, texto-invertido), Estrutural (raio-pp, sombra-p), Tipografia Estilo (texto-p)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (surface-inverse, text-inverse), Estrutural (radius-xs, shadow-sm), Tipografia Estilo (body-sm)"
   }
 }

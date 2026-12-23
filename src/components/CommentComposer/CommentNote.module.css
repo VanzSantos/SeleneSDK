@@ -1,21 +1,21 @@
 .note {
   display: flex;
   align-items: flex-start;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   width: 100%;
   box-sizing: border-box;
-  padding: var(--espaco-p);
-  background: var(--fundo-secundario);
-  border-radius: var(--raio-pp);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  line-height: var(--texto-p-line-height);
+  padding: var(--space-sm);
+  background: var(--surface-secondary);
+  border-radius: var(--radius-xs);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  line-height: var(--body-sm-line-height);
 }
 
 .body {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   min-width: 0;
   flex: 1;
 }
@@ -25,20 +25,20 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
 }
 
 .author {
-  color: var(--texto-primario);
+  color: var(--text-primary);
 }
 
 .when {
-  color: var(--texto-secundario);
-  font-size: var(--texto-micro-size);
+  color: var(--text-secondary);
+  font-size: var(--caption-size);
 }
 
 .text {
   margin: 0;
-  color: var(--texto-primario);
+  color: var(--text-primary);
   overflow-wrap: anywhere;
 }

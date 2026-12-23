@@ -8,7 +8,7 @@
   "whenNotToUse": "Selecionar data (isso é DatePicker); selecionar data E hora juntas (isso é DateTimePicker, que reaproveita DatePicker + TimePicker); granularidade de segundos (fora de escopo desta v1 — ver decisions).",
   "anatomy": [
     "Campo único — FieldLabel opcional + trigger com Icon 'clock' à esquerda (opcional, ver showIcon) + <input type='text'> com máscara automática 'HH:MM' (só dígitos aceitos, separador ':' inserido sozinho) + Icon caret-down decorativo à direita (só quando showPicker) + HelperText opcional",
-    "Popover (via @floating-ui, FloatingPortal, só quando showPicker=true) ancorado no campo — duas colunas roláveis lado a lado: Hora (00–23) e Minuto (00–59, incrementado por step), cada uma com um cabeçalho fixo (texto 'Hora'/'Min', texto-micro-forte, fundo levemente diferenciado) e opções em botões circulares (raio-circular); a opção selecionada vira um chip preenchido (semantic.acao-primaria); popover com borda + sombra (structural.sombra-p) pra elevação visual consistente com os outros popovers do harness; selecionar aqui também preenche o campo de texto",
+    "Popover (via @floating-ui, FloatingPortal, só quando showPicker=true) ancorado no campo — duas colunas roláveis lado a lado: Hora (00–23) e Minuto (00–59, incrementado por step), cada uma com um cabeçalho fixo (texto 'Hora'/'Min', caption-strong, fundo levemente diferenciado) e opções em botões circulares (radius-full); a opção selecionada vira um chip preenchido (semantic.action-primary); popover com borda + sombra (structural.shadow-sm) pra elevação visual consistente com os outros popovers do harness; selecionar aqui também preenche o campo de texto",
     "Modo range — dois campos independentes (Início/Fim), cada um com seu próprio campo+popover, mesmo padrão do DatePicker"
   ],
   "dependencies": [
@@ -153,61 +153,61 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.acao-primaria",
-      "semantic.fundo-campo"
+      "semantic.surface-default",
+      "semantic.surface-secondary",
+      "semantic.action-primary",
+      "semantic.surface-field"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-erro",
-      "semantic.borda-inativo",
-      "semantic.borda-foco",
-      "semantic.borda-campo"
+      "semantic.border-default",
+      "semantic.border-error",
+      "semantic.border-disabled",
+      "semantic.border-focus",
+      "semantic.border-field"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario",
-      "semantic.texto-placeholder",
-      "semantic.texto-inativo",
-      "semantic.acao-primaria-texto"
+      "semantic.text-primary",
+      "semantic.text-secondary",
+      "semantic.text-placeholder",
+      "semantic.text-disabled",
+      "semantic.action-primary-text"
     ],
     "iconColor": [
-      "semantic.icone-secundario",
-      "semantic.icone-inativo"
+      "semantic.icon-secondary",
+      "semantic.icon-disabled"
     ],
     "radius": [
-      "structural.raio-pp",
-      "structural.raio-p",
-      "structural.raio-circular"
+      "structural.radius-xs",
+      "structural.radius-sm",
+      "structural.radius-full"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-m"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-md"
     ],
     "typography": [
-      "type-style.texto-m",
-      "type-style.texto-p",
-      "type-style.texto-micro-forte"
+      "type-style.body-md",
+      "type-style.body-sm",
+      "type-style.caption-strong"
     ],
     "shadow": [
-      "structural.sombra-p"
+      "structural.shadow-sm"
     ],
     "icon": [
-      "semantic.icone-erro"
+      "semantic.icon-error"
     ],
     "complementares": [
-      "structural.botao-altura",
-      "structural.borda-espessura",
-      "type-style.texto-rotulo-botao",
-      "structural.controle-medio",
-      "structural.foco-deslocamento",
-      "structural.peso-negrito"
+      "structural.button-height",
+      "structural.border-width",
+      "type-style.label-button",
+      "structural.control-medium",
+      "structural.focus-offset",
+      "structural.font-weight-bold"
     ]
   },
   "a11y": {
@@ -264,11 +264,11 @@
     "AJUSTADO a pedido do usuário — campo passou de <button> (só seleção pelas colunas) pra <input type='text'> com máscara automática 'HH:MM', mesma técnica e racional já aplicados no DatePicker: só dígitos aceitos, separador ':' inserido sozinho, sem ambiguidade de formato. Validação só considera o horário completo (4 dígitos): hora 0-23, minuto 0-59, dentro de minTime/maxTime — value só muda quando os 4 dígitos formam um horário válido. Blur com texto incompleto/inválido/fora do intervalo reverte pro último value confirmado.",
     "BUG REAL corrigido em teste no navegador (mesma causa raiz do DatePicker) — onChange/onBlur do input eram sobrescritos silenciosamente pelo spread de getReferenceProps() do floating-ui (que também define seus próprios onChange/onBlur), porque vinham ANTES do spread no JSX. Corrigido passando os handlers como argumento — getReferenceProps({ onChange, onBlur }) — que compõe em vez de sobrescrever.",
     "AJUSTADO a pedido do usuário — nova prop 'showPicker' (default true), mesma implementação e racional do DatePicker: hooks useClick/useFocus/useDismiss do floating-ui desabilitados via { enabled: showPicker } quando false, ícone caret-down e aria-haspopup/aria-expanded somem, digitação com máscara continua funcionando normalmente. Cobre o caso de um campo de horário só-digitação, sem o overhead das colunas de seleção.",
-    "AJUSTADO a pedido do usuário — popover visualmente refeito: cada coluna ganhou um cabeçalho fixo ('Hora'/'Min', texto-micro-forte, fundo semantic.fundo-secundario, separado por borda) pra deixar claro o que cada coluna representa sem depender só do aria-label; as opções passaram de retângulos finos ocupando a largura toda pra círculos de 40px centralizados (raio-circular), mais parecidos com o padrão visual de um relógio/seletor de hora e com alvo de clique mais confortável; o popover ganhou box-shadow (structural.sombra-p) além da borda que já tinha. Motivo: o layout anterior (colunas estreitas, sem cabeçalho, sem sombra) lia como uma lista crua em vez de um componente de seleção — o usuário classificou como 'esteticamente feinho'.",
-    "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.fundo-superficie pra semantic.fundo-campo (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro fundo-campo é idêntico a fundo-superficie (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (fundo-campo um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
+    "AJUSTADO a pedido do usuário — popover visualmente refeito: cada coluna ganhou um cabeçalho fixo ('Hora'/'Min', caption-strong, fundo semantic.surface-secondary, separado por borda) pra deixar claro o que cada coluna representa sem depender só do aria-label; as opções passaram de retângulos finos ocupando a largura toda pra círculos de 40px centralizados (radius-full), mais parecidos com o padrão visual de um relógio/seletor de hora e com alvo de clique mais confortável; o popover ganhou box-shadow (structural.shadow-sm) além da borda que já tinha. Motivo: o layout anterior (colunas estreitas, sem cabeçalho, sem sombra) lia como uma lista crua em vez de um componente de seleção — o usuário classificou como 'esteticamente feinho'.",
+    "AJUSTADO a pedido do usuário — fundo do campo trocado de semantic.surface-default pra semantic.surface-field (token novo): 'o fundo dos inputs de forma geral, devem ser levemente mais escuros que a cor de fundo da página onde estão, para destacar melhor'. No modo claro surface-field é idêntico a surface-default (sem mudança visual, branco com borda já bastava) — só no modo escuro os dois valores divergem (surface-field um degrau mais escuro que a página), porque era só ali que o campo ficava indistinguível da própria página por trás.",
     "AJUSTADO a pedido do usuário — novo Icon 'clock' fixo à esquerda do trigger (registro fechado do Icon ganhou esse nome, Phosphor Clock), com nova prop showIcon (default true) pra permitir escondê-lo. Antes o TimePicker não tinha ícone nenhum à esquerda (só o caret-down à direita) — mesmo pedido de uma vez pros três pickers de data/hora do harness (ver decisions do DatePicker), pra dar a mesma pista visual 'isso é um campo de horário' que o DatePicker já tinha, mas de forma opcional desde o início.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
-    "ADOTADO (aproximação ao AuroraDS, Horário) — hover da opção em verde claro (12% de acao-primaria); a opção selecionada já era uma pílula verde escura com texto claro, como no Aurora.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava border-default, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a border-field, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). border-default continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "ADOTADO (aproximação ao AuroraDS, Horário) — hover da opção em verde claro (12% de action-primary); a opção selecionada já era uma pílula verde escura com texto claro, como no Aurora.",
     "NÃO ADOTADO — mostrador grande do horário no topo (0 : 00 : 00 em verde): fica como proposta, pois exige um novo bloco de cabeçalho.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-17 — cabeçalho das colunas com a mesma altura e aparência do cabeçalho do DatePicker (sem caixa alta nem fundo cinza).",
@@ -282,6 +282,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (raio-pp, raio-p, raio-circular, foco-espessura, espaco-xp/pp/p/m, sombra-p), Tipografia Estilo (texto-m, texto-p, texto-micro-forte)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (radius-xs, radius-sm, radius-full, focus-width, space-2xs/pp/p/m, shadow-sm), Tipografia Estilo (body-md, body-sm, caption-strong)"
   }
 }

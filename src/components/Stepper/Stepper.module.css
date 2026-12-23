@@ -27,7 +27,7 @@
 }
 
 .list.listInline {
-  gap: var(--espaco-g);
+  gap: var(--space-lg);
   flex-wrap: wrap;
 }
 
@@ -38,7 +38,7 @@
 
 .itemVertical {
   width: 100%;
-  padding-bottom: var(--espaco-g);
+  padding-bottom: var(--space-lg);
 }
 
 .itemVertical:last-child {
@@ -51,8 +51,8 @@
   left: calc(-50% + 24px);
   right: calc(50% + 24px);
   height: 2px;
-  border-radius: var(--raio-circular);
-  background: var(--borda-base);
+  border-radius: var(--radius-full);
+  background: var(--border-default);
 }
 
 .connectorVertical {
@@ -61,12 +61,12 @@
   bottom: 8px;
   left: 15px;
   width: 2px;
-  border-radius: var(--raio-circular);
-  background: var(--borda-base);
+  border-radius: var(--radius-full);
+  background: var(--border-default);
 }
 
 .connectorDone {
-  background: var(--acao-primaria);
+  background: var(--action-primary);
 }
 
 .step {
@@ -79,27 +79,27 @@
 
 /* alvo mínimo do passo clicável */
 button.step {
-  min-height: var(--alvo-minimo);
+  min-height: var(--target-min);
 }
 
 .stepInline {
   flex-direction: row;
   align-items: flex-start;
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
   text-align: left;
 }
 
 .stepStacked {
   flex-direction: column;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   text-align: center;
   width: 100%;
 }
 
 button.step {
   cursor: pointer;
-  border-radius: var(--raio-pp);
+  border-radius: var(--radius-xs);
 }
 
 button.step:hover .label {
@@ -107,8 +107,8 @@ button.step:hover .label {
 }
 
 .step:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 /* Marcador preenchido (referência Material UI): pendente = cinza, atual = verde com halo,
@@ -118,31 +118,31 @@ button.step:hover .label {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--icone-extra-grande);
-  height: var(--icone-extra-grande);
-  border-radius: var(--raio-circular);
-  background: var(--fundo-secundario);
-  color: var(--texto-secundario);
-  font-family: var(--texto-rotulo-botao-family);
-  font-size: var(--texto-rotulo-botao-size);
-  font-weight: var(--texto-rotulo-botao-weight);
+  width: var(--icon-size-xl);
+  height: var(--icon-size-xl);
+  border-radius: var(--radius-full);
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-family: var(--label-button-family);
+  font-size: var(--label-button-size);
+  font-weight: var(--label-button-weight);
 }
 
 .marker.current {
-  background: var(--acao-primaria);
-  color: var(--acao-primaria-texto);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acao-primaria) 20%, transparent);
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--action-primary) 20%, transparent);
 }
 
 .marker.completed {
-  background: var(--acao-primaria);
-  color: var(--acao-primaria-texto);
+  background: var(--action-primary);
+  color: var(--action-primary-text);
 }
 
 .texts {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   min-width: 0;
   overflow-wrap: anywhere;
   /* alinha a 1ª linha do texto com o centro do marcador (32px) */
@@ -156,28 +156,28 @@ button.step:hover .label {
 }
 
 .label {
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  font-weight: var(--peso-medio);
-  line-height: var(--texto-p-line-height);
-  color: var(--texto-secundario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--body-sm-line-height);
+  color: var(--text-secondary);
 }
 
 .step[aria-current="step"] .label,
 .step:has(.completed) .label {
-  color: var(--texto-primario);
+  color: var(--text-primary);
 }
 
 .step[aria-current="step"] .label {
-  font-weight: var(--peso-negrito);
+  font-weight: var(--font-weight-bold);
 }
 
 .description {
-  font-family: var(--texto-micro-family);
-  font-size: var(--texto-micro-size);
-  font-weight: var(--texto-micro-weight);
-  line-height: var(--texto-micro-line-height);
-  color: var(--texto-secundario);
+  font-family: var(--caption-family);
+  font-size: var(--caption-size);
+  font-weight: var(--caption-weight);
+  line-height: var(--caption-line-height);
+  color: var(--text-secondary);
 }
 
 /* Texto só pra leitor de tela (estado da etapa, anexado ao nome acessível do botão). */
@@ -196,7 +196,7 @@ button.step:hover .label {
 /* minimal: vertical sem número/ícone — bolinha pequena + linha fina (referência: changelog do GitHub). */
 .itemMinimal {
   width: 100%;
-  padding-bottom: var(--espaco-m);
+  padding-bottom: var(--space-md);
 }
 
 .itemMinimal:last-child {
@@ -204,24 +204,24 @@ button.step:hover .label {
 }
 
 .itemMinimal .step {
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
 }
 
 .markerMinimal {
   width: 10px;
   height: 10px;
   margin: 7px 11px 0;
-  background: var(--icone-secundario);
+  background: var(--icon-secondary);
   box-shadow: none;
 }
 
 .markerMinimal.completed {
-  background: var(--acao-primaria);
+  background: var(--action-primary);
 }
 
 .markerMinimal.current {
-  background: var(--acao-primaria);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acao-primaria) 20%, transparent);
+  background: var(--action-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--action-primary) 20%, transparent);
 }
 
 .itemMinimal .texts {
@@ -237,7 +237,7 @@ button.step:hover .label {
 
 /* bars: só segmentos de progresso (sem marcador nem texto visível). Texto fica só pra leitor de tela. */
 .list.listBars {
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
 }
 
 .itemBars {
@@ -246,20 +246,20 @@ button.step:hover .label {
 
 .stepBars {
   width: 100%;
-  padding: var(--espaco-pp) 0;
+  padding: var(--space-xs) 0;
 }
 
 .bar {
   display: block;
   width: 100%;
   height: 6px;
-  border-radius: var(--raio-circular);
-  background: var(--borda-base);
+  border-radius: var(--radius-full);
+  background: var(--border-default);
 }
 
 .bar_completed,
 .bar_current {
-  background: var(--acao-primaria);
+  background: var(--action-primary);
 }
 
 /* compact (responsivo): só a etapa atual mostra o texto; as demais ficam só com o marcador. */
@@ -280,7 +280,7 @@ button.step:hover .label {
 .stepCompact {
   flex-direction: row;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   min-width: 0;
   text-align: left;
 }
@@ -297,11 +297,11 @@ button.step:hover .label {
 
 .connectorCompact {
   flex: 1 1 16px;
-  min-width: var(--espaco-m);
+  min-width: var(--space-md);
   height: 2px;
-  margin: 0 var(--espaco-pp);
-  border-radius: var(--raio-circular);
-  background: var(--borda-base);
+  margin: 0 var(--space-xs);
+  border-radius: var(--radius-full);
+  background: var(--border-default);
 }
 
 /* bars + showTitle: título da etapa atual abaixo das barras (título da seção). */
@@ -309,30 +309,30 @@ button.step:hover .label {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--espaco-p);
-  margin-top: var(--espaco-p);
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
 }
 
 .barsTitleText {
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-m-size);
-  font-weight: var(--peso-negrito);
-  line-height: var(--texto-m-line-height);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-md-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--body-md-line-height);
 }
 
 .barsTitleGroup {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   min-width: 0;
 }
 
 .barsCount {
   margin-left: auto;
   flex-shrink: 0;
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  line-height: var(--texto-m-line-height);
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  line-height: var(--body-md-line-height);
 }

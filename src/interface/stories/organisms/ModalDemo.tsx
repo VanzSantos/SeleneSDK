@@ -82,7 +82,7 @@ export function ModalDemo() {
           title="Padding compacto"
           padding="small"
         >
-          <p style={{ margin: 0 }}>espaco-p (12px) — mesmo valor de Card padding=&quot;small&quot;.</p>
+          <p style={{ margin: 0 }}>space-sm (12px) — mesmo valor de Card padding=&quot;small&quot;.</p>
         </Modal>
         <Modal
           open={paddingMedium}
@@ -90,7 +90,7 @@ export function ModalDemo() {
           title="Padding médio"
           padding="medium"
         >
-          <p style={{ margin: 0 }}>espaco-g (24px) — mesmo valor de Card padding=&quot;medium&quot;.</p>
+          <p style={{ margin: 0 }}>space-lg (24px) — mesmo valor de Card padding=&quot;medium&quot;.</p>
         </Modal>
       </DemoCard>
 

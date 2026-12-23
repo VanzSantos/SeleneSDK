@@ -19,7 +19,7 @@ export function OtpDemo() {
           onComplete={setUltimaConfirmacao}
           helperText="Enviamos um código de 6 dígitos por SMS."
         />
-        {ultimaConfirmacao && <p style={{ fontSize: 13, color: "var(--texto-secundario)" }}>onComplete disparado com: {ultimaConfirmacao}</p>}
+        {ultimaConfirmacao && <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>onComplete disparado com: {ultimaConfirmacao}</p>}
       </DemoCard>
 
       <DemoCard title="4 dígitos, já preenchido">

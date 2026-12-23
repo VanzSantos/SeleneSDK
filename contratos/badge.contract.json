@@ -7,7 +7,7 @@
   "whenToUse": "Marcar o status de um item numa lista/tabela (ex.: 'Pendente', 'Ativo'), categorizar algo sem status real (ex.: 'Beta', 'Novo'), mostrar uma contagem pequena (ex.: notificações não lidas), ou aplicar um rótulo neutro/de contexto (variantes neutral/white/dark) sobre superfícies claras, cinzas ou escuras.",
   "whenNotToUse": "Mensagem de página/formulário inteiro com uma ação associada (isso é Alert); elemento clicável/removível (isso seria um Chip, fora deste harness ainda); texto longo (Badge é rótulo curto, não frase).",
   "anatomy": [
-    "Cápsula (fundo, borda, raio-circular); contador de um dígito é círculo",
+    "Cápsula (fundo, borda, radius-full); contador de um dígito é círculo",
     "Ícone decorativo opcional (esquerda, só com label — ver forbidden)",
     "Texto — label curto OU contador numérico, nunca os dois (ver forbidden); com dot não há texto visível, só a bolinha",
     "Texto de apoio só para leitor de tela: 'mais de N' quando o contador passa de max, ou o label/contagem quando dot",
@@ -107,86 +107,86 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-erro-forte",
-      "semantic.fundo-sucesso-forte",
-      "semantic.fundo-info-forte",
-      "semantic.borda-aviso",
-      "semantic.acao-destrutiva-pressionada",
-      "semantic.borda-apoio-3",
-      "semantic.fundo-apoio-1-forte",
-      "semantic.fundo-apoio-2-forte",
-      "semantic.fundo-secundario",
-      "semantic.fundo-superficie",
-      "semantic.fundo-invertido",
-      "semantic.fundo-erro",
-      "semantic.fundo-sucesso",
-      "semantic.fundo-aviso",
-      "semantic.fundo-info",
-      "semantic.fundo-apoio-1",
-      "semantic.fundo-apoio-2",
-      "semantic.fundo-apoio-3"
+      "semantic.surface-error-strong",
+      "semantic.surface-success-strong",
+      "semantic.surface-info-strong",
+      "semantic.border-warning",
+      "semantic.action-destructive-pressed",
+      "semantic.border-accent-3",
+      "semantic.surface-accent-1-strong",
+      "semantic.surface-accent-2-strong",
+      "semantic.surface-secondary",
+      "semantic.surface-default",
+      "semantic.surface-inverse",
+      "semantic.surface-error",
+      "semantic.surface-success",
+      "semantic.surface-warning",
+      "semantic.surface-info",
+      "semantic.surface-accent-1",
+      "semantic.surface-accent-2",
+      "semantic.surface-accent-3"
     ],
     "border": [
-      "semantic.fundo-erro-forte",
-      "semantic.fundo-sucesso-forte",
-      "semantic.fundo-info-forte",
-      "semantic.borda-aviso",
-      "semantic.acao-destrutiva-pressionada",
-      "semantic.borda-apoio-3",
-      "semantic.fundo-apoio-1-forte",
-      "semantic.fundo-apoio-2-forte",
-      "semantic.borda-base",
-      "semantic.fundo-invertido",
-      "semantic.fundo-erro",
-      "semantic.fundo-sucesso",
-      "semantic.fundo-aviso",
-      "semantic.fundo-info",
-      "semantic.fundo-apoio-1",
-      "semantic.fundo-apoio-2",
-      "semantic.fundo-apoio-3",
-      "semantic.fundo-superficie",
-      "semantic.texto-aviso",
-      "semantic.borda-erro"
+      "semantic.surface-error-strong",
+      "semantic.surface-success-strong",
+      "semantic.surface-info-strong",
+      "semantic.border-warning",
+      "semantic.action-destructive-pressed",
+      "semantic.border-accent-3",
+      "semantic.surface-accent-1-strong",
+      "semantic.surface-accent-2-strong",
+      "semantic.border-default",
+      "semantic.surface-inverse",
+      "semantic.surface-error",
+      "semantic.surface-success",
+      "semantic.surface-warning",
+      "semantic.surface-info",
+      "semantic.surface-accent-1",
+      "semantic.surface-accent-2",
+      "semantic.surface-accent-3",
+      "semantic.surface-default",
+      "semantic.text-warning",
+      "semantic.border-error"
     ],
     "text": [
-      "semantic.texto-invertido",
-      "semantic.texto-escuro-fixo",
-      "semantic.texto-secundario",
-      "semantic.texto-primario",
-      "semantic.texto-erro",
-      "semantic.texto-sucesso",
-      "semantic.texto-aviso",
-      "semantic.texto-info",
-      "semantic.texto-apoio-1",
-      "semantic.texto-apoio-2",
-      "semantic.texto-apoio-3"
+      "semantic.text-inverse",
+      "semantic.text-fixed-dark",
+      "semantic.text-secondary",
+      "semantic.text-primary",
+      "semantic.text-error",
+      "semantic.text-success",
+      "semantic.text-warning",
+      "semantic.text-info",
+      "semantic.text-accent-1",
+      "semantic.text-accent-2",
+      "semantic.text-accent-3"
     ],
     "iconColor": [
       "currentColor"
     ],
     "iconSize": [
-      "structural.icone-pequeno"
+      "structural.icon-size-sm"
     ],
     "radius": [
-      "structural.raio-circular"
+      "structural.radius-full"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp"
+      "structural.space-2xs",
+      "structural.space-xs"
     ],
     "typography": [
-      "type-style.texto-micro-forte"
+      "type-style.caption-strong"
     ],
     "ring": [
-      "semantic.fundo-superficie",
-      "structural.borda-espessura"
+      "semantic.surface-default",
+      "structural.border-width"
     ],
     "dotSize": [
-      "structural.icone-pequeno"
+      "structural.icon-size-sm"
     ]
   },
   "variantTokenMap": {
-    "note": "MUDANÇA DE MODELO (decisão do usuário, ver decisions): fundo sólido usa o tom que ANTES era só o texto (semantic.texto-X, o tom 700/mais escuro de cada família Sinalização) — não existe uma família 'fundo forte' própria no Figma pra status, e reaproveitar texto-X foi a forma de bater a meta de contraste com texto branco por cima. accent1/2/3 NÃO seguem a numeração 'apoio-N' do Figma: accent1 é kiwi (usa o sufixo 'apoio-3', que teve que ser criado agora — a Figma só tinha apoio-1/apoio-2 até este componente), accent2 é roxo (sufixo 'apoio-1', já existia), accent3 é laranja (sufixo 'apoio-2', já existia). Essa inversão de número existe porque kiwi foi pedido DEPOIS que roxo/laranja já estavam numerados como apoio-1/apoio-2 no Figma — renumerar os tokens do Figma pra bater com a ordem do Badge quebraria a fonte da verdade; o Badge documenta o desencontro aqui em vez de esconder.",
+    "note": "MUDANÇA DE MODELO (decisão do usuário, ver decisions): fundo sólido usa o tom que ANTES era só o texto (semantic.text-X, o tom 700/mais escuro de cada família Sinalização) — não existe uma família 'fundo forte' própria no Figma pra status, e reaproveitar text-X foi a forma de bater a meta de contraste com texto branco por cima. accent1/2/3 NÃO seguem a numeração 'apoio-N' do Figma: accent1 é kiwi (usa o sufixo 'apoio-3', que teve que ser criado agora — a Figma só tinha apoio-1/apoio-2 até este componente), accent2 é roxo (sufixo 'apoio-1', já existia), accent3 é laranja (sufixo 'apoio-2', já existia). Essa inversão de número existe porque kiwi foi pedido DEPOIS que roxo/laranja já estavam numerados como apoio-1/apoio-2 no Figma — renumerar os tokens do Figma pra bater com a ordem do Badge quebraria a fonte da verdade; o Badge documenta o desencontro aqui em vez de esconder.",
     "info": "info",
     "success": "sucesso",
     "warning": "aviso",
@@ -199,8 +199,8 @@
     "role": "nenhuma — Badge é um <span> inline, lido normalmente como parte do texto ao redor (não é um alerta nem precisa de aria-live). Quando usado em position (modo 'anexado'), continua sem role própria; se o número sozinho não for compreensível fora de contexto (ex.: um ponto/contador solto no canto de um Avatar), é responsabilidade de quem consome fornecer o contexto (ex.: aria-label no elemento que engloba Avatar+Badge), não do Badge inventar um texto genérico.",
     "requiredAria": [],
     "keyboard": [],
-    "contrastMin": "AAA (7:1) como meta pro texto branco contra o fundo sólido de cada variant — atingido em info (7.35), error (5.18, ver nota abaixo), critical (11.42, o maior das variantes coloridas), accent2/roxo (7.13 com fundo-apoio-1-forte/Roxo-600). success (5.56) e accent3/laranja (4.80 com fundo-apoio-2-forte/Laranja-600, o mais apertado das 3 variantes de cor) ficam em AA, não AAA. warning e accent1/kiwi são as únicas exceções que não usam texto branco: warning usa semantic.borda-aviso (Amarelo-500) + texto-primario (preto); accent1/kiwi usa semantic.borda-apoio-3 (Kiwi-500) + texto-primario (preto, 8.38:1) — kiwi-500 com texto branco cai pra 2.02:1, bem abaixo do mínimo. neutral/white seguem a régua AA já usada em HelperText (6.87/6.87, cinza sobre cinza-claro/branco); dark (texto-invertido sobre fundo-invertido) é o par de maior contraste do harness.",
-    "notes": "Texto em texto-micro-forte (12px, negrito) é o menor do harness — decisão já registrada e aceita antes desta mudança de modelo (ver histórico); o fundo sólido + negrito compensa ainda mais a legibilidade em relação ao modelo anterior (fundo claro + texto colorido). Ícone (quando presente) é sempre decorative=true (aria-hidden) — o texto do label já comunica o status/categoria por escrito, o ícone é reforço visual redundante, mesmo racional já usado em Alert/Timeline de nunca depender só de cor/ícone pra passar a informação. Contador acima de max: o '99+' visível fica aria-hidden e um texto só para leitor de tela diz 'mais de 99'. Com dot, label/contagem fica como texto escondido, então a bolinha tem nome."
+    "contrastMin": "AAA (7:1) como meta pro texto branco contra o fundo sólido de cada variant — atingido em info (7.35), error (5.18, ver nota abaixo), critical (11.42, o maior das variantes coloridas), accent2/roxo (7.13 com surface-accent-1-strong/Roxo-600). success (5.56) e accent3/laranja (4.80 com surface-accent-2-strong/Laranja-600, o mais apertado das 3 variantes de cor) ficam em AA, não AAA. warning e accent1/kiwi são as únicas exceções que não usam texto branco: warning usa semantic.border-warning (Amarelo-500) + text-primary (preto); accent1/kiwi usa semantic.border-accent-3 (Kiwi-500) + text-primary (preto, 8.38:1) — kiwi-500 com texto branco cai pra 2.02:1, bem abaixo do mínimo. neutral/white seguem a régua AA já usada em HelperText (6.87/6.87, cinza sobre cinza-claro/branco); dark (text-inverse sobre surface-inverse) é o par de maior contraste do harness.",
+    "notes": "Texto em caption-strong (12px, negrito) é o menor do harness — decisão já registrada e aceita antes desta mudança de modelo (ver histórico); o fundo sólido + negrito compensa ainda mais a legibilidade em relação ao modelo anterior (fundo claro + texto colorido). Ícone (quando presente) é sempre decorative=true (aria-hidden) — o texto do label já comunica o status/categoria por escrito, o ícone é reforço visual redundante, mesmo racional já usado em Alert/Timeline de nunca depender só de cor/ícone pra passar a informação. Contador acima de max: o '99+' visível fica aria-hidden e um texto só para leitor de tela diz 'mais de 99'. Com dot, label/contagem fica como texto escondido, então a bolinha tem nome."
   },
   "events": {
     "status": "não definido no contrato original"
@@ -236,31 +236,31 @@
   ],
   "decisions": [
     "MUDANÇA DE MODELO — RESOLVIDO com o usuário: todas as variantes coloridas (info/success/warning/error/accent1/accent2/accent3) passaram de 'fundo claro tingido + texto colorido' (modelo original, igual ao Alert) pra 'fundo sólido forte + texto branco'. Só neutral/white/dark ficam de fora dessa mudança — são variantes sem cor, mantêm fundo claro/branco/escuro com texto de contraste direto (não invertido a partir de uma cor de status).",
-    "RESOLVIDO com o usuário — o fundo sólido usa o tom 700 de cada família (o mesmo valor que já era usado como TEXTO no modelo antigo: semantic.texto-erro/sucesso/aviso/info/apoio-1/apoio-2/apoio-3), não o tom 500 (usado hoje em borda-X). Motivo: tom 500 + texto branco falha contraste feio pra vários casos (warning 1.87:1, kiwi 2.12:1, laranja 3.4:1 — todos abaixo do mínimo AA de 4.5:1). Tom 700 + branco resolve a maioria pra AAA. Não existe uma família de tokens 'fundo forte de status' própria no Figma (Ações/Primárias etc. cobre hierarquia de ação, não status) — reaproveitar texto-X como fundo foi a saída, documentada aqui explicitamente pra não parecer engano de token errado.",
+    "RESOLVIDO com o usuário — o fundo sólido usa o tom 700 de cada família (o mesmo valor que já era usado como TEXTO no modelo antigo: semantic.text-error/sucesso/aviso/info/apoio-1/apoio-2/apoio-3), não o tom 500 (usado hoje em border-X). Motivo: tom 500 + texto branco falha contraste feio pra vários casos (warning 1.87:1, kiwi 2.12:1, laranja 3.4:1 — todos abaixo do mínimo AA de 4.5:1). Tom 700 + branco resolve a maioria pra AAA. Não existe uma família de tokens 'fundo forte de status' própria no Figma (Ações/Primárias etc. cobre hierarquia de ação, não status) — reaproveitar text-X como fundo foi a saída, documentada aqui explicitamente pra não parecer engano de token errado.",
     "RESOLVIDO com o usuário — kiwi é aceito em AA (5.23:1 com texto branco em kiwi-700), não AAA, mesmo nível de exceção já tolerado no warning/aviso do Alert. Indo mais escuro (kiwi-800/900) chegaria em AAA mas quebraria a consistência de 'tom 700 pra todos' sem necessidade real.",
-    "Kiwi não tinha nenhum token semântico no Figma antes deste componente (só existia como escala primitiva Kiwi/kiwi-50...950) — fundo-apoio-3/texto-apoio-3/icone-apoio-3/borda-apoio-3 foram criados agora nesta mesma disciplina que já trouxe apoio-1 (roxo) e apoio-2 (laranja) pro tokens.css: fundo=kiwi-50, texto/icone=kiwi-700, borda=kiwi-500. Achado incidental: kiwi-500 (#95C11F) é literalmente a mesma cor que semantic.acao-secundaria (botão secundário) — mas Badge usa o family 'apoio-3' dedicado, não acao-secundaria, pra manter o mesmo mecanismo dos outros 2 accents (apoio-1/apoio-2) em vez de misturar duas fontes de token diferentes.",
-    "RESOLVIDO com o usuário — texto sempre semantic.texto-invertido (quase-branco, #f9fafb) nas variantes de fundo sólido/escuro (status, accent1/2/3, dark), não um branco puro hardcoded — reaproveita o mesmo token que Tooltip já usa pro texto sobre fundo escuro (fundo-invertido), em vez de introduzir uma segunda constante 'branco' fora do sistema de tokens.",
+    "Kiwi não tinha nenhum token semântico no Figma antes deste componente (só existia como escala primitiva Kiwi/kiwi-50...950) — surface-accent-3/text-accent-3/icon-accent-3/border-accent-3 foram criados agora nesta mesma disciplina que já trouxe apoio-1 (roxo) e apoio-2 (laranja) pro tokens.css: fundo=kiwi-50, texto/icone=kiwi-700, borda=kiwi-500. Achado incidental: kiwi-500 (#95C11F) é literalmente a mesma cor que semantic.action-secondary (botão secundário) — mas Badge usa o family 'apoio-3' dedicado, não action-secondary, pra manter o mesmo mecanismo dos outros 2 accents (apoio-1/apoio-2) em vez de misturar duas fontes de token diferentes.",
+    "RESOLVIDO com o usuário — texto sempre semantic.text-inverse (quase-branco, #f9fafb) nas variantes de fundo sólido/escuro (status, accent1/2/3, dark), não um branco puro hardcoded — reaproveita o mesmo token que Tooltip já usa pro texto sobre fundo escuro (surface-inverse), em vez de introduzir uma segunda constante 'branco' fora do sistema de tokens.",
     "RESOLVIDO com o usuário — accent1=kiwi, accent2=roxo, accent3=laranja. Essa numeração NÃO bate com a numeração 'apoio-N' do próprio Figma (apoio-1=roxo, apoio-2=laranja, e o novo apoio-3=kiwi) porque kiwi foi pedido depois que roxo/laranja já existiam nomeados como apoio-1/2 — o variantTokenMap documenta esse desencontro explicitamente (ver campo note) em vez de disfarçar.",
-    "RESOLVIDO com o usuário — duas variantes novas sem cor: white (fundo semantic.fundo-superficie, branco puro, texto semantic.texto-secundario, borda semantic.borda-base pra não sumir sobre página branca) e dark (fundo semantic.fundo-invertido, quase-preto, texto semantic.texto-invertido). Nenhum token novo precisou ser criado pras duas — são reaproveitamento direto de tokens que já existiam em tokens.css (os mesmos que Tooltip usa pro par invertido). Junto com neutral (cinza, fundo-secundario/texto-secundario/borda-base, inalterado desde a primeira versão do contrato), cobre os 3 contextos de superfície mais comuns (clara/neutra/escura) sem depender de nenhum status ou categoria.",
+    "RESOLVIDO com o usuário — duas variantes novas sem cor: white (fundo semantic.surface-default, branco puro, texto semantic.text-secondary, borda semantic.border-default pra não sumir sobre página branca) e dark (fundo semantic.surface-inverse, quase-preto, texto semantic.text-inverse). Nenhum token novo precisou ser criado pras duas — são reaproveitamento direto de tokens que já existiam em tokens.css (os mesmos que Tooltip usa pro par invertido). Junto com neutral (cinza, surface-secondary/text-secondary/border-default, inalterado desde a primeira versão do contrato), cobre os 3 contextos de superfície mais comuns (clara/neutra/escura) sem depender de nenhum status ou categoria.",
     "Borda das variantes sólidas usa a MESMA cor do fundo (não transparent, não uma cor diferente) — evita que o border-box mude de tamanho entre variantes com/sem borda visível, mesmo raciocínio de 'border: 1px solid transparent' já usado no Alert, só que aqui a borda tem cor porque o fundo já é a própria cor da variant.",
-    "Contraste medido texto-branco (texto-invertido) CONTRA o próprio fundo sólido da variant (mesmo método do Alert/versão anterior deste contrato, não contra branco): info 7.35 (AAA), success 7.64 (AAA), error 8.1 (AAA), warning 5.11 (AA), accent1/kiwi 5.23 (AA), accent2/roxo 10.31 (AAA), accent3/laranja 7.12 (AAA). neutral/white mantêm os números já validados na primeira versão (6.87/6.87, AA). dark é o par de maior contraste do harness (texto-invertido sobre fundo-invertido).",
-    "Histórico preservado da primeira versão do contrato (ainda válido, não reaberto): suporta label (texto) E count (número), mutuamente exclusivos, com truncamento em max; suporta modo 'anexado' via position (4 cantos); texto em texto-micro-forte (12px, negrito), aceito apesar de ser o menor do harness porque Badge é rótulo curto/chrome de UI, nunca conteúdo de leitura primária; raio-circular pra cápsula; sem ícone; sem states além de static.",
-    "raio-circular (9999px) pra cápsula em vez de raio-pp — mantido da primeira versão, sem mudança.",
-    "AJUSTADO a pedido do usuário — success/warning/error clareados um degrau: de texto-erro/texto-sucesso/texto-aviso (tom 700 de cada família) pra fundo-erro-forte/fundo-sucesso-forte/fundo-aviso-forte (tom 600, os mesmos tokens já criados em tokens.css pro Toast — nenhum token novo pra success/error, só fundo-aviso-forte que não existia porque o Toast tinha evitado usar amarelo-600). Motivo: no tom 700 (o mesmo valor usado como TEXTO em outros componentes), success/warning/error liam como 'escuros demais/apagados' num Badge pequeno — o usuário pediu especificamente pra clarear. success (5.56:1) e error (5.18:1) com texto branco ainda passam AA (deixam de bater AAA, aceito conscientemente pela clareada pedida). warning é a exceção: fundo-aviso-forte + texto branco cai pra 3.10:1 (abaixo do mínimo AA 4.5:1 pra texto normal) — nesse caso específico o texto/borda usa semantic.texto-primario (preto) em vez de texto-invertido, seguindo a instrução explícita do usuário de 'usar texto preto só onde o contraste ficar prejudicado com branco'. accent1/2/3 e info não mudaram — o pedido foi só success/warning/error (verde/amarelo/vermelho).",
-    "AJUSTADO a pedido do usuário — warning clareado MAIS um degrau: de fundo-aviso-forte (Amarelo-600, #C2870C) pra semantic.borda-aviso (Amarelo-500, #EBB612, já existente no harness). Pedido explícito: 'apenas o tom de amarelo pode ser ainda mais claro, o texto pode continuar da cor que está' — texto continua semantic.texto-primario (preto), sem mudança. success/error e as demais variantes não mudaram nesta rodada; Timeline também não mudou (o pedido foi só Badge e Chip, ver contratos/timeline.contract.json — Timeline continua em fundo-aviso-forte).",
-    "AJUSTADO a pedido do usuário — accent1/kiwi clareado de texto-apoio-3 (Kiwi-700, #587615) pra semantic.borda-apoio-3 (Kiwi-500, #95C11F, token que já existia) + cor do texto trocada de texto-invertido (branco) pra semantic.texto-primario (preto). Pedido explícito do usuário incluiu as duas mudanças juntas (cor mais clara E fonte preta) — kiwi-500 com texto branco cai pra 2.02:1 (bem abaixo do mínimo AA 4.5:1), então a troca de cor do texto não é só estética, é a mesma exigência de contraste já aplicada no warning: fundo claro exige texto escuro. Com texto preto, kiwi-500 fica em 8.38:1 (AAA).",
-    "AJUSTADO a pedido do usuário — accent2/roxo clareado 'um pouco' (pedido explícito, mais moderado que kiwi/laranja): de texto-apoio-1 (Roxo-700, #4F2694) pra um novo token semantic.fundo-apoio-1-forte (Roxo-600, #643BB3) — um degrau só, não dois como kiwi. Texto continua texto-invertido (branco), sem mudança: roxo-600 + branco fica em 7.13:1 (ainda AAA, só um pouco abaixo do 10.31:1 anterior), então não havia necessidade de trocar a cor do texto aqui.",
-    "AJUSTADO a pedido do usuário — accent3/laranja clareado: de texto-apoio-2 (Laranja-700, #9D350F) pra um novo token semantic.fundo-apoio-2-forte (Laranja-600, #C64208). Texto continua texto-invertido (branco) — 4.80:1, ainda passa AA mas é o mais apertado dos 3 accents (o pedido do usuário não mencionou trocar a cor do texto do laranja, diferente do kiwi). Não desceu até Laranja-500 (que o usuário talvez esperasse, já que kiwi desceu 2 degraus): laranja-500 + branco cai pra 3.26:1, abaixo do mínimo AA — descer mais exigiria a mesma troca pra texto preto que kiwi teve, mas o usuário não pediu isso pro laranja, então o ajuste parou no degrau mais claro que ainda preserva o texto branco pedido implicitamente pela ausência de menção à cor do texto.",
+    "Contraste medido texto-branco (text-inverse) CONTRA o próprio fundo sólido da variant (mesmo método do Alert/versão anterior deste contrato, não contra branco): info 7.35 (AAA), success 7.64 (AAA), error 8.1 (AAA), warning 5.11 (AA), accent1/kiwi 5.23 (AA), accent2/roxo 10.31 (AAA), accent3/laranja 7.12 (AAA). neutral/white mantêm os números já validados na primeira versão (6.87/6.87, AA). dark é o par de maior contraste do harness (text-inverse sobre surface-inverse).",
+    "Histórico preservado da primeira versão do contrato (ainda válido, não reaberto): suporta label (texto) E count (número), mutuamente exclusivos, com truncamento em max; suporta modo 'anexado' via position (4 cantos); texto em caption-strong (12px, negrito), aceito apesar de ser o menor do harness porque Badge é rótulo curto/chrome de UI, nunca conteúdo de leitura primária; radius-full pra cápsula; sem ícone; sem states além de static.",
+    "radius-full (9999px) pra cápsula em vez de radius-xs — mantido da primeira versão, sem mudança.",
+    "AJUSTADO a pedido do usuário — success/warning/error clareados um degrau: de text-error/text-success/text-warning (tom 700 de cada família) pra surface-error-strong/surface-success-strong/surface-warning-strong (tom 600, os mesmos tokens já criados em tokens.css pro Toast — nenhum token novo pra success/error, só surface-warning-strong que não existia porque o Toast tinha evitado usar yellow-600). Motivo: no tom 700 (o mesmo valor usado como TEXTO em outros componentes), success/warning/error liam como 'escuros demais/apagados' num Badge pequeno — o usuário pediu especificamente pra clarear. success (5.56:1) e error (5.18:1) com texto branco ainda passam AA (deixam de bater AAA, aceito conscientemente pela clareada pedida). warning é a exceção: surface-warning-strong + texto branco cai pra 3.10:1 (abaixo do mínimo AA 4.5:1 pra texto normal) — nesse caso específico o texto/borda usa semantic.text-primary (preto) em vez de text-inverse, seguindo a instrução explícita do usuário de 'usar texto preto só onde o contraste ficar prejudicado com branco'. accent1/2/3 e info não mudaram — o pedido foi só success/warning/error (verde/amarelo/vermelho).",
+    "AJUSTADO a pedido do usuário — warning clareado MAIS um degrau: de surface-warning-strong (Amarelo-600, #C2870C) pra semantic.border-warning (Amarelo-500, #EBB612, já existente no harness). Pedido explícito: 'apenas o tom de amarelo pode ser ainda mais claro, o texto pode continuar da cor que está' — texto continua semantic.text-primary (preto), sem mudança. success/error e as demais variantes não mudaram nesta rodada; Timeline também não mudou (o pedido foi só Badge e Chip, ver contratos/timeline.contract.json — Timeline continua em surface-warning-strong).",
+    "AJUSTADO a pedido do usuário — accent1/kiwi clareado de text-accent-3 (Kiwi-700, #587615) pra semantic.border-accent-3 (Kiwi-500, #95C11F, token que já existia) + cor do texto trocada de text-inverse (branco) pra semantic.text-primary (preto). Pedido explícito do usuário incluiu as duas mudanças juntas (cor mais clara E fonte preta) — kiwi-500 com texto branco cai pra 2.02:1 (bem abaixo do mínimo AA 4.5:1), então a troca de cor do texto não é só estética, é a mesma exigência de contraste já aplicada no warning: fundo claro exige texto escuro. Com texto preto, kiwi-500 fica em 8.38:1 (AAA).",
+    "AJUSTADO a pedido do usuário — accent2/roxo clareado 'um pouco' (pedido explícito, mais moderado que kiwi/laranja): de text-accent-1 (Roxo-700, #4F2694) pra um novo token semantic.surface-accent-1-strong (Roxo-600, #643BB3) — um degrau só, não dois como kiwi. Texto continua text-inverse (branco), sem mudança: purple-600 + branco fica em 7.13:1 (ainda AAA, só um pouco abaixo do 10.31:1 anterior), então não havia necessidade de trocar a cor do texto aqui.",
+    "AJUSTADO a pedido do usuário — accent3/laranja clareado: de text-accent-2 (Laranja-700, #9D350F) pra um novo token semantic.surface-accent-2-strong (Laranja-600, #C64208). Texto continua text-inverse (branco) — 4.80:1, ainda passa AA mas é o mais apertado dos 3 accents (o pedido do usuário não mencionou trocar a cor do texto do laranja, diferente do kiwi). Não desceu até Laranja-500 (que o usuário talvez esperasse, já que kiwi desceu 2 degraus): orange-500 + branco cai pra 3.26:1, abaixo do mínimo AA — descer mais exigiria a mesma troca pra texto preto que kiwi teve, mas o usuário não pediu isso pro laranja, então o ajuste parou no degrau mais claro que ainda preserva o texto branco pedido implicitamente pela ausência de menção à cor do texto.",
     "EXTENSÃO — nova prop 'icon' (IconName, opcional, só com label), a partir da análise de sistemas legados (ver analise-sistemas-legados.md, seção 3, 'Badge com mais variantes semânticas de status'). Motivo: telas reais mostram badges de prioridade/status com um ícone à esquerda do texto (ex.: bandeira pra 'Atrasado'/'Urgente', check pra 'Autorizado') — sem essa prop, quem consome teria que reimplementar Icon dentro do próprio conteúdo do Badge, quebrando o 'canContain: []' que o contrato original definia. Cor do ícone é sempre currentColor (herda a cor de texto que a variant já define via CSS) — decisão do agente pra não precisar mapear uma cor de ícone por variant à parte, já que ícone e texto sempre precisam contrastar igual contra o mesmo fundo.",
-    "EXTENSÃO — novo variant 'critical', pra status mais grave que error dentro de um mesmo domínio que já usa error pra outra coisa (ex.: Kanban de tickets com 'Atrasado' E 'Urgente'/'Recusado' coexistindo — usar error pros dois deixaria os dois indistinguíveis). Reaproveita semantic.acao-destrutiva-pressionada (Vermelho-800, já existente em tokens.css como estado 'pressionado' do botão destrutivo) como fundo sólido — nenhum token novo criado. Contraste com texto branco: 11.42:1, o mais alto de todas as variantes coloridas (esperado, é a cor mais escura da família vermelho usada em qualquer variant do Badge). Variantes de domínio mais específicas observadas na análise (Em Análise, Autorização Parcial, Carência Contratual) NÃO ganharam variant dedicado — mapeiam pra info/neutral/warning conforme o caso de quem consome, já que não têm uma cor própria clara nas telas legadas (eram tratadas como texto simples, sem token de cor consistente o bastante pra promover a variant nova) e o harness não deve inventar uma cor sem uma referência visual real por trás; se surgir um caso real que precise de uma cor própria pra alguma dessas, é decisão nova.",
-    "AJUSTADO a pedido do usuário — nova prop 'inverted' (boolean, default false), pra viabilizar o caso do SelectableCard: 'quando a cor do fundo selecionado for a mesma cor da tag, ao selecionar o card, a tag deve assumir o fundo branco e o texto ficar na cor da seleção'. inverted=true troca o fundo sólido da variant pelo par claro+colorido — que é literalmente o MODELO ANTIGO do Badge (antes da mudança pra fundo sólido, ver decisions acima), então nenhum token novo precisou ser criado: fundo-erro/fundo-sucesso/fundo-aviso/fundo-info/fundo-apoio-1/2/3 (os fundos claros originais) + texto-erro/texto-sucesso/texto-aviso/texto-info/texto-apoio-1/2/3 (os textos coloridos originais) já existiam em tokens.css, só pararam de ser usados no Badge quando o modelo mudou pra fundo sólido — voltaram a ser usados aqui, agora como opt-in explícito por instância, não mais como comportamento padrão de variant nenhum (o forbidden que proibia esse tratamento como padrão continua valendo — só passou a ter uma exceção via prop explícita). critical (variant novo, sem 'modelo antigo' correspondente) usa fundo-erro + acao-destrutiva-pressionada (o próprio token do critical) como texto — mesma família vermelha do error, mas com o tom mais escuro pra manter alguma distinção visual entre os dois invertidos. dark usa fundo-secundario + texto-primario (equivalente ao próprio neutral). Contraste de todos os pares confirmado ≥4.9:1 (AA), a maioria acima de 6.8:1 (AAA) — números já validados anteriormente pros mesmos pares em alert.contract.json (que usa a mesma combinação fundo-X/texto-X pras 4 cores de status).",
-    "BUG REAL corrigido em teste no navegador (modo escuro) — 3 variants tinham contraste baixíssimo assim que o dark mode entrou. (1) variant='info' usava semantic.texto-info como FUNDO com texto-invertido por cima; texto-info foi desenhado pra ser TEXTO sobre fundo claro, então no escuro ele clareia (pra continuar legível como texto) — reaproveitado como fundo, virou um azul claro com texto branco por cima, quase ilegível. Trocado pra semantic.fundo-info-forte, o mesmo padrão de token '-forte' (fixo, pensado pra fundo sólido com texto branco em qualquer tema) que success/error/critical já usavam — inconsistência que só não doía porque ninguém tinha testado em dark mode ainda. (2) variant='warning' e (3) accent1/kiwi usavam semantic.texto-primario como texto — no claro isso é sempre escuro (correto, contrasta com o fundo amarelo/kiwi que é sempre claro), mas no escuro texto-primario vira CLARO (correto pra texto de página comum, errado aqui, já que o fundo desses dois badges continua um amarelo/kiwi vivo em qualquer tema). Corrigido com um token novo, semantic.texto-escuro-fixo (#111827, NÃO muda de valor entre temas — contraparte fixa de texto-invertido, que também não muda), pra qualquer fundo que continue claro/saturado independente do tema. Mesmo bug e mesma correção aplicados em chip.contract.json/toast.contract.json (variants equivalentes).",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): no modo ESCURO os fundos 'forte' de erro/sucesso/info/apoio-2 ficavam com 3,3–3,8:1 contra o texto-invertido branco (mínimo 4,5:1). Valores escuros escurecidos (erro #db2828, sucesso #27814c, info #226ce5, apoio-2 #b9531a — todos ≥ 4,62:1). O claro não mudou. O tom warning não é afetado: usa texto-escuro-fixo.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): no modo escuro o inverted.critical usava acao-destrutiva-pressionada (#8a2c2c) como texto sobre o fundo-erro escuro (1,77:1); no escuro passa a texto-erro. O claro não mudou.",
-    "AJUSTADO (AB#168092) — aproximação ao AuroraDS (Badge, página Toogles/Badge: número, ícone e bolinha, com anel branco quando ancorado). As 11 variantes, a prop position e a regra label|count continuam. Mudanças: contador de um dígito vira círculo (largura mínima igual à altura, mais de um dígito cresce em pílula); modo anexado ganha anel de 2×borda-espessura em fundo-superficie; nova forma bolinha (dot). A família verde sólido/claro do Aurora não virou variante nova: as 11 do work item cobrem o uso, e uma variante 'primary' fica como proposta para o Vanz.",
+    "EXTENSÃO — novo variant 'critical', pra status mais grave que error dentro de um mesmo domínio que já usa error pra outra coisa (ex.: Kanban de tickets com 'Atrasado' E 'Urgente'/'Recusado' coexistindo — usar error pros dois deixaria os dois indistinguíveis). Reaproveita semantic.action-destructive-pressed (Vermelho-800, já existente em tokens.css como estado 'pressionado' do botão destrutivo) como fundo sólido — nenhum token novo criado. Contraste com texto branco: 11.42:1, o mais alto de todas as variantes coloridas (esperado, é a cor mais escura da família vermelho usada em qualquer variant do Badge). Variantes de domínio mais específicas observadas na análise (Em Análise, Autorização Parcial, Carência Contratual) NÃO ganharam variant dedicado — mapeiam pra info/neutral/warning conforme o caso de quem consome, já que não têm uma cor própria clara nas telas legadas (eram tratadas como texto simples, sem token de cor consistente o bastante pra promover a variant nova) e o harness não deve inventar uma cor sem uma referência visual real por trás; se surgir um caso real que precise de uma cor própria pra alguma dessas, é decisão nova.",
+    "AJUSTADO a pedido do usuário — nova prop 'inverted' (boolean, default false), pra viabilizar o caso do SelectableCard: 'quando a cor do fundo selecionado for a mesma cor da tag, ao selecionar o card, a tag deve assumir o fundo branco e o texto ficar na cor da seleção'. inverted=true troca o fundo sólido da variant pelo par claro+colorido — que é literalmente o MODELO ANTIGO do Badge (antes da mudança pra fundo sólido, ver decisions acima), então nenhum token novo precisou ser criado: surface-error/surface-success/surface-warning/surface-info/surface-accent-1/2/3 (os fundos claros originais) + text-error/text-success/text-warning/text-info/text-accent-1/2/3 (os textos coloridos originais) já existiam em tokens.css, só pararam de ser usados no Badge quando o modelo mudou pra fundo sólido — voltaram a ser usados aqui, agora como opt-in explícito por instância, não mais como comportamento padrão de variant nenhum (o forbidden que proibia esse tratamento como padrão continua valendo — só passou a ter uma exceção via prop explícita). critical (variant novo, sem 'modelo antigo' correspondente) usa surface-error + action-destructive-pressed (o próprio token do critical) como texto — mesma família vermelha do error, mas com o tom mais escuro pra manter alguma distinção visual entre os dois invertidos. dark usa surface-secondary + text-primary (equivalente ao próprio neutral). Contraste de todos os pares confirmado ≥4.9:1 (AA), a maioria acima de 6.8:1 (AAA) — números já validados anteriormente pros mesmos pares em alert.contract.json (que usa a mesma combinação surface-X/text-X pras 4 cores de status).",
+    "BUG REAL corrigido em teste no navegador (modo escuro) — 3 variants tinham contraste baixíssimo assim que o dark mode entrou. (1) variant='info' usava semantic.text-info como FUNDO com text-inverse por cima; text-info foi desenhado pra ser TEXTO sobre fundo claro, então no escuro ele clareia (pra continuar legível como texto) — reaproveitado como fundo, virou um azul claro com texto branco por cima, quase ilegível. Trocado pra semantic.surface-info-strong, o mesmo padrão de token '-forte' (fixo, pensado pra fundo sólido com texto branco em qualquer tema) que success/error/critical já usavam — inconsistência que só não doía porque ninguém tinha testado em dark mode ainda. (2) variant='warning' e (3) accent1/kiwi usavam semantic.text-primary como texto — no claro isso é sempre escuro (correto, contrasta com o fundo amarelo/kiwi que é sempre claro), mas no escuro text-primary vira CLARO (correto pra texto de página comum, errado aqui, já que o fundo desses dois badges continua um amarelo/kiwi vivo em qualquer tema). Corrigido com um token novo, semantic.text-fixed-dark (#111827, NÃO muda de valor entre temas — contraparte fixa de text-inverse, que também não muda), pra qualquer fundo que continue claro/saturado independente do tema. Mesmo bug e mesma correção aplicados em chip.contract.json/toast.contract.json (variants equivalentes).",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): no modo ESCURO os fundos 'forte' de erro/sucesso/info/apoio-2 ficavam com 3,3–3,8:1 contra o text-inverse branco (mínimo 4,5:1). Valores escuros escurecidos (erro #db2828, sucesso #27814c, info #226ce5, apoio-2 #b9531a — todos ≥ 4,62:1). O claro não mudou. O tom warning não é afetado: usa text-fixed-dark.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): no modo escuro o inverted.critical usava action-destructive-pressed (#8a2c2c) como texto sobre o surface-error escuro (1,77:1); no escuro passa a text-error. O claro não mudou.",
+    "AJUSTADO (AB#168092) — aproximação ao AuroraDS (Badge, página Toogles/Badge: número, ícone e bolinha, com anel branco quando ancorado). As 11 variantes, a prop position e a regra label|count continuam. Mudanças: contador de um dígito vira círculo (largura mínima igual à altura, mais de um dígito cresce em pílula); modo anexado ganha anel de 2×border-width em surface-default; nova forma bolinha (dot). A família verde sólido/claro do Aurora não virou variante nova: as 11 do work item cobrem o uso, e uma variante 'primary' fica como proposta para o Vanz.",
     "EXTENSÃO (AB#168092) — mudança de API: prop opcional dot. Nenhum consumidor precisa mudar.",
     "AJUSTADO (AB#168092) — acessibilidade do '+': contador acima de max mostra '99+' aria-hidden e um texto de apoio só para leitor de tela, 'mais de 99'. Antes era lido como '99 mais'.",
-    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — medido o preenchimento contra a superfície e o fundo da página nos dois temas: texto sempre ≥ 4,6:1, mas no claro warning (1,9:1) e accent1 (2,1:1) e no escuro critical (2,1:1) ficavam abaixo de 3:1 e a forma do badge se perdia. Ganham borda do mesmo tom, mais escura no claro (warning → texto-aviso, 5,1:1; accent1 → fundo-sucesso-forte, 5,6:1) e mais clara no escuro (critical → borda-erro, 6,4:1). A borda de 1px já existia (transparente): o tamanho não muda. Os demais passam de 3:1 em ambos os temas (no escuro, info/success/error/accent2/accent3 ficam em 3,5 a 3,7:1).",
+    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — medido o preenchimento contra a superfície e o fundo da página nos dois temas: texto sempre ≥ 4,6:1, mas no claro warning (1,9:1) e accent1 (2,1:1) e no escuro critical (2,1:1) ficavam abaixo de 3:1 e a forma do badge se perdia. Ganham borda do mesmo tom, mais escura no claro (warning → text-warning, 5,1:1; accent1 → surface-success-strong, 5,6:1) e mais clara no escuro (critical → border-error, 6,4:1). A borda de 1px já existia (transparente): o tamanho não muda. Os demais passam de 3:1 em ambos os temas (no escuro, info/success/error/accent2/accent3 ficam em 3,5 a 3,7:1).",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
     "2026-12-17 — 'Invertido' passa a se chamar Sutil; a prop inverted foi renomeada para subtle (mesmo visual). Decisões anteriores citam o nome antigo.",
@@ -269,6 +269,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos/Fundos Sinalização incluindo Apoio-1/2/3, Ações/Destrutiva-pressionada, Fundos e Superfícies), Estrutural (raio-circular, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-micro-forte)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos/Fundos Sinalização incluindo Apoio-1/2/3, Ações/Destrutiva-pressionada, Fundos e Superfícies), Estrutural (radius-full, space-2xs/pp, icon-size-sm), Tipografia Estilo (caption-strong)"
   }
 }

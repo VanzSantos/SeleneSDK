@@ -6,16 +6,16 @@
   height: 100vh;
   display: flex;
   overflow: hidden;
-  background: var(--fundo-superficie);
-  font-family: var(--texto-m-family);
+  background: var(--surface-default);
+  font-family: var(--body-md-family);
 }
 
 .pageEmbedded {
   height: 100%;
   display: flex;
   overflow: hidden;
-  background: var(--fundo-superficie);
-  font-family: var(--texto-m-family);
+  background: var(--surface-default);
+  font-family: var(--body-md-family);
 }
 
 /* AJUSTADO a pedido do usuário — mesma foto do LoginScreen (casal de idosos
@@ -34,8 +34,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--fundo-superficie);
-  padding: var(--espaco-xgg);
+  background: var(--surface-default);
+  padding: var(--space-3xl);
   box-sizing: border-box;
   overflow-y: auto;
 }
@@ -44,7 +44,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   width: 100%;
   max-width: 360px;
   box-sizing: border-box;
@@ -54,14 +54,14 @@
    que ficar à esquerda mesmo assim — align-self sobrepõe só neste item. */
 .backRow {
   align-self: flex-start;
-  margin-bottom: var(--espaco-p);
+  margin-bottom: var(--space-sm);
 }
 
 .title {
-  margin: 0 0 var(--espaco-xp);
-  color: var(--texto-primario);
-  font-family: var(--texto-m-forte-family);
-  font-size: var(--titulo-p-size);
+  margin: 0 0 var(--space-2xs);
+  color: var(--text-primary);
+  font-family: var(--body-md-strong-family);
+  font-size: var(--heading-sm-size);
   font-weight: 700;
   line-height: 1.3;
   text-align: center;
@@ -69,10 +69,10 @@
 
 .subtitle {
   margin: 0;
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  line-height: var(--texto-p-line-height);
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  line-height: var(--body-sm-line-height);
   text-align: center;
 }
 
@@ -90,6 +90,6 @@
 
   .formPanel {
     max-width: none;
-    padding: var(--espaco-g);
+    padding: var(--space-lg);
   }
 }

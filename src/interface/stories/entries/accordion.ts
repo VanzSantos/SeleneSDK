@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/accordion.contract.json",
   dependencies: ["Icon"],
-  tokensSummary: ["semantic.fundo-superficie", "semantic.borda-base", "structural.raio-pp", "type-style.texto-p"],
+  tokensSummary: ["semantic.surface-default", "semantic.border-default", "structural.radius-xs", "type-style.body-sm"],
   description: "Cabeçalho clicável que expande/colapsa um painel — item único ou vários agrupados (mode='single'|'multiple'), 100% controlado via openKeys/onChange.",
   code: `<Accordion
   items={[

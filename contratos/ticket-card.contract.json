@@ -7,7 +7,7 @@
   "whenToUse": "Representar um item de trabalho com SLA (chamado, ticket, protocolo, tarefa) numa lista ou board — quando prioridade/prazo/responsável são informações centrais de decisão de quem está triando a fila. Visto no módulo de Tickets do Credenciamento (analise-sistemas-legados.md, item 1.5).",
   "whenNotToUse": "Ação administrativa isolada sem noção de fila/SLA (isso é ActionCard); cartão de seleção de plano/produto (isso é SelectableCard); qualquer conteúdo sem prioridade/prazo — nesses casos, Card genérico já resolve.",
   "anatomy": [
-    "Cabeçalho: Badge de prioridade (ícone de bandeira + rótulo fixo por prioridade) à esquerda, botão de menu de overflow (···) opcional à direita — abre um Popover (role='menu') com até 5 itens fixos: Duplicar, Habilitar/Desabilitar (rótulo dinâmico conforme enabled), Editar, Ver detalhes, Apagar (destrutivo, texto-erro). Cada item só aparece se o callback correspondente for fornecido; menu não aparece se nenhum callback for passado.",
+    "Cabeçalho: Badge de prioridade (ícone de bandeira + rótulo fixo por prioridade) à esquerda, botão de menu de overflow (···) opcional à direita — abre um Popover (role='menu') com até 5 itens fixos: Duplicar, Habilitar/Desabilitar (rótulo dinâmico conforme enabled), Editar, Ver detalhes, Apagar (destrutivo, text-error). Cada item só aparece se o callback correspondente for fornecido; menu não aparece se nenhum callback for passado.",
     "Título",
     "Prazo opcional: ícone de ampulheta + texto livre (ex.: '2 dias', 'Vence hoje')",
     "Linhas de metadado opcionais (rótulo + valor, uma por linha)",
@@ -91,7 +91,7 @@
       "name": "onDelete",
       "type": "function",
       "required": false,
-      "description": "Assinatura () => void. Presença ativa o item 'Apagar' no menu, estilizado em texto-erro (única ação destrutiva do menu) — TicketCard não pede confirmação sozinho antes de chamar, mesmo racional de onHangUp do CallControlBar: a confirmação (se houver) é responsabilidade de quem consome."
+      "description": "Assinatura () => void. Presença ativa o item 'Apagar' no menu, estilizado em text-error (única ação destrutiva do menu) — TicketCard não pede confirmação sozinho antes de chamar, mesmo racional de onHangUp do CallControlBar: a confirmação (se houver) é responsabilidade de quem consome."
     },
     {
       "name": "onMoveUp",
@@ -152,48 +152,48 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario"
+      "semantic.surface-default",
+      "semantic.surface-secondary"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-foco"
+      "semantic.border-default",
+      "semantic.border-focus"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario",
-      "semantic.texto-erro"
+      "semantic.text-primary",
+      "semantic.text-secondary",
+      "semantic.text-error"
     ],
     "iconColor": [
-      "semantic.icone-secundario"
+      "semantic.icon-secondary"
     ],
     "iconSize": [
-      "structural.icone-pequeno"
+      "structural.icon-size-sm"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "radius": [
-      "structural.raio-pp",
-      "structural.raio-xp"
+      "structural.radius-xs",
+      "structural.radius-2xs"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-p"
+      "structural.space-2xs",
+      "structural.space-sm"
     ],
     "typography": [
-      "type-style.texto-m-forte",
-      "type-style.texto-p",
-      "type-style.texto-micro"
+      "type-style.body-md-strong",
+      "type-style.body-sm",
+      "type-style.caption"
     ],
     "complementares": [
-      "structural.borda-espessura",
-      "structural.foco-deslocamento",
-      "structural.espaco-pp",
-      "structural.peso-negrito",
-      "semantic.texto-inativo",
-      "semantic.icone-inativo",
-      "semantic.icone-primario"
+      "structural.border-width",
+      "structural.focus-offset",
+      "structural.space-xs",
+      "structural.font-weight-bold",
+      "semantic.text-disabled",
+      "semantic.icon-disabled",
+      "semantic.icon-primary"
     ]
   },
   "a11y": {
@@ -208,7 +208,7 @@
       "cada item do menu é um <button> nativo, alcançável por Tab dentro do painel; Enter/Espaço seleciona e fecha o menu",
       "sem outra interação própria no card em si — não é focável/clicável nesta v1 (ver decisions)"
     ],
-    "contrastMin": "Badge de prioridade já validado no próprio contrato do Badge (contratos/badge.contract.json). texto-primario (título/valores) AAA, texto-secundario (rótulos/prazo/nome) segue a régua padrão de texto de apoio do harness.",
+    "contrastMin": "Badge de prioridade já validado no próprio contrato do Badge (contratos/badge.contract.json). text-primary (título/valores) AAA, text-secondary (rótulos/prazo/nome) segue a régua padrão de texto de apoio do harness.",
     "notes": "Prioridade nunca é só cor — o Badge sempre carrega o rótulo textual (Atrasado/Urgente/Atenção/No prazo) junto do ícone de bandeira, nunca só a cor de fundo."
   },
   "events": {
@@ -247,17 +247,17 @@
     "Card usado com padding='small' (não 'medium'/'large' como ActionCard) — TicketCards vivem em colunas estreitas de um Kanban Board, precisam de menos respiro interno que um card de ação isolado.",
     "AJUSTADO a pedido do usuário — onOverflowMenu genérico substituído por um menu fixo de 5 ações reais (Duplicar, Habilitar/Desabilitar, Editar, Ver detalhes, Apagar), aberto via Popover (role='menu', placement='bottom-end') em vez de deixar o menu inteiro por conta de quem consome. Cada item é um callback próprio (onDuplicate/onToggleEnabled/onEdit/onViewDetails/onDelete), só aparece se fornecido — mesmo racional de onInfo/onSettings do ActionCard, mas agora com o menu de verdade construído dentro do TicketCard, não delegado. Botão de overflow só renderiza se pelo menos um callback for passado.",
     "Habilitar/Desabilitar usa ícones check-circle/x-circle (não um segundo uso do ícone eye, reservado pra 'Ver detalhes') — rótulo E ícone trocam juntos conforme a prop enabled, nunca só um dos dois.",
-    "Apagar é o único item destrutivo (texto-erro) e não pede confirmação por dentro do TicketCard — mesmo racional já estabelecido em onHangUp do CallControlBar: se o caso de uso pedir confirmação (ex.: via ConfirmDialog), é responsabilidade de quem consome, chamado depois do onDelete.",
+    "Apagar é o único item destrutivo (text-error) e não pede confirmação por dentro do TicketCard — mesmo racional já estabelecido em onHangUp do CallControlBar: se o caso de uso pedir confirmação (ex.: via ConfirmDialog), é responsabilidade de quem consome, chamado depois do onDelete.",
     "Menu sempre fecha (setMenuOpen(false)) ANTES de chamar o callback do item selecionado — usa a extensão open/onOpenChange recém-adicionada ao contrato do Popover (contratos/popover.contract.json) especificamente pra este caso real; sem isso, o painel ficaria aberto até um clique fora ou Esc, UX ruim pra um menu de ações que já executou.",
-    "ADOTADO — herda os cantos maiores do Card (raio-m). MANTIDO — cabeçalho, informações e rodapé.",
+    "ADOTADO — herda os cantos maiores do Card (radius-md). MANTIDO — cabeçalho, informações e rodapé.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
-    "AJUSTE (pedido do usuário): (1) o botão '...' ficou bem mais visível — 32px, com borda e fundo de superfície e ícone medium na cor primária (antes 28px, sem fundo, ícone secundário). (2) Botões de mover (cima/baixo e coluna anterior/seguinte) numa fileira no rodapé do card, alternativa por clique ao arrastar. Cada botão só existe se o callback for dado; as pontas ficam desabilitadas. A fileira para o evento de ponteiro e de teclado, para o botão não iniciar o arraste do Kanban (que escuta o card inteiro). Nome acessível por botão e grupo 'Mover <título>'. Contraste: ícone sobre fundo-secundario e sobre fundo-superficie no check:contrast.",
+    "AJUSTE (pedido do usuário): (1) o botão '...' ficou bem mais visível — 32px, com borda e fundo de superfície e ícone medium na cor primária (antes 28px, sem fundo, ícone secundário). (2) Botões de mover (cima/baixo e coluna anterior/seguinte) numa fileira no rodapé do card, alternativa por clique ao arrastar. Cada botão só existe se o callback for dado; as pontas ficam desabilitadas. A fileira para o evento de ponteiro e de teclado, para o botão não iniciar o arraste do Kanban (que escuta o card inteiro). Nome acessível por botão e grupo 'Mover <título>'. Contraste: ícone sobre surface-secondary e sobre surface-default no check:contrast.",
     "AJUSTE (pedido do usuário): os botões de mover (cima, baixo, coluna anterior, próxima coluna) saíram do rodapé e foram para DENTRO do menu '...', depois das ações existentes e separados por um divisor. Cada item só existe se o callback for dado; nas pontas o item fica desabilitado (canMove*). O menu aparece mesmo só com ações de mover. Pointerdown e Enter/Espaço no menu não sobem até o arraste do Kanban (o menu é um portal e os eventos do React sobem pela árvore).",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — CONTRATO (auditoria 6): 7 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Ícones, Fundos), Estrutural (raio-pp/xp, foco-espessura, espaco-xp/p), Tipografia Estilo (texto-m-forte, texto-p, texto-micro)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Ícones, Fundos), Estrutural (radius-xs/xp, focus-width, space-2xs/p), Tipografia Estilo (body-md-strong, body-sm, caption)"
   }
 }

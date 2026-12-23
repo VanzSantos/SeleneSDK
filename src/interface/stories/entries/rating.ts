@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "data-entry",
   contractFile: "contratos/rating.contract.json",
   dependencies: ["Icon"],
-  tokensSummary: ["semantic.acao-primaria (preenchida)", "semantic.icone-secundario/inativo", "structural.icone-medio"],
+  tokensSummary: ["semantic.action-primary (preenchida)", "semantic.icon-secondary/inativo", "structural.icon-size-md"],
   description: "Avaliação por estrelas — inteiro ou com meio-ponto (allowHalf), interativa (role=slider) ou readOnly (role=img, ex.: nota média de um produto).",
   code: `<Rating value={nota} onChange={setNota} allowHalf accessibleLabel="Avalie o atendimento" />
 <Rating value={4.5} allowHalf state="readOnly" accessibleLabel="Nota média" />`,

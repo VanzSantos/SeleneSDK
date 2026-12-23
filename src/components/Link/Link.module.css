@@ -1,25 +1,25 @@
 .link {
   display: inline-flex;
   align-items: center;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
   /* alvo mínimo de 24px (WCAG 2.5.8). A margem negativa devolve o que o min-height
      soma na linha, então um link no meio de parágrafo não muda o espaçamento. */
-  min-height: var(--alvo-minimo);
+  min-height: var(--target-min);
   margin-block: min(0px, calc((1lh - 24px) / 2));
   /* sem tipografia própria — herda font-family/size do contexto onde o
      link vive (parágrafo, item de navegação, rodapé); só a cor é fixa */
   font: inherit;
-  color: var(--acao-link-texto);
+  color: var(--action-link-text);
   text-decoration: none;
   /* traço do sublinhado: espessura de 1 borda e um respiro abaixo do texto, em vez
      do traço colado nos descendentes (g, p, y) */
-  text-decoration-thickness: var(--borda-espessura);
-  text-underline-offset: var(--espaco-xp);
+  text-decoration-thickness: var(--border-width);
+  text-underline-offset: var(--space-2xs);
   cursor: pointer;
 }
 
 .link:hover {
-  color: var(--acao-link-texto-sobreposto);
+  color: var(--action-link-text-hover);
   text-decoration-line: underline;
 }
 
@@ -33,25 +33,25 @@
 /* no hover o traço engrossa (2 bordas), um segundo sinal além da troca de cor */
 .link:hover,
 .underline:hover {
-  text-decoration-thickness: calc(var(--borda-espessura) * 2);
+  text-decoration-thickness: calc(var(--border-width) * 2);
 }
 
-/* current=true — reaproveita a mesma cor do :hover (acao-link-texto-sobreposto)
+/* current=true — reaproveita a mesma cor do :hover (action-link-text-hover)
    como cor de REPOUSO, pra marcar "você está aqui" (ex.: item ativo da NavBar).
    Não é um token novo, só um estado novo usando um tom que já existia. */
 .current {
-  color: var(--acao-link-texto-sobreposto);
-  font-weight: var(--peso-negrito);
+  color: var(--action-link-text-hover);
+  font-weight: var(--font-weight-bold);
 }
 
 .link:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
-  border-radius: var(--raio-xp);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-2xs);
 }
 
 .disabled {
-  color: var(--texto-inativo);
+  color: var(--text-disabled);
   cursor: not-allowed;
   pointer-events: none;
 }

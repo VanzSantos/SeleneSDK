@@ -6,10 +6,10 @@
 .wizard {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-g);
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  gap: var(--space-lg);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 .content {
@@ -19,34 +19,34 @@
 .heading {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
-  margin-bottom: var(--espaco-m);
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-md);
 }
 
 .title {
   margin: 0;
-  font-size: var(--texto-m-size);
-  font-weight: var(--peso-negrito);
-  line-height: var(--texto-m-line-height);
+  font-size: var(--body-md-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--body-md-line-height);
 }
 
 .subtitle {
   margin: 0;
-  color: var(--texto-secundario);
-  line-height: var(--texto-p-line-height);
+  color: var(--text-secondary);
+  line-height: var(--body-sm-line-height);
 }
 
 .footer {
   display: flex;
   justify-content: space-between;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
 }
 
 /* Etapas na lateral (stepperVariant="vertical"): coluna de etapas + conteúdo/rodapé. */
 .wizardVertical {
   flex-direction: row;
   align-items: flex-start;
-  gap: var(--espaco-gg);
+  gap: var(--space-xl);
   flex-wrap: wrap;
 }
 
@@ -58,7 +58,7 @@
 .main {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-g);
+  gap: var(--space-lg);
   /* quando não couber ao lado das etapas, vai para baixo delas */
   flex: 999 1 240px;
   min-width: 0;

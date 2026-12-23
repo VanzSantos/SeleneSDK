@@ -21,7 +21,7 @@ export interface StatCardProps {
   /** false = sem divisória nem seta: o apoio fica solto abaixo do valor. */
   divider?: boolean;
   elevation?: CardElevation;
-  /** true = borda do card fica vermelha (acao-destrutiva). Opt-in, não derivado automaticamente de trendTone — nem todo card com tendência de erro é "crítico" a ponto de precisar de borda. */
+  /** true = borda do card fica vermelha (action-destructive). Opt-in, não derivado automaticamente de trendTone — nem todo card com tendência de erro é "crítico" a ponto de precisar de borda. */
   critical?: boolean;
 }
 
@@ -32,9 +32,9 @@ const DEFAULT_TONE: Record<StatCardTrendDirection, StatCardTrendTone> = {
 };
 
 const TONE_COLOR_VAR: Record<StatCardTrendTone, string> = {
-  success: "var(--texto-sucesso)",
-  error: "var(--texto-erro)",
-  neutral: "var(--texto-secundario)",
+  success: "var(--text-success)",
+  error: "var(--text-error)",
+  neutral: "var(--text-secondary)",
 };
 
 export function StatCard({
@@ -52,7 +52,7 @@ export function StatCard({
   critical = false,
 }: StatCardProps) {
   const tone = trendDirection ? (trendTone ?? DEFAULT_TONE[trendDirection]) : undefined;
-  const toneColor = tone ? TONE_COLOR_VAR[tone] : "var(--icone-secundario)";
+  const toneColor = tone ? TONE_COLOR_VAR[tone] : "var(--icon-secondary)";
   const trend =
     trendDirection && trendValue ? (
       <span className={styles.trend} style={{ color: toneColor }}>
@@ -100,7 +100,7 @@ export function StatCard({
                   <Link href={action.href} label={action.label} rightIcon="arrow-right" onPress={action.onPress} />
                 </span>
               ) : divider ? (
-                <Icon name="arrow-right" size="small" color="var(--icone-secundario)" decorative />
+                <Icon name="arrow-right" size="small" color="var(--icon-secondary)" decorative />
               ) : null}
             </div>
           ) : null}

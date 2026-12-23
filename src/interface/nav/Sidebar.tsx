@@ -24,10 +24,10 @@ const STATUS_MARK = {
   deprecated: { text: "obsoleto", mark: "x", dim: true, faded: true },
 } as const;
 
-const MARK_COLOR = "var(--icone-secundario)";
+const MARK_COLOR = "var(--icon-secondary)";
 /* X (Close) desenhado por máscara, pra herdar a cor da marca e do hover. */
 const X_MASK = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1L1 7' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E\")";
-const MARK_SIZE = "width:var(--espaco-pp);height:var(--espaco-pp);border-radius:var(--raio-circular);box-sizing:border-box";
+const MARK_SIZE = "width:var(--space-xs);height:var(--space-xs);border-radius:var(--radius-full);box-sizing:border-box";
 
 function statusMarkCss() {
   return (Object.keys(STATUS_MARK) as (keyof typeof STATUS_MARK)[])
@@ -36,14 +36,14 @@ function statusMarkCss() {
       if (links.length === 0 || STATUS_MARK[status].mark === "none") return "";
       const { text, mark, dim } = STATUS_MARK[status];
       const faded = "faded" in STATUS_MARK[status];
-      const markColor = faded ? "var(--icone-inativo)" : MARK_COLOR;
+      const markColor = faded ? "var(--icon-disabled)" : MARK_COLOR;
       const paint =
-        mark === "ring" ? `background:transparent;border:var(--borda-espessura) solid ${MARK_COLOR}`
+        mark === "ring" ? `background:transparent;border:var(--border-width) solid ${MARK_COLOR}`
         : mark === "dot" ? `background:${MARK_COLOR}`
         : `background:${markColor};border-radius:0;-webkit-mask:${X_MASK} center/contain no-repeat;mask:${X_MASK} center/contain no-repeat`;
       const onGreen = links.flatMap((link) => [`${link}:hover::before`, `${link}[aria-current="page"]::before`]).join(",");
-      const onGreenPaint = mark === "ring" ? "border-color:var(--texto-invertido)" : "background:var(--texto-invertido)";
-      return `${links.join(",")}{gap:var(--espaco-pp);${dim ? `color:var(${faded ? "--texto-placeholder" : "--texto-secundario"});` : ""}}
+      const onGreenPaint = mark === "ring" ? "border-color:var(--text-inverse)" : "background:var(--text-inverse)";
+      return `${links.join(",")}{gap:var(--space-xs);${dim ? `color:var(${faded ? "--text-placeholder" : "--text-secondary"});` : ""}}
 ${links.map((link) => `${link}::before`).join(",")}{content:"" / "${text}";flex-shrink:0;${MARK_SIZE};${paint}}
 ${onGreen}{${onGreenPaint}}
 `;
@@ -56,14 +56,14 @@ ${onGreen}{${onGreenPaint}}
 function dividerAfterAboutCss() {
   // border-radius:0 — o <li> herda cantos de 12px, que curvavam a linha. Respiro igual acima e abaixo:
   // o link se estende ~3px além do <li> e a lista tem 4px de gap, daí 15px de padding e 8px de margem.
-  return `li:has(> a[href="${hrefForStory(NOTES_ID)}"]){border-radius:0;padding-bottom:15px;margin-bottom:8px;border-bottom:var(--borda-espessura) solid var(--borda-base)}`;
+  return `li:has(> a[href="${hrefForStory(NOTES_ID)}"]){border-radius:0;padding-bottom:15px;margin-bottom:8px;border-bottom:var(--border-width) solid var(--border-default)}`;
 }
 
 /* TESTE de organização. Nível 2 alinha com o nome do item pai (depois do ícone); nível 3 ganha um recuo.
    O recuo do SideNav vem de um style inline, daí o !important, só neste menu. */
 function nestedAlignmentCss() {
   const nav = `nav[aria-label="Navegação de componentes"]`;
-  return `${nav} ul ul{padding-left:var(--espaco-gg)!important}${nav} ul ul ul{padding-left:var(--espaco-m)!important}${nav} button[aria-label="Recolher menu"],${nav} button[aria-label="Expandir menu"]{align-self:flex-start;flex-shrink:0}`;
+  return `${nav} ul ul{padding-left:var(--space-xl)!important}${nav} ul ul ul{padding-left:var(--space-md)!important}${nav} button[aria-label="Recolher menu"],${nav} button[aria-label="Expandir menu"]{align-self:flex-start;flex-shrink:0}`;
 }
 
 /** Chaves dos grupos que levam até a página atual. */
@@ -98,7 +98,7 @@ interface SidebarProps {
 export function Brand({ icon, name }: { icon: "moon" | "pencil-ruler"; name: string }) {
   return (
     <div className={styles.brand}>
-      <Icon name={icon} size="medium" color="var(--texto-primario)" weight="fill" decorative />
+      <Icon name={icon} size="medium" color="var(--text-primary)" weight="fill" decorative />
       {name}
     </div>
   );
@@ -170,7 +170,7 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
       accessibleLabel="Navegação de componentes"
       collapsed={collapsed}
       onCollapsedChange={setCollapsed}
-      headerCollapsed={<Icon name="moon" size="medium" color="var(--texto-primario)" weight="fill" accessibleLabel="SeleneSDK" />}
+      headerCollapsed={<Icon name="moon" size="medium" color="var(--text-primary)" weight="fill" accessibleLabel="SeleneSDK" />}
       footerCollapsed={<ThemeToggle theme={theme} onChange={onThemePreferenceChange} />}
       mobileLogo={<Brand icon="moon" name="SeleneSDK" />}
       header={
@@ -193,7 +193,7 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
               <TextField accessibleLabel="Buscar" placeholder="Buscar" leftIcon="magnifying-glass"
                 value={query} onChange={setQuery} autoComplete="off" />
               {query && <button type="button" className={styles.clearSearch} aria-label="Limpar busca" onClick={(event) => clearSearch(event.currentTarget)}>
-                <Icon name="x" size="small" color="var(--texto-primario)" decorative />
+                <Icon name="x" size="small" color="var(--text-primary)" decorative />
               </button>}
             </div>
             <p role="status" aria-live="polite" aria-atomic="true" className={searching && resultCount === 0 ? styles.emptySearch : styles.searchStatus}>

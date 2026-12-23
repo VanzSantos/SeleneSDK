@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "page",
   contractFile: "sem contrato — página, não componente",
   dependencies: ["Spinner"],
-  tokensSummary: ["semantic.fundo-superficie", "semantic.acao-primaria", "type-style.texto-p"],
+  tokensSummary: ["semantic.surface-default", "semantic.action-primary", "type-style.body-sm"],
   description: "Tela cheia de carregamento (diferente do Spinner solto) — usada enquanto uma navegação/operação inteira ainda não tem conteúdo pra mostrar.",
   code: `import { FullPageLoading } from "./interface/screens/FullPageLoading/FullPageLoading";
 

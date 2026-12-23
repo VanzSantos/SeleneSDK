@@ -81,7 +81,7 @@ function NavBarDropdown({ item, depth }: { item: NavBarItem; depth: number }) {
         {...getReferenceProps()}
       >
         {item.label}
-        <Icon name="caret-down" size="small" color="var(--icone-secundario)" decorative />
+        <Icon name="caret-down" size="small" color="var(--icon-secondary)" decorative />
       </button>
 
       {open && (
@@ -149,7 +149,7 @@ function MobileGroup({ item }: { item: NavBarItem }) {
       >
         {item.label}
         <span className={open ? styles.caretOpen : ""}>
-          <Icon name="caret-down" size="small" color="var(--icone-secundario)" decorative />
+          <Icon name="caret-down" size="small" color="var(--icon-secondary)" decorative />
         </span>
       </button>
       {open && (
@@ -190,7 +190,7 @@ function NavBarSearch({ onSearch, placeholder }: { onSearch: (term: string) => v
       }
     >
       <button type="button" className={styles.searchTrigger} aria-label="Abrir busca">
-        <Icon name="magnifying-glass" size="medium" color="var(--icone-secundario)" decorative />
+        <Icon name="magnifying-glass" size="medium" color="var(--icon-secondary)" decorative />
       </button>
     </Popover>
   );
@@ -226,7 +226,7 @@ export function NavBar({
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen(true)}
         >
-          <Icon name="list" size="medium" color="var(--icone-secundario)" decorative />
+          <Icon name="list" size="medium" color="var(--icon-secondary)" decorative />
         </button>
       )}
 

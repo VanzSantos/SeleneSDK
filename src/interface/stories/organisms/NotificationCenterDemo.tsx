@@ -82,7 +82,7 @@ export function NotificationCenterDemo() {
   return (
     <div className={styles.cards}>
       <DemoCard title="Gatilho" code={TRIGGER_CODE} description="Clique no sino: abas Todas as mensagens e Somente não lidas, datas, links, ações e rodapé.">
-        <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--fundo-secundario)", borderRadius: "var(--raio-pp)" }}>
+        <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--surface-secondary)", borderRadius: "var(--radius-xs)" }}>
           <NotificationCenter
             notifications={notifications}
             onMarkAsRead={(id) => setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))}
@@ -97,7 +97,7 @@ export function NotificationCenterDemo() {
       </DemoCard>
 
       <DemoCard title="Gatilho minimal" code={`<NotificationCenter minimal notifications={notificacoes} {...acoes} />`} description="Só a bolinha vermelha, sem número. Para barras com pouco espaço, como a NavBar.">
-        <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--fundo-secundario)", borderRadius: "var(--raio-pp)" }}>
+        <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--surface-secondary)", borderRadius: "var(--radius-xs)" }}>
           <NotificationCenter
             minimal
             notifications={notifications}
@@ -110,7 +110,7 @@ export function NotificationCenterDemo() {
       </DemoCard>
 
       <DemoCard title={"Estado \"filtered-empty\""} code={TRIGGER_CODE} description={"Todas já lidas; abra a aba Somente não lidas pra ver a lista vazia."}>
-        <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--fundo-secundario)", borderRadius: "var(--raio-pp)" }}>
+        <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--surface-secondary)", borderRadius: "var(--radius-xs)" }}>
           <NotificationCenter
             notifications={allRead}
             onMarkAsRead={(id) => setAllRead((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))}
@@ -125,7 +125,7 @@ export function NotificationCenterDemo() {
       </DemoCard>
 
       <DemoCard title={"Estado \"empty\""} code={TRIGGER_CODE} description="Lista de notificações vazia desde o início.">
-        <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--fundo-secundario)", borderRadius: "var(--raio-pp)" }}>
+        <div style={{ display: "flex", justifyContent: "center", padding: 16, background: "var(--surface-secondary)", borderRadius: "var(--radius-xs)" }}>
           <NotificationCenter
             notifications={empty}
             onMarkAsRead={(id) => setEmpty((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))}

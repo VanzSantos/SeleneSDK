@@ -8,18 +8,18 @@
    o ProtoTable). Precisa de font-family explícito aqui, não só color. */
 .dialog {
   padding: 0;
-  border: var(--borda-espessura) solid var(--borda-base);
+  border: var(--border-width) solid var(--border-default);
   /* cantos e sombra mais generosos, como no AuroraDS (que usa 24px); o contorno
      fica para a separação do fundo no tema escuro */
-  border-radius: var(--raio-m);
-  box-shadow: var(--sombra-m);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
   box-sizing: border-box;
   max-height: min(85vh, 720px);
   overflow: hidden;
-  background: var(--fundo-superficie);
-  color: var(--texto-primario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
 }
 
 /* display só entra quando o <dialog> está de fato aberto (atributo [open],
@@ -34,7 +34,7 @@
 }
 
 .dialog::backdrop {
-  background: var(--fundo-sobreposicao);
+  background: var(--surface-overlay);
 }
 
 /* Tamanho (largura) — nomes de classe deliberadamente distintos de
@@ -43,15 +43,15 @@
    os mesmos nomes de classe pros dois faria uma única regra CSS aplicar
    width E padding em qualquer elemento com aquela classe. */
 .small {
-  width: min(400px, calc(100vw - var(--espaco-g) * 2));
+  width: min(400px, calc(100vw - var(--space-lg) * 2));
 }
 
 .medium {
-  width: min(560px, calc(100vw - var(--espaco-g) * 2));
+  width: min(560px, calc(100vw - var(--space-lg) * 2));
 }
 
 .large {
-  width: min(720px, calc(100vw - var(--espaco-g) * 2));
+  width: min(720px, calc(100vw - var(--space-lg) * 2));
 }
 
 /* Padding — mesma escala e mesmos tokens do Card (contratos/card.contract.json),
@@ -62,20 +62,20 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
   overflow: hidden;
 }
 
 .padding-small {
-  padding: var(--espaco-p);
+  padding: var(--space-sm);
 }
 
 .padding-medium {
-  padding: var(--espaco-g);
+  padding: var(--space-lg);
 }
 
 .padding-large {
-  padding: var(--espaco-gg);
+  padding: var(--space-xl);
 }
 
 /* Cabeçalho sem divisória — decisão explícita do usuário, cabeçalho e corpo
@@ -85,17 +85,17 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--espaco-m);
+  gap: var(--space-md);
 }
 
 .title {
   flex: 1;
   margin: 0;
-  font-family: var(--texto-m-forte-family);
-  font-size: var(--texto-m-forte-size);
-  font-weight: var(--texto-m-forte-weight);
-  line-height: var(--texto-m-forte-line-height);
-  color: var(--texto-primario);
+  font-family: var(--body-md-strong-family);
+  font-size: var(--body-md-strong-size);
+  font-weight: var(--body-md-strong-weight);
+  line-height: var(--body-md-strong-line-height);
+  color: var(--text-primary);
 }
 
 .closeButton {
@@ -103,21 +103,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--controle-compacto);
-  height: var(--controle-compacto);
+  width: var(--control-compact);
+  height: var(--control-compact);
   background: none;
   border: none;
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
   cursor: pointer;
 }
 
 .closeButton:hover {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .closeButton:focus-visible {
-  outline: var(--foco-espessura) solid var(--borda-foco);
-  outline-offset: var(--foco-deslocamento);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .body {

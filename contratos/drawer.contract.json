@@ -118,42 +118,42 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie",
-      "semantic.fundo-secundario",
-      "semantic.fundo-sobreposicao"
+      "semantic.surface-default",
+      "semantic.surface-secondary",
+      "semantic.surface-overlay"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-foco"
+      "semantic.border-default",
+      "semantic.border-focus"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario"
+      "semantic.text-primary",
+      "semantic.text-secondary"
     ],
     "radius": [
-      "structural.raio-pp",
-      "structural.raio-xp"
+      "structural.radius-xs",
+      "structural.radius-2xs"
     ],
     "focusRing": [
-      "structural.foco-espessura"
+      "structural.focus-width"
     ],
     "spacing": [
-      "structural.espaco-p",
-      "structural.espaco-g",
-      "structural.espaco-gg",
-      "structural.espaco-m"
+      "structural.space-sm",
+      "structural.space-lg",
+      "structural.space-xl",
+      "structural.space-md"
     ],
     "iconSize": [
-      "structural.icone-pequeno"
+      "structural.icon-size-sm"
     ],
     "typography": [
-      "type-style.texto-m-forte",
-      "type-style.texto-p"
+      "type-style.body-md-strong",
+      "type-style.body-sm"
     ],
     "complementares": [
-      "structural.borda-espessura",
-      "structural.controle-compacto",
-      "structural.foco-deslocamento"
+      "structural.border-width",
+      "structural.control-compact",
+      "structural.focus-offset"
     ]
   },
   "a11y": {
@@ -194,8 +194,8 @@
     "animação de entrada/saída fora do mecanismo nativo (@starting-style + transition + allow-discrete) — nunca reimplementar via JS (setTimeout coordenando classes, etc.) enquanto o navegador suportar nativamente"
   ],
   "decisions": [
-    "CORRIGIDO — BUG REAL encontrado testando no navegador, fora do contexto da DS Playground (2026-09-02): .drawer declarava color mas não font-family — o conteúdo livre (children) caía pra fonte padrão do navegador (serif) sempre que o Drawer não estivesse aninhado, por acidente, dentro de algo que já definisse a fonte (ex.: .canvas da própria DS Playground — funcionava lá só por coincidência de contexto, quebrava em consumidores reais como o ProtoTable, onde o bug foi reportado pelo usuário). Adicionado font-family/font-size:texto-p em .drawer (typography ganhou texto-p na whitelist).",
-    "CORRIGIDO — auditoria de contratos (2026-09-01): raio-xp, focusRing (foco-espessura) e borda-foco (border) adicionados — botão de fechar usa o mesmo anel de foco visível do Modal, tokensAllowed não declarava essas categorias.",
+    "CORRIGIDO — BUG REAL encontrado testando no navegador, fora do contexto da DS Playground (2026-09-02): .drawer declarava color mas não font-family — o conteúdo livre (children) caía pra fonte padrão do navegador (serif) sempre que o Drawer não estivesse aninhado, por acidente, dentro de algo que já definisse a fonte (ex.: .canvas da própria DS Playground — funcionava lá só por coincidência de contexto, quebrava em consumidores reais como o ProtoTable, onde o bug foi reportado pelo usuário). Adicionado font-family/font-size:body-sm em .drawer (typography ganhou body-sm na whitelist).",
+    "CORRIGIDO — auditoria de contratos (2026-09-01): radius-2xs, focusRing (focus-width) e border-focus (border) adicionados — botão de fechar usa o mesmo anel de foco visível do Modal, tokensAllowed não declarava essas categorias.",
     "RESOLVIDO com o usuário — só desliza da borda DIREITA neste contrato (sem prop 'placement'). Esquerda/topo/base ficam de fora até um caso de uso real pedir — mesmo raciocínio já usado no Divider antes de ganhar a orientação vertical (só depois de pedido explícito).",
     "RESOLVIDO com o usuário — modal é uma prop configurável (true/false), não uma escolha fixa. Default TRUE (bloqueia, igual Modal) — decisão do agente dentro do espaço que ficou em aberto: a maioria dos casos reais de painel lateral neste tipo de produto é 'editar um item sem perder o contexto da lista' (temporário, deveria bloquear até resolver), não um painel permanentemente fixado ao lado do conteúdo (mais raro fora de apps estilo IDE). Se o padrão real do produto pedir o contrário, é só trocar o default, a prop já existe pros dois casos.",
     "REAPROVEITAMENTO do mesmo <dialog> nativo do Modal, alternando entre showModal() (modal=true) e show() (modal=false) conforme a prop — a MESMA API nativa (open/close, evento 'close', evento 'cancel') funciona nos dois modos, só o comportamento de backdrop/focus-trap/Esc muda automaticamente por diferença do próprio navegador entre os dois métodos. Evita ter dois componentes/mecanismos completamente separados pra 'a mesma coisa com e sem bloqueio'.",
@@ -208,15 +208,15 @@
     "layout só tem efeito com modal=false — com modal=true, Drawer força overlay independente do valor de layout (bloquear E ao mesmo tempo tentar participar do layout normal da página é contraditório: um Drawer bloqueante precisa estar acima de tudo, não ao lado). Não é erro em tempo de execução, só é ignorado (documentado em forbidden pra não parecer bug).",
     "layout='push' NÃO anima a largura/reflow do conteúdo vizinho — a reserva de espaço no layout aparece instantaneamente quando o Drawer abre (é assim que flexbox funciona, a não ser que se anime width/flex-basis explicitamente, o que a técnica de @starting-style deste componente não cobre). O slide visual (transform: translateX) continua suave, só o 'espaço se abrindo' no restante da página é instantâneo. Se um caso real pedir a largura animada também, é decisão nova (provavelmente exigiria uma técnica de transição diferente, ex.: animar grid-template-columns).",
     "position:relative (não static) no layout='push' — mantém o Drawer como contexto de posicionamento pro próprio conteúdo interno (cabeçalho/corpo), sem herdar nada de position:static que pudesse interferir com z-index caso o consumidor precise sobrepor outra coisa pontualmente.",
-    "BUG REAL corrigido em teste no navegador (modo escuro) — 'o texto de conteúdo do Drawer está com a cor escura'. Causa: <dialog> nativo tem `color: CanvasText` no user-agent stylesheet, aplicado DIRETO no próprio elemento — um reset global (`body { color: ... }`, criado nesta mesma rodada) não alcança o children do Drawer, porque a herança de `color` segue a árvore do DOM a partir do próprio <dialog> (que já tem seu valor UA), não pula direto de <body>. Mesmo bug e mesmo fix já feitos em modal.contract.json/.dialog: adicionado `color: var(--texto-primario)` explícito em .drawer.",
+    "BUG REAL corrigido em teste no navegador (modo escuro) — 'o texto de conteúdo do Drawer está com a cor escura'. Causa: <dialog> nativo tem `color: CanvasText` no user-agent stylesheet, aplicado DIRETO no próprio elemento — um reset global (`body { color: ... }`, criado nesta mesma rodada) não alcança o children do Drawer, porque a herança de `color` segue a árvore do DOM a partir do próprio <dialog> (que já tem seu valor UA), não pula direto de <body>. Mesmo bug e mesmo fix já feitos em modal.contract.json/.dialog: adicionado `color: var(--text-primary)` explícito em .drawer.",
     "BUG REAL corrigido em teste no navegador (reportado pelo usuário: \"o drawer não está ocupando toda a altura da tela\") — o stylesheet nativo do <dialog> (UA stylesheet) define um max-height próprio pra `dialog:modal` (encontrado como `calc(100% - 38px)` no navegador de teste, o valor varia por engine/versão) que VENCIA sobre `height: 100vh` já declarado em `.drawer` — o painel ficava alguns pixels mais baixo que o topo/fundo reais da tela. Isso afeta QUALQUER consumidor do Drawer (bug do componente como um todo, não de um caso de uso específico) porque o CSS nunca redeclarava max-height, só height — mesma classe de problema já documentada aqui pro left/right (propriedade da UA vencendo quando o CSS autoral não a redeclara). Corrigido com `max-height: 100vh` explícito ao lado de `height: 100vh`.",
-    "MANTIDO — revisado contra o AuroraDS (Drawers): painel lateral com contorno em borda-base, título e fechar. Sem mudança visual.",
+    "MANTIDO — revisado contra o AuroraDS (Drawers): painel lateral com contorno em border-default, título e fechar. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — CONTRATO (auditoria 6): 3 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — mesmos grupos usados em modal.contract.json (Fundos, Bordas, Textos, raio-pp, espaco-p/g/gg/m, icone-pequeno, texto-m-forte)"
+    "tokensFile": "tokens/tokens.json — mesmos grupos usados em modal.contract.json (Fundos, Bordas, Textos, radius-xs, space-sm/g/gg/m, icon-size-sm, body-md-strong)"
   }
 }

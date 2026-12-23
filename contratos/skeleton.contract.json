@@ -21,7 +21,7 @@
       ],
       "default": "text",
       "required": false,
-      "description": "text = linha baixa e arredondada (raio-xp). circle = raio-circular, pra placeholder de Avatar. rect = raio-pp, pra placeholder de Card/imagem."
+      "description": "text = linha baixa e arredondada (radius-2xs). circle = radius-full, pra placeholder de Avatar. rect = radius-xs, pra placeholder de Card/imagem."
     },
     {
       "name": "width",
@@ -46,12 +46,12 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.acao-inativa"
+      "semantic.action-disabled"
     ],
     "radius": [
-      "structural.raio-xp",
-      "structural.raio-pp",
-      "structural.raio-circular"
+      "structural.radius-2xs",
+      "structural.radius-xs",
+      "structural.radius-full"
     ]
   },
   "a11y": {
@@ -80,13 +80,13 @@
   "forbidden": [
     "Skeleton sem aria-hidden — precisa ficar invisível pra leitor de tela sempre",
     "usar Skeleton como estado de erro/vazio permanente — isso é Empty State, Skeleton é só transição de carregamento",
-    "cor fora da whitelist de tokensAllowed (ex.: usar fundo-secundario em vez de acao-inativa)"
+    "cor fora da whitelist de tokensAllowed (ex.: usar surface-secondary em vez de action-disabled)"
   ],
   "decisions": [
     "aria-hidden sempre true, sem opção de desligar — Skeleton nunca carrega informação real, decisão fechada (diferente de Icon, que tem um modo não-decorativo opcional). Se a região toda precisa anunciar 'carregando' pra leitor de tela, isso é responsabilidade de quem consome (role=status/aria-busy no container pai), não do Skeleton individual — mesmo princípio de 'Skeleton não sabe nada sobre o contexto ao redor' já usado em Divider/Badge (position exige que o pai monte o contexto).",
-    "Altura padrão por shape quando height é omitido: text=16px (aprox. 1 linha de texto-m), circle=40px (mesmo diâmetro do Avatar medium), rect=120px (altura arbitrária razoável pra um placeholder de card/imagem, ajustável via prop). Documentado explicitamente porque são valores fixos não-tokenizados (mesma disciplina já usada nas constantes de 1-2px de borda em outros contratos) — não existe token estrutural dedicado a 'altura de skeleton'.",
+    "Altura padrão por shape quando height é omitido: text=16px (aprox. 1 linha de body-md), circle=40px (mesmo diâmetro do Avatar medium), rect=120px (altura arbitrária razoável pra um placeholder de card/imagem, ajustável via prop). Documentado explicitamente porque são valores fixos não-tokenizados (mesma disciplina já usada nas constantes de 1-2px de borda em outros contratos) — não existe token estrutural dedicado a 'altura de skeleton'.",
     "Animação de pulso (opacity 1↔0.5, alternando) implementada via CSS @keyframes, envolvida em @media (prefers-reduced-motion: reduce) que desativa a animação — primeira vez que esse critério de acessibilidade aparece explicitamente num contrato deste harness (os outros componentes não têm animação própria pra precisar disso).",
-    "Cor única (semantic.acao-inativa) pra todos os shapes — Skeleton não tem variant de cor/intent, é sempre neutro; não faz sentido comunicar status (erro/sucesso) num placeholder de conteúdo que ainda nem chegou.",
+    "Cor única (semantic.action-disabled) pra todos os shapes — Skeleton não tem variant de cor/intent, é sempre neutro; não faz sentido comunicar status (erro/sucesso) num placeholder de conteúdo que ainda nem chegou.",
     "width/height sem valor padrão pra width (sempre explícito pelo consumidor) — Skeleton não tem como adivinhar a largura do texto/imagem real que vai substituí-lo; só a altura tem um padrão razoável por shape.",
     "MANTIDO — o Aurora tem só o quadro 'Skeleton' sem variações; o Selene mantém formas texto/círculo/retângulo com pulso suave e respeito a prefers-reduced-motion. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
@@ -94,6 +94,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Universais/acao-inativa), Estrutural (raio-xp, raio-pp, raio-circular)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ações/Universais/action-disabled), Estrutural (radius-2xs, radius-xs, radius-full)"
   }
 }

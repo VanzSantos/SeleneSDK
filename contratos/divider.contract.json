@@ -36,16 +36,16 @@
   ],
   "tokensAllowed": {
     "line": [
-      "semantic.borda-base"
+      "semantic.border-default"
     ],
     "label": [
-      "semantic.texto-secundario"
+      "semantic.text-secondary"
     ],
     "spacing": [
-      "structural.espaco-pp"
+      "structural.space-xs"
     ],
     "typography": [
-      "type-style.texto-p"
+      "type-style.body-sm"
     ]
   },
   "a11y": {
@@ -83,19 +83,19 @@
   "decisions": [
     "RESOLVIDO com o usuário — suporta horizontal E vertical desde já (diferente do padrão 'espera um caso de uso real' aplicado a Radio/RadioGroup): o prop orientation já cobre os dois eixos porque a implementação de ambos é simétrica (só troca qual dimensão é 1px vs 100%), não há custo real de manter os dois versus só um.",
     "RESOLVIDO com o usuário — suporta label opcional centralizado (ex.: 'ou' entre botões de login social). label só é válido com orientation='horizontal' — combinar com vertical fica proibido neste contrato até surgir um caso real que justifique o tratamento visual de texto num traço vertical estreito.",
-    "Espessura da linha fixa em 1px — não é token (tokens.json não tem uma coleção de espessura de borda genérica, só foco-espessura, que é especificamente pro anel de foco). Mesma disciplina de 'constante não-tokenizada' já usada na borda de 2px do Checkbox/Radio e no traço do Spinner — 1px aqui porque Divider é uma linha estrutural fina (hairline), não um controle de formulário que precisa de peso visual maior.",
-    "Cor da linha reaproveita semantic.borda-base, o mesmo token neutro já usado como borda padrão em Checkbox/Radio/Switch/TextField — não cria uma família de cor 'divisor' separada.",
-    "Cor do label usa semantic.texto-secundario (tom mais discreto que texto-primario) — o rótulo de um divisor é auxiliar/contextual, não o conteúdo principal da tela, mesmo raciocínio de contraste reduzido já usado em HelperText (texto-secundario) vs texto de campo (texto-primario).",
-    "Tipografia do label usa type-style.texto-p (14px), menor que texto-m (16px usado em Checkbox/Radio/Switch) — um rótulo de divisor é deliberadamente mais discreto que o texto de um controle interativo.",
+    "Espessura da linha fixa em 1px — não é token (tokens.json não tem uma coleção de espessura de borda genérica, só focus-width, que é especificamente pro anel de foco). Mesma disciplina de 'constante não-tokenizada' já usada na borda de 2px do Checkbox/Radio e no traço do Spinner — 1px aqui porque Divider é uma linha estrutural fina (hairline), não um controle de formulário que precisa de peso visual maior.",
+    "Cor da linha reaproveita semantic.border-default, o mesmo token neutro já usado como borda padrão em Checkbox/Radio/Switch/TextField — não cria uma família de cor 'divisor' separada.",
+    "Cor do label usa semantic.text-secondary (tom mais discreto que text-primary) — o rótulo de um divisor é auxiliar/contextual, não o conteúdo principal da tela, mesmo raciocínio de contraste reduzido já usado em HelperText (text-secondary) vs texto de campo (text-primary).",
+    "Tipografia do label usa type-style.body-sm (14px), menor que body-md (16px usado em Checkbox/Radio/Switch) — um rótulo de divisor é deliberadamente mais discreto que o texto de um controle interativo.",
     "Sem states além de 'static' — Divider é puramente estrutural/visual, sem interação, mesmo padrão já usado em Card.",
     "Vertical exige altura do contexto (container pai com altura definida ou flex align-items:stretch) — Divider não fixa uma altura própria em pixels porque não tem como saber a altura correta do conteúdo que está separando; é responsabilidade de layout do consumidor, não do componente.",
     "role=separator com aria-orientation explícito nos dois casos (não só quando vertical, que é quando teria efeito real no default do role) — decisão de sempre declarar explicitamente em vez de confiar no valor implícito do navegador, mesma filosofia de 'não deixar implícito o que pode ser explícito' já usada em outros contratos (ex.: aria-invalid explícito em vez de inferido do estilo).",
-    "MANTIDO — divisória de 1px em borda-base (decorativa, sem exigência de 3:1 por não transmitir informação), horizontal, vertical e com rótulo; o AuroraDS tem a página Divisores apenas como apresentação. Sem mudança visual.",
+    "MANTIDO — divisória de 1px em border-default (decorativa, sem exigência de 3:1 por não transmitir informação), horizontal, vertical e com rótulo; o AuroraDS tem a página Divisores apenas como apresentação. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Bordas/borda-base, Textos/texto-secundario), Estrutural (espaco-pp), Tipografia Estilo (texto-p)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Bordas/border-default, Textos/text-secondary), Estrutural (space-xs), Tipografia Estilo (body-sm)"
   }
 }

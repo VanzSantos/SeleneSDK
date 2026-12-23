@@ -119,7 +119,7 @@ export function KanbanBoardDemo() {
           />
         </div>
         {log.length > 0 && (
-          <div style={{ marginTop: 8, fontSize: 13, color: "var(--texto-secundario)" }}>
+          <div style={{ marginTop: 8, fontSize: 13, color: "var(--text-secondary)" }}>
             Últimas ações: {log.join(", ")}
           </div>
         )}

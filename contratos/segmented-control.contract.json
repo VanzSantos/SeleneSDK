@@ -59,42 +59,42 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-secundario",
-      "semantic.fundo-superficie"
+      "semantic.surface-secondary",
+      "semantic.surface-default"
     ],
     "border": [
-      "semantic.borda-base",
-      "semantic.borda-campo"
+      "semantic.border-default",
+      "semantic.border-field"
     ],
     "text": [
-      "semantic.texto-secundario",
-      "semantic.texto-primario",
-      "semantic.texto-inativo"
+      "semantic.text-secondary",
+      "semantic.text-primary",
+      "semantic.text-disabled"
     ],
     "iconColor": [
-      "semantic.icone-secundario",
-      "semantic.texto-primario"
+      "semantic.icon-secondary",
+      "semantic.text-primary"
     ],
     "iconSize": [
-      "structural.icone-pequeno"
+      "structural.icon-size-sm"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.radius-xs"
     ],
     "focusRing": [
-      "structural.foco-espessura",
-      "semantic.borda-foco"
+      "structural.focus-width",
+      "semantic.border-focus"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp"
+      "structural.space-2xs",
+      "structural.space-xs"
     ],
     "typography": [
-      "type-style.texto-rotulo-botao"
+      "type-style.label-button"
     ],
     "complementares": [
-      "structural.borda-espessura",
-      "structural.foco-deslocamento"
+      "structural.border-width",
+      "structural.focus-offset"
     ]
   },
   "a11y": {
@@ -140,7 +140,7 @@
     "Ativação automática por seta (mesmo padrão de Tabs) — decisão do agente, não perguntada ao usuário, pelo mesmo motivo já documentado em tabs.contract.json: é o padrão mais comum e o custo de troca é baixo (não há painel caro sendo carregado).",
     "items é array de dados (value/label/icon/disabled), não children JSX livre — mesmo padrão de Tabs/Select, fonte única sem slot arbitrário.",
     "Sem contador (count) como o Tabs tem — não foi pedido pra este componente; SegmentedControl tende a ter labels mais curtos (ex.: 'Dia'/'Semana'/'Mês') onde um número ao lado quebraria a leitura compacta que o padrão visual pressupõe. Se aparecer pedido real, decisão nova.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava borda-base, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a borda-campo, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). borda-base continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 1.4.11): a borda do controle usava border-default, com 1,47:1 no claro e 1,88:1 no escuro contra a superfície (mínimo 3:1 pra identificar um componente de interface). Passou a border-field, token novo (#6b7280 no claro = 4,83:1; #85847c no escuro = 4,82:1). border-default continua valendo pra divisórias e superfícies decorativas, que a WCAG não exige em 3:1.",
     "MANTIDO — revisado contra o AuroraDS (Tab - contained): grupo de opções com selecionado em destaque já equivalente; as variantes em pílula do Aurora ficam como proposta. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
@@ -148,6 +148,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (raio-pp, foco-espessura, espaco-xp/pp, icone-pequeno), Tipografia Estilo (texto-rotulo-botao)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ícones), Estrutural (radius-xs, focus-width, space-2xs/pp, icon-size-sm), Tipografia Estilo (label-button)"
   }
 }

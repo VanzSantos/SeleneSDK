@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "overlay",
   contractFile: "contratos/tooltip.contract.json",
   dependencies: [],
-  tokensSummary: ["semantic.fundo-invertido", "semantic.texto-invertido", "structural.raio-pp"],
+  tokensSummary: ["semantic.surface-inverse", "semantic.text-inverse", "structural.radius-xs"],
   description: "Sobreposição curta ancorada a um gatilho externo. Abre por hover, foco e toque; não é cortado por contêineres com overflow.",
   code: `<Tooltip text="Dica curta e objetiva." placement="top">
   <button>gatilho</button>

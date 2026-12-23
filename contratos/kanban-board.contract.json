@@ -77,24 +77,24 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-secundario"
+      "semantic.surface-secondary"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-inativo",
-      "semantic.texto-secundario"
+      "semantic.text-primary",
+      "semantic.text-disabled",
+      "semantic.text-secondary"
     ],
     "radius": [
-      "structural.raio-pp",
-      "structural.raio-m"
+      "structural.radius-xs",
+      "structural.radius-md"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-p"
+      "structural.space-2xs",
+      "structural.space-sm"
     ],
     "typography": [
-      "type-style.texto-m-forte",
-      "type-style.texto-p"
+      "type-style.body-md-strong",
+      "type-style.body-sm"
     ]
   },
   "a11y": {
@@ -143,12 +143,12 @@
     "columns não é um enum fixo do harness (diferente de priority no TicketCard) — o vocabulário de estágios (Novos/Em andamento/Concluídos vs. outros nomes) é decisão de cada domínio que consome o board, não do design system. O harness só define COMO uma coluna se parece (cabeçalho com contador + lista de cards), não QUAIS colunas existem.",
     "Callbacks de ação (onDuplicate/onToggleEnabled/onEdit/onViewDetails/onDelete) recebem ticketId em vez de exigir que o consumidor monte 5 callbacks fechados por ticket manualmente — KanbanBoard já faz esse fechamento (closure) internamente ao passar pra cada TicketCard, poupando repetição óbvia de quem consome um board inteiro (diferente de reimplementar toda a lógica de menu, que continua 100% dentro do TicketCard).",
     "Contador do cabeçalho reaproveita Badge (variant='neutral', count=tickets.length) — nenhum componente/token novo criado só pra esse número.",
-    "Coluna vazia mostra um texto simples ('Nenhum ticket'), não o componente EmptyState — EmptyState foi desenhado pra ocupar uma área de destaque (ícone extraLarge + título + ação), pesado demais pra uma coluna estreita de 280px; aqui é só um texto de apoio (texto-inativo), mesmo racional de peso visual proporcional ao espaço disponível já aplicado em outros contratos.",
+    "Coluna vazia mostra um texto simples ('Nenhum ticket'), não o componente EmptyState — EmptyState foi desenhado pra ocupar uma área de destaque (ícone extraLarge + título + ação), pesado demais pra uma coluna estreita de 280px; aqui é só um texto de apoio (text-disabled), mesmo racional de peso visual proporcional ao espaço disponível já aplicado em outros contratos.",
     "Board tem scroll horizontal nativo (overflow-x: auto) com colunas de largura fixa (280px) — mesmo padrão visual de um Kanban tradicional, sem quebrar colunas em várias linhas.",
     "BUG REAL corrigido em teste no navegador — .board (flex item dentro do wrapper de demo, também flex) não tinha width:100%/min-width:0, então o próprio flex item crescia até a largura do conteúdo (soma das colunas) em vez de respeitar o espaço do pai; o overflow-x:auto declarado nunca engatava (scrollWidth==clientWidth do próprio board) e quem escondia o excesso era o ancestral mais acima, cortando a primeira coluna e centralizando o corte dos dois lados. Mesma classe de bug já documentada no ProgressList (item 3.1 do roadmap) — root de um componente que precisa preencher o container sempre precisa de width:100% explícito quando vive dentro de flex; aqui, adicionalmente, min-width:0 pra permitir que o próprio flex item ENCOLHA abaixo do min-content e ative seu scroll interno, em vez de só crescer.",
-    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava texto-inativo, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a texto-secundario (6,87:1 / 8,70:1). texto-inativo fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
+    "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão): texto INFORMATIVO (não desabilitado) usava text-disabled, com 2,31–2,54:1 no claro e 3,73–4,14:1 no escuro (mínimo 4,5:1). Passou a text-secondary (6,87:1 / 8,70:1). text-disabled fica reservado a elementos de fato desabilitados, que a WCAG isenta de contraste mínimo.",
     "CORRIGIDO — auditoria de acessibilidade (2026-11-10, perfil padrão, WCAG 2.1.1): a limitação 'só PointerSensor, sem teclado' foi resolvida. KeyboardSensor com sortableKeyboardCoordinates (já no @dnd-kit/sortable, sem dependência nova) — Espaço/Enter pega, setas movem inclusive entre colunas, Espaço/Enter solta, Esc cancela. Anúncios (pegou, passou sobre, soltou, cancelou) e instruções de uso em pt-BR via DndContext accessibility, citando coluna e posição. A entrada antiga de LIMITAÇÃO CONHECIDA saiu de a11y.keyboard, forbidden e decisions.",
-    "ADOTADO (aproximação ao AuroraDS, Coluna kanban) — coluna com cantos maiores (raio-m; o Aurora usa 24px). Borda verde no hover do card: não adotado aqui, pois o card é o componente Card, revisado à parte.",
+    "ADOTADO (aproximação ao AuroraDS, Coluna kanban) — coluna com cantos maiores (radius-md; o Aurora usa 24px). Borda verde no hover do card: não adotado aqui, pois o card é o componente Card, revisado à parte.",
     "MANTIDO — cabeçalho da coluna, arrastar e soltar e estado vazio.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "AJUSTE (pedido do usuário): quando onMoveTicket existe, cada card mostra botões de mover. Mover por botão faz a mesma operação do arrastar: atualiza o quadro local, dispara onMoveTicket com {ticketId, fromColumnId, toColumnId, toIndex} e anuncia 'Ticket X movido para a coluna Y, posição N de M' numa região aria-live. Entre colunas o card entra na mesma posição (limitada ao tamanho da coluna destino). O foco volta ao mesmo botão após o card remontar. Com filtros ativos, a posição é relativa à lista visível.",
@@ -157,6 +157,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-pp, espaco-xp/p), Tipografia Estilo (texto-m-forte, texto-p)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (radius-xs, space-2xs/p), Tipografia Estilo (body-md-strong, body-sm)"
   }
 }

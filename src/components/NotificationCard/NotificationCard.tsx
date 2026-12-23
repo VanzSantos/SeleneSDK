@@ -92,7 +92,7 @@ export function NotificationCard({
               onPress={toggle}
             />
           ) : (
-            <Icon name={envelope} size="medium" color="var(--icone-secundario)" decorative={false} accessibleLabel={read ? "Lida" : "Não lida"} />
+            <Icon name={envelope} size="medium" color="var(--icon-secondary)" decorative={false} accessibleLabel={read ? "Lida" : "Não lida"} />
           )}
         </span>
       </div>

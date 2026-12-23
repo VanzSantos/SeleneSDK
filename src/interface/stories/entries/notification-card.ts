@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/notification-card.contract.json",
   dependencies: ["Button", "Checkbox", "Link", "Icon"],
-  tokensSummary: ["semantic.fundo-superficie/acao-primaria", "structural.raio-pp/espaco-xp/pp/p/m", "type-style.texto-m/texto-p/texto-micro"],
+  tokensSummary: ["semantic.surface-default/action-primary", "structural.radius-xs/space-2xs/pp/p/m", "type-style.body-md/body-sm/caption"],
   description: "Card de uma notificação: título, mensagem, ação, data e o envelope de lida/não lida. Com onSelectedChange ganha o checkbox de seleção. É o card usado pelo NotificationCenter.",
   code: `<NotificationCard
   title="Assine o novo contrato"

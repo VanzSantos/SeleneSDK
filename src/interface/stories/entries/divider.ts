@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/divider.contract.json",
   dependencies: [],
-  tokensSummary: ["semantic.borda-base", "semantic.texto-secundario", "type-style.texto-p"],
+  tokensSummary: ["semantic.border-default", "semantic.text-secondary", "type-style.body-sm"],
   description: "Linha estrutural que separa seções (horizontal) ou itens lado a lado (vertical), com rótulo opcional no meio.",
   code: `<Divider />
 <Divider label="ou" />

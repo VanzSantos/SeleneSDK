@@ -35,19 +35,19 @@ function target(ctx: Ctx): Mark[] | null {
 }
 
 const ROWS: TableRow[] = [
-  { measure: "Caixa", tokens: ["icone-medio"], value: (t) => `${t("icone-medio")} × ${t("icone-medio")}`, usage: "Decorativa (aria-hidden); o estado real vive no input." },
-  { measure: "Borda da caixa", tokens: ["borda-espessura"], value: (t) => `2 × ${t("borda-espessura")}`, usage: "Cor borda-campo (borda-erro no erro)." },
-  { measure: "Raio dos cantos", tokens: ["raio-xp"], value: (t) => t("raio-xp"), usage: "Caixa desmarcada e marcada." },
-  { measure: "Espaço entre caixa e rótulo", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "O subtexto alinha na mesma coluna do rótulo." },
-  { measure: "Respiro interno da linha", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Nos quatro lados; zero com hideLabel." },
-  { measure: "Raio da linha", tokens: ["raio-pp"], value: (t) => t("raio-pp"), usage: "Fundo de hover, pressionado e foco." },
-  { measure: "Altura mínima da linha (alvo de toque)", tokens: ["botao-altura"], value: (t) => t("botao-altura"), usage: "Caixa, rótulo e subtexto são clicáveis." },
-  { measure: "Largura sem rótulo visível", tokens: ["botao-altura"], value: (t) => t("botao-altura"), usage: "hideLabel; caixa centralizada." },
-  { measure: "Botão de ajuda", tokens: ["icone-extra-grande"], value: (t) => `${t("icone-extra-grande")} × ${t("icone-extra-grande")}`, usage: "Só com helpText." },
-  { measure: "Ícone de marcado e indeterminado", tokens: ["icone-pequeno"], value: (t) => `${t("icone-pequeno")} × ${t("icone-pequeno")}`, usage: "Check ou traço dentro da caixa." },
-  { measure: "Anel de foco: espessura", tokens: ["foco-espessura"], value: (t) => t("foco-espessura"), usage: "Anel sólido em volta da linha, cor borda-foco." },
-  { measure: "Rótulo: tipografia", tokens: ["texto-m"], value: (t) => typeValue(t, "texto-m"), usage: "Fonte, tamanho / entrelinha / peso." },
-  { measure: "Rótulo marcado", tokens: ["texto-m-forte"], value: (t) => typeValue(t, "texto-m-forte"), usage: "Negrito, cor acao-link-texto." },
+  { measure: "Caixa", tokens: ["icon-size-md"], value: (t) => `${t("icon-size-md")} × ${t("icon-size-md")}`, usage: "Decorativa (aria-hidden); o estado real vive no input." },
+  { measure: "Borda da caixa", tokens: ["border-width"], value: (t) => `2 × ${t("border-width")}`, usage: "Cor border-field (border-error no erro)." },
+  { measure: "Raio dos cantos", tokens: ["radius-2xs"], value: (t) => t("radius-2xs"), usage: "Caixa desmarcada e marcada." },
+  { measure: "Espaço entre caixa e rótulo", tokens: ["space-xs"], value: (t) => t("space-xs"), usage: "O subtexto alinha na mesma coluna do rótulo." },
+  { measure: "Respiro interno da linha", tokens: ["space-xs"], value: (t) => t("space-xs"), usage: "Nos quatro lados; zero com hideLabel." },
+  { measure: "Raio da linha", tokens: ["radius-xs"], value: (t) => t("radius-xs"), usage: "Fundo de hover, pressionado e foco." },
+  { measure: "Altura mínima da linha (alvo de toque)", tokens: ["button-height"], value: (t) => t("button-height"), usage: "Caixa, rótulo e subtexto são clicáveis." },
+  { measure: "Largura sem rótulo visível", tokens: ["button-height"], value: (t) => t("button-height"), usage: "hideLabel; caixa centralizada." },
+  { measure: "Botão de ajuda", tokens: ["icon-size-xl"], value: (t) => `${t("icon-size-xl")} × ${t("icon-size-xl")}`, usage: "Só com helpText." },
+  { measure: "Ícone de marcado e indeterminado", tokens: ["icon-size-sm"], value: (t) => `${t("icon-size-sm")} × ${t("icon-size-sm")}`, usage: "Check ou traço dentro da caixa." },
+  { measure: "Anel de foco: espessura", tokens: ["focus-width"], value: (t) => t("focus-width"), usage: "Anel sólido em volta da linha, cor border-focus." },
+  { measure: "Rótulo: tipografia", tokens: ["body-md"], value: (t) => typeValue(t, "body-md"), usage: "Fonte, tamanho / entrelinha / peso." },
+  { measure: "Rótulo marcado", tokens: ["body-md-strong"], value: (t) => typeValue(t, "body-md-strong"), usage: "Negrito, cor action-link-text." },
 ];
 
 export function CheckboxMeasures() {

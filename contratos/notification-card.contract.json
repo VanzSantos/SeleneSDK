@@ -7,9 +7,9 @@
   "whenToUse": "Uma notificação ou mensagem com estado de lida/não lida, no NotificationCenter ou em uma lista de avisos na própria página.",
   "whenNotToUse": "Aviso de uma ação que acabou de acontecer (Toast); mensagem de estado da página (Alert); cartão sem lido/não lido (Card ou ActionCard).",
   "anatomy": [
-    "Título sempre em negrito (texto-m)",
-    "Mensagem opcional (texto-p), aceita Link",
-    "Rodapé — ação à esquerda, sempre com aparência de link (Button link, ou Link quando há href) e data à direita (texto-micro)",
+    "Título sempre em negrito (body-md)",
+    "Mensagem opcional (body-sm), aceita Link",
+    "Rodapé — ação à esquerda, sempre com aparência de link (Button link, ou Link quando há href) e data à direita (caption)",
     "Coluna da direita — checkbox no canto superior (só com onSelectedChange) e envelope no canto inferior (fechado = não lida, aberto = lida)",
     "Fundo verde claro na não lida e cinza bem claro na lida"
   ],
@@ -89,35 +89,35 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-secundario",
-      "semantic.fundo-superficie",
-      "semantic.acao-primaria"
+      "semantic.surface-secondary",
+      "semantic.surface-default",
+      "semantic.action-primary"
     ],
     "text": [
-      "semantic.texto-primario",
-      "semantic.texto-secundario",
-      "semantic.icone-secundario"
+      "semantic.text-primary",
+      "semantic.text-secondary",
+      "semantic.icon-secondary"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.radius-xs"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-m"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-md"
     ],
     "typography": [
-      "type-style.texto-m",
-      "type-style.texto-p",
-      "type-style.texto-micro"
+      "type-style.body-md",
+      "type-style.body-sm",
+      "type-style.caption"
     ],
     "complementares": [
-      "structural.botao-altura",
-      "structural.icone-medio",
-      "type-style.texto-rotulo-botao",
-      "structural.icone-pequeno",
-      "structural.peso-negrito"
+      "structural.button-height",
+      "structural.icon-size-md",
+      "type-style.label-button",
+      "structural.icon-size-sm",
+      "structural.font-weight-bold"
     ]
   },
   "a11y": {
@@ -163,7 +163,7 @@
     "AJUSTADO a pedido do usuário — o envelope fica sempre no rodapé, também quando não há checkbox.",
     "AJUSTADO a pedido do usuário — as ações (Revisar, Baixar e afins) são sempre do tipo link.",
     "AJUSTADO a pedido do usuário — as ações principais têm ícone ligado ao rótulo (icon obrigatório em action).",
-    "AJUSTADO a pedido do usuário — o respiro de baixo segue a mesma lógica do da direita: o ícone do envelope fica a espaco-m das duas bordas.",
+    "AJUSTADO a pedido do usuário — o respiro de baixo segue a mesma lógica do da direita: o ícone do envelope fica a space-md das duas bordas.",
     "STATUS — Pronto, aprovado por Vangelis Santos.",
     "2026-12-22 — CONTRATO (auditoria 6): 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."

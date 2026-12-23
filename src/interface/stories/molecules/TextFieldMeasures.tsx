@@ -87,18 +87,18 @@ function Case({ caption, rule, measure, ...props }: { caption: string; rule?: st
 }
 
 const ROWS: TableRow[] = [
-  { measure: "Altura do campo (alvo de toque)", tokens: ["botao-altura"], value: () => "44px", usage: "Mesma altura do Button (botao-altura); o campo inteiro recebe o foco ao clicar." },
-  { measure: "Padding lateral", tokens: ["espaco-pp"], value: (t) => t("espaco-pp"), usage: "Entre a borda e o ícone, DDI ou texto." },
-  { measure: "Espaço entre ícone, DDI, texto e botão", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "O mesmo valor entre todos os elementos de dentro do campo." },
-  { measure: "Espaço entre rótulo, campo e texto de apoio", tokens: ["espaco-xp"], value: (t) => t("espaco-xp"), usage: "Pilha vertical do campo." },
-  { measure: "Borda", tokens: [], value: () => "1px", usage: "Valor fixo no CSS; cor borda-campo (borda-foco no foco, borda-erro no erro)." },
-  { measure: "Raio dos cantos", tokens: ["raio-pp"], value: (t) => t("raio-pp"), usage: "Todos os estados." },
-  { measure: "Ícones", tokens: ["icone-medio"], value: (t) => `${t("icone-medio")} × ${t("icone-medio")}`, usage: "Ícone à esquerda, à direita e o do botão de mostrar senha." },
-  { measure: "Botão de mostrar senha", tokens: ["alvo-minimo"], value: (t) => `${t("alvo-minimo")} × ${t("alvo-minimo")}`, usage: "Alvo mínimo, WCAG 2.5.8." },
-  { measure: "Prefixo +55 (DDI)", tokens: ["espaco-xp"], value: () => "1px de divisória", usage: "Padding à direita de espaco-xp e borda-base de 1px." },
-  { measure: "Anel de foco: espessura", tokens: ["foco-espessura"], value: (t) => t("foco-espessura"), usage: "Halo ao redor do campo, cor borda-foco (borda-erro no erro)." },
-  { measure: "Texto digitado: tipografia", tokens: ["texto-m"], value: (t) => typeValue(t, "texto-m"), usage: "Fonte, tamanho / entrelinha / peso." },
-  { measure: "Rótulo: tipografia", tokens: ["texto-rotulo-campo"], value: (t) => typeValue(t, "texto-rotulo-campo"), usage: "Fonte, tamanho / entrelinha / peso." },
+  { measure: "Altura do campo (alvo de toque)", tokens: ["button-height"], value: () => "44px", usage: "Mesma altura do Button (button-height); o campo inteiro recebe o foco ao clicar." },
+  { measure: "Padding lateral", tokens: ["space-xs"], value: (t) => t("space-xs"), usage: "Entre a borda e o ícone, DDI ou texto." },
+  { measure: "Espaço entre ícone, DDI, texto e botão", tokens: ["space-2xs"], value: (t) => t("space-2xs"), usage: "O mesmo valor entre todos os elementos de dentro do campo." },
+  { measure: "Espaço entre rótulo, campo e texto de apoio", tokens: ["space-2xs"], value: (t) => t("space-2xs"), usage: "Pilha vertical do campo." },
+  { measure: "Borda", tokens: [], value: () => "1px", usage: "Valor fixo no CSS; cor border-field (border-focus no foco, border-error no erro)." },
+  { measure: "Raio dos cantos", tokens: ["radius-xs"], value: (t) => t("radius-xs"), usage: "Todos os estados." },
+  { measure: "Ícones", tokens: ["icon-size-md"], value: (t) => `${t("icon-size-md")} × ${t("icon-size-md")}`, usage: "Ícone à esquerda, à direita e o do botão de mostrar senha." },
+  { measure: "Botão de mostrar senha", tokens: ["target-min"], value: (t) => `${t("target-min")} × ${t("target-min")}`, usage: "Alvo mínimo, WCAG 2.5.8." },
+  { measure: "Prefixo +55 (DDI)", tokens: ["space-2xs"], value: () => "1px de divisória", usage: "Padding à direita de space-2xs e border-default de 1px." },
+  { measure: "Anel de foco: espessura", tokens: ["focus-width"], value: (t) => t("focus-width"), usage: "Halo ao redor do campo, cor border-focus (border-error no erro)." },
+  { measure: "Texto digitado: tipografia", tokens: ["body-md"], value: (t) => typeValue(t, "body-md"), usage: "Fonte, tamanho / entrelinha / peso." },
+  { measure: "Rótulo: tipografia", tokens: ["label-field"], value: (t) => typeValue(t, "label-field"), usage: "Fonte, tamanho / entrelinha / peso." },
 ];
 
 export function TextFieldMeasures() {

@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/field-label.contract.json",
   dependencies: ["Icon", "Tooltip"],
-  tokensSummary: ["semantic.texto-primario", "semantic.texto-obrigatorio", "type-style.texto-rotulo-campo"],
+  tokensSummary: ["semantic.text-primary", "semantic.text-required", "type-style.label-field"],
   description: "Nomeia um campo de formulário. Asterisco é decorativo — obrigatoriedade real é do input.",
   code: `<FieldLabel text="Login" required />
 <FieldLabel text="Senha" required withInfo infoText="..." />`,

@@ -2,16 +2,16 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--fundo-secundario);
-  font-family: var(--texto-m-family);
+  background: var(--surface-secondary);
+  font-family: var(--body-md-family);
 }
 
 .pageEmbedded {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--fundo-secundario);
-  font-family: var(--texto-m-family);
+  background: var(--surface-secondary);
+  font-family: var(--body-md-family);
   overflow: hidden;
 }
 
@@ -19,25 +19,25 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--espaco-g);
+  padding: var(--space-lg);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-g);
+  gap: var(--space-lg);
 }
 
 .title {
   margin: 0;
-  color: var(--texto-primario);
-  font-family: var(--texto-m-family);
-  font-size: var(--titulo-p-size);
+  color: var(--text-primary);
+  font-family: var(--body-md-family);
+  font-size: var(--heading-sm-size);
   font-weight: 700;
 }
 
 .filterControls {
   display: flex;
   flex-wrap: nowrap;
-  gap: var(--espaco-p);
+  gap: var(--space-sm);
 }
 
 .filterControls > * {
@@ -52,13 +52,13 @@
 .statGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: var(--espaco-m);
+  gap: var(--space-md);
 }
 
 .tableSection {
-  background: var(--fundo-superficie);
-  border: 1px solid var(--borda-base);
-  /* acompanha o raio do Card (raio-m) */
-  border-radius: var(--raio-m);
-  padding: var(--espaco-m);
+  background: var(--surface-default);
+  border: 1px solid var(--border-default);
+  /* acompanha o raio do Card (radius-md) */
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
 }

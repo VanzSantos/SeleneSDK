@@ -64,7 +64,7 @@ function DeviceMenu({ devices, selectedId, onSelect, accessibleLabel }: DeviceMe
               <Icon
                 name="check"
                 size="small"
-                color={device.id === selectedId ? "var(--acao-secundaria)" : "transparent"}
+                color={device.id === selectedId ? "var(--action-secondary)" : "transparent"}
                 decorative
               />
               {device.label}
@@ -74,7 +74,7 @@ function DeviceMenu({ devices, selectedId, onSelect, accessibleLabel }: DeviceMe
       }
     >
       <button type="button" className={styles.chevron} aria-label={accessibleLabel}>
-        <Icon name="caret-up" size="small" color="var(--texto-invertido)" decorative />
+        <Icon name="caret-up" size="small" color="var(--text-inverse)" decorative />
       </button>
     </Popover>
   );
@@ -109,7 +109,7 @@ export function CallControlBar({
   return (
     <div className={styles.bar} role="group" aria-label="Controles da chamada">
       <button type="button" className={`${styles.control} ${styles.hangUp}`} onClick={onHangUp} aria-label="Encerrar chamada">
-        <Icon name="phone-x" size="medium" color="var(--texto-invertido)" decorative />
+        <Icon name="phone-x" size="medium" color="var(--text-inverse)" decorative />
       </button>
 
       <div className={styles.cluster}>
@@ -120,7 +120,7 @@ export function CallControlBar({
           aria-label={micOn ? "Silenciar microfone" : "Ativar microfone"}
           aria-pressed={!micOn}
         >
-          <Icon name={micOn ? "microphone" : "microphone-slash"} size="medium" color="var(--texto-invertido)" decorative />
+          <Icon name={micOn ? "microphone" : "microphone-slash"} size="medium" color="var(--text-inverse)" decorative />
         </button>
         {showMicDevices && (
           <DeviceMenu
@@ -140,7 +140,7 @@ export function CallControlBar({
           aria-label={cameraOn ? "Desligar câmera" : "Ligar câmera"}
           aria-pressed={!cameraOn}
         >
-          <Icon name={cameraOn ? "video-camera" : "video-camera-slash"} size="medium" color="var(--texto-invertido)" decorative />
+          <Icon name={cameraOn ? "video-camera" : "video-camera-slash"} size="medium" color="var(--text-inverse)" decorative />
         </button>
         {showCameraDevices && (
           <DeviceMenu
@@ -176,7 +176,7 @@ export function CallControlBar({
                         <Icon
                           name="check"
                           size="small"
-                          color={device.id === selectedSpeakerDeviceId ? "var(--acao-secundaria)" : "transparent"}
+                          color={device.id === selectedSpeakerDeviceId ? "var(--action-secondary)" : "transparent"}
                           decorative
                         />
                         {device.label}
@@ -195,7 +195,7 @@ export function CallControlBar({
           }
         >
           <button type="button" className={styles.control} aria-label="Configurações da chamada">
-            <Icon name="gear" size="medium" color="var(--texto-invertido)" decorative />
+            <Icon name="gear" size="medium" color="var(--text-inverse)" decorative />
           </button>
         </Popover>
       )}

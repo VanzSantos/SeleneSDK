@@ -33,18 +33,18 @@ interface RatingReadOnlyProps {
 export type RatingProps = RatingInteractiveProps | RatingReadOnlyProps;
 
 const COLOR_VAR: Record<RatingColor, string> = {
-  green: "var(--acao-primaria)",
-  yellow: "var(--borda-aviso)",
+  green: "var(--action-primary)",
+  yellow: "var(--border-warning)",
 };
 
 // display='compact' mostra o value como TEXTO ao lado da estrela — o mesmo
-// amarelo-500 (borda-aviso) usado na estrela fica claro demais pra leitura de
+// yellow-500 (border-warning) usado na estrela fica claro demais pra leitura de
 // texto pequeno, então o texto (só no compact, só na cor yellow) usa
-// texto-aviso (amarelo-700, mais escuro) enquanto a estrela continua com a
+// text-warning (yellow-700, mais escuro) enquanto a estrela continua com a
 // cor normal de COLOR_VAR. Ver contratos/rating.contract.json, decisions.
 const COMPACT_TEXT_COLOR_VAR: Record<RatingColor, string> = {
-  green: "var(--acao-link-texto)",
-  yellow: "var(--texto-aviso)",
+  green: "var(--action-link-text)",
+  yellow: "var(--text-warning)",
 };
 
 const ICON_SIZE: Record<RatingSize, "medium" | "large"> = {
@@ -149,7 +149,7 @@ export function Rating(props: RatingProps) {
               key={position}
               name={name}
               size={iconSize}
-              color={filled ? COLOR_VAR[color] : "var(--icone-secundario)"}
+              color={filled ? COLOR_VAR[color] : "var(--icon-secondary)"}
               weight={filled ? "fill" : "regular"}
               decorative
             />
@@ -185,7 +185,7 @@ export function Rating(props: RatingProps) {
             <Icon
               name={name}
               size={iconSize}
-              color={disabled ? "var(--icone-inativo)" : filled ? COLOR_VAR[color] : "var(--icone-secundario)"}
+              color={disabled ? "var(--icon-disabled)" : filled ? COLOR_VAR[color] : "var(--icon-secondary)"}
               weight={filled ? "fill" : "regular"}
               decorative
             />

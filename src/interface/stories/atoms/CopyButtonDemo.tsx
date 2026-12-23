@@ -12,7 +12,7 @@ export function CopyButtonDemo() {
           <code
             style={{
               padding: "6px 10px",
-              background: "var(--fundo-secundario)",
+              background: "var(--surface-secondary)",
               borderRadius: 8,
               fontSize: 13,
             }}

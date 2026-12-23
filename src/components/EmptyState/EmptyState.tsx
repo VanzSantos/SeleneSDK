@@ -18,7 +18,7 @@ export function EmptyState({ icon, title, description, actionLabel, onAction }: 
   return (
     <div className={styles.wrapper}>
       {icon && (
-        <Icon name={icon} size="extraLarge" color="var(--icone-secundario)" decorative />
+        <Icon name={icon} size="extraLarge" color="var(--icon-secondary)" decorative />
       )}
       <span className={styles.title}>{title}</span>
       {description && <span className={styles.description}>{description}</span>}

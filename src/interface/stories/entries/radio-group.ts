@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "data-entry",
   contractFile: "contratos/radio-group.contract.json",
   dependencies: ["Radio", "HelperText"],
-  tokensSummary: ["semantic.texto-primario/obrigatorio", "type-style.texto-rotulo-campo"],
+  tokensSummary: ["semantic.text-primary/obrigatorio", "type-style.label-field"],
   description: "Formaliza o agrupamento de Radios — name automático, legend, erro/helper compartilhado por todo o grupo.",
   code: `<RadioGroup
   label="Plano"

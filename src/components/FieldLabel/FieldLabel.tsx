@@ -40,7 +40,7 @@ export function FieldLabel({
             aria-label={`Mais informações sobre ${text}`}
             className={styles.infoTrigger}
           >
-            <Icon name="info" size="small" color="var(--icone-secundario)" />
+            <Icon name="info" size="small" color="var(--icon-secondary)" />
           </span>
         </Tooltip>
       )}

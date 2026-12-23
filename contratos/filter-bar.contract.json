@@ -72,25 +72,25 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.fundo-superficie"
+      "semantic.surface-default"
     ],
     "border": [
-      "semantic.borda-base"
+      "semantic.border-default"
     ],
     "text": [
-      "semantic.texto-secundario",
-      "semantic.acao-link-texto",
-      "semantic.texto-primario"
+      "semantic.text-secondary",
+      "semantic.action-link-text",
+      "semantic.text-primary"
     ],
     "spacing": [
-      "structural.espaco-xp",
-      "structural.espaco-pp",
-      "structural.espaco-p",
-      "structural.espaco-m"
+      "structural.space-2xs",
+      "structural.space-xs",
+      "structural.space-sm",
+      "structural.space-md"
     ],
     "typography": [
-      "type-style.texto-p",
-      "type-style.texto-rotulo-botao"
+      "type-style.body-sm",
+      "type-style.label-button"
     ]
   },
   "a11y": {
@@ -132,7 +132,7 @@
     "cor fora da whitelist de tokensAllowed"
   ],
   "decisions": [
-    "CORRIGIDO — BUG REAL encontrado testando no navegador (2026-09-02): .bar não declarava font-family/color nenhum — o slot livre filters caía pra fonte padrão do navegador (serif) sem um ancestral que já resolvesse isso por acidente. Adicionado color:texto-primario (token novo na whitelist) + font-family/font-size:texto-p (já estava na whitelist) em .bar.",
+    "CORRIGIDO — BUG REAL encontrado testando no navegador (2026-09-02): .bar não declarava font-family/color nenhum — o slot livre filters caía pra fonte padrão do navegador (serif) sem um ancestral que já resolvesse isso por acidente. Adicionado color:text-primary (token novo na whitelist) + font-family/font-size:body-sm (já estava na whitelist) em .bar.",
     "Campo de busca é opt-in via presença de onSearchChange — mesmo padrão já usado em Datatable pra bulkActions/toolbarActions e em DatePicker/TimePicker pro seletor de itens: a prop decide SE aquele pedaço da UI aparece, sem um boolean redundante tipo showSearch.",
     "filters é um slot livre (ReactNode), não um array de configuração tipado — diferente de Tabs/Select (que usam array de dados porque a estrutura é rígida), aqui cada filtro pode ser QUALQUER controle do harness (Select, DatePicker, SegmentedControl, Slider...) com props totalmente diferentes entre si; forçar uma API de configuração unificada pra isso seria mais complexo que só deixar o consumidor compor livremente (mesmo racional de toolbarActions/bulkActions da Datatable).",
     "activeFilters é só um RESUMO visual (Chips) do que está aplicado, não a fonte da verdade dos filtros — quem consome já sabe quais filtros estão ativos (é o próprio estado que alimenta filters); FilterBar só recebe esse resumo já pronto pra exibir, sem inferir sozinha o que mudou.",
@@ -147,6 +147,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ação Link), Estrutural (espaco-xp/pp/p/m), Tipografia Estilo (texto-p, texto-rotulo-botao)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ação Link), Estrutural (space-2xs/pp/p/m), Tipografia Estilo (body-sm, label-button)"
   }
 }

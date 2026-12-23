@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "overlay",
   contractFile: "contratos/modal.contract.json",
   dependencies: ["Icon"],
-  tokensSummary: ["semantic.fundo-superficie/sobreposicao", "semantic.borda-base", "structural.espaco-p/g/gg (padding, igual Card)", "type-style.texto-m-forte"],
+  tokensSummary: ["semantic.surface-default/sobreposicao", "semantic.border-default", "structural.space-sm/g/gg (padding, igual Card)", "type-style.body-md-strong"],
   description: "<dialog> nativo (showModal) — focus trap e Esc nativos. padding segue a mesma escala do Card. Cabeçalho sem divisória, com 4 variações (título/X, combinados ou nenhum).",
   code: `<Modal open={aberto} onClose={() => setAberto(false)} title="Confirmar exclusão" size="small" padding="medium">
   <p>Esta ação não pode ser desfeita.</p>

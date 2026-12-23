@@ -53,25 +53,25 @@
   ],
   "tokensAllowed": {
     "icon": [
-      "semantic.icone-secundario"
+      "semantic.icon-secondary"
     ],
     "title": [
-      "semantic.texto-primario"
+      "semantic.text-primary"
     ],
     "description": [
-      "semantic.texto-secundario"
+      "semantic.text-secondary"
     ],
     "spacing": [
-      "structural.espaco-pp",
-      "structural.espaco-m",
-      "structural.espaco-g"
+      "structural.space-xs",
+      "structural.space-md",
+      "structural.space-lg"
     ],
     "iconSize": [
-      "structural.icone-extra-grande"
+      "structural.icon-size-xl"
     ],
     "typography": [
-      "type-style.texto-m-forte",
-      "type-style.texto-p"
+      "type-style.body-md-strong",
+      "type-style.body-sm"
     ]
   },
   "a11y": {
@@ -82,7 +82,7 @@
     "keyboard": [
       "nenhuma própria — a única parte interativa é o Button de ação, que já é focável/ativável nativamente"
     ],
-    "contrastMin": "AAA já validado pros pares texto-primario/texto-secundario sobre fundo-superficie em outros contratos deste harness.",
+    "contrastMin": "AAA já validado pros pares text-primary/text-secondary sobre surface-default em outros contratos deste harness.",
     "notes": "Conteúdo inteiro centralizado horizontalmente — é um estado de destaque isolado numa área vazia, não texto corrido."
   },
   "events": {
@@ -109,16 +109,16 @@
     "cor fora da whitelist de tokensAllowed"
   ],
   "decisions": [
-    "Título NÃO usa uma tag de heading nativa (h1-h6) — decisão do agente: EmptyState pode aparecer em qualquer profundidade de uma página real, e forçar um nível de heading fixo (ex.: sempre h3) quebraria a hierarquia semântica real da página ao redor, que só quem consome sabe qual é. Renderiza como texto em negrito (texto-m-forte) visualmente destacado, sem carregar semântica de heading — mesmo princípio do Card não ter opinião sobre a estrutura de heading do conteúdo que recebe.",
+    "Título NÃO usa uma tag de heading nativa (h1-h6) — decisão do agente: EmptyState pode aparecer em qualquer profundidade de uma página real, e forçar um nível de heading fixo (ex.: sempre h3) quebraria a hierarquia semântica real da página ao redor, que só quem consome sabe qual é. Renderiza como texto em negrito (body-md-strong) visualmente destacado, sem carregar semântica de heading — mesmo princípio do Card não ter opinião sobre a estrutura de heading do conteúdo que recebe.",
     "actionLabel/onAction renderizam um Button real (variant='primary'), não um <button> customizado — reaproveita 100% do átomo já validado (foco, disabled, loading nunca são necessários aqui, mas o componente inteiro vem de graça).",
     "Ícone é opcional e sempre decorativo — o título em texto já é suficiente pra comunicar o estado vazio sozinho; o ícone é reforço visual, nunca a única fonte de informação (mesma filosofia não-negociável de Alert/Checkbox sobre cor/ícone nunca serem a única pista).",
-    "Sem 'ilustração' (SVG maior/customizado) neste contrato — só Icon em tamanho grande (icone-extra-grande). Um sistema de ilustrações é um investimento de design maior, fora do escopo deste harness por ora; se surgir, é decisão nova.",
+    "Sem 'ilustração' (SVG maior/customizado) neste contrato — só Icon em tamanho grande (icon-size-xl). Um sistema de ilustrações é um investimento de design maior, fora do escopo deste harness por ora; se surgir, é decisão nova.",
     "MANTIDO — o AuroraDS não tem componente de estado vazio equivalente nas páginas de feedback; segue a tipografia e os espaçamentos do sistema. Sem mudança visual.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Ícones), Estrutural (espaco-pp/m/g, icone-extra-grande), Tipografia Estilo (texto-m-forte, texto-p)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Ícones), Estrutural (space-xs/m/g, icon-size-xl), Tipografia Estilo (body-md-strong, body-sm)"
   }
 }

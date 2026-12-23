@@ -56,32 +56,32 @@
   ],
   "tokensAllowed": {
     "series": [
-      "semantic.grafico-serie-1",
-      "semantic.grafico-serie-2",
-      "semantic.grafico-serie-3",
-      "semantic.grafico-serie-4",
-      "semantic.grafico-serie-5",
-      "semantic.grafico-serie-6",
-      "semantic.grafico-serie-7",
-      "semantic.grafico-serie-8"
+      "semantic.chart-series-1",
+      "semantic.chart-series-2",
+      "semantic.chart-series-3",
+      "semantic.chart-series-4",
+      "semantic.chart-series-5",
+      "semantic.chart-series-6",
+      "semantic.chart-series-7",
+      "semantic.chart-series-8"
     ],
     "text": [
-      "semantic.texto-secundario",
-      "semantic.texto-primario"
+      "semantic.text-secondary",
+      "semantic.text-primary"
     ],
     "border": [
-      "semantic.borda-base"
+      "semantic.border-default"
     ],
     "background": [
-      "semantic.fundo-superficie"
+      "semantic.surface-default"
     ],
     "typography": [
-      "type-style.texto-p"
+      "type-style.body-sm"
     ],
     "complementares": [
-      "structural.foco-espessura",
-      "semantic.borda-foco",
-      "structural.foco-deslocamento"
+      "structural.focus-width",
+      "semantic.border-focus",
+      "structural.focus-offset"
     ]
   },
   "a11y": {
@@ -94,7 +94,7 @@
       "Esc fecha o Tooltip",
       "'Ver como tabela' troca o gráfico por uma tabela com valor e participação"
     ],
-    "contrastMin": "Fatias usam as cores de série, com ao menos 3:1 contra fundo-superficie e fundo-secundario nos dois temas (WCAG 1.4.11), medido em check:contrast.",
+    "contrastMin": "Fatias usam as cores de série, com ao menos 3:1 contra surface-default e surface-secondary nos dois temas (WCAG 1.4.11), medido em check:contrast.",
     "notes": "A cor nunca é a única forma de ler o dado: legenda em texto, valor e participação no Tooltip e a tabela equivalente. Sem rótulos dentro das fatias (não cabem em fatias pequenas)."
   },
   "events": {
@@ -115,14 +115,14 @@
     ]
   },
   "forbidden": [
-    "cores fora de grafico-serie-1..8",
+    "cores fora de chart-series-1..8",
     "mais de 8 fatias sem agrupar em 'Outros'",
     "valores negativos",
     "tooltip do Nivo (usa-se o Tooltip do SDK)",
     "gráfico sem accessibleLabel"
   ],
   "decisions": [
-    "ADOTADO — mesma base dos outros gráficos: Nivo (@nivo/pie) carregado sob demanda, paleta grafico-serie-1..8 lida dos tokens e relida ao trocar de tema, e a moldura compartilhada (ChartFrame) com legenda, tabela equivalente e botão 'Ver como tabela'.",
+    "ADOTADO — mesma base dos outros gráficos: Nivo (@nivo/pie) carregado sob demanda, paleta chart-series-1..8 lida dos tokens e relida ao trocar de tema, e a moldura compartilhada (ChartFrame) com legenda, tabela equivalente e botão 'Ver como tabela'.",
     "ADOTADO — rosca como padrão (furo de 60%): a leitura é pela área e pelo Tooltip; a pizza cheia fica como variante.",
     "ADOTADO — fatias desenhadas pelo SDK para ter Tooltip do SDK, foco por teclado e rótulo 'categoria: valor (participação)'; borda de 2px na cor da superfície entre as fatias.",
     "ADOTADO — a tabela equivalente traz o valor e a participação em % de cada categoria; a participação é arredondada e a soma pode dar 99% ou 101%.",
@@ -131,7 +131,7 @@
     "CONTRASTE — as cores de série e seus 3:1 contra a superfície já foram medidos e corrigidos no BarChart (as 16 formas estão no check:contrast); o PieChart não introduz cor nova.",
     "ADOTADO (comparação com o AuroraDS, Charts) — paleta reordenada (verde, laranja, roxo, azul…) e legenda com bolinhas. NÃO ADOTADO — furo de 50% e primeira fatia sempre em verde-escuro: o furo fica em 60% e a ordem das cores é a da paleta.",
     "STATUS — passa de Rascunho para Validação: componente completo, com contrato; falta testar nas interfaces e comparar com o Figma. A passagem para Pronto é manual.",
-    "ADOTADO (pedido do usuário: cores fortes e conflitantes) — paleta harmonizada com as famílias que o SDK já usa em outros componentes (verde Medsênior, azul de info, kiwi, roxo, âmbar de aviso, cinza), sem o laranja e o amarelo vivos, que brigavam com os estados de erro/aviso. Claro: #006631 #1c63d9 #6c9013 #9471d1 #b07a0a #0d8f4f #2f80ed #6b7280. Escuro: #22ab65 #3a97f7 #95c11f #b095d8 #ebb612 #78d6a6 #92d1fe #9ca3af (todos primitivos da escala). Continua com 3:1 contra fundo-superficie e fundo-secundario nos dois temas (check:contrast 208/208); a ordem das séries segue sendo escolhida para vizinhas contrastarem. Atualizado também em tokens.json.",
+    "ADOTADO (pedido do usuário: cores fortes e conflitantes) — paleta harmonizada com as famílias que o SDK já usa em outros componentes (verde Medsênior, azul de info, kiwi, roxo, âmbar de aviso, cinza), sem o laranja e o amarelo vivos, que brigavam com os estados de erro/aviso. Claro: #006631 #1c63d9 #6c9013 #9471d1 #b07a0a #0d8f4f #2f80ed #6b7280. Escuro: #22ab65 #3a97f7 #95c11f #b095d8 #ebb612 #78d6a6 #92d1fe #9ca3af (todos primitivos da escala). Continua com 3:1 contra surface-default e surface-secondary nos dois temas (check:contrast 208/208); a ordem das séries segue sendo escolhida para vizinhas contrastarem. Atualizado também em tokens.json.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — ACESSIBILIDADE — o gráfico passa de role=\"img\" para role=\"group\" com o mesmo nome, para o leitor de tela alcançar os pontos focáveis (P27). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de acessibilidade aprovado pelo usuário.",
@@ -140,7 +140,7 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.css — grafico-serie-1..8 (pendente de sync com tokens.json), Tipografia Estilo (texto-p)",
+    "tokensFile": "tokens/tokens.css — chart-series-1..8 (pendente de sync com tokens.json), Tipografia Estilo (body-sm)",
     "library": "https://nivo.rocks/pie/"
   }
 }

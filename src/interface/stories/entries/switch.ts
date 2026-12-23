@@ -11,7 +11,7 @@ const story: StoryMeta = {
   category: "data-entry",
   contractFile: "contratos/switch.contract.json",
   dependencies: ["HelperText", "Icon", "Tooltip"],
-  tokensSummary: ["semantic.acao-primaria", "semantic.borda-campo", "structural.raio-circular"],
+  tokensSummary: ["semantic.action-primary", "semantic.border-field", "structural.radius-full"],
   description: "Liga/desliga com efeito instantâneo, sem submit. Label opcional — use accessibleLabel quando o rótulo já existe fora do componente.",
   code: `<Switch label="Notificações por e-mail" checked={notificacoes} onChange={setNotificacoes} />
 <Switch accessibleLabel="Modo escuro" checked={modoEscuro} onChange={setModoEscuro} />`,

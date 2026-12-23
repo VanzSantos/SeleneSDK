@@ -60,29 +60,29 @@
   ],
   "tokensAllowed": {
     "iconColor": [
-      "semantic.icone-secundario",
-      "semantic.icone-sucesso",
-      "semantic.icone-inativo"
+      "semantic.icon-secondary",
+      "semantic.icon-success",
+      "semantic.icon-disabled"
     ],
     "iconSize": [
-      "structural.icone-pequeno"
+      "structural.icon-size-sm"
     ],
     "background": [
-      "semantic.fundo-secundario"
+      "semantic.surface-secondary"
     ],
     "radius": [
-      "structural.raio-pp"
+      "structural.radius-xs"
     ],
     "focusRing": [
-      "structural.foco-espessura",
-      "semantic.borda-foco"
+      "structural.focus-width",
+      "semantic.border-focus"
     ],
     "spacing": [
-      "structural.espaco-xp"
+      "structural.space-2xs"
     ],
     "complementares": [
-      "structural.controle-compacto",
-      "structural.foco-deslocamento"
+      "structural.control-compact",
+      "structural.focus-offset"
     ]
   },
   "a11y": {
@@ -135,6 +135,6 @@
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ícones: secundario/sucesso/inativo, Fundos), Estrutural (raio-pp, foco-espessura, espaco-xp, icone-pequeno)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Ícones: secundario/sucesso/inativo, Fundos), Estrutural (radius-xs, focus-width, space-2xs, icon-size-sm)"
   }
 }

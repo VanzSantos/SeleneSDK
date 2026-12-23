@@ -5,16 +5,16 @@
   height: 100vh;
   display: flex;
   overflow: hidden;
-  background: var(--fundo-superficie);
-  font-family: var(--texto-m-family);
+  background: var(--surface-default);
+  font-family: var(--body-md-family);
 }
 
 .pageEmbedded {
   height: 100%;
   display: flex;
   overflow: hidden;
-  background: var(--fundo-superficie);
-  font-family: var(--texto-m-family);
+  background: var(--surface-default);
+  font-family: var(--body-md-family);
 }
 
 /* AJUSTADO a pedido do usuário — mesma foto do LoginScreen (casal de idosos
@@ -33,8 +33,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--fundo-superficie);
-  padding: var(--espaco-xgg);
+  background: var(--surface-default);
+  padding: var(--space-3xl);
   box-sizing: border-box;
   overflow-y: auto;
 }
@@ -50,8 +50,8 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--espaco-pp);
-  padding: var(--espaco-g) 0;
+  gap: var(--space-xs);
+  padding: var(--space-lg) 0;
 }
 
 .iconWrapper {
@@ -60,32 +60,32 @@
   justify-content: center;
   width: 72px;
   height: 72px;
-  border-radius: var(--raio-circular);
-  background: var(--fundo-secundario);
+  border-radius: var(--radius-full);
+  background: var(--surface-secondary);
 }
 
 .stepTitle {
   margin: 0;
-  color: var(--texto-primario);
-  font-family: var(--texto-m-family);
-  font-size: var(--titulo-pp-size);
+  color: var(--text-primary);
+  font-family: var(--body-md-family);
+  font-size: var(--heading-xs-size);
   font-weight: 700;
 }
 
 .stepDescription {
   margin: 0;
-  color: var(--texto-secundario);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  line-height: var(--texto-p-line-height);
+  color: var(--text-secondary);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  line-height: var(--body-sm-line-height);
   max-width: 320px;
 }
 
 .done {
   text-align: center;
-  color: var(--texto-primario);
-  font-family: var(--texto-m-family);
-  font-size: var(--texto-m-size);
+  color: var(--text-primary);
+  font-family: var(--body-md-family);
+  font-size: var(--body-md-size);
 }
 
 @media (min-width: 1440px) {
@@ -102,6 +102,6 @@
 
   .formPanel {
     max-width: none;
-    padding: var(--espaco-g);
+    padding: var(--space-lg);
   }
 }

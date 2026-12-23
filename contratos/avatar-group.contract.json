@@ -65,34 +65,34 @@
   ],
   "tokensAllowed": {
     "background": [
-      "semantic.acao-primaria",
-      "semantic.fundo-secundario",
-      "semantic.acao-primaria-pressionada"
+      "semantic.action-primary",
+      "semantic.surface-secondary",
+      "semantic.action-primary-pressed"
     ],
     "border": [
-      "semantic.fundo-superficie"
+      "semantic.surface-default"
     ],
     "text": [
-      "semantic.texto-secundario"
+      "semantic.text-secondary"
     ],
     "radius": [
-      "structural.raio-circular"
+      "structural.radius-full"
     ],
     "spacing": [
-      "structural.espaco-pp"
+      "structural.space-xs"
     ],
     "typography": [
-      "type-style.texto-micro-forte",
-      "type-style.texto-p-forte",
-      "type-style.texto-m-forte",
-      "type-style.texto-g-forte"
+      "type-style.caption-strong",
+      "type-style.body-sm-strong",
+      "type-style.body-md-strong",
+      "type-style.body-lg-strong"
     ],
     "complementares": [
-      "structural.icone-grande",
-      "structural.icone-extra-grande",
-      "structural.espaco-xg",
-      "structural.espaco-xgg",
-      "semantic.acao-primaria-texto"
+      "structural.icon-size-lg",
+      "structural.icon-size-xl",
+      "structural.space-2xl",
+      "structural.space-3xl",
+      "semantic.action-primary-text"
     ]
   },
   "a11y": {
@@ -105,7 +105,7 @@
       "nenhuma interação própria — grupo é só apresentação, mesmo racional de Card (sem onClick no container)"
     ],
     "contrastMin": "AAA (7:1) pro texto do indicador '+N', mesma régua de Avatar (iniciais).",
-    "notes": "A borda entre avatares sobrepostos usa semantic.fundo-superficie (a cor do fundo por trás, não uma borda 'de verdade') — é o truque visual padrão pra separar avatares sobrepostos sem token de borda dedicado."
+    "notes": "A borda entre avatares sobrepostos usa semantic.surface-default (a cor do fundo por trás, não uma borda 'de verdade') — é o truque visual padrão pra separar avatares sobrepostos sem token de borda dedicado."
   },
   "events": {
     "status": "não definido no contrato original"
@@ -133,21 +133,21 @@
   ],
   "decisions": [
     "Avatares mais à ESQUERDA ficam por cima (z-index decrescente da esquerda pra direita) — convenção visual já estabelecida em várias ferramentas (Figma, Google Docs) pra esse padrão de pilha sobreposta; não há uma razão funcional forte pra escolher o sentido oposto, só consistência com o que o usuário já reconhece desse padrão.",
-    "'Contorno' entre avatares é a cor do fundo (semantic.fundo-superficie) aplicada como borda, não uma borda de cor própria — separa visualmente um avatar do outro sem introduzir um token de borda novo só pra esse efeito.",
+    "'Contorno' entre avatares é a cor do fundo (semantic.surface-default) aplicada como borda, não uma borda de cor própria — separa visualmente um avatar do outro sem introduzir um token de borda novo só pra esse efeito.",
     "max com default 5 — número que cabe confortavelmente na maioria dos contextos (célula de tabela, cabeçalho de card) sem virar uma fileira longa demais; configurável quando o espaço disponível for maior/menor.",
     "avatars é a mesma forma de dado do átomo Avatar (src/name/accessibleLabel), não um tipo próprio — evita duplicar a lógica de fallback (iniciais/ícone genérico) que o Avatar já resolve; AvatarGroup só orquestra quantos mostrar e a sobreposição.",
     "Indicador '+N' NUNCA é clicável nesta v1 (ex.: abrir um popover com a lista completa) — não foi pedido; se aparecer um caso real, é decisão nova (provavelmente reaproveitando o átomo Popover, já disponível no harness).",
-    "AJUSTADO (aproximação ao AuroraDS, AB#168095) — o grupo do Aurora é uma pilha de avatares verdes sobrepostos com anel branco. Já era assim no Selene (anel de 2px da superfície, sobreposição de espaco-pp); o que muda é a cor: `tone` é repassado aos avatares, e o PADRÃO é primary (verde sólido), como no Avatar.",
+    "AJUSTADO (aproximação ao AuroraDS, AB#168095) — o grupo do Aurora é uma pilha de avatares verdes sobrepostos com anel branco. Já era assim no Selene (anel de 2px da superfície, sobreposição de space-xs); o que muda é a cor: `tone` é repassado aos avatares, e o PADRÃO é primary (verde sólido), como no Avatar.",
     "ADOTADO — o '+N' deixa de ser cinza fixo: usa o verde claro (mesma fórmula do Avatar secondary) e texto em negrito, e a fonte cresce com o tamanho (small 12px, medium 14px, large 16px, xlarge 18px), em vez de 12px em todos. No grupo neutral continua cinza.",
-    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — o verde claro (secondary) tem ~1,2:1 contra cartões e páginas claras (UserCard, por exemplo) e o contorno sumia; um aro de 1px foi tentado e não resolveu (ficou recortado e fraco). Decisão do Vanz: o PADRÃO volta a ser primary, verde escuro sólido com letra clara (acao-primaria sobre acao-primaria-texto, 9,4:1 no claro; 6,5:1 contra o cartão cinza), que identifica o avatar em qualquer fundo. O secondary e o neutral continuam disponíveis, para fundos que os contrastem. Isso substitui a decisão anterior de que o padrão seria secondary. No grupo, o +N também: verde escuro no primary (acao-primaria-pressionada), verde claro no secondary, cinza no neutral.",
+    "CORRIGIDO (contraste entre componentes, WCAG 1.4.11) — o verde claro (secondary) tem ~1,2:1 contra cartões e páginas claras (UserCard, por exemplo) e o contorno sumia; um aro de 1px foi tentado e não resolveu (ficou recortado e fraco). Decisão do Vanz: o PADRÃO volta a ser primary, verde escuro sólido com letra clara (action-primary sobre action-primary-text, 9,4:1 no claro; 6,5:1 contra o cartão cinza), que identifica o avatar em qualquer fundo. O secondary e o neutral continuam disponíveis, para fundos que os contrastem. Isso substitui a decisão anterior de que o padrão seria secondary. No grupo, o +N também: verde escuro no primary (action-primary-pressed), verde claro no secondary, cinza no neutral.",
     "REMOVIDO — tom `secondary` (verde claro, que vinha do AuroraDS): dava ~1,2:1 contra cartões e páginas claras e ~1,1:1 no tema escuro, onde o avatar praticamente sumia (visto no catálogo). Um verde claro não chega a 3:1 num fundo escuro sem virar um verde médio, então não há ajuste de cor que o conserte. Decisão do Vanz: ficam só `primary` (padrão, verde sólido) e `neutral` (cinza), que passam nos dois temas. Quem usou `tone=\"secondary\"` (só existiu entre o #20 e este PR) recebe erro de tipo e deve trocar por `primary`.",
-    "CORRIGIDO (contraste, WCAG 1.4.11) — conferido nos dois temas: no claro o '+N' em acao-primaria-pressionada passa com folga, mas no escuro dava 1,9:1 contra o fundo e quase sumia. No escuro ele passa a usar acao-primaria (3,7:1, o mesmo dos avatares); a letra clara continua acima de 4,5:1.",
+    "CORRIGIDO (contraste, WCAG 1.4.11) — conferido nos dois temas: no claro o '+N' em action-primary-pressed passa com folga, mas no escuro dava 1,9:1 contra o fundo e quase sumia. No escuro ele passa a usar action-primary (3,7:1, o mesmo dos avatares); a letra clara continua acima de 4,5:1.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "STATUS — Pronto (stable): todos os átomos passaram a Pronto (decisão do usuário, ao rever o fluxo de status do catálogo). Sem tag no catálogo.",
     "2026-12-22 — CONTRATO (auditoria 6): 5 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
   ],
   "references": {
-    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (raio-circular), Tipografia Estilo (texto-micro)"
+    "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (radius-full), Tipografia Estilo (caption)"
   }
 }

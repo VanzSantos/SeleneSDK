@@ -1,52 +1,52 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
 }
 
 .group {
   display: flex;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
 }
 
 .box {
   /* 44px; encolhe em telas estreitas sem passar do alvo mínimo */
   flex: 0 1 44px;
   width: 100%;
-  min-width: var(--alvo-minimo);
+  min-width: var(--target-min);
   padding: 0;
   height: 52px;
   text-align: center;
-  background: var(--fundo-campo);
-  border: var(--borda-espessura) solid var(--borda-campo);
-  border-radius: var(--raio-pp);
+  background: var(--surface-field);
+  border: var(--border-width) solid var(--border-field);
+  border-radius: var(--radius-xs);
   box-sizing: border-box;
-  color: var(--texto-primario);
-  font-family: var(--texto-g-forte-family);
-  font-size: var(--texto-g-forte-size);
-  font-weight: var(--texto-g-forte-weight);
-  line-height: var(--texto-g-forte-line-height);
+  color: var(--text-primary);
+  font-family: var(--body-lg-strong-family);
+  font-size: var(--body-lg-strong-size);
+  font-weight: var(--body-lg-strong-weight);
+  line-height: var(--body-lg-strong-line-height);
 }
 
 .box:focus-visible {
-  border-color: var(--borda-foco);
-  box-shadow: 0 0 0 var(--foco-espessura) color-mix(in srgb, var(--borda-foco) 30%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 var(--focus-width) color-mix(in srgb, var(--border-focus) 30%, transparent);
   outline: none;
 }
 
 .error {
-  border-color: var(--borda-erro);
+  border-color: var(--border-error);
 }
 
 .error:focus-visible {
-  border-color: var(--borda-erro);
-  box-shadow: 0 0 0 var(--foco-espessura) color-mix(in srgb, var(--borda-erro) 30%, transparent);
+  border-color: var(--border-error);
+  box-shadow: 0 0 0 var(--focus-width) color-mix(in srgb, var(--border-error) 30%, transparent);
 }
 
 .disabled {
-  background: var(--fundo-secundario);
-  border-color: var(--borda-inativo);
-  color: var(--texto-inativo);
+  background: var(--surface-secondary);
+  border-color: var(--border-disabled);
+  color: var(--text-disabled);
   cursor: not-allowed;
 }

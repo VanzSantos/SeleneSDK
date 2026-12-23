@@ -82,7 +82,7 @@ export function Textarea({
         />
         {error && (
           <span className={styles.errorIcon}>
-            <Icon name="warning-circle" size="medium" color="var(--icone-erro)" />
+            <Icon name="warning-circle" size="medium" color="var(--icon-error)" />
           </span>
         )}
       </div>

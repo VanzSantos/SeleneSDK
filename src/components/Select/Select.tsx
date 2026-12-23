@@ -254,12 +254,12 @@ export function Select(props: SelectProps) {
         </span>
         {error && (
           // erro sem depender só da cor da borda (WCAG 1.4.1); decorativo, a mensagem vem do helperText
-          <Icon name="warning-circle" size="small" color="var(--icone-erro)" />
+          <Icon name="warning-circle" size="small" color="var(--icon-error)" />
         )}
         <Icon
           name={open ? "caret-up" : "caret-down"}
           size="small"
-          color={disabled ? "var(--icone-inativo)" : error ? "var(--icone-secundario)" : "var(--acao-primaria)"}
+          color={disabled ? "var(--icon-disabled)" : error ? "var(--icon-secondary)" : "var(--action-primary)"}
         />
       </button>
 
@@ -301,7 +301,7 @@ export function Select(props: SelectProps) {
                   })}
                 >
                   <span className={styles.optionLabel}>{option.label}</span>
-                  {selected && <Icon name="check" size="small" color="var(--acao-primaria)" />}
+                  {selected && <Icon name="check" size="small" color="var(--action-primary)" />}
                 </div>
               );
             })}

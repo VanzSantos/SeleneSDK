@@ -11,19 +11,19 @@ function MenuRow({ icon, label }: { icon: IconName; label: string }) {
       style={{
         display: "flex",
         alignItems: "center",
-        gap: "var(--espaco-pp)",
+        gap: "var(--space-xs)",
         width: "100%",
-        padding: "var(--espaco-p)",
+        padding: "var(--space-sm)",
         border: "none",
-        borderRadius: "var(--raio-pp)",
+        borderRadius: "var(--radius-xs)",
         background: "none",
-        color: "var(--texto-primario)",
+        color: "var(--text-primary)",
         cursor: "pointer",
         textAlign: "left",
         font: "inherit",
       }}
     >
-      <Icon name={icon} size="small" color="var(--icone-secundario)" decorative />
+      <Icon name={icon} size="small" color="var(--icon-secondary)" decorative />
       {label}
     </button>
   );
@@ -41,10 +41,10 @@ export function UserCardDemo() {
           placement="top-start"
           accessibleLabel="Menu da conta"
           content={
-            <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 220, padding: "var(--espaco-xp)" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 220, padding: "var(--space-2xs)" }}>
               <MenuRow icon="user" label="My profile" />
               <MenuRow icon="gear" label="Account settings" />
-              <div style={{ borderTop: "1px solid var(--borda-base)", margin: "var(--espaco-xp) 0" }} />
+              <div style={{ borderTop: "1px solid var(--border-default)", margin: "var(--space-2xs) 0" }} />
               <MenuRow icon="arrow-right" label="Log out" />
             </div>
           }

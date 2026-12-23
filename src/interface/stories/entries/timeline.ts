@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/timeline.contract.json",
   dependencies: ["Icon", "Link"],
-  tokensSummary: ["semantic.icone-sucesso/aviso/erro/info/secundario", "semantic.fundo-sucesso/aviso/erro/info/secundario (caixa de valor)", "semantic.borda-base (conector)", "structural.raio-circular/raio-xp"],
+  tokensSummary: ["semantic.icon-success/aviso/erro/info/secundario", "semantic.surface-success/aviso/erro/info/secundario (caixa de valor)", "semantic.border-default (conector)", "structural.radius-full/radius-2xs"],
   description: "Lista vertical de eventos ordenados cronologicamente — marcador colorido por tone, título, descrição opcional, timestamp, caixa de valor destacada opcional (value) e lista de anexos opcional (attachments, via Link). Puramente informativo (histórico), diferente de Stepper (progresso em andamento).",
   code: `<Timeline
   items={[

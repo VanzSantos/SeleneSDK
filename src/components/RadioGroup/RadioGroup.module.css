@@ -7,33 +7,33 @@
 
 .legend {
   /* alinha com os círculos: a linha do Radio tem este mesmo respiro interno */
-  padding: 0 0 0 var(--espaco-pp);
-  margin-bottom: var(--espaco-pp);
-  font-family: var(--texto-rotulo-campo-family);
-  font-size: var(--texto-rotulo-campo-size);
-  font-weight: var(--texto-rotulo-campo-weight);
-  line-height: var(--texto-rotulo-campo-line-height);
-  color: var(--texto-primario);
+  padding: 0 0 0 var(--space-xs);
+  margin-bottom: var(--space-xs);
+  font-family: var(--label-field-family);
+  font-size: var(--label-field-size);
+  font-weight: var(--label-field-weight);
+  line-height: var(--label-field-line-height);
+  color: var(--text-primary);
 }
 
 .required {
-  color: var(--texto-obrigatorio);
+  color: var(--text-required);
 }
 
 .options {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-xp);
+  gap: var(--space-2xs);
 }
 
 .optionsHorizontal {
   flex-direction: row;
   flex-wrap: wrap;
-  column-gap: var(--espaco-m);
-  row-gap: var(--espaco-pp);
+  column-gap: var(--space-md);
+  row-gap: var(--space-xs);
 }
 
 .helperTextWrapper {
-  margin-top: var(--espaco-xp);
-  padding-left: var(--espaco-pp);
+  margin-top: var(--space-2xs);
+  padding-left: var(--space-xs);
 }

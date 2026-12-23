@@ -10,7 +10,7 @@ const story: StoryMeta = {
   category: "display",
   contractFile: "contratos/kanban-board.contract.json",
   dependencies: ["TicketCard", "Badge", "@dnd-kit/core", "@dnd-kit/sortable"],
-  tokensSummary: ["semantic.fundo-secundario/texto-primario/texto-inativo", "structural.raio-pp/espaco-xp/p", "type-style.texto-m-forte/texto-p"],
+  tokensSummary: ["semantic.surface-secondary/text-primary/text-disabled", "structural.radius-xs/space-2xs/p", "type-style.body-md-strong/body-sm"],
   description: "Grade de colunas de mesma altura, com scroll horizontal no board e scroll vertical PRÓPRIO por coluna (cabeçalho fixo). Cada coluna tem título + Badge de contagem + lista de TicketCard, arrastável (dentro da coluna e entre colunas) via @dnd-kit quando onMoveTicket é fornecido — ausência do callback mantém o board estático. Colunas são definidas por quem consome (não é um enum do harness).",
   code: `<KanbanBoard
   columns={[

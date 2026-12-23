@@ -2,7 +2,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
   width: 100%;
   min-width: 0;
 }
@@ -14,28 +14,28 @@
 
 .tableWrap {
   overflow-x: auto;
-  border: var(--borda-espessura) solid var(--borda-base);
-  border-radius: var(--raio-pp);
-  background: var(--fundo-superficie);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-xs);
+  background: var(--surface-default);
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  color: var(--texto-primario);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  color: var(--text-primary);
 }
 
 .table th,
 .table td {
-  padding: var(--espaco-pp) var(--espaco-p);
+  padding: var(--space-xs) var(--space-sm);
   text-align: left;
-  border-bottom: var(--borda-espessura) solid var(--borda-base);
+  border-bottom: var(--border-width) solid var(--border-default);
 }
 
 .table thead th {
-  background: var(--fundo-secundario);
+  background: var(--surface-secondary);
 }
 
 .table tr:last-child th,
@@ -60,23 +60,23 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--espaco-pp) var(--espaco-g);
-  font-family: var(--texto-p-family);
-  font-size: var(--texto-p-size);
-  color: var(--texto-primario);
+  gap: var(--space-xs) var(--space-lg);
+  font-family: var(--body-sm-family);
+  font-size: var(--body-sm-size);
+  color: var(--text-primary);
 }
 
 .legendItem {
   display: inline-flex;
   align-items: center;
-  gap: var(--espaco-pp);
+  gap: var(--space-xs);
 }
 
 /* Bolinha, como na legenda do AuroraDS (lá com 6px; 8px mantém a cor legível). */
 .swatch {
-  width: var(--espaco-pp);
-  height: var(--espaco-pp);
+  width: var(--space-xs);
+  height: var(--space-xs);
   flex-shrink: 0;
   box-sizing: border-box;
-  border-radius: var(--raio-circular);
+  border-radius: var(--radius-full);
 }
