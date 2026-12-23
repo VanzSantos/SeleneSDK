@@ -8,7 +8,7 @@ const story: StoryMeta = {
   group: "Tokens",
   status: "stable",
   tokenPage: "cores",
-  description: "Cores semânticas, nomeadas por função e não por tom, com valor no tema claro e no escuro e a lista dos componentes que o declaram. No fim, a escala de cores primitivas do Figma, que só serve de base.",
+  description: "Primeiro as cores primitivas, a escala que serve de base. Depois as semânticas, nomeadas por função, com valor no tema claro e no escuro e a lista dos componentes que as declaram.",
   code: "",
   Demo: NoDemo,
 };

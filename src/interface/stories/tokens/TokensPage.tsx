@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { Badge } from "../../../components/Badge/Badge";
 import { Button } from "../../../components/Button/Button";
 import { Datatable } from "../../../components/Datatable/Datatable";
@@ -30,6 +30,9 @@ interface SectionDef {
   id: string;
   title: string;
   rows: RowDef[];
+  /** página de cores: grupo principal (Primitivas, Semânticas) e categoria da seção */
+  parent?: { id: string; title: string };
+  category?: { id: string; title: string };
 }
 
 function slug(text: string): string {
@@ -41,8 +44,12 @@ function slug(text: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
-const COLOR_HEADING = /^(Ações|Fundos|Bordas|Textos|Ícones)/;
-const PRIMITIVE_COLOR_HEADING = /^Cores primitivas/;
+/* Categorias semânticas, na ordem da página; o nome casa com o começo do cabeçalho no tokens.css. */
+const SEMANTIC_CATEGORIES = ["Ações", "Fundos", "Bordas", "Textos", "Ícones"];
+const PRIMITIVE_PREFIX = "Cores primitivas";
+
+/** "Ações / Primárias" → "Primárias"; o cabeçalho sem barra é o grupo "Geral". */
+const subgroupTitle = (heading: string) => heading.split(" / ")[1] ?? "Geral";
 
 /** Monta as seções de cada página a partir dos grupos do tokens.css. */
 function sectionsFor(page: NonNullable<StoryMeta["tokenPage"]>): SectionDef[] {
@@ -50,21 +57,23 @@ function sectionsFor(page: NonNullable<StoryMeta["tokenPage"]>): SectionDef[] {
   const structural = groups.find((g) => g.heading === "Estrutural")?.names ?? [];
 
   if (page === "cores") {
-    const semantic = groups
-      .filter((g) => COLOR_HEADING.test(g.heading))
-      .map((g) => ({
-        id: slug(g.heading),
-        title: g.heading,
-        rows: colorNames(g).map((name) => ({ name, ns: "semantic" as const, contrast: /^Textos/.test(g.heading) })),
-      }));
-    const primitive = groups
-      .filter((g) => PRIMITIVE_COLOR_HEADING.test(g.heading))
-      .map((g) => ({
-        id: slug(g.heading),
-        title: g.heading,
-        rows: colorNames(g).map((name) => ({ name, ns: "primitive" as const })),
-      }));
-    return [...semantic, ...primitive].filter((section) => section.rows.length > 0);
+    const colorSection = (group: (typeof groups)[number], ns: "semantic" | "primitive", category?: string): SectionDef => {
+      const title = subgroupTitle(group.heading);
+      return {
+        id: category ? `${slug(category)}-${slug(title)}` : `primitivas-${slug(title)}`,
+        title,
+        parent: ns === "primitive" ? { id: "primitivas", title: "Primitivas" } : { id: "semanticas", title: "Semânticas" },
+        category: category ? { id: slug(category), title: category } : undefined,
+        rows: colorNames(group).map((name) => ({ name, ns, contrast: category === "Textos" })),
+      };
+    };
+    // um cartão por grupo: "Cores primitivas / Kiwi" → "Kiwi", "Ações / Primárias" → "Primárias"
+    return [
+      ...groups.filter((g) => g.heading.startsWith(PRIMITIVE_PREFIX)).map((g) => colorSection(g, "primitive")),
+      ...SEMANTIC_CATEGORIES.flatMap((category) =>
+        groups.filter((g) => g.heading.startsWith(category)).map((g) => colorSection(g, "semantic", category))
+      ),
+    ].filter((section) => section.rows.length > 0);
   }
 
   if (page === "tipografia") {
@@ -175,6 +184,7 @@ function ModeValue({ row, mode }: { row: RowDef; mode: Mode }) {
 }
 
 function ColorTable({ rows, label }: { rows: RowDef[]; label: string }) {
+  const primitive = rows.every(isPrimitiveColor);
   return (
     <Datatable
       variant="plain"
@@ -183,16 +193,14 @@ function ColorTable({ rows, label }: { rows: RowDef[]; label: string }) {
       data={rows as unknown as Record<string, unknown>[]}
       columns={[
         { key: "name", header: "Token", render: (_value, row) => <code className={styles.tokenName}>--{String(row.name)}</code> },
-        { key: "light", header: "Modo claro", render: (_value, row) => <ModeValue row={row as unknown as RowDef} mode="light" /> },
-        { key: "dark", header: "Modo escuro", render: (_value, row) => <ModeValue row={row as unknown as RowDef} mode="dark" /> },
-        {
-          key: "users",
-          header: "Usado por",
-          render: (_value, row) => {
-            const def = row as unknown as RowDef;
-            return def.ns === "primitive" ? <span className={styles.muted}>só base da escala</span> : <UsedBy name={def.name} />;
-          },
-        },
+        // primitiva tem um valor só, igual nos dois temas, e nenhum componente a usa direto
+        ...(primitive
+          ? [{ key: "value", header: "Valor", render: (_value: unknown, row: Record<string, unknown>) => <ModeValue row={row as unknown as RowDef} mode="light" /> }]
+          : [
+              { key: "light", header: "Modo claro", render: (_value: unknown, row: Record<string, unknown>) => <ModeValue row={row as unknown as RowDef} mode="light" /> },
+              { key: "dark", header: "Modo escuro", render: (_value: unknown, row: Record<string, unknown>) => <ModeValue row={row as unknown as RowDef} mode="dark" /> },
+              { key: "users", header: "Usado por", render: (_value: unknown, row: Record<string, unknown>) => <UsedBy name={String(row.name)} /> },
+            ]),
       ]}
     />
   );
@@ -236,7 +244,17 @@ function TokenTable({ rows, label }: { rows: RowDef[]; label: string }) {
 export function TokensPage({ story, theme, initialSection }: { story: StoryMeta; theme: Theme; initialSection?: string }) {
   const sections = useMemo(() => sectionsFor(story.tokenPage ?? "cores"), [story.tokenPage]);
   const tocItems = useMemo<TocItem[]>(
-    () => [{ id: "inicio", label: "Início" }, ...sections.map((s) => ({ id: s.id, label: s.title }))],
+    () => [
+      { id: "inicio", label: "Início" },
+      ...sections.flatMap((s, i): TocItem[] => {
+        const previous = sections[i - 1];
+        const items: TocItem[] = [];
+        if (s.parent && s.parent.id !== previous?.parent?.id) items.push({ id: s.parent.id, label: s.parent.title, level: 1 });
+        if (s.category && s.category.id !== previous?.category?.id) items.push({ id: s.category.id, label: s.category.title, level: 2 });
+        items.push({ id: s.id, label: s.title, level: s.category ? 3 : s.parent ? 2 : 1 });
+        return items;
+      }),
+    ],
     [sections]
   );
 
@@ -261,14 +279,26 @@ export function TokensPage({ story, theme, initialSection }: { story: StoryMeta;
           <FeedbackButton title={story.title} storyId={story.id} theme={theme} />
         </div>
 
-        {sections.map((section) => (
-          <SectionCard key={section.id} id={section.id} title={section.title}>
-            {story.tokenPage === "cores" || !story.tokenPage ? (
-              <ColorTable rows={section.rows} label={section.title} />
-            ) : (
-              <TokenTable rows={section.rows} label={section.title} />
+        {sections.map((section, i) => (
+          <Fragment key={section.id}>
+            {section.parent && section.parent.id !== sections[i - 1]?.parent?.id && (
+              <h2 id={section.parent.id} className={styles.groupTitle}>
+                {section.parent.title}
+              </h2>
             )}
-          </SectionCard>
+            {section.category && section.category.id !== sections[i - 1]?.category?.id && (
+              <h3 id={section.category.id} className={styles.categoryTitle}>
+                {section.category.title}
+              </h3>
+            )}
+            <SectionCard id={section.id} title={section.title} headingLevel={section.category ? 4 : section.parent ? 3 : 2}>
+              {section.parent ? (
+                <ColorTable rows={section.rows} label={section.title} />
+              ) : (
+                <TokenTable rows={section.rows} label={section.title} />
+              )}
+            </SectionCard>
+          </Fragment>
         ))}
       </div>
       <aside className={layout.toc}>

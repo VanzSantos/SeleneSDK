@@ -119,3 +119,23 @@
   font-size: var(--caption-size);
   white-space: nowrap;
 }
+
+/* Grupos principais da página de cores (Primitivas, Semânticas) */
+.groupTitle {
+  margin: var(--space-lg) 0 0;
+  color: var(--text-primary);
+  font-family: var(--heading-sm-family);
+  font-size: var(--heading-sm-size);
+  font-weight: var(--heading-sm-weight);
+  line-height: var(--heading-sm-line-height);
+}
+
+/* Categorias das semânticas (Ações, Fundos…), acima dos cartões de cada grupo */
+.categoryTitle {
+  margin: var(--space-sm) 0 0;
+  color: var(--text-primary);
+  font-family: var(--heading-xs-family);
+  font-size: var(--heading-xs-size);
+  font-weight: var(--heading-xs-weight);
+  line-height: var(--heading-xs-line-height);
+}
