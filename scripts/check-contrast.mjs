@@ -77,6 +77,8 @@ const TEXT = [
   ["Texto secundário na superfície", "text-secondary", "surface-default"],
   ["Texto secundário no fundo secundário", "text-secondary", "surface-secondary"],
   ["Link", "action-link-text", "surface-default"],
+  ["Link no fundo secundário", "action-link-text", "surface-secondary"],
+  ["Texto selecionado", "text-primary", "surface-selection"],
   ["Button/Switch/Avatar/Chip selecionado (texto no verde)", "action-primary-text", "action-primary"],
   ["Calendário: dia no hover", "text-primary", "mix(action-primary,12,surface-default)"],
   ["Calendário: dia de hoje no hover", "action-link-text", "mix(action-primary,12,surface-default)"],

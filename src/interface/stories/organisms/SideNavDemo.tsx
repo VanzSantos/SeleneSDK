@@ -40,7 +40,7 @@ function WorkspaceHeader() {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: "var(--space-xs)" }}>
       <WorkspaceLogoIcon />
-      <StackedText primaryText="SeleneSDK" secondaryText="selenesdk.com" />
+      <StackedText primaryText="AuroraDS" secondaryText="exemplo.com" />
     </div>
   );
 }
@@ -143,7 +143,7 @@ export function SideNavDemo() {
         <div style={{ height: 280, border: "1px solid var(--border-default)", borderRadius: "var(--radius-xs)", overflow: "hidden", display: "flex", position: "relative", width: "100%", transform: "translateZ(0)" }}>
           <SideNav
             items={flatItems}
-            header={<strong style={{ fontSize: 16 }}>SeleneSDK</strong>}
+            header={<strong style={{ fontSize: 16 }}>AuroraDS</strong>}
             footer={<Avatar name="Ana Souza" size="small" />}
           />
           <div className={styles.pageArea} style={{ flex: 1, padding: 16 }}>
@@ -194,7 +194,7 @@ export function SideNavDemo() {
           <SideNav
             items={flatItems}
             width="small"
-            header={<strong style={{ fontSize: 16 }}>SeleneSDK</strong>}
+            header={<strong style={{ fontSize: 16 }}>AuroraDS</strong>}
             footer={<Avatar name="Ana Souza" size="small" />}
           />
           <div className={styles.pageArea} style={{ flex: 1, padding: 16 }}>
@@ -206,7 +206,7 @@ export function SideNavDemo() {
       <DemoCard title="mobileOpen/onMobileOpenChange" description="Modo controlado: o hambúrguer embutido some, o consumidor desenha o próprio gatilho (botão abaixo) e controla o mesmo Drawer por fora.">
         <div className={styles.pageArea} style={{ padding: 16, display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-start" }}>
           <Button variant="secondary" label="Abrir navegação (gatilho próprio do consumidor)" onPress={() => setMobileOpen(true)} />
-          <SideNav items={flatItems} mobileOpen={mobileOpen} onMobileOpenChange={setMobileOpen} header={<strong style={{ fontSize: 16 }}>SeleneSDK</strong>} />
+          <SideNav items={flatItems} mobileOpen={mobileOpen} onMobileOpenChange={setMobileOpen} header={<strong style={{ fontSize: 16 }}>AuroraDS</strong>} />
         </div>
       </DemoCard>
     </div>

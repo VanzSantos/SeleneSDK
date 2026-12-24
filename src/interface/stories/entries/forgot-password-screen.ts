@@ -11,7 +11,7 @@ const story: StoryMeta = {
   contractFile: "sem contrato — página, não componente",
   dependencies: ["TextField", "Button", "Alert"],
   tokensSummary: ["semantic.action-primary/action-secondary (gradiente decorativo)", "semantic.surface-default", "structural.space-md/g/gg"],
-  description: "Split-screen edge-to-edge, mesma estrutura do LoginScreen — botão 'Voltar' (variant link, sem logo) no topo do formulário. Recuperação de senha por e-mail, submit sempre mostra o Alert de sucesso (sem envio real).",
+  description: "Mesma divisão da tela de entrada: imagem à esquerda e formulário à direita. No topo, o botão “Voltar”, sem logo. A pessoa informa o e-mail para recuperar a senha. É uma demonstração: o envio sempre mostra a mensagem de sucesso e nenhum e-mail é enviado.",
   code: `import { ForgotPasswordScreen } from "./interface/screens/ForgotPasswordScreen/ForgotPasswordScreen";
 
 <ForgotPasswordScreen />`,

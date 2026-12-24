@@ -1,4 +1,4 @@
-# Contribuindo com o SeleneSDK
+# Contribuindo com o AuroraDS
 
 Este repositório é trabalhado por uma equipe ao mesmo tempo. O fluxo abaixo existe pra
 que várias pessoas melhorem o projeto em paralelo sem pisar umas nas outras — e pra que
@@ -161,6 +161,10 @@ O campo `status` da entrada (`entries/<id>.ts`) e do contrato conta em que ponto
 As marcas são só forma, em cinza (mesma cor do chevron das categorias), pra não depender de cor. O espaço da marca é reservado em todos os itens, então os nomes ficam alinhados.
 
 A passagem para Pronto é manual, depois dos testes nas interfaces, e leva uma entrada em `decisions`.
+
+### Status das páginas
+
+As páginas do site seguem os mesmos quatro status. As que não vêm de `entries/` (Boas-vindas, visões gerais, Marca etc.) têm o status em `src/interface/stories/pageStatus.ts`. **Página nova entra como Rascunho:** quem não está nessa lista já é rascunho e não aparece no site publicado. Para promover, acrescente o id lá.
 
 ### Um protótipo
 

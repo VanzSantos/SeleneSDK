@@ -1,6 +1,9 @@
 import { Button } from "../../components/Button/Button";
 import type { Theme } from "../theme/useTheme";
 
+/** Lido no clique: o tema aplicado está no data-theme do <html>. */
+const currentTheme = (): Theme => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
 /** Formulário de feedback (Microsoft Forms). Os três códigos "r…" são os campos
     Componente, Tema e Link, tirados do "link pré-preenchido" do próprio formulário:
     se o formulário for recriado, os códigos mudam e é só refazer esse link. */
@@ -24,7 +27,7 @@ export function feedbackUrl(componentTitle: string, storyId: string, theme: Them
 }
 
 /** Botão que abre o formulário numa aba nova já com componente, tema e link da página preenchidos. */
-export function FeedbackButton({ title, storyId, theme }: { title: string; storyId: string; theme: Theme }) {
+export function FeedbackButton({ title, storyId }: { title: string; storyId: string }) {
   return (
     <Button
       variant="neutral"
@@ -32,7 +35,7 @@ export function FeedbackButton({ title, storyId, theme }: { title: string; story
       label="Dar feedback"
       leftIcon="chat-circle-text"
       rightIcon="arrow-square-out"
-      onPress={() => window.open(feedbackUrl(title, storyId, theme), "_blank", "noopener,noreferrer")}
+      onPress={() => window.open(feedbackUrl(title, storyId, currentTheme()), "_blank", "noopener,noreferrer")}
     />
   );
 }

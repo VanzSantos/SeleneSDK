@@ -4,6 +4,9 @@ import { OnThisPage, scrollToSection, type TocItem } from "./OnThisPage";
 import { SectionCard } from "./SectionCard";
 import detail from "./StoryDetail.module.css";
 import styles from "./AboutPage.module.css";
+import { pageStatus } from "./pageStatus";
+import { PageHeader } from "./PageHeader";
+import { PageActions } from "./PageActions";
 
 interface Version {
   versao: string;
@@ -66,12 +69,9 @@ export function ReleaseNotesPage({ initialSection }: { initialSection?: string }
   return (
     <div className={detail.layout}>
       <div className={detail.content}>
-        <div className={detail.pageHeader}>
-          <header className={detail.header}>
-            <h1 className={detail.title}>Notas de versão</h1>
-          </header>
-          <p className={detail.description}>O que mudou em cada versão do Selene. Sai uma por semana, na segunda-feira no fim do dia.</p>
-        </div>
+        <PageHeader id="__versoes__" title="Notas de versão" status={pageStatus("__versoes__")}>
+          O que mudou em cada versão do AuroraDS. Sai uma por semana, na segunda-feira no fim do dia.
+        </PageHeader>
 
         {YEARS.map(({ year, months }) => (
           <div key={year} id={`ano-${year}`} className={detail.content}>
@@ -104,6 +104,7 @@ export function ReleaseNotesPage({ initialSection }: { initialSection?: string }
         ))}
       </div>
       <aside className={`${detail.toc} ${detail.tocExpanded}`}>
+        <PageActions id="__versoes__" title="Notas de versão" status={pageStatus("__versoes__")} />
         <OnThisPage storyId={PAGE_ID} items={TOC} keepActiveVisible defaultOpen={openGroups(initialSection)} />
       </aside>
     </div>

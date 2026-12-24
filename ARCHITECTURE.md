@@ -1,4 +1,4 @@
-# Arquitetura — SeleneSDK
+# Arquitetura — AuroraDS (SDK de front-end)
 
 Visão de alto nível pra quem chega no projeto agora. Regras de geração detalhadas vivem em
 `SKILL.md`; status corrente (feito/próximo/dívida técnica) vive em `ROADMAP.md`; decisões
@@ -6,12 +6,12 @@ individuais de cada componente vivem no próprio contrato (`contratos/*.contract
 array `decisions`) e são consolidadas automaticamente em `CHANGELOG.md` (`npm run
 changelog`). Este arquivo não repete nada disso — só explica como as peças se encaixam.
 
-## O que é o SeleneSDK
+## O que é o SDK do AuroraDS
 
 Um design system baseado em **contratos executáveis**: cada componente tem um arquivo
 JSON (`contratos/<nome>.contract.json`) que documenta props, anatomia, tokens permitidos,
 requisitos de acessibilidade e decisões já tomadas — e uma IA gerando ou revisando código
-consulta esse contrato em vez de improvisar. É uma evolução direta do AuroraDS, otimizada
+consulta esse contrato em vez de improvisar. É a parte em código do AuroraDS, otimizada
 especificamente para prototipagem interativa assistida por IA (Claude Code, Codex e
 similares): o contrato existe pra manter gerações sucessivas consistentes entre si, mesmo
 em sessões/ferramentas diferentes.

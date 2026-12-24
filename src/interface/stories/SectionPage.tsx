@@ -4,10 +4,16 @@ import { buildItems, hrefForStory, ICON_LIBRARY_ID, OVERVIEW } from "../nav/menu
 import { OnThisPage, scrollToSection, type TocItem } from "./OnThisPage";
 import { SectionCard } from "./SectionCard";
 import detail from "./StoryDetail.module.css";
+import { ArticleCover, ArticleNav, ArticleSection, Quote } from "./Article";
+import articleStyles from "./Article.module.css";
 import { accessibilityCards } from "./accessibilityContent";
 import styles from "./AboutPage.module.css";
 import { Block, card, Examples, P, PageList, Topics, type Section } from "./sectionParts";
 import { LOCAL } from "../nav/local";
+import { pageStatus } from "./pageStatus";
+import { FigmaLibrary } from "./FigmaLibrary";
+import { PageHeader } from "./PageHeader";
+import { PageActions } from "./PageActions";
 
 /* TESTE de organização: a introdução de cada área, no mesmo formato de Boas-vindas
    (um card por assunto e o menu "Nesta página"). */
@@ -30,11 +36,15 @@ function ComponentGroups() {
   );
 }
 
+/** Comando para copiar. */
+const Command = ({ text }: { text: string }) => <pre className={`${detail.code} ${detail.codeCard}`}><code>{text}</code></pre>;
+
 const SECTIONS: Record<string, Section> = {
   ...LOCAL?.sections,
   [OVERVIEW.Fundamentos]: {
     title: "Fundamentos",
-    intro: "A base visual do Selene. Antes de um botão ou um campo existir, existem as cores, os textos, os espaços e os ícones que eles usam.",
+    article: { icon: "atom", quote: "Escolha o token pela função, e não pela cor parecida." },
+    intro: "A base visual do AuroraDS. Antes de um botão ou um campo existir, existem as cores, os textos, os espaços e as sombras que eles usam.",
     cards: () => [
       card("o-que-sao", "O que são", <>
         <Block title="Decisões de design com nome">
@@ -49,7 +59,6 @@ const SECTIONS: Record<string, Section> = {
         ["tokens-tipografia", "Tipografia", "estilos de texto."],
         ["tokens-espacamento", "Espaçamento e raios", "distâncias e cantos."],
         ["tokens-sombras", "Sombras e foco", "elevação e destaque de quem usa o teclado."],
-        [ICON_LIBRARY_ID, "Ícones", "o conjunto disponível, da biblioteca Phosphor."],
         ["__acessibilidade__", "Acessibilidade", "o que toda tela precisa atender."],
       ]} />),
       card("como-usar", "Como usar", <Topics items={[
@@ -59,8 +68,109 @@ const SECTIONS: Record<string, Section> = {
       ]} />),
     ],
   },
+  __designers__: {
+    title: "Para designers",
+    article: { icon: "pencil-ruler", quote: "Desenhe com o que já existe, e peça o que falta." },
+    intro: "Como desenhar telas com o AuroraDS.",
+    cards: () => [
+      card("figma", "Biblioteca no Figma", <>
+        <P>A nova biblioteca do AuroraDS, ainda em construção, será a oficial.</P>
+        <P>Nela, os tokens têm os mesmos nomes usados no código, então design e desenvolvimento falam a mesma língua.</P>
+        <FigmaLibrary />
+      </>),
+      card("desenhar", "Ao desenhar", <Topics items={[
+        ["Use o que está Pronto", "o status aparece no topo de cada página."],
+        ["Escolha pela função", "de cor, texto e espaço, e não pela aparência."],
+        ["Confira os dois modos", "claro e escuro."],
+      ]} />),
+      card("prototipar", "Testar uma ideia com IA", <>
+        <P>Você pode montar um protótipo que funciona no navegador descrevendo a tela em português. Não precisa saber programar.</P>
+        <PageList items={[["__prototipar-ia__", "Prototipar com IA", "instalação e primeiros pedidos, com Claude Code ou Codex."]]} />
+      </>),
+      card("ajustes", "Pedir um ajuste", <P>Use o botão <strong>Dar feedback</strong> na página do que precisa mudar.</P>),
+    ],
+  },
+  __devs__: {
+    title: "Para devs",
+    article: { icon: "desktop", quote: "O contrato diz o que o componente pode fazer. Leia antes de mudar." },
+    intro: "Como usar o SDK de front-end do AuroraDS.",
+    cards: () => [
+      card("rodar", "Rodar no seu computador", <>
+        <P>Precisa do Git e do Node.js 20 ou superior. Clone o repositório, instale as dependências e suba o catálogo:</P>
+        <Command text={"git clone https://github.com/VanzSantos/SeleneSDK.git\ncd SeleneSDK\nnpm install\nnpm run dev:vite-only"} />
+      </>),
+      card("usar", "Usar um componente", <P>Na página de cada componente estão o código para copiar e o contrato, com o que ele aceita e as regras que precisa seguir.</P>),
+      card("ia", "Desenvolver com IA", <>
+        <P>O repositório foi feito para o Claude Code e o Codex consultarem os contratos antes de gerar código.</P>
+        <PageList items={[["__prototipar-ia__", "Prototipar com IA", "instalação e primeiros pedidos."]]} />
+      </>),
+      card("antes", "Antes de enviar", <>
+        <P>Rode as conferências:</P>
+        <Command text={"npm run check:status\nnpm run check:contrast\nnpm run build"} />
+      </>),
+    ],
+  },
+  "__prototipar-ia__": {
+    title: "Prototipar com IA",
+    article: { icon: "sparkle", quote: "Peça a tela pelo que a pessoa precisa fazer nela." },
+    intro: "Como instalar e usar o Claude Code ou o Codex para montar protótipos com o AuroraDS.",
+    cards: () => [
+      card("antes-de-instalar", "Antes de instalar", <>
+        <Topics items={[
+          ["Git e Node.js 20 ou superior", "para baixar e rodar o projeto."],
+          ["Uma das duas ferramentas", "Claude Code (conta Claude paga: Pro, Max, Team, Enterprise ou Console) ou Codex (conta ChatGPT)."],
+          ["Projeto no seu computador", "siga “Rodar no seu computador”, em Para devs."],
+        ]} />
+        <PageList items={[["__devs__", "Para devs", "os comandos para baixar e rodar o projeto."]]} />
+      </>),
+      card("claude", "Instalar o Claude Code", <>
+        <P>No Mac ou Linux, no terminal:</P>
+        <Command text={"curl -fsSL https://claude.ai/install.sh | bash"} />
+        <P>No Windows, no PowerShell:</P>
+        <Command text={"irm https://claude.ai/install.ps1 | iex"} />
+        <P>Depois, entre na pasta do projeto, rode o comando abaixo e faça o login pelo navegador:</P>
+        <Command text={"cd SeleneSDK\nclaude"} />
+        <P><Link href="https://code.claude.com/docs/en/setup" label="Guia oficial do Claude Code (em inglês)" external /></P>
+      </>),
+      card("codex", "Instalar o Codex", <>
+        <P>No Mac ou Linux, no terminal:</P>
+        <Command text={"curl -fsSL https://chatgpt.com/codex/install.sh | sh"} />
+        <P>No Windows, no PowerShell:</P>
+        <Command text={'powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"'} />
+        <P>Depois, entre na pasta do projeto, rode o comando abaixo e escolha entrar com a conta ChatGPT:</P>
+        <Command text={"cd SeleneSDK\ncodex"} />
+        <P><Link href="https://learn.chatgpt.com/docs/codex/cli" label="Guia oficial do Codex (em inglês)" external /></P>
+      </>),
+      card("primeiro-pedido", "Primeiro protótipo", <>
+        <P>Com o catálogo rodando, comece a conversa assim, trocando o exemplo pela sua tela:</P>
+        <Command text={"Leia o SKILL.md e siga as regras dele.\nCrie um protótipo de tela de consulta de guias,\ncom busca, lista de resultados e estado vazio.\nUse só componentes e tokens do projeto."} />
+        <P>Peça ajustes em frases curtas, um de cada vez, e confira o resultado no navegador, nos modos claro e escuro.</P>
+      </>),
+      card("cuidados", "Cuidados", <Topics items={[
+        ["Dados fictícios", "nunca use dados reais de beneficiários nos pedidos nem nas telas."],
+        ["Envio automático", "npm run dev salva e envia o seu trabalho para uma branch sua. Para só olhar, use npm run dev:vite-only."],
+        ["Protótipo não é produto", "ele serve para testar a ideia e conversar sobre ela."],
+      ]} />),
+    ],
+  },
+  [OVERVIEW.Recursos]: {
+    title: "Recursos",
+    article: { icon: "download-simple", quote: "Baixe daqui, para usar sempre a versão certa." },
+    intro: "Os arquivos do AuroraDS prontos para baixar e usar.",
+    cards: () => [
+      card("o-que-tem", "O que tem aqui", <PageList items={[
+        [ICON_LIBRARY_ID, "Ícones", "o conjunto disponível, da biblioteca Phosphor."],
+        ...(LOCAL ? [
+          ["__marca-ilustracoes__", "Ilustrações", "desenhos em SVG e PNG, por categoria."],
+          ["__marca-animacoes__", "Animações", "em Lottie, MP4 e GIF."],
+          ["__marca-imagens__", "Imagens", "como escolher fotos."],
+        ] as [string, string, string][] : []),
+      ]} />),
+    ],
+  },
   [OVERVIEW.Componentes]: {
     title: "Componentes",
+    article: { icon: "puzzle-piece", quote: "Só o que está Pronto vai para produto." },
     intro: "As peças prontas para montar telas. Estão agrupadas pelo que a pessoa quer fazer, e não por como foram construídas.",
     cards: () => [
       card("organizacao", "Como está organizado", <>
@@ -84,6 +194,7 @@ const SECTIONS: Record<string, Section> = {
   },
   [OVERVIEW.Padrões]: {
     title: "Padrões",
+    article: { icon: "checkerboard", quote: "Uma resposta combinada, em vez de cada time decidir de novo." },
     intro: "Componentes são as peças. Padrões explicam como combiná-las para resolver situações que se repetem nos produtos.",
     cards: () => [
       card("o-que-sao", "O que é um padrão", <Block title="Uma resposta combinada">
@@ -102,6 +213,7 @@ const SECTIONS: Record<string, Section> = {
   },
   [OVERVIEW.Conteúdo]: {
     title: "Conteúdo",
+    article: { icon: "article", quote: "A mesma coisa tem sempre o mesmo nome." },
     intro: "As palavras também são interface. Esta seção define como escrever nos produtos, para que a pessoa entenda onde está, o que aconteceu e o que fazer.",
     cards: () => [
       card("por-que", "Por que importa", <>
@@ -132,7 +244,7 @@ const SECTIONS: Record<string, Section> = {
   },
   __textos__: {
     title: "Textos de interface",
-    intro: "Como escrever rótulos, títulos e mensagens dos componentes do Selene.",
+    intro: "Como escrever rótulos, títulos e mensagens dos componentes do AuroraDS.",
     cards: () => [
       card("gerais", "Regras gerais", <>
         <Topics items={[
@@ -213,7 +325,8 @@ const SECTIONS: Record<string, Section> = {
   },
   [OVERVIEW.Protótipos]: {
     title: "Protótipos",
-    intro: "Telas de produto em teste, montadas com os componentes do Selene.",
+    article: { icon: "layout", quote: "O que falta aparece quando a tela é montada." },
+    intro: "Telas de produto em teste, montadas com os componentes do AuroraDS.",
     cards: () => [
       card("para-que", "Para que servem", <Block title="Testar antes de construir">
         <P>Mostram se os componentes dão conta de uma tela real e o que ainda falta.</P>
@@ -235,30 +348,43 @@ export const isSectionPage = (id: string) => Object.prototype.hasOwnProperty.cal
 export const sectionTitle = (id: string) => SECTIONS[id].title;
 
 export function SectionPage({ id, initialSection }: { id: string; initialSection?: string }) {
-  const { title, intro, cards } = SECTIONS[id];
+  const { title, intro, cards, article, openSections, page: Page } = SECTIONS[id];
   const list = cards();
 
   useEffect(() => {
     if (initialSection) scrollToSection(initialSection, "auto");
   }, [id, initialSection]);
 
+  if (Page) return <Page />;
+
   return (
     <div className={detail.layout}>
-      <div className={detail.content}>
-        <div id="inicio" className={detail.pageHeader}>
-          <header className={detail.header}>
-            <h1 className={detail.title}>{title}</h1>
-          </header>
-          <p className={detail.description}>{intro}</p>
+      {article ? (
+        <div className={`${detail.content} ${articleStyles.article}`}>
+          <PageHeader id={id} title={title} status={pageStatus(id)}>{intro}</PageHeader>
+          <ArticleCover page={id} />
+          {list.map((item, i) => (
+            <Fragment key={item.id}>
+              <ArticleSection page={id} id={item.id} number={i + 1} title={item.title} illustration={item.illustration}>{item.content}</ArticleSection>
+              {i === 0 && <Quote>{article.quote}</Quote>}
+            </Fragment>
+          ))}
+          <ArticleNav id={id} />
         </div>
+      ) : (
+      <div className={detail.content}>
+        <PageHeader id={id} title={title} status={pageStatus(id)}>{intro}</PageHeader>
         {list.map((item, i) => (
           <Fragment key={item.id}>
             {item.group && item.group.id !== list[i - 1]?.group?.id && <h2 id={item.group.id} className={styles.groupTitle}>{item.group.title}</h2>}
-            <SectionCard id={item.id} title={item.title} headingLevel={item.group ? 3 : 2}>{item.content}</SectionCard>
+            {openSections ? <ArticleSection page={id} id={item.id} number={i + 1} title={item.title} illustration={item.illustration}>{item.content}</ArticleSection>
+              : <SectionCard id={item.id} title={item.title} headingLevel={item.group ? 3 : 2}>{item.content}</SectionCard>}
           </Fragment>
         ))}
       </div>
+      )}
       <aside className={detail.toc}>
+        <PageActions id={id} title={title} status={pageStatus(id)} />
         <OnThisPage storyId={id} items={list.flatMap((item, i): TocItem[] => {
           const own: TocItem = { id: item.id, label: item.title, level: item.group ? 2 : 1 };
           return item.group && item.group.id !== list[i - 1]?.group?.id ? [{ id: item.group.id, label: item.group.title }, own] : [own];

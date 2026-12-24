@@ -2,7 +2,7 @@ import { Datatable } from "../../components/Datatable/Datatable";
 import { Block, card, P, Topics, type Card } from "./sectionParts";
 import styles from "./accessibilityContent.module.css";
 
-/* Os checklists de acessibilidade do Selene (perfis Padrão e Sênior), escritos em linguagem simples.
+/* Os checklists de acessibilidade do AuroraDS (perfis Padrão e Sênior), escritos em linguagem simples.
    Cada linha: código, o que precisa, onde vale, nível e referência. */
 type Row = [string, string, "Ambos" | "Desktop" | "Toque", "Obrigatório" | "Recomendado" | "Adotado (AAA)", string];
 const O = "Obrigatório", R = "Recomendado", A = "Adotado (AAA)";

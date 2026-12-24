@@ -52,7 +52,7 @@ function Logo() {
   return (
     <span style={{ display: "flex", alignItems: "center", gap: "var(--space-xs)" }}>
       <LogoIcon />
-      <strong style={{ fontSize: 16, color: "var(--text-primary)" }}>SeleneSDK</strong>
+      <strong style={{ fontSize: 16, color: "var(--text-primary)" }}>AuroraDS</strong>
     </span>
   );
 }
@@ -85,7 +85,7 @@ function ProfileFooter() {
     >
       <UserCard
         name="Nome do Operador"
-        secondaryText="operador@selenesdk.com"
+        secondaryText="operador@exemplo.com"
         accessibleLabel="Menu da conta"
       />
     </Popover>
@@ -103,7 +103,7 @@ function ProfileFooterMobile() {
     <div>
       <UserCard
         name="Nome do Operador"
-        secondaryText="operador@selenesdk.com"
+        secondaryText="operador@exemplo.com"
         accessibleLabel="Menu da conta"
         caretDirection={open ? "up" : "down"}
         aria-expanded={open}
