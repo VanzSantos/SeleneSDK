@@ -120,6 +120,19 @@
   fill: var(--text-primary);
 }
 
+/* Rótulo longo quebra de linha e nunca alarga o menu, mesmo sendo uma palavra só
+   (contratos/side-nav.contract.json, decisions). O ícone não encolhe. */
+.item a > span,
+.groupLabel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.item a svg,
+.groupHeader svg {
+  flex-shrink: 0;
+}
+
 .item a:hover,
 .item a[aria-current="page"] {
   background: var(--action-primary);

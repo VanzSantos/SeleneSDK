@@ -49,7 +49,7 @@ export function UserCardDemo() {
             </div>
           }
         >
-          <UserCard name="Ana Souza" secondaryText="ana.souza@selenesdk.com" accessibleLabel="Menu da conta" />
+          <UserCard name="Ana Souza" secondaryText="ana.souza@exemplo.com" accessibleLabel="Menu da conta" />
         </Popover>
       </DemoCard>
     </div>

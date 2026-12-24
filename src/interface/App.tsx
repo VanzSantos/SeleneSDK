@@ -12,6 +12,7 @@ import { ProtoTablePage } from "./prototable/ProtoTablePage";
 import { SCREENS } from "./prototable/registry";
 import { isSectionPage, SectionPage, sectionTitle } from "./stories/SectionPage";
 import { useTheme } from "./theme/useTheme";
+import { isHiddenPage } from "./stories/pageStatus";
 import styles from "./App.module.css";
 
 type AppMode = "playground" | "prototable";
@@ -74,13 +75,15 @@ export function App() {
   const standaloneStory = standaloneId ? ALL_STORIES.find((item) => item.id === standaloneId) : undefined;
   const story = STORIES.find((item) => item.id === selectedId);
 
-  // Título da aba por tela (WCAG 2.4.2) — antes era "SeleneSDK" fixo em todas.
+  const hidden = HIDDEN_IDS.has(selectedId) || ((selectedId === ICON_LIBRARY_ID || isSectionPage(selectedId)) && isHiddenPage(selectedId));
+
+  // Título da aba por tela (WCAG 2.4.2) — antes era "AuroraDS" fixo em todas.
   useEffect(() => {
     if (standaloneId) return;
     const screen =
-      mode === "prototable" ? "ProtoTable" : selectedId === ICON_LIBRARY_ID ? "Ícones (Phosphor)" : selectedId === ABOUT_ID ? "Boas-vindas" : selectedId === NOTES_ID ? "Notas de versão" : HIDDEN_IDS.has(selectedId) ? "Disponível em breve" : isSectionPage(selectedId) ? sectionTitle(selectedId) : story?.title;
-    document.title = screen ? `${screen} · SeleneSDK` : "SeleneSDK";
-  }, [standaloneId, mode, selectedId, story?.title]);
+      mode === "prototable" ? "ProtoTable" : hidden ? "Disponível em breve" : selectedId === ICON_LIBRARY_ID ? "Ícones (Phosphor)" : selectedId === ABOUT_ID ? "Sobre o AuroraDS" : selectedId === NOTES_ID ? "Notas de versão" : isSectionPage(selectedId) ? sectionTitle(selectedId) : story?.title;
+    document.title = screen ? `${screen} · AuroraDS` : "AuroraDS";
+  }, [standaloneId, mode, selectedId, hidden, story?.title]);
   /* Protótipos ProtoTable-only (sem entrada em stories/registry.ts — pedido
      explícito do usuário: US de produto real não deve aparecer no Playground
      nem ganhar contrato) resolvem o standalone pelo próprio ScreenEntry.Demo
@@ -136,7 +139,15 @@ export function App() {
             onThemePreferenceChange={setPreference}
           />
           <main ref={mainRef} className={styles.main}>
-            {selectedId === ABOUT_ID ? (
+            {hidden ? (
+              <div className={styles.soon}>
+                <EmptyState
+                  icon="hourglass"
+                  title="Disponível em breve"
+                  description="Este item ainda está em rascunho. Ele aparece aqui quando entrar em validação."
+                />
+              </div>
+            ) : selectedId === ABOUT_ID ? (
               <AboutPage initialSection={route.section} />
             ) : selectedId === NOTES_ID ? (
               <ReleaseNotesPage initialSection={route.section} />
@@ -145,17 +156,9 @@ export function App() {
             ) : isSectionPage(selectedId) ? (
               <SectionPage key={selectedId} id={selectedId} initialSection={route.section} />
             ) : story?.tokenPage ? (
-              <TokensPage key={story.id} story={story} theme={theme} initialSection={route.section} />
+              <TokensPage key={story.id} story={story} initialSection={route.section} />
             ) : story ? (
               <StoryDetail key={story.id} story={story} theme={theme} initialSection={route.section} />
-            ) : HIDDEN_IDS.has(selectedId) ? (
-              <div className={styles.soon}>
-                <EmptyState
-                  icon="hourglass"
-                  title="Disponível em breve"
-                  description="Este item ainda está em rascunho. Ele aparece aqui quando entrar em validação."
-                />
-              </div>
             ) : null}
           </main>
         </>

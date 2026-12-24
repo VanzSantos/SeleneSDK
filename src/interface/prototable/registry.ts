@@ -70,7 +70,7 @@ export interface ScreenEntry {
 export const PROJECTS: ProjectEntry[] = [
   {
     key: "selenesdk-referencia",
-    title: "SeleneSDK — telas de referência",
+    title: "AuroraDS — telas de referência",
     description: "Telas de exemplo que já vêm com o harness, semente inicial do ProtoTable.",
   },
   {

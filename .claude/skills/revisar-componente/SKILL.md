@@ -1,11 +1,11 @@
 ---
 name: revisar-componente
-description: Revisão de UI de um átomo do SeleneSDK a partir de um work item do Azure, aproximando-o do AuroraDS. Use quando pedirem para revisar, atualizar ou aproximar um componente (Chip, Link, Avatar, Tooltip, Spinner…) do Aurora, ou para seguir a lista de work items de atualização de UI.
+description: Revisão de UI de um átomo do SDK do AuroraDS a partir de um work item do Azure, aproximando-o do arquivo legado do Figma. Use quando pedirem para revisar, atualizar ou aproximar um componente (Chip, Link, Avatar, Tooltip, Spinner…), ou para seguir a lista de work items de atualização de UI.
 ---
 
-# Revisar componente (aproximação ao AuroraDS)
+# Revisar componente (aproximação ao Figma legado)
 
-Aproximar, não copiar: o resultado deve ser **harmônico com o SDK** e ter uma melhoria, não ser idêntico ao Aurora. Referência já revisada: Button (PR #4); depois Checkbox, Radio, Switch, Badge e Chip.
+Aproximar, não copiar: o resultado deve ser **harmônico com o SDK** e ter uma melhoria, não ser idêntico ao Figma legado. Referência já revisada: Button (PR #4); depois Checkbox, Radio, Switch, Badge e Chip.
 
 ## 0. Antes de tudo
 1. `git checkout main && git pull`, depois `git checkout -b ajuste/<componente>-aurora`.
@@ -15,10 +15,10 @@ Aproximar, não copiar: o resultado deve ser **harmônico com o SDK** e ter uma 
 ## 1. Entender
 1. Ler o componente, o CSS, o contrato (`contratos/<id>.contract.json`), a demo, as Medidas e a entry (`src/interface/stories/entries/<id>.ts`).
 2. Listar os consumidores: `grep -rln "components/<Nome>" src`.
-3. Olhar o Aurora no Figma (arquivo `hreLvBLptf1dtCzpP7N95u`): `get_metadata` para achar o frame, `get_screenshot` e `get_variable_defs` para cores. Se o Figma não responder, dizer e seguir com o que o work item descreve.
+3. Olhar o Figma legado (arquivo `hreLvBLptf1dtCzpP7N95u`): `get_metadata` para achar o frame, `get_screenshot` e `get_variable_defs` para cores. Se o Figma não responder, dizer e seguir com o que o work item descreve.
 
 ## 2. Decidir (tabela de diferenças)
-Para cada ponto: Aurora faz X, o Selene faz Y, decisão = **adotado / adaptado / não adotado / mantido**, com o porquê. Regras:
+Para cada ponto: o Figma legado faz X, o SDK faz Y, decisão = **adotado / adaptado / não adotado / mantido**, com o porquê. Regras:
 - Só tokens semânticos, estruturais e de estilo de `tokens/tokens.css`. Nunca valor fixo, nunca primitivas.
 - Token novo só se não der para derivar; se criar, vai com valor claro e escuro.
 - Prop nova é opcional e não muda quem já usa o componente. Dizer no PR que é mudança de API.

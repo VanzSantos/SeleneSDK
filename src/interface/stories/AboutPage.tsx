@@ -1,15 +1,22 @@
 import { useEffect } from "react";
 import { Chip } from "../../components/Chip/Chip";
 import { OnThisPage, scrollToSection, type TocItem } from "./OnThisPage";
-import { SectionCard } from "./SectionCard";
+import { ArticleCover, ArticleNav, ArticleSection, Quote } from "./Article";
+import articleStyles from "./Article.module.css";
 import { STORIES } from "./registry";
 import detail from "./StoryDetail.module.css";
 import styles from "./AboutPage.module.css";
+import { LOCAL } from "../nav/local";
+import { isHiddenPage, pageStatus } from "./pageStatus";
+import { PageList } from "./sectionParts";
+import { PageHeader } from "./PageHeader";
+import { PageActions } from "./PageActions";
 
 export const ABOUT_PAGE_ID = "__sobre__";
 
 const TOC: TocItem[] = [
-  { id: "o-que-e", label: "O que é o Selene" },
+  { id: "o-que-e", label: "O que é o AuroraDS" },
+  ...(LOCAL?.about?.toc ?? []),
   { id: "como-usar", label: "Como usar o catálogo" },
   { id: "organizacao", label: "Como está organizado" },
   { id: "status", label: "Status e critério de uso" },
@@ -18,10 +25,26 @@ const TOC: TocItem[] = [
   { id: "temas", label: "Temas" },
 ];
 
+/** Seções que só existem no computador de quem tem a pasta local; empurram a numeração das seguintes. */
+const EXTRA = LOCAL?.about?.toc.length ?? 0;
+const LocalSections = LOCAL?.about?.content;
+
 const COMPONENT_GROUPS = ["Átomos", "Moléculas", "Organismos"];
 
-/** Página "Boas-vindas": um card por assunto, com o menu "Nesta página" à direita, como nas telas de componente.
-    Assunto novo = um SectionCard a mais aqui e uma linha em TOC. (O id da rota continua "__sobre__"
+/** Áreas do menu, na ordem em que aparecem. Marca só existe no computador de quem tem a pasta local. */
+const AREAS: [string, string, string][] = [
+  ...(LOCAL ? [["__marca__", "Marca", "o que a marca defende e como aparece."] as [string, string, string]] : []),
+  ["__fundamentos__", "Fundamentos", "cores, tipografia, espaços, sombras e acessibilidade."],
+  ["__conteudo__", "Conteúdo", "como escrever o que aparece nas telas."],
+  ["__designers__", "Como usar", "o caminho para designers, para devs e para prototipar com IA."],
+  ["__recursos__", "Recursos", "arquivos para baixar, como ícones, ilustrações e animações."],
+  ["__componentes__", "Componentes", "as peças prontas, agrupadas pelo que a pessoa quer fazer."],
+  ["__padroes__", "Padrões", "como combinar as peças em situações que se repetem."],
+  ["__prototipos__", "Protótipos", "telas em teste, só no computador de quem desenvolve."],
+];
+
+/** Página "Sobre o AuroraDS": formato de artigo, com o menu "Nesta página" à direita, como nas telas de componente.
+    Assunto novo = uma ArticleSection a mais aqui e uma linha em TOC. (O id da rota continua "__sobre__"
     para não quebrar links já compartilhados.) */
 export function AboutPage({ initialSection }: { initialSection?: string }) {
   // link direto "#/__sobre__/temas" rola até o card
@@ -34,23 +57,19 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
 
   return (
     <div className={detail.layout}>
-      <div className={detail.content}>
-        <div id="inicio" className={detail.pageHeader}>
-          <header className={detail.header}>
-            <h1 className={detail.title}>Boas-vindas</h1>
-          </header>
-          <p className={detail.description}>
-            Este é o catálogo do Selene, o SDK de interface da Engenharia da MedSênior. Aqui você vê, testa e comenta cada peça que
-            usamos para montar as telas.
-          </p>
-        </div>
+      <div className={`${detail.content} ${articleStyles.article}`}>
+        <PageHeader id={ABOUT_PAGE_ID} title="Sobre o AuroraDS" status={pageStatus(ABOUT_PAGE_ID)}>
+          Este é o catálogo do AuroraDS, o design system da MedSênior. Aqui você vê, testa e comenta cada peça que
+          usamos para montar as telas.
+        </PageHeader>
+        <ArticleCover page={ABOUT_PAGE_ID} />
 
-        <SectionCard id="o-que-e" title="O que é o Selene">
+        <ArticleSection page={ABOUT_PAGE_ID} id="o-que-e" number={1} title="O que é o AuroraDS">
           <div className={styles.stack}>
             <div className={styles.block}>
               <h3 className={styles.h3}>Um kit de peças prontas para montar telas</h3>
               <p className={styles.p}>
-                O Selene reúne, em um só lugar, as peças de interface que aparecem nos nossos produtos: botões, campos de texto,
+                O AuroraDS reúne, em um só lugar, as peças de interface que aparecem nos nossos produtos: botões, campos de texto,
                 tabelas, calendários, avisos, menus e muito mais. Hoje são <strong>{componentCount} componentes</strong>
                 {screenCount > 0 && (
                   <>
@@ -69,16 +88,13 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
               </p>
             </div>
             <div className={styles.block}>
-              <h3 className={styles.h3}>Por que o nome Selene?</h3>
+              <h3 className={styles.h3}>Um nome para o design system inteiro</h3>
               <p className={styles.p}>
-                Na mitologia greco-romana, <strong>Aurora</strong> (Eos, para os gregos) é a deusa do amanhecer, a que abre o dia.{" "}
-                <strong>Selene</strong> é a deusa da Lua, que cruza o céu à noite. Segundo Hesíodo, na <em>Teogonia</em>, as duas são
-                irmãs, filhas dos titãs Hiperião e Teia, e irmãs também de Hélio, o Sol.
+                <strong>AuroraDS</strong> é o nome de tudo o que forma o design system: a biblioteca no Figma, o SDK de front-end, as
+                ilustrações e as animações. Na mitologia, Aurora é a deusa do amanhecer, a que abre o dia.
               </p>
               <p className={styles.p}>
-                Os nomes seguem essa lógica. O <strong>Aurora</strong> é o nosso design system no Figma, onde o desenho nasce. O{" "}
-                <strong>Selene</strong> é o SDK de interface, onde o desenho vira código. Como o amanhecer e a noite fecham o mesmo
-                ciclo, um completa o outro: juntos, dão uma solução mais robusta.
+                A nova biblioteca do Figma, ainda em construção, será a oficial.
               </p>
             </div>
             <div className={styles.block}>
@@ -91,9 +107,13 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
               </ul>
             </div>
           </div>
-        </SectionCard>
+        </ArticleSection>
 
-        <SectionCard id="como-usar" title="Como usar o catálogo">
+        <Quote>Um só design system: o desenho no Figma e o código no SDK.</Quote>
+
+        {LocalSections && <LocalSections />}
+
+        <ArticleSection page={ABOUT_PAGE_ID} id="como-usar" number={2 + EXTRA} title="Como usar o catálogo">
           <div className={styles.stack}>
             <div className={styles.block}>
               <h3 className={styles.h3}>Explorando</h3>
@@ -121,28 +141,22 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
               </ul>
             </div>
           </div>
-        </SectionCard>
+        </ArticleSection>
 
-        <SectionCard id="organizacao" title="Como o catálogo está organizado">
+        <ArticleSection page={ABOUT_PAGE_ID} id="organizacao" number={3 + EXTRA} title="Como o catálogo está organizado">
           <div className={styles.stack}>
             <p className={styles.p}>
-              O menu segue do mais simples para o mais completo, como peças de montar:
+              O menu vai da base para a aplicação: primeiro como a interface deve parecer e falar, depois os arquivos para baixar e as
+              peças para montar as telas.
             </p>
-            <ul className={styles.list}>
-              <li><strong>Tokens:</strong> a base de tudo. Cores, tipografia, espaçamento e sombras, com nome e valor.</li>
-              <li><strong>Átomos:</strong> peças simples, que não se dividem (um botão, uma etiqueta, um avatar).</li>
-              <li><strong>Moléculas:</strong> átomos combinados (um campo de texto, uma linha do tempo, um cartão de ticket).</li>
-              <li><strong>Organismos:</strong> blocos maiores (tabela de dados, quadro kanban, assistente passo a passo).</li>
-              <li><strong>Templates e Páginas:</strong> telas inteiras já montadas com os componentes.</li>
-              <li><strong>Biblioteca de Ícones:</strong> o conjunto fechado de ícones permitidos (Phosphor).</li>
-            </ul>
+            <PageList items={AREAS.filter(([id]) => !isHiddenPage(id))} />
           </div>
-        </SectionCard>
+        </ArticleSection>
 
-        <SectionCard id="status" title="Status e critério de uso">
+        <ArticleSection page={ABOUT_PAGE_ID} id="status" number={4 + EXTRA} title="Status e critério de uso">
           <div className={styles.stack}>
             <p className={styles.p}>
-              Cada componente mostra em que etapa está. A marca aparece à esquerda do nome, no menu, e como etiqueta no topo da página.
+              Cada componente e cada página mostram em que etapa estão. A marca aparece à esquerda do nome, no menu, e como etiqueta no topo da página.
               As marcas usam só forma, em cinza, para não depender de cor.
             </p>
             <table className={styles.table}>
@@ -151,7 +165,7 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
               </thead>
               <tbody>
                 <tr><td>Rascunho</td><td><span className={`${styles.mark} ${styles.markRing}`} role="img" aria-label="Bolinha vazada" /></td><td>Em definição. Pode ficar assim por um bom tempo, e tudo bem.</td><td>Não</td></tr>
-                <tr><td>Validação</td><td><span className={`${styles.mark} ${styles.markDot}`} role="img" aria-label="Bolinha cheia" /></td><td>Concluído pelo time do SeleneSDK, aguardando a aprovação de CX e Engenharia. É o momento de testar e dar feedback.</td><td>Não</td></tr>
+                <tr><td>Validação</td><td><span className={`${styles.mark} ${styles.markDot}`} role="img" aria-label="Bolinha cheia" /></td><td>Concluído pelo time do AuroraDS, aguardando a aprovação de CX e Engenharia. É o momento de testar e dar feedback.</td><td>Não</td></tr>
                 <tr><td>Pronto</td><td><span className={styles.markNone} role="img" aria-label="Sem marca">—</span></td><td>Aprovado por CX e Engenharia. É o estado esperado de todo componente, por isso não tem marca.</td><td><strong>Sim</strong></td></tr>
                 <tr><td>Obsoleto</td><td><span className={`${styles.mark} ${styles.markX}`} role="img" aria-label="X" /></td><td>Descontinuado. Sai do SDK quando nenhuma tela usar mais.</td><td>Não em uso novo</td></tr>
               </tbody>
@@ -169,17 +183,17 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
             </p>
             <p className={styles.p}>
               O caminho é <strong>Rascunho → Validação → Pronto</strong>. Em Validação, quem aprova por CX e por Engenharia usa o botão{" "}
-              <strong>Validar</strong>, na página do componente; pedidos de ajuste vão pelo <strong>Dar feedback</strong>. Com as duas
+              <strong>Validar</strong>, na própria página; pedidos de ajuste vão pelo <strong>Dar feedback</strong>. Com as duas
               aprovações, ele passa a Pronto e o registro fica no contrato. Se um componente pronto muda no visual ou no
               comportamento, ele volta para Validação.
             </p>
           </div>
-        </SectionCard>
+        </ArticleSection>
 
-        <SectionCard id="versoes" title="Versões">
+        <ArticleSection page={ABOUT_PAGE_ID} id="versoes" number={5 + EXTRA} title="Versões">
           <div className={styles.stack}>
             <p className={styles.p}>
-              Sai uma versão do Selene <strong>toda segunda-feira, no fim do dia</strong>, acompanhando os checkpoints semanais. O número
+              Sai uma versão do AuroraDS <strong>toda segunda-feira, no fim do dia</strong>, acompanhando os checkpoints semanais. O número
               no rodapé do menu é o da versão que está no ar, e a página <a href="#/__versoes__">Notas de versão</a> conta o que mudou
               em cada uma. Uma correção urgente pode sair antes.
             </p>
@@ -194,13 +208,13 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
               </tbody>
             </table>
             <p className={styles.p}>
-              Enquanto o número começar com 0, o Selene está em construção e até mudanças maiores sobem só o número do meio. O 1.0.0 sai
-              quando o primeiro produto usar o Selene em produção.
+              Enquanto o número começar com 0, o AuroraDS está em construção e até mudanças maiores sobem só o número do meio. O 1.0.0 sai
+              quando o primeiro produto usar o AuroraDS em produção.
             </p>
           </div>
-        </SectionCard>
+        </ArticleSection>
 
-        <SectionCard id="principios" title="Princípios">
+        <ArticleSection page={ABOUT_PAGE_ID} id="principios" number={6 + EXTRA} title="Princípios">
           <div className={styles.stack}>
             <p className={styles.p}>Algumas regras valem para todos os componentes, sem exceção:</p>
             <ul className={styles.list}>
@@ -210,12 +224,12 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
               <li><strong>Acessível desde o início.</strong> Teclado e leitor de tela fazem parte do componente, não são um extra.</li>
             </ul>
           </div>
-        </SectionCard>
+        </ArticleSection>
 
-        <SectionCard id="temas" title="Temas: Padrão e Sênior">
+        <ArticleSection page={ABOUT_PAGE_ID} id="temas" number={7 + EXTRA} title="Temas: Padrão e Sênior">
           <div className={styles.stack}>
           <p className={styles.p}>
-            Um <strong>tema</strong> é o jeito do Selene se vestir: cores, tamanhos, espaços e arredondamentos. Hoje existe só o Padrão;
+            Um <strong>tema</strong> é o jeito do AuroraDS se vestir: cores, tamanhos, espaços e arredondamentos. Hoje existe só o Padrão;
             o Sênior está previsto para o futuro.
           </p>
           <div className={styles.block}>
@@ -265,9 +279,12 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
           </ul>
           </div>
           </div>
-        </SectionCard>
+        </ArticleSection>
+
+        <ArticleNav id={ABOUT_PAGE_ID} />
       </div>
       <aside className={detail.toc}>
+        <PageActions id={ABOUT_PAGE_ID} title="Sobre o AuroraDS" status={pageStatus(ABOUT_PAGE_ID)} />
         <OnThisPage storyId={ABOUT_PAGE_ID} items={TOC} />
       </aside>
     </div>

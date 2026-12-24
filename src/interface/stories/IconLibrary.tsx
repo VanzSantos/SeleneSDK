@@ -7,6 +7,10 @@ import { SegmentedControl } from "../../components/SegmentedControl/SegmentedCon
 import { TextField } from "../../components/TextField/TextField";
 import type { IconDef } from "./phosphorDefs";
 import styles from "./IconLibrary.module.css";
+import { pageStatus } from "./pageStatus";
+import { PageHeader } from "./PageHeader";
+import { PageActions } from "./PageActions";
+import detail from "./StoryDetail.module.css";
 
 /* Ícones que existem só em uma cópia local do projeto; no site publicado a lista é vazia. */
 const LOCAL = Object.values(
@@ -42,18 +46,16 @@ export function IconLibrary() {
     .filter((icon) => icon.name.includes(term) || icon.phosphor.includes(term));
 
   return (
-    <div className={styles.wrapper}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>Ícones (Phosphor)</h1>
-        <span className={styles.count} role="status">
+    <div className={detail.layout}>
+    <div>
+      <PageHeader id="__icon-library__" title="Ícones (Phosphor)" status={pageStatus("__icon-library__")}
+        extra={<span className={styles.count} role="status">
           {icons ? `${shown.length} de ${icons.length + LOCAL.length} · ${ICON_NAMES.length} no SDK` : "Carregando…"}
-        </span>
-      </header>
-      <p className={styles.description}>
+        </span>}>
         Catálogo completo do Phosphor. Os marcados com <strong>SDK</strong> já funcionam no átomo{" "}
         <code>Icon</code>; os demais entram no registro quando um componente precisar (ver{" "}
         <code>contratos/icon.contract.json</code>). Os nomes são em inglês.
-      </p>
+      </PageHeader>
 
       <div className={styles.toolbar}>
         <div className={styles.search}>
@@ -86,6 +88,10 @@ export function IconLibrary() {
           </ul>
         )}
       </Card>
+    </div>
+    <aside className={detail.toc}>
+      <PageActions id="__icon-library__" title="Ícones (Phosphor)" status={pageStatus("__icon-library__")} />
+    </aside>
     </div>
   );
 }

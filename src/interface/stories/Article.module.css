@@ -1,0 +1,188 @@
+/* Só estrutura de página: tokens existentes, nenhum componente alterado. */
+.article {
+  width: 100%;
+  font-family: var(--body-lg-family);
+  font-size: var(--body-lg-size);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: calc(var(--space-4xl) * 3.2);
+  object-fit: cover;
+  /* em telas largas o corte é grande: prioriza a parte de cima, onde ficam os rostos */
+  object-position: center 20%;
+  border-radius: var(--radius-sm);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-block: var(--space-xl) var(--space-md);
+}
+
+.heroIcon {
+  display: inline-flex;
+  padding: var(--space-md);
+  border-radius: var(--radius-full);
+  background: var(--action-primary);
+}
+
+.heroChild {
+  padding-top: 0;
+}
+
+/* status na mesma linha do título, à direita dele */
+.titleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.title {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--heading-xl-family);
+  font-size: var(--heading-xl-size);
+  font-weight: var(--heading-xl-weight);
+  line-height: var(--heading-xl-line-height);
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--heading-xs-size);
+  line-height: var(--body-lg-line-height);
+  text-wrap: pretty;
+}
+
+.hero code {
+  overflow-wrap: anywhere;
+}
+
+.rule {
+  width: var(--space-3xl);
+  height: var(--space-2xs);
+  border-radius: var(--radius-full);
+  background: var(--action-primary);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.number {
+  color: var(--action-link-text);
+  font-family: var(--body-sm-strong-family);
+  font-size: var(--body-sm-strong-size);
+  font-weight: var(--body-sm-strong-weight);
+}
+
+.heading {
+  margin: 0 0 var(--space-xs);
+  color: var(--text-primary);
+  font-family: var(--heading-md-family);
+  font-size: var(--heading-md-size);
+  font-weight: var(--heading-md-weight);
+  line-height: var(--heading-md-line-height);
+}
+
+/* o corpo dos artigos lê um degrau acima do resto do catálogo */
+.article .section div,
+.article .section h3 {
+  font-size: var(--body-lg-size);
+}
+
+.article .section table,
+.article .section td,
+.article .section th {
+  font-size: var(--body-sm-size);
+}
+
+.quote {
+  margin: 0;
+  padding: var(--space-lg) var(--space-md);
+  border-block: var(--border-width) solid var(--border-default);
+  text-align: center;
+}
+
+.quote p {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--heading-sm-family);
+  font-size: var(--heading-sm-size);
+  font-style: italic;
+  line-height: var(--heading-sm-line-height);
+  text-wrap: balance;
+}
+
+.illustration {
+  margin-bottom: var(--space-md);
+}
+
+/* foto preenche a faixa; desenho (SVG) aparece inteiro */
+.illustration img {
+  display: block;
+  width: 100%;
+  height: calc(var(--space-4xl) * 4);
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.illustration img[src^="data:image/svg"],
+.illustration img[src$=".svg"] {
+  object-fit: contain;
+  object-position: left;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+  border-top: var(--border-width) solid var(--border-default);
+}
+
+.pager > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+}
+
+.pager > .pagerNext {
+  align-items: flex-end;
+  margin-inline-start: auto;
+}
+
+.pagerLabel {
+  color: var(--text-secondary);
+  font-size: var(--body-sm-size);
+}
+
+/* Celular: as tabelas quebram linha em vez de empurrar a página para o lado. */
+@media (max-width: 768px) {
+  .article .section table td,
+  .article .section table th {
+    white-space: normal;
+    padding-inline: var(--space-2xs);
+    overflow-wrap: anywhere;
+  }
+}
+
+.heroMark {
+  display: inline-flex;
+  color: var(--text-inverse);
+}
+
+.heroMark svg {
+  width: var(--space-xl);
+  height: var(--space-xl);
+}
