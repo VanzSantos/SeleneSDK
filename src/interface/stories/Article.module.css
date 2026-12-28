@@ -23,13 +23,6 @@
   padding-block: var(--space-xl) var(--space-md);
 }
 
-.heroIcon {
-  display: inline-flex;
-  padding: var(--space-md);
-  border-radius: var(--radius-full);
-  background: var(--action-primary);
-}
-
 .heroChild {
   padding-top: 0;
 }
@@ -175,14 +168,4 @@
     padding-inline: var(--space-2xs);
     overflow-wrap: anywhere;
   }
-}
-
-.heroMark {
-  display: inline-flex;
-  color: var(--text-inverse);
-}
-
-.heroMark svg {
-  width: var(--space-xl);
-  height: var(--space-xl);
 }

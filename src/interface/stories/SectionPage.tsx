@@ -13,6 +13,8 @@ import { LOCAL } from "../nav/local";
 import { pageStatus } from "./pageStatus";
 import { FigmaLibrary } from "./FigmaLibrary";
 import { PageHeader } from "./PageHeader";
+import { isHiddenPage } from "./pageStatus";
+import { Principles, SiteUsage, StatusDetails, VersionDetails, ThemeCode, Themes } from "./aboutContent";
 import { PageActions } from "./PageActions";
 
 /* TESTE de organização: a introdução de cada área, no mesmo formato de Boas-vindas
@@ -66,6 +68,22 @@ const SECTIONS: Record<string, Section> = {
         ["Não crie valores soltos", "Se faltar um token, registre o pedido antes de criar um valor."],
         ["Confira os dois modos", "Toda escolha de cor precisa funcionar no claro e no escuro."],
       ]} />),
+      card("temas", "Temas: Padrão e Sênior", <Themes />),
+    ],
+  },
+  "__como-usar__": {
+    title: "Como usar",
+    article: { icon: "book-open", quote: "Comece pelo que você precisa fazer." },
+    intro: "Por onde começar e como o AuroraDS é cuidado.",
+    cards: () => [
+      card("comecar", "Por onde começar", <PageList items={[
+        ["__designers__", "Para designers", "desenhar com a biblioteca do Figma."],
+        ["__devs__", "Para devs", "rodar o projeto e usar os componentes."],
+        ["__prototipar-ia__", "Prototipar com IA", "montar uma tela que funciona, com Claude Code ou Codex."],
+      ].filter(([id]) => !isHiddenPage(id)) as [string, string, string][]} />),
+      card("site", "Usar este site", <SiteUsage />),
+      card("status", "Status e critério de uso", <StatusDetails />),
+      card("versoes", "Como a versão é numerada", <VersionDetails />),
     ],
   },
   __designers__: {
@@ -103,6 +121,10 @@ const SECTIONS: Record<string, Section> = {
       card("ia", "Desenvolver com IA", <>
         <P>O repositório foi feito para o Claude Code e o Codex consultarem os contratos antes de gerar código.</P>
         <PageList items={[["__prototipar-ia__", "Prototipar com IA", "instalação e primeiros pedidos."]]} />
+      </>),
+      card("temas", "Temas no código", <>
+        <ThemeCode />
+        <PageList items={[[OVERVIEW.Fundamentos, "Temas: Padrão e Sênior", "o que é um tema, em Fundamentos."]]} />
       </>),
       card("antes", "Antes de enviar", <>
         <P>Rode as conferências:</P>
@@ -190,6 +212,7 @@ const SECTIONS: Record<string, Section> = {
           <P>O status aparece ao lado do nome. Os critérios estão em <Link href={`${hrefForStory("__sobre__")}/status`} label="Status e critério de uso" />.</P>
         </Block>
       </>),
+      card("principios", "Princípios", <Principles />),
     ],
   },
   [OVERVIEW.Padrões]: {

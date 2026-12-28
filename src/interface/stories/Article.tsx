@@ -11,6 +11,7 @@ import styles from "./Article.module.css";
 /** Ordem de leitura das páginas de introdução. */
 const reading = (): [string, string][] => ([
   ["__sobre__", "Sobre o AuroraDS"],
+  ["__como-usar__", "Como usar"],
   ["__designers__", "Para designers"],
   ["__devs__", "Para devs"],
   ["__prototipar-ia__", "Prototipar com IA"],
@@ -23,10 +24,14 @@ const reading = (): [string, string][] => ([
   ["__prototipos__", "Protótipos"],
 ] as [string, string][]).filter(([id]) => !isHiddenPage(id));
 
-/** Foto de abertura: o único lugar padrão de imagem num artigo, entre o título da página e a
-    primeira seção. Imagem da marca não vai no repositório: a pasta local fornece por "<página>". */
+/* Capas provisórias (serão trocadas pelas definitivas): o arquivo se chama como o id da página,
+   sem os sublinhados. A da Marca vem da pasta local. */
+const COVERS = import.meta.glob<string>("./capas/*.jpg", { eager: true, query: "?url", import: "default" });
+
+/** Foto de abertura: o único lugar padrão de imagem num artigo, entre o título da página e a primeira seção. */
 export function ArticleCover({ page }: { page: string }) {
-  const image = LOCAL?.illustrations?.[page];
+  const photo = COVERS[`./capas/${page.replace(/^__|__$/g, "")}.jpg`];
+  const image = photo ? <img src={photo} alt="" /> : LOCAL?.illustrations?.[page];
   return image ? <div className={styles.cover}>{image}</div> : null;
 }
 

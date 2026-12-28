@@ -9,6 +9,20 @@ const PAGE_STATUS: Record<string, Status> = {
   __sobre__: "stable",
   __versoes__: "stable",
   "__icon-library__": "stable",
+  __marca__: "validation",
+  "__marca-logo__": "validation",
+  "__marca-cores__": "validation",
+  "__marca-tipografia__": "validation",
+  __fundamentos__: "validation",
+  __acessibilidade__: "validation",
+  __conteudo__: "validation",
+  __textos__: "validation",
+  "__voz-e-tom__": "validation",
+  __recursos__: "validation",
+  "__como-usar__": "validation",
+  "__marca-imagens__": "validation",
+  __componentes__: "validation",
+  __padroes__: "validation",
 };
 
 export const pageStatus = (id: string): Status => PAGE_STATUS[id] ?? "draft";

@@ -48,7 +48,7 @@ export function buildItems(selectedId: string): SideNavItem[] {
 
   const items: SideNavItem[] = [
     page(ABOUT_ID, "Sobre o AuroraDS", "house"),
-    group("Como usar", [page("__designers__", "Para designers"), page("__devs__", "Para devs"), page("__prototipar-ia__", "Prototipar com IA")], "book-open"),
+    group("Como usar", [page("__como-usar__", "Visão geral"), page("__designers__", "Para designers"), page("__devs__", "Para devs"), page("__prototipar-ia__", "Prototipar com IA")], "book-open"),
     page(NOTES_ID, "Notas de versão", "note"),
     group("Marca", (LOCAL?.brandPages ?? []).map(([id, label]) => page(id, label)), "flag"),
     group("Fundamentos", [
