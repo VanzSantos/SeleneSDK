@@ -11,7 +11,7 @@ const story: StoryMeta = {
   contractFile: "sem contrato — página, não componente",
   dependencies: ["TextField", "Button", "Alert", "Icon"],
   tokensSummary: ["semantic.action-primary/action-secondary (gradiente decorativo)", "semantic.surface-default/surface-field", "structural.space-md/g/gg"],
-  description: "Split-screen edge-to-edge (imagem à esquerda + formulário à direita), sem margem entre a página e a borda da tela — replicando o padrão real dos produtos do usuário. No celular (viewport <768px) a imagem some e o formulário ocupa 100% da tela. CPF com máscara automática (TextField type='cpf'). Submit sempre mostra o Alert de erro (sem autenticação real).",
+  description: "Tela de entrada dividida ao meio: imagem à esquerda e formulário à direita, até as bordas da tela. No celular, a imagem some e o formulário ocupa a tela inteira. O CPF ganha pontos e traço enquanto a pessoa digita. É uma demonstração: o botão de entrar sempre mostra a mensagem de erro.",
   code: `import { LoginScreen } from "./interface/screens/LoginScreen/LoginScreen";
 
 <LoginScreen />`,

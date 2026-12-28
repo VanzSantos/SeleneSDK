@@ -164,6 +164,13 @@
   color: var(--text-primary);
 }
 
+/* nos artigos o fundo da página é cinza: o código vira um cartão claro, com borda */
+.code.codeCard {
+  background: var(--surface-default);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-sm);
+}
+
 .meta {
   display: grid;
   grid-template-columns: max-content 1fr;

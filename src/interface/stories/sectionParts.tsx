@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Badge } from "../../components/Badge/Badge";
+import type { IconName } from "../../components/Icon/Icon";
 import { Link } from "../../components/Link/Link";
 import { hrefForStory } from "../nav/href";
 import styles from "./AboutPage.module.css";
@@ -8,6 +9,8 @@ export interface Card {
   id: string;
   title: string;
   content: ReactNode;
+  /** nas páginas em formato de artigo, imagem antes do título */
+  illustration?: ReactNode;
   /** título de grupo acima do cartão (ex.: perfil), também no menu "Nesta página" */
   group?: { id: string; title: string };
 }
@@ -15,6 +18,12 @@ export interface Card {
 export interface Section {
   title: string;
   intro: string;
+  /** presente = página em formato de artigo (visões gerais) */
+  article?: { icon: IconName; quote: string };
+  /** seções sem cartão, com os títulos numerados dos artigos, na largura toda */
+  openSections?: boolean;
+  /** substitui o miolo padrão: a seção desenha a página inteira */
+  page?: () => ReactNode;
   cards: () => Card[];
 }
 
@@ -34,7 +43,7 @@ export const card = (id: string, title: string, content: ReactNode): Card => ({ 
 
 export function Topics({ items }: { items: [string, string][] }) {
   return (
-    <ul className={styles.list}>
+    <ul className={styles.topics}>
       {items.map(([name, text]) => <li key={name}><strong>{name}.</strong> {text}</li>)}
     </ul>
   );
@@ -42,8 +51,8 @@ export function Topics({ items }: { items: [string, string][] }) {
 
 export function PageList({ items }: { items: [string, string, string][] }) {
   return (
-    <ul className={styles.list}>
-      {items.map(([id, name, text]) => <li key={id}><Link href={hrefForStory(id)} label={name} /> · {text}</li>)}
+    <ul className={styles.tiles}>
+      {items.map(([id, name, text]) => <li key={id}><Link href={hrefForStory(id)} label={name} rightIcon="arrow-right" /><span>{text}</span></li>)}
     </ul>
   );
 }

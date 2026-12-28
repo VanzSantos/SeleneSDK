@@ -7,7 +7,7 @@ import styles from "../Demo.module.css";
 import { DemoCard } from "../DemoCard";
 
 const COMPLETA_CODE = `<NavBar
-  brand={<strong>SeleneSDK</strong>}
+  brand={<strong>AuroraDS</strong>}
   items={items}
   onSearch={(termo) => buscar(termo)}
   actions={
@@ -43,7 +43,7 @@ export function NavBarDemo() {
           ))}
         </div>
         <NavBar
-          brand={<strong style={{ fontSize: 18 }}>SeleneSDK</strong>}
+          brand={<strong style={{ fontSize: 18 }}>AuroraDS</strong>}
           items={items}
           onSearch={setBusca}
           actions={
@@ -69,7 +69,7 @@ export function NavBarDemo() {
 
       <DemoCard title="Multi-nível" description="Até 4. item com filhos vira dropdown em cascata; redimensione a janela abaixo de 768px pra ver o colapso no Drawer (mesma árvore, formato expansível).">
         <NavBar
-          brand={<strong style={{ fontSize: 18 }}>SeleneSDK</strong>}
+          brand={<strong style={{ fontSize: 18 }}>AuroraDS</strong>}
           items={[
             { label: "Início", href: "/", active: true },
             {

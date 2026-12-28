@@ -13,7 +13,7 @@ export function validationUrl(componentTitle: string): string {
   return `${FORM_URL}&${params}`;
 }
 
-/** Só aparece em componentes em Validação. */
+/** Só aparece em páginas em Validação. */
 export function ValidationButton({ title }: { title: string }) {
   return (
     <Button

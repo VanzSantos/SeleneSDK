@@ -1,8 +1,8 @@
-# SeleneSDK
+# AuroraDS
 
 Design system baseado em **contratos executáveis**, otimizado para criação de protótipos
-interativos com IA (Claude Code, Codex e ferramentas equivalentes) — evolução direta do
-AuroraDS.
+interativos com IA (Claude Code, Codex e ferramentas equivalentes). Este repositório é o
+SDK de front-end do AuroraDS.
 
 Cada componente tem um contrato (`contratos/<nome>.contract.json`) documentando props,
 anatomia, tokens permitidos, requisitos de acessibilidade e o histórico de decisões
@@ -11,7 +11,7 @@ improvisar — é o que mantém gerações sucessivas consistentes entre sessõe
 diferentes. Detalhes completos de como as peças se encaixam em `ARCHITECTURE.md`; regras
 de geração para IA em `SKILL.md`; histórico de decisões consolidado em `CHANGELOG.md`.
 
-Este repositório é trabalhado por uma equipe ao mesmo tempo: cada pessoa usa o SeleneSDK
+Este repositório é trabalhado por uma equipe ao mesmo tempo: cada pessoa usa o SDK
 pra fazer protótipos navegáveis e melhorar a base (componentes, contratos, tokens) na
 própria branch, e as mudanças entram na `main` por Pull Request — ver "Contribuindo".
 
@@ -50,7 +50,7 @@ que aparece em cada story (rota `/?standalone=<key>`) — então dá pra ter vá
 protótipos diferentes convivendo no mesmo clone, cada um navegável isoladamente, sem
 precisar reinstalar nada.
 
-Por que essa é a opção recomendada: o valor real do SeleneSDK está na base compartilhada —
+Por que essa é a opção recomendada: o valor real do SDK está na base compartilhada —
 contratos, tokens e componentes. Se cada protótipo virasse um clone/instalação separada,
 ou essa base seria duplicada a cada protótipo novo (ela diverge com o tempo, quebrando
 exatamente o problema que os contratos existem pra resolver), ou você precisaria de

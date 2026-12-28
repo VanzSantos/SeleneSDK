@@ -45,7 +45,7 @@ export function TimelineDemo() {
         />
       </DemoCard>
 
-      <DemoCard title={'Em cartões (variant="cards")'} description="Um cartão por evento, com quem realizou. Estilo do histórico do Aurora.">
+      <DemoCard title={'Em cartões (variant="cards")'} description="Um cartão por evento, com quem realizou.">
         <Timeline
           variant="cards"
           accessibleLabel="Histórico de cadastro"

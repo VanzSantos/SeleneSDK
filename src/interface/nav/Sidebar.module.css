@@ -1,6 +1,6 @@
 /* Só o que o SideNav não cobre: a marca (slot header) e o espaçamento do
    rodapé (slot footer). O resto do menu é o componente SideNav do próprio
-   SeleneSDK, sem estilo próprio. */
+   AuroraDS, sem estilo próprio. */
 .brand {
   display: flex;
   align-items: center;
@@ -13,17 +13,29 @@
 
 .footer {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--space-xs);
+}
+
+/* modo claro/escuro e, ao lado, o tema ocupando o resto da linha */
+.footerRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.footerRow > div {
+  flex: 1;
+  min-width: 0;
 }
 
 /* A busca ocupa o slot de cabeçalho; a lista mantém sua rolagem existente. */
 .header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  /* mesmo respiro que há entre a busca e o primeiro item: padding do cabeçalho + da lista, menos a
+     margem negativa que o Link usa pra ter alvo de 24px */
+  gap: calc(var(--space-xl) + min(0px, (1lh - 24px) / 2));
   width: 100%;
   min-width: 0;
 }
@@ -36,6 +48,12 @@
 /* Reserva o espaço da ação sem alterar o TextField compartilhado. */
 .searchRow:has(.clearSearch) input {
   padding-inline-end: calc(var(--target-min) + var(--space-xs));
+}
+
+/* O botão de recolher fica na linha da marca; a busca, abaixo dela, avança sobre a coluna do
+   botão pra ocupar a largura toda. Sem botão (menu do celular), nada muda. */
+.header:has(+ button) .searchRow {
+  width: calc(100% + var(--control-compact) + var(--space-md));
 }
 
 .searchRow > div {
@@ -86,6 +104,11 @@
 }
 
 .version {
+  text-align: center;
+  color: var(--text-secondary);
+  font-family: var(--caption-family);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line-height);
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -100,4 +123,16 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* marca local: desenho mais largo que alto, um pouco maior que o ícone para ter o mesmo peso */
+.mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.mark svg {
+  width: var(--space-lg);
+  height: var(--space-lg);
 }

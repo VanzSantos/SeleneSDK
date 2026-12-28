@@ -4,22 +4,13 @@ import type { Theme } from "../theme/useTheme";
 import { ContractPanel, contractNavItems } from "./specs/ContractPanel";
 import { OnThisPage, scrollToSection, type TocItem } from "./OnThisPage";
 import { SectionCard } from "./SectionCard";
-import { FeedbackButton } from "./FeedbackButton";
-import { ValidationButton } from "./ValidationButton";
+import { PageActions } from "./PageActions";
 import { UsageNotice } from "./UsageNotice";
 import { getContractSource } from "./contractSource";
-import { Badge, type BadgeVariant } from "../../components/Badge/Badge";
 import { Link } from "../../components/Link/Link";
 import { SegmentedControl } from "../../components/SegmentedControl/SegmentedControl";
 import styles from "./StoryDetail.module.css";
-
-/** Pronto é o estado esperado de todo componente, então não ganha tag. */
-const STATUS_LABEL: Record<StoryMeta["status"], string | null> = {
-  draft: "Rascunho",
-  validation: "Validação",
-  stable: null,
-  deprecated: "Obsoleto",
-};
+import { PageHeader } from "./PageHeader";
 
 /** Templates e Páginas têm layout responsivo baseado em @media, que só reage à
     largura real de uma viewport — dentro do canvas embutido na Playground o
@@ -27,13 +18,6 @@ const STATUS_LABEL: Record<StoryMeta["status"], string | null> = {
     tem sua própria viewport própria) apontando pra "?standalone=<id>", não só
     encolher uma div. Ver ROADMAP.md (LoginScreen) pro raciocínio completo. */
 const RESPONSIVE_GROUPS: StoryMeta["group"][] = ["Templates", "Páginas"];
-
-const STATUS_VARIANT: Record<StoryMeta["status"], BadgeVariant> = {
-  draft: "neutral",
-  validation: "white",
-  stable: "neutral",
-  deprecated: "dark",
-};
 
 type DeviceView = "desktop" | "mobile";
 
@@ -113,18 +97,7 @@ export function StoryDetail({ story, theme, initialSection }: { story: StoryMeta
   return (
     <div className={styles.layout}>
       <div className={styles.content}>
-        <div id="inicio" className={styles.pageHeader}>
-          <header className={styles.header}>
-            <h1 className={styles.title}>{story.title}</h1>
-            {STATUS_LABEL[story.status] && <Badge variant={STATUS_VARIANT[story.status]} label={STATUS_LABEL[story.status]!} />}
-          </header>
-          {story.description && <p className={styles.description}>{story.description}</p>}
-        </div>
-
-        <div className={`${styles.feedback} ${styles.mobileActions}`}>
-          {story.status === "validation" && <ValidationButton title={story.title} />}
-          <FeedbackButton title={story.title} storyId={story.id} theme={theme} />
-        </div>
+        <PageHeader id={story.id} title={story.title} status={story.status}>{story.description}</PageHeader>
 
         <UsageNotice status={story.status} contractSource={contractSource} />
 
@@ -196,10 +169,7 @@ export function StoryDetail({ story, theme, initialSection }: { story: StoryMeta
         )}
       </div>
       <aside className={story.previewSections?.length ? `${styles.toc} ${styles.tocExpanded}` : styles.toc}>
-        <div className={styles.feedback}>
-          {story.status === "validation" && <ValidationButton title={story.title} />}
-          <FeedbackButton title={story.title} storyId={story.id} theme={theme} />
-        </div>
+        <PageActions id={story.id} title={story.title} status={story.status} />
         <OnThisPage storyId={story.id} items={tocItems} keepActiveVisible={Boolean(story.previewSections?.length)} />
       </aside>
     </div>

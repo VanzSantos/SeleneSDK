@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { SideNav, type SideNavItem } from "../../components/SideNav/SideNav";
-import { Chip } from "../../components/Chip/Chip";
 import { TextField } from "../../components/TextField/TextField";
 import { normalizeForSearch } from "../../components/shared/normalizeForSearch";
 import { Icon } from "../../components/Icon/Icon";
 import { STORIES } from "../stories/registry";
-import { buildItems, hrefForStory, NOTES_ID } from "./menu";
+import { BREAK_MARK, buildItems, hrefForStory, NOTES_ID } from "./menu";
+import { LOCAL } from "./local";
 import { ThemeToggle } from "../theme/ThemeToggle";
 import type { Theme, ThemePreference } from "../theme/useTheme";
+import { Select } from "../../components/Select/Select";
 import styles from "./Sidebar.module.css";
+import { pageStatus } from "../stories/pageStatus";
 
 /** Marca de status à esquerda do nome. Rascunho e Validação: nome em cinza mais claro + bolinha
     colorida. Pronto: nome normal + tracinho na cor do texto. SideNav só recebe `label`, então a
@@ -30,9 +32,14 @@ const X_MASK = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 const MARK_SIZE = "width:var(--space-xs);height:var(--space-xs);border-radius:var(--radius-full);box-sizing:border-box";
 
 function statusMarkCss() {
+  const pageIds = leaves(buildItems("")).map((item) => item.key);
   return (Object.keys(STATUS_MARK) as (keyof typeof STATUS_MARK)[])
     .map((status) => {
-      const links = STORIES.filter((story) => story.status === status).map((story) => `nav[aria-label="Navegação de componentes"] a[href="${hrefForStory(story.id)}"]`);
+      const ids = [
+        ...STORIES.filter((story) => story.status === status).map((story) => story.id),
+        ...pageIds.filter((id) => !STORIES.some((story) => story.id === id) && pageStatus(id) === status),
+      ];
+      const links = ids.map((id) => `nav[aria-label="Navegação de componentes"] a[href="${hrefForStory(id)}"]`);
       if (links.length === 0 || STATUS_MARK[status].mark === "none") return "";
       const { text, mark, dim } = STATUS_MARK[status];
       const faded = "faded" in STATUS_MARK[status];
@@ -54,12 +61,13 @@ ${onGreenText}{color:var(--text-inverse)}
     .join("\n");
 }
 
-/* Divisor entre os itens diretos (Boas-vindas, Notas de versão) e os grupos de componentes. SideNav não
-   tem item de divisor, então a linha vai no <li> do último item direto, por CSS. */
-function dividerAfterAboutCss() {
+/* Divisores do menu: depois das Notas de versão e antes de Componentes. SideNav não tem item de
+   divisor, então a linha vai no <li> de cima, por CSS. */
+function dividersCss() {
+  const top = `nav[aria-label="Navegação de componentes"] ul:not(ul ul)`;
   // border-radius:0 — o <li> herda cantos de 12px, que curvavam a linha. Respiro igual acima e abaixo:
   // o link se estende ~3px além do <li> e a lista tem 4px de gap, daí 15px de padding e 8px de margem.
-  return `li:has(> a[href="${hrefForStory(NOTES_ID)}"]){border-radius:0;padding-bottom:15px;margin-bottom:8px;border-bottom:var(--border-width) solid var(--border-default)}`;
+  return `${top} > li:has(> a[href="${hrefForStory(NOTES_ID)}"]),${top} > li:has(+ li > button[id$="-grupo-Componentes-header"]){border-radius:0;padding-bottom:15px;margin-bottom:8px;border-bottom:var(--border-width) solid var(--border-default)}`;
 }
 
 /* TESTE de organização. Nível 2 alinha com o nome do item pai (depois do ícone); nível 3 ganha um recuo.
@@ -80,7 +88,7 @@ function activeKeys(items: SideNavItem[]): string[] {
 
 function filterItems(items: SideNavItem[], query: string): SideNavItem[] {
   return items.flatMap((item) => {
-    if (!item.children) return normalizeForSearch(item.label).includes(query) ? [item] : [];
+    if (!item.children) return normalizeForSearch(item.label.split(BREAK_MARK).join("")).includes(query) ? [item] : [];
     const children = filterItems(item.children, query);
     return children.length ? [{ ...item, children }] : [];
   });
@@ -97,11 +105,12 @@ interface SidebarProps {
   onThemePreferenceChange: (preference: ThemePreference) => void;
 }
 
-/** Marca do SeleneSDK — usada no topo do menu dos dois módulos. */
+/** Marca do AuroraDS — usada no topo do menu dos dois módulos. */
 export function Brand({ icon, name }: { icon: "moon" | "pencil-ruler"; name: string }) {
   return (
     <div className={styles.brand}>
-      <Icon name={icon} size="medium" color="var(--text-primary)" weight="fill" decorative />
+      {icon === "moon" && LOCAL?.brandMark ? <span className={styles.mark} aria-hidden="true">{LOCAL.brandMark}</span>
+        : <Icon name={icon} size="medium" color="var(--text-primary)" weight="fill" decorative />}
       {name}
     </div>
   );
@@ -114,10 +123,15 @@ export function SidebarFooter({ theme, onThemePreferenceChange }: {
 }) {
   return (
     <div className={styles.footer}>
-      <ThemeToggle theme={theme} onChange={onThemePreferenceChange} />
+      <div className={styles.footerRow}>
+        <ThemeToggle theme={theme} onChange={onThemePreferenceChange} />
+        {/* Sênior entra quando o tema existir. */}
+        <Select value="padrao" onChange={() => {}}
+          options={[{ value: "padrao", label: "Tema padrão" }, { value: "senior", label: "Tema sênior (em breve)", disabled: true }]} />
+      </div>
       <span className={styles.version}>
         <span className={styles.srOnly}>Versão {__SDK_VERSION__}</span>
-        <span aria-hidden="true"><Chip label={`v${__SDK_VERSION__}`} /></span>
+        <span aria-hidden="true">v{__SDK_VERSION__}</span>
       </span>
     </div>
   );
@@ -165,7 +179,7 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
 
   return (
     <>
-    <style>{statusMarkCss()}{dividerAfterAboutCss()}{nestedAlignmentCss()}</style>
+    <style>{statusMarkCss()}{dividersCss()}{nestedAlignmentCss()}{LOCAL?.menuCss}</style>
     <SideNav
       items={items}
       openKeys={searching ? groupKeys(items) : openKeys}
@@ -173,12 +187,13 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
       accessibleLabel="Navegação de componentes"
       collapsed={collapsed}
       onCollapsedChange={setCollapsed}
-      headerCollapsed={<Icon name="moon" size="medium" color="var(--text-primary)" weight="fill" accessibleLabel="SeleneSDK" />}
+      headerCollapsed={LOCAL?.brandMark ? <span className={styles.mark} role="img" aria-label="AuroraDS">{LOCAL.brandMark}</span>
+        : <Icon name="moon" size="medium" color="var(--text-primary)" weight="fill" accessibleLabel="AuroraDS" />}
       footerCollapsed={<ThemeToggle theme={theme} onChange={onThemePreferenceChange} />}
-      mobileLogo={<Brand icon="moon" name="SeleneSDK" />}
+      mobileLogo={<Brand icon="moon" name="AuroraDS" />}
       header={
         <div className={styles.header}>
-          <Brand icon="moon" name="SeleneSDK" />
+          <Brand icon="moon" name="AuroraDS" />
           <div role="search" aria-label="Busca no catálogo"
             onKeyDown={(event) => {
               if (!(event.target instanceof HTMLInputElement) || event.nativeEvent.isComposing) return;

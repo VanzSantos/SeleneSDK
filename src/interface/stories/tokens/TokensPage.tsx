@@ -5,14 +5,14 @@ import { Datatable } from "../../../components/Datatable/Datatable";
 import { Link } from "../../../components/Link/Link";
 import { OnThisPage, scrollToSection, type TocItem } from "../OnThisPage";
 import { SectionCard } from "../SectionCard";
-import { FeedbackButton } from "../FeedbackButton";
-import type { Theme } from "../../theme/useTheme";
+import { PageActions } from "../PageActions";
 import { TokenVisual } from "../specs/ContractSpecs";
 import { resolveCssVar, resolveToken } from "../specs/tokenResolver";
 import type { StoryMeta } from "../types";
 import { colorNames, contrastRatio, formatRatio, isColor, tokenGroups, usersOf } from "./tokenData";
 import layout from "../StoryDetail.module.css";
 import styles from "./TokensPage.module.css";
+import { PageHeader } from "../PageHeader";
 
 type Namespace = "semantic" | "structural" | "type-style" | "primitive";
 
@@ -241,7 +241,7 @@ function TokenTable({ rows, label }: { rows: RowDef[]; label: string }) {
 }
 
 /** Página do grupo "Tokens": gerada de tokens/tokens.css + contratos (nada digitado à mão). */
-export function TokensPage({ story, theme, initialSection }: { story: StoryMeta; theme: Theme; initialSection?: string }) {
+export function TokensPage({ story, initialSection }: { story: StoryMeta; initialSection?: string }) {
   const sections = useMemo(() => sectionsFor(story.tokenPage ?? "cores"), [story.tokenPage]);
   const tocItems = useMemo<TocItem[]>(
     () => [
@@ -265,19 +265,10 @@ export function TokensPage({ story, theme, initialSection }: { story: StoryMeta;
   return (
     <div className={layout.layout}>
       <div className={layout.content}>
-        <div id="inicio" className={layout.pageHeader}>
-          <header className={layout.header}>
-            <h1 className={layout.title}>{story.title}</h1>
-          </header>
-          {story.description && <p className={layout.description}>{story.description}</p>}
-          <p className={styles.source}>
-            Lido de <code>tokens/tokens.css</code>, a fonte real dos valores.
-          </p>
-        </div>
-
-        <div className={`${layout.feedback} ${layout.mobileActions}`}>
-          <FeedbackButton title={story.title} storyId={story.id} theme={theme} />
-        </div>
+        <PageHeader id={story.id} title={story.title} status={story.status}
+          extra={<p className={styles.source}>Lido de <code>tokens/tokens.css</code>, a fonte real dos valores.</p>}>
+          {story.description}
+        </PageHeader>
 
         {sections.map((section, i) => (
           <Fragment key={section.id}>
@@ -302,7 +293,7 @@ export function TokensPage({ story, theme, initialSection }: { story: StoryMeta;
         ))}
       </div>
       <aside className={layout.toc}>
-        <div className={layout.feedback}><FeedbackButton title={story.title} storyId={story.id} theme={theme} /></div>
+        <PageActions id={story.id} title={story.title} status={story.status} />
         <OnThisPage storyId={story.id} items={tocItems} />
       </aside>
     </div>

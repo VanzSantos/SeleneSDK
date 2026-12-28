@@ -11,7 +11,7 @@ const story: StoryMeta = {
   contractFile: "sem contrato — página, não componente",
   dependencies: ["Otp", "Button", "Alert"],
   tokensSummary: ["semantic.action-primary/action-secondary (gradiente decorativo)", "semantic.surface-default", "structural.space-md/g/gg"],
-  description: "Split-screen edge-to-edge, mesma estrutura do LoginScreen — botão 'Voltar' no topo, alinhado à esquerda mesmo com o resto do conteúdo centralizado. Verificação em 2 fatores via Otp (código de teste: 123456) — onComplete do Otp já dispara a verificação automaticamente.",
+  description: "Mesma divisão da tela de entrada: imagem à esquerda e formulário à direita. No topo, à esquerda, o botão “Voltar”; o restante fica centralizado. A pessoa confirma a identidade digitando um código, conferido assim que o último número é preenchido. Na demonstração, o código é 123456.",
   code: `import { TwoFactorScreen } from "./interface/screens/TwoFactorScreen/TwoFactorScreen";
 
 <TwoFactorScreen />`,

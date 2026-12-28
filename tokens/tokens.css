@@ -62,6 +62,8 @@
      modo escuro (ver dark override), pra criar contraste entre 'isto é um
      campo' e 'isto é a página' sem depender só da borda. */
   --surface-field: var(--surface-default);
+  /* fundo do texto selecionado (kiwi claro) */
+  --surface-selection: var(--kiwi-200);
 
   /* Fundos e Superfícies / Sinalização */
   --surface-error: #fcf1f1;
@@ -600,6 +602,7 @@
   --surface-default: #161616;
   --surface-secondary: #20201f;
   --surface-field: #111111;
+  --surface-selection: var(--kiwi-800);
   --surface-overlay: #000000b3;
 
   /* Fundos e Superfícies / Sinalização — tints escuros (não mais quase-branco)

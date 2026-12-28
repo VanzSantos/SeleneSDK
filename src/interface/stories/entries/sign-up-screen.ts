@@ -11,7 +11,7 @@ const story: StoryMeta = {
   contractFile: "sem contrato — página, não componente",
   dependencies: ["TextField", "Button", "Alert", "Checkbox", "PasswordStrengthMeter", "Wizard"],
   tokensSummary: ["semantic.action-primary/action-secondary (gradiente decorativo)", "semantic.surface-default", "structural.space-md/g/gg"],
-  description: "Split-screen edge-to-edge, mesma estrutura do LoginScreen — botão 'Voltar' no topo. Cadastro em 2 passos via Wizard: (1) nome, e-mail e CPF (com máscara); (2) senha com medidor de força + confirmação + aceite de termos obrigatório. Validação por passo antes de avançar.",
+  description: "Mesma divisão da tela de entrada: imagem à esquerda e formulário à direita. No topo, o botão “Voltar”. O cadastro tem 2 passos: primeiro nome, e-mail e CPF, que ganha pontos e traço enquanto a pessoa digita; depois a senha, com um indicador de força, a confirmação e o aceite obrigatório dos termos. Cada passo é conferido antes de avançar.",
   code: `import { SignUpScreen } from "./interface/screens/SignUpScreen/SignUpScreen";
 
 <SignUpScreen />`,

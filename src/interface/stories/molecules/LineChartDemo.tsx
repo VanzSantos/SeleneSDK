@@ -18,7 +18,7 @@ export function LineChartDemo() {
           <LineChart data={VISITAS} indexBy="mes" keys={["Loja", "Online", "Parceiros"]} accessibleLabel="Visitas por canal, de janeiro a maio" />
         </div>
       </DemoCard>
-      <DemoCard title="Retas" description="curve=linear liga os pontos com retas, para quando o valor exato entre dois pontos importa. O padrão é a curva suave, como no AuroraDS.">
+      <DemoCard title="Retas" description="curve=linear liga os pontos com retas, para quando o valor exato entre dois pontos importa. O padrão é a curva suave.">
         <div style={{ width: "100%" }}>
           <LineChart data={VISITAS} indexBy="mes" keys={["Online"]} curve="linear" accessibleLabel="Visitas online, de janeiro a maio" />
         </div>

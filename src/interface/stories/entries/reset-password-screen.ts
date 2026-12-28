@@ -11,7 +11,7 @@ const story: StoryMeta = {
   contractFile: "sem contrato — página, não componente",
   dependencies: ["TextField", "Button", "Alert", "PasswordStrengthMeter"],
   tokensSummary: ["semantic.action-primary/action-secondary (gradiente decorativo)", "semantic.surface-default", "structural.space-md/g/gg"],
-  description: "Split-screen edge-to-edge, mesma estrutura do LoginScreen — botão 'Voltar' no topo. Nova senha + confirmação, com PasswordStrengthMeter pareado ao campo. Valida comprimento mínimo e coincidência antes de mostrar sucesso.",
+  description: "Mesma divisão da tela de entrada: imagem à esquerda e formulário à direita. No topo, o botão “Voltar”. A pessoa cria uma nova senha e a repete, com um indicador de força. A mensagem de sucesso só aparece se a senha tiver o tamanho mínimo e as duas forem iguais.",
   code: `import { ResetPasswordScreen } from "./interface/screens/ResetPasswordScreen/ResetPasswordScreen";
 
 <ResetPasswordScreen />`,

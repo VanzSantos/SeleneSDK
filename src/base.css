@@ -10,6 +10,8 @@ body {
   margin: 0;
   background: var(--surface-default);
   color: var(--text-primary);
+  /* texto sem fonte própria não pode cair na serifada do navegador */
+  font-family: var(--body-md-family);
 }
 
 /* Barra de rolagem minimalista, temática nos dois modos — não é um
@@ -40,4 +42,20 @@ body {
 
 *::-webkit-scrollbar-thumb:hover {
   background-color: var(--icon-secondary);
+}
+
+/* Link escrito direto no texto (sem o componente Link) também usa o verde da marca. :where não
+   pesa na especificidade, então o estilo de qualquer componente continua valendo. */
+:where(a) {
+  color: var(--action-link-text);
+}
+
+:where(a:hover) {
+  color: var(--action-link-text-hover);
+}
+
+/* Texto selecionado: kiwi claro, com o texto na cor principal pra manter a leitura. */
+::selection {
+  background: var(--surface-selection);
+  color: var(--text-primary);
 }
