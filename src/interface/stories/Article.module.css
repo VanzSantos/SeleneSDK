@@ -47,7 +47,7 @@
 
 .lead {
   margin: 0;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: var(--heading-xs-size);
   line-height: var(--body-lg-line-height);
   text-wrap: pretty;
@@ -84,6 +84,12 @@
   font-size: var(--heading-md-size);
   font-weight: var(--heading-md-weight);
   line-height: var(--heading-md-line-height);
+}
+
+/* parágrafo sem estilo próprio segue o mesmo ritmo dos demais; :where deixa as classes vencerem */
+:where(.article .section) p {
+  margin: 0 0 var(--space-xs);
+  line-height: var(--body-lg-line-height);
 }
 
 /* o corpo dos artigos lê um degrau acima do resto do catálogo */

@@ -5,6 +5,14 @@
   margin-bottom: var(--space-2xs);
 }
 
+.section {
+  margin-bottom: var(--space-xl);
+}
+
+.title {
+  scroll-margin-top: var(--space-lg);
+}
+
 .title {
   margin: 0;
   font-family: var(--body-md-family);
@@ -22,8 +30,8 @@
 .description {
   font-family: var(--body-sm-family);
   font-size: var(--body-md-size);
-  color: var(--text-secondary);
-  margin: 0 0 calc(var(--space-md) * 1.5);
+  color: var(--text-primary);
+  margin: var(--space-2xs) 0 var(--space-sm);
 }
 
 .description code {

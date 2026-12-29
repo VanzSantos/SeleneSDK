@@ -1,0 +1,56 @@
+{
+  "name": "Tour",
+  "oneLiner": "Tour guiado dentro do produto: boas-vindas, passos ancorados nos elementos da tela e conclusão.",
+  "category": "overlay",
+  "status": "validation",
+  "whenToUse": "Apresentar um fluxo ou uma novidade no primeiro acesso, quando a tela sozinha não explica por onde começar.",
+  "whenNotToUse": "Dica sobre um único elemento (Tooltip ou HelperText); informação essencial para concluir a tarefa (deve estar na própria tela); confirmação de ação (ConfirmDialog).",
+  "anatomy": [
+    "Boas-vindas — Modal médio com título, ilustração opcional, texto explicativo, 'Pular tour', 'Ver depois' e 'Iniciar tour'",
+    "Passo — cartão ancorado no elemento destacado, com ilustração opcional, contagem ('2 de 4'), título, descrição, 'Pular tour', 'Voltar' e 'Avançar' ('Concluir' no último)",
+    "Conclusão — Modal médio com título, texto, onde consultar de novo, 'Ver de novo' e 'Fechar'"
+  ],
+  "dependencies": ["Modal", "Button"],
+  "props": [
+    { "name": "open", "type": "boolean", "required": true, "description": "Cada vez que passa a true, o tour recomeça pela boas-vindas." },
+    { "name": "welcome", "type": "object", "required": true, "description": "title, description e illustration opcional." },
+    { "name": "steps", "type": "array", "required": true, "description": "title, description, target (seletor CSS), illustration e placement opcionais." },
+    { "name": "conclusion", "type": "object", "required": true, "description": "title, description, helpText (onde consultar de novo) e illustration opcional." },
+    { "name": "onLater", "type": "function", "required": true, "description": "'Ver depois', Esc ou fechar na boas-vindas." },
+    { "name": "onSkip", "type": "function", "required": true, "description": "'Pular tour' ou Esc durante os passos." },
+    { "name": "onFinish", "type": "function", "required": true, "description": "'Fechar' na conclusão." },
+    { "name": "startLabel", "type": "string", "required": false, "default": "Iniciar tour", "description": "Texto do botão de começar." }
+  ],
+  "variants": [],
+  "states": ["closed", "welcome", "step", "conclusion"],
+  "tokensAllowed": {
+    "background": ["semantic.surface-default", "semantic.surface-secondary", "semantic.surface-overlay"],
+    "text": ["semantic.text-primary", "semantic.text-secondary"],
+    "border": ["semantic.border-default", "semantic.border-focus"],
+    "spacing": ["structural.space-sm", "structural.space-md", "structural.space-lg"],
+    "radius": ["structural.radius-xs", "structural.radius-sm", "structural.radius-md"],
+    "typography": ["type-style.body-sm", "type-style.body-md", "type-style.body-md-strong"]
+  },
+  "a11y": {
+    "role": "dialog nativo em todas as etapas; o título é o nome acessível.",
+    "requiredAria": ["foco preso na etapa aberta", "aria-labelledby no título e aria-describedby na descrição"],
+    "keyboard": ["Esc: 'Ver depois' na boas-vindas, 'Pular tour' nos passos, fechar na conclusão", "Setas esquerda e direita voltam e avançam os passos", "Tab circula pelas ações"],
+    "contrastMin": "Herdado de Modal e Button.",
+    "notes": "O foco vai para o cartão a cada passo, para o leitor de tela anunciar o conteúdo novo."
+  },
+  "events": { "status": "onLater, onSkip e onFinish" },
+  "composition": {
+    "canContain": ["Modal", "Button"],
+    "canBeContainedBy": ["telas de produto"],
+    "doNotCombine": ["Tour aberto junto com outro Modal ou Drawer"]
+  },
+  "forbidden": [
+    "abrir sozinho a cada acesso depois de 'Pular tour' (guardar a escolha é de quem usa)",
+    "colocar no tour informação que não existe em nenhum outro lugar",
+    "avançar de passo sozinho, por tempo"
+  ],
+  "decisions": [
+    "2026-12-29 — Criado a pedido do usuário. Três momentos (boas-vindas maior, passos curtos, conclusão com orientação). O componente não guarda se a pessoa já viu o tour: isso é do produto. Começa em Rascunho.",
+    "2026-12-29 — STATUS — passa de Rascunho para Validação, a pedido do usuário."
+  ]
+}

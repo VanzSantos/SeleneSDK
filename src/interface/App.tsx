@@ -81,7 +81,7 @@ export function App() {
   useEffect(() => {
     if (standaloneId) return;
     const screen =
-      mode === "prototable" ? "ProtoTable" : hidden ? "Disponível em breve" : selectedId === ICON_LIBRARY_ID ? "Ícones (Phosphor)" : selectedId === ABOUT_ID ? "Sobre o AuroraDS" : selectedId === NOTES_ID ? "Notas de versão" : isSectionPage(selectedId) ? sectionTitle(selectedId) : story?.title;
+      mode === "prototable" ? "ProtoTable" : hidden ? "Disponível em breve" : selectedId === ICON_LIBRARY_ID ? "Ícones" : selectedId === ABOUT_ID ? "Sobre o AuroraDS" : selectedId === NOTES_ID ? "Notas de versão" : isSectionPage(selectedId) ? sectionTitle(selectedId) : story?.title;
     document.title = screen ? `${screen} · AuroraDS` : "AuroraDS";
   }, [standaloneId, mode, selectedId, hidden, story?.title]);
   /* Protótipos ProtoTable-only (sem entrada em stories/registry.ts — pedido
@@ -152,7 +152,7 @@ export function App() {
             ) : selectedId === NOTES_ID ? (
               <ReleaseNotesPage initialSection={route.section} />
             ) : selectedId === ICON_LIBRARY_ID ? (
-              <IconLibrary />
+              <IconLibrary initialSection={route.section} />
             ) : isSectionPage(selectedId) ? (
               <SectionPage key={selectedId} id={selectedId} initialSection={route.section} />
             ) : story?.tokenPage ? (

@@ -38,6 +38,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  color: var(--text-primary);
 }
 
 .list li {
@@ -52,7 +53,7 @@
 .hint {
   margin: var(--space-xs) 0 0;
   font-size: var(--body-sm-size);
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 .contents {

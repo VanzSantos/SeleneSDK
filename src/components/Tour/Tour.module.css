@@ -1,0 +1,149 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-secondary);
+  overflow: hidden;
+}
+
+.illustration img,
+.illustration svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.lead,
+.help,
+.description,
+.counter {
+  margin: 0;
+  font-family: var(--body-sm-family);
+}
+
+.lead {
+  font-size: var(--body-md-size);
+  line-height: var(--body-md-line-height);
+  color: var(--text-primary);
+}
+
+.help,
+.description {
+  font-size: var(--body-sm-size);
+  line-height: var(--body-sm-line-height);
+  color: var(--text-secondary);
+}
+
+.help {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--surface-secondary);
+}
+
+.counter {
+  font-size: var(--body-sm-size);
+  color: var(--text-secondary);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--body-md-strong-family);
+  font-size: var(--body-md-strong-size);
+  font-weight: var(--body-md-strong-weight);
+  line-height: var(--body-md-strong-line-height);
+  color: var(--text-primary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+/* ação de sair fica separada, à esquerda */
+.start {
+  margin-right: auto;
+}
+
+/* camada do passo: ocupa a tela toda; o véu vem do recorte em .highlight */
+.layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: hidden;
+}
+
+.layer::backdrop {
+  background: transparent;
+}
+
+.centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-overlay);
+}
+
+.highlight {
+  position: fixed;
+  border-radius: var(--radius-xs);
+  outline: var(--focus-width) solid var(--border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 100vmax var(--surface-overlay);
+  pointer-events: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  box-sizing: border-box;
+  width: min(400px, calc(100vw - var(--space-md) * 2));
+  padding: var(--space-lg);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface-default);
+  box-shadow: var(--shadow-md);
+  color: var(--text-primary);
+}
+
+.card:focus {
+  outline: none;
+}
+
+.anchored {
+  position: fixed;
+}
+
+.arrow {
+  fill: var(--surface-default);
+}
+
+/* tela estreita: o cartão fica preso embaixo, sem seta */
+@media (max-width: 479px) {
+  .card.anchored {
+    position: fixed !important;
+    inset: auto var(--space-md) var(--space-md) !important;
+    transform: none !important;
+  }
+
+  .arrow {
+    display: none;
+  }
+}
