@@ -13,7 +13,16 @@ const CONTENTS: [string, string, boolean][] = [
   ["Tokens", "cores, espaços e raios, com os nomes do código", true],
   ["Button", "o primeiro componente montado", true],
   ["Ícones", "Phosphor e os ícones próprios", true],
-  ["Demais componentes", "entram aos poucos", false],
+  ["Base", "Spinner, HelperText, Tooltip, Divider, Card e StackedText", true],
+  ["Apoio", "Popover, ProgressBar, Skeleton, Slider, Link, Badge e Avatar", true],
+  ["Controles", "FieldLabel, Checkbox, Radio, Switch, SegmentedControl, QuantitySelector e Rating", true],
+  ["Avisos e estrutura", "Alert, Toast, Modal, Drawer, Accordion, DataField, ProgressList, PasswordStrengthMeter, Stepper e Calendar", true],
+  ["Campos", "TextField, Textarea, Select, ComboBox, Otp, RadioGroup, DatePicker e TimePicker", true],
+  ["Navegação e ações", "Chip, Tabs, Breadcrumb, Pagination, CopyButton, EmptyState, ConfirmDialog, SideNav, AvatarGroup, ImageThumbnail e UserCard", true],
+  ["Cartões e fluxos", "ActionCard, StatCard, SelectableCard, TicketCard, NotificationCard, Timeline, CallControlBar, Wizard e Tour", true],
+  ["Telas e dados", "FilterBar, FileUpload, CommentComposer, History, KanbanBoard, NavBar, NotificationCenter e Datatable", true],
+  ["Gráficos", "BarChart, LineChart, PieChart e ChartCard", true],
+  ["DateTimePicker", "entra quando sair do rascunho", false],
 ];
 
 export function FigmaLibrary() {
