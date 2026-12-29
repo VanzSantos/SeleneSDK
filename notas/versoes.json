@@ -1,5 +1,40 @@
 [
   {
+    "versao": "0.4.0",
+    "data": "2026-12-29",
+    "novidades": [
+      "Em breve: a página Para designers, com a lista de tudo o que já está na biblioteca do Figma.",
+      "A página de Acessibilidade mostra os checklists dos perfis Padrão e Sênior, em linguagem simples.",
+      "O logo do AuroraDS no menu agora é um quadrado verde com o desenho da aurora em branco.",
+      "Todas as páginas mostram o caminho no topo, começando em \"AuroraDS\".",
+      "O ícone \"aurora\" entrou na biblioteca de ícones.",
+      "O design system inteiro agora se chama AuroraDS, do desenho ao código. O endereço do site continua o mesmo.",
+      "O menu ganhou \"Como usar\" (as páginas para designers, para devs e para prototipar com IA chegam em breve) e a área \"Recursos\", onde agora ficam os ícones.",
+      "Todas as páginas mostram o status e têm o botão \"Dar feedback\"; o botão \"Validar\" aparece nas que estão em Validação.",
+      "As páginas de introdução ganharam formato de artigo, com trilha e o índice \"Nesta página\".",
+      "O menu do site foi reorganizado em Fundamentos, Componentes, Padrões e Conteúdo, cada um com uma página de visão geral.",
+      "Nova página de textos de interface, com orientações para escrever o que aparece nas telas.",
+      "A página de ícones mostra o catálogo completo do Phosphor, com busca e escolha da espessura do traço.",
+      "A página de Cores separa as primitivas, com um valor por cor, das semânticas, com os valores do tema claro e do escuro, organizadas em Ações, Fundos, Bordas, Textos e Ícones.",
+      "O menu lateral ganhou ícones e o botão de recolher.",
+      "A página \"Sobre o AuroraDS\" foi reescrita: o que é o design system, para que serve, do que é feito e por onde começar.",
+      "\"Como usar\" ganhou uma visão geral, com o significado de cada status e como as versões são numeradas.",
+      "Os temas agora são explicados na visão geral de Fundamentos.",
+      "As páginas principais ganharam capas com fotografias.",
+      "Novo componente Tour, em Validação: apresenta uma tela com boas-vindas, passos destacando os elementos e uma conclusão que diz onde consultar de novo.",
+      "A página de Ícones separa os personalizados dos que vêm da biblioteca Phosphor.",
+      "O texto do site ficou com a mesma cor em todas as páginas.",
+      "Quem chega pela primeira vez ao site vê um tour na página Sobre o AuroraDS, que também pode ser aberto de novo por lá."
+    ],
+    "correcoes": [],
+    "quebras": [
+      "Os nomes dos tokens passaram para inglês (por exemplo, acao-primaria virou action-primary e espaco-m virou space-md). Quem usa os nomes antigos precisa atualizar; a lista completa está em tokens/nomes-em-ingles.md.",
+      "ConfirmDialog: o texto do botão de confirmar (confirmLabel) agora é obrigatório e deve repetir o verbo do título, como \"Excluir conta\".",
+      "Textos padrão revisados: \"Apagar\" virou \"Excluir\", \"Anterior\" virou \"Voltar\" no Wizard, e a busca e o campo de comentário ganharam textos mais claros.",
+      "O guia \"Textos de interface\" ganhou a regra para itens de menu de ação."
+    ]
+  },
+  {
     "versao": "0.3.0",
     "data": "2026-12-22",
     "novidades": [],
