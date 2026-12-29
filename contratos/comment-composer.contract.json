@@ -37,13 +37,13 @@
     {
       "name": "placeholder",
       "type": "string",
-      "default": "Insira sua nota aqui...",
+      "default": "Ex.: liguei para o cliente e agendei a visita",
       "required": false
     },
     {
       "name": "submitLabel",
       "type": "string",
-      "default": "Publicar",
+      "default": "Publicar comentário",
       "required": false,
       "description": "Texto do botão de envio — customizável pra outros contextos (ex.: 'Comentar', 'Enviar')."
     },
@@ -188,7 +188,8 @@
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — EXCEÇÃO DE ACESSIBILIDADE — campo sem rótulo visível (P23), aceito pelo usuário: o nome acessível existe e o ícone ou botão indica a função.",
     "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-29 — Revisão de textos pela página Textos de interface. Placeholder vira um exemplo e o botão padrão passa a ser \"Publicar comentário\"."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Ícones), Estrutural (radius-2xs, focus-width, space-2xs/pp/p)"

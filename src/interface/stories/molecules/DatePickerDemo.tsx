@@ -31,7 +31,7 @@ export function DatePickerDemo() {
           value={dataComErro}
           onChange={setDataComErro}
           state="error"
-          helperText="Escolha uma data válida."
+          helperText="Escolha uma data de entrega a partir de amanhã."
         />
       </DemoCard>
 

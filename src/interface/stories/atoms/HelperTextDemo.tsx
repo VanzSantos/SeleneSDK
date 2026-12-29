@@ -9,7 +9,7 @@ export function HelperTextDemo() {
         <HelperText text="Mínimo de 8 caracteres, com letras e números." intent="default" />
       </DemoCard>
       <DemoCard title="Erro" description="Mensagem de erro, com ícone para não depender só da cor.">
-        <HelperText text="E-mail inválido — verifique e tente novamente." intent="error" />
+        <HelperText text="Digite o e-mail no formato nome@empresa.com." intent="error" />
       </DemoCard>
     </div>
   );

@@ -47,8 +47,7 @@
     {
       "name": "confirmLabel",
       "type": "string",
-      "required": false,
-      "default": "Confirmar",
+      "required": true,
       "description": "Texto do botão de confirmação."
     },
     {
@@ -155,7 +154,8 @@
     "MANTIDO — revisado contra o AuroraDS (modal de decisão): descrição e ações alinhadas à direita sobre o Modal, herdando os novos cantos e a sombra. NÃO ADOTADO — ícone circular colorido de destaque no topo: fica como proposta.",
     "STATUS — passa de Rascunho para Validação: a revisão de UI (aproximação ao AuroraDS) está feita e falta testar o componente nas interfaces. A passagem para Pronto é manual, depois desses testes.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-29 — Revisão de textos pela página Textos de interface. confirmLabel passa a ser obrigatório e sem padrão \"Confirmar\": o botão repete o verbo do título."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (space-sm/m), Tipografia Estilo (body-sm)"

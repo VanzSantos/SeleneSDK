@@ -21,7 +21,7 @@ export function LinkDemo() {
       <DemoCard title="Com ícones" description="O ícone acompanha a cor do texto, inclusive no hover.">
         <div className={styles.row}>
           <Link href="#" label="Voltar" leftIcon="arrow-left" />
-          <Link href="#" label="Saiba mais" rightIcon="arrow-right" underline />
+          <Link href="#" label="Ver detalhes do plano" rightIcon="arrow-right" underline />
         </div>
       </DemoCard>
 

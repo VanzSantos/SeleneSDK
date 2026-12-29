@@ -98,7 +98,7 @@ export function TicketCard({
   }
   if (onEdit) items.push({ label: "Editar", icon: "pencil-simple", onSelect: onEdit });
   if (onViewDetails) items.push({ label: "Ver detalhes", icon: "eye", onSelect: onViewDetails });
-  if (onDelete) items.push({ label: "Apagar", icon: "trash", onSelect: onDelete, destructive: true });
+  if (onDelete) items.push({ label: "Excluir", icon: "trash", onSelect: onDelete, destructive: true });
 
   // Mover o card: dentro do menu "...", depois das demais ações (cada item só existe se o callback for dado).
   const moves: { label: string; icon: IconName; onSelect?: () => void; enabled: boolean }[] = [

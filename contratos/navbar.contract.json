@@ -65,7 +65,7 @@
     {
       "name": "searchPlaceholder",
       "type": "string",
-      "default": "O que você procura?",
+      "default": "Buscar…",
       "required": false,
       "description": "Texto de apoio do campo de busca."
     }
@@ -196,7 +196,8 @@
     "2026-12-22 — TELA ESTREITA — ajuste para caber em 320px (zoom de 400%, WCAG 1.4.10). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
     "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-29 — Revisão de textos pela página Textos de interface. O placeholder padrão da busca vira \"Buscar…\"."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Ações/Link, Textos, Ícones), Estrutural (radius-xs, space-2xs/pp/p/m/g, shadow-sm), Tipografia Estilo (label-button, body-sm)"

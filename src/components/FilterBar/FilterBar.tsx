@@ -22,7 +22,7 @@ export interface FilterBarProps {
 export function FilterBar({
   searchValue,
   onSearchChange,
-  searchPlaceholder = "Buscar...",
+  searchPlaceholder = "Buscar…",
   filters,
   activeFilters = [],
   onRemoveFilter,

@@ -301,7 +301,8 @@ const SECTIONS: Record<string, Section> = {
       card("titulos", "Títulos, abas e tabelas", <>
         <Topics items={[
           ["Título de tela", "Diz onde a pessoa está, com o mesmo nome usado no menu."],
-          ["Aba e item de menu", "Substantivo, com uma ou duas palavras."],
+          ["Aba e item de navegação", "Substantivo, com uma ou duas palavras."],
+          ["Item de menu de ação", "Verbo, com o objeto quando não for óbvio: “Editar”, “Duplicar”, “Excluir”."],
           ["Coluna (Datatable)", "Nome curto do dado. A unidade vai no título, não em cada célula."],
           ["Badge", "Uma ou duas palavras que descrevem o estado."],
         ]} />

@@ -49,7 +49,7 @@ export function CommentComposerDemo() {
       </DemoCard>
 
       <DemoCard title="Sem utilitários" description="Só texto + publicar.">
-        <CommentComposer value="" onChange={() => {}} onSubmit={() => {}} placeholder="Escreva um comentário..." submitLabel="Comentar" />
+        <CommentComposer value="" onChange={() => {}} onSubmit={() => {}} placeholder="Escreva um comentário…" submitLabel="Comentar" />
       </DemoCard>
 
       <DemoCard title="Desabilitado" description="Ex.: enviando.">

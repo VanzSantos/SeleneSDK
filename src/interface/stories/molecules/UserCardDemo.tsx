@@ -42,10 +42,10 @@ export function UserCardDemo() {
           accessibleLabel="Menu da conta"
           content={
             <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 220, padding: "var(--space-2xs)" }}>
-              <MenuRow icon="user" label="My profile" />
-              <MenuRow icon="gear" label="Account settings" />
+              <MenuRow icon="user" label="Meu perfil" />
+              <MenuRow icon="gear" label="Configurações da conta" />
               <div style={{ borderTop: "1px solid var(--border-default)", margin: "var(--space-2xs) 0" }} />
-              <MenuRow icon="arrow-right" label="Log out" />
+              <MenuRow icon="arrow-right" label="Sair" />
             </div>
           }
         >

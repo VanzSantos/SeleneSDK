@@ -18,7 +18,7 @@ export function AlertDemo() {
            
             title="Não foi possível entrar"
             description="Verifique sua senha."
-            action={{ label: "Redefinir", onAction: () => {} }}
+            action={{ label: "Redefinir senha", onAction: () => {} }}
           />
           <Alert intent="neutral" description="Este recurso está em fase beta." />
         </div>

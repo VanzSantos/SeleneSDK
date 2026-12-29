@@ -27,7 +27,7 @@ export function OtpDemo() {
       </DemoCard>
 
       <DemoCard title="Estado de erro">
-        <Otp value={codigoErro} onChange={setCodigoErro} state="error" helperText="Código inválido ou expirado." />
+        <Otp value={codigoErro} onChange={setCodigoErro} state="error" helperText="Código incorreto ou vencido. Peça um novo código." />
       </DemoCard>
     </div>
   );

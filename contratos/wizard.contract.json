@@ -1,7 +1,7 @@
 {
   "name": "Wizard",
   "originalName": "AssistenteMultiEtapas",
-  "oneLiner": "Orquestra a navegação (Anterior/Próxima/Concluir) e validação entre telas de um fluxo multi-etapa, reaproveitando o Stepper como indicador visual de progresso.",
+  "oneLiner": "Orquestra a navegação (Voltar/Próxima/Concluir) e validação entre telas de um fluxo multi-etapa, reaproveitando o Stepper como indicador visual de progresso.",
   "category": "data-entry",
   "status": "validation",
   "whenToUse": "Fluxo real onde o usuário avança por telas sequenciais até completar uma tarefa (ex.: cadastro em múltiplas etapas, checkout), com a possibilidade de voltar pra etapas já concluídas e cada etapa podendo bloquear o avanço até estar válida.",
@@ -10,7 +10,7 @@
     "Stepper (reaproveitado, ver stepper.contract.json) — indicador de progresso no topo, clicável só pra etapas já concluídas",
     "Título e subtítulo da etapa, acima do conteúdo (opcionais — steps[].title e steps[].subtitle)",
     "Área de conteúdo — renderiza APENAS o content da etapa atual (steps[currentStep].content), livre",
-    "Rodapé de navegação — botão 'Anterior' (some/desabilita na primeira etapa) e botão 'Próxima'/'Concluir' (o label muda sozinho na última etapa)"
+    "Rodapé de navegação — botão 'Voltar' (some/desabilita na primeira etapa) e botão 'Próxima'/'Concluir' (o label muda sozinho na última etapa)"
   ],
   "dependencies": [
     "Stepper",
@@ -33,7 +33,7 @@
       "name": "onStepChange",
       "type": "function",
       "required": true,
-      "description": "Assinatura (index: number) => void, chamado ao navegar (Anterior, Próxima, ou clique numa etapa já concluída no Stepper)."
+      "description": "Assinatura (index: number) => void, chamado ao navegar (Voltar, Próxima, ou clique numa etapa já concluída no Stepper)."
     },
     {
       "name": "onComplete",
@@ -58,7 +58,7 @@
       "name": "previousLabel",
       "type": "string",
       "required": false,
-      "default": "Anterior",
+      "default": "Voltar",
       "description": "Texto do botão de voltar."
     },
     {
@@ -137,7 +137,7 @@
     ],
     "keyboard": [
       "Tab navega dentro do content livre da etapa atual normalmente",
-      "Enter/Espaço nos botões Anterior/Próxima/Concluir (nativo de Button)",
+      "Enter/Espaço nos botões Voltar/Próxima/Concluir (nativo de Button)",
       "clicar numa etapa já concluída no Stepper navega direto pra ela (mesmo comportamento de onStepClick do Stepper)"
     ],
     "contrastMin": "Herdado dos componentes internos (Stepper, Button), já validados nos respectivos contratos.",
@@ -187,7 +187,8 @@
     "2026-12-22 — TELA ESTREITA — ajuste para caber em 320px (zoom de 400%, WCAG 1.4.10). Volta para Validação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
     "2026-12-22 — CONTRATO (auditoria 6): 2 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-29 — Revisão de textos pela página Textos de interface. O botão padrão \"Anterior\" vira \"Voltar\"."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Estrutural (space-md/g) — a maior parte do visual vem dos componentes reaproveitados (Stepper, Button)"

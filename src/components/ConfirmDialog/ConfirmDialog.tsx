@@ -11,7 +11,8 @@ export interface ConfirmDialogProps {
   onConfirm: () => void;
   title: string;
   description: string;
-  confirmLabel?: string;
+  /** repete o verbo do título: "Excluir conta", e não "Confirmar" */
+  confirmLabel: string;
   cancelLabel?: string;
   confirmVariant?: ConfirmDialogVariant;
   confirmState?: ConfirmDialogConfirmState;
@@ -23,7 +24,7 @@ export function ConfirmDialog({
   onConfirm,
   title,
   description,
-  confirmLabel = "Confirmar",
+  confirmLabel,
   cancelLabel = "Cancelar",
   confirmVariant = "primary",
   confirmState = "default",

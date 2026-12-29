@@ -61,7 +61,7 @@ export function TextFieldDemo() {
           <TextField
             label="E-mail"
             state="error"
-            helperText="E-mail inválido — verifique e tente novamente."
+            helperText="Digite o e-mail no formato nome@empresa.com."
             value={comErro}
             onChange={setComErro}
           />

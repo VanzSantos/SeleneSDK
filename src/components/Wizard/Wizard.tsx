@@ -37,7 +37,7 @@ export function Wizard({
   onComplete,
   validateStep,
   accessibleLabel = "Etapas do formulário",
-  previousLabel = "Anterior",
+  previousLabel = "Voltar",
   nextLabel = "Próxima etapa",
   completeLabel = "Concluir",
   stepperVariant = "stacked",

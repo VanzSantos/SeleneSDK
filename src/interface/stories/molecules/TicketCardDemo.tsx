@@ -50,7 +50,7 @@ export function TicketCardDemo() {
               }}
               onEdit={() => registrar("Editar")}
               onViewDetails={() => registrar("Ver detalhes")}
-              onDelete={() => registrar("Apagar")}
+              onDelete={() => registrar("Excluir")}
             />
           </div>
           <div style={{ width: 260 }}>
