@@ -12,7 +12,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 .lead {
@@ -63,7 +63,7 @@
 
 .callout p {
   margin: var(--space-2xs) 0 0;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 .chips {
@@ -170,7 +170,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 .tokenRows {
@@ -312,5 +312,5 @@
 .decision {
   margin: 0;
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }

@@ -1,7 +1,7 @@
 {
   "name": "Icon",
   "originalName": "Icone",
-  "oneLiner": "Renderiza um ícone da biblioteca do sistema (Phosphor), dimensionado e colorido por tokens.",
+  "oneLiner": "Renderiza um ícone da biblioteca do sistema (Phosphor ou personalizado), dimensionado e colorido por tokens.",
   "category": "display",
   "status": "validation",
   "whenToUse": "Sempre que precisar de um ícone — é a única porta de entrada para a biblioteca Phosphor; nenhum outro componente importa Phosphor diretamente.",
@@ -151,7 +151,8 @@
     "EXTENSÃO — 'envelope-simple' e 'envelope-simple-open', sob demanda do NotificationCenter (mensagem não lida e lida).",
     "EXTENSÃO — 'book-open', sob demanda do NotificationCard (ações de leitura, como Ler política).",
     "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
-    "2026-12-28 — Entra o ícone próprio \"aurora\" (marca do AuroraDS), desenhado na grade do Phosphor. Os demais ícones não mudam."
+    "2026-12-28 — Entra o ícone próprio \"aurora\" (marca do AuroraDS), desenhado na grade do Phosphor. Os demais ícones não mudam.",
+    "2026-12-29 — A biblioteca do site separa os ícones em Personalizados e Phosphor. Os personalizados ficam listados em CUSTOM_ICON_NAMES."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — coleções Cores Semânticas (grupo Ícones) e Estrutural (grupo Ícones)"

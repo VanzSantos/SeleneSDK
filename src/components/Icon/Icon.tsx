@@ -151,6 +151,8 @@ export type IconName = keyof typeof REGISTRY;
 
 /** Nomes disponíveis no registro fechado — usado pela biblioteca de ícones da DS Playground. */
 export const ICON_NAMES = Object.keys(REGISTRY) as IconName[];
+/** Desenhos nossos; os demais nomes do registro vêm do Phosphor. */
+export const CUSTOM_ICON_NAMES: IconName[] = ["aurora"];
 export type IconSize = "small" | "medium" | "large" | "extraLarge";
 export type IconWeight = "thin" | "light" | "regular" | "bold" | "fill" | "duotone";
 

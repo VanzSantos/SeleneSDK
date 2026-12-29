@@ -181,7 +181,7 @@ const SECTIONS: Record<string, Section> = {
     intro: "Os arquivos do AuroraDS prontos para baixar e usar.",
     cards: () => [
       card("o-que-tem", "O que tem aqui", <PageList items={[
-        [ICON_LIBRARY_ID, "Ícones", "o conjunto disponível, da biblioteca Phosphor."],
+        [ICON_LIBRARY_ID, "Ícones", "os personalizados e os da biblioteca Phosphor."],
         ...(LOCAL ? [
           ["__marca-ilustracoes__", "Ilustrações", "desenhos em SVG e PNG, por categoria."],
           ["__marca-animacoes__", "Animações", "em Lottie, MP4 e GIF."],

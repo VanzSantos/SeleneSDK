@@ -3,7 +3,7 @@
   font-family: var(--body-sm-family);
   font-size: var(--body-sm-size);
   line-height: var(--body-sm-line-height);
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* Quadro com a demonstração, ocupando toda a largura do cartão. */

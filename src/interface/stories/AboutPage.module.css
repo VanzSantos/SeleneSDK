@@ -21,14 +21,14 @@
 
 .p {
   margin: 0 0 var(--space-xs);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   line-height: var(--body-md-line-height);
 }
 
 .list {
   margin: 0;
   padding-left: var(--space-md);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   line-height: var(--body-md-line-height);
 }
 
@@ -47,7 +47,7 @@
 }
 
 .table th {
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-weight: 700;
 }
 
@@ -106,7 +106,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 .examples li {
@@ -141,7 +141,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   line-height: var(--body-md-line-height);
 }
 

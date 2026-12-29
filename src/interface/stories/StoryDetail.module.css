@@ -101,7 +101,7 @@
 .description {
   font-family: var(--body-sm-family);
   font-size: var(--body-md-size);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   margin: 0;
 }
 
