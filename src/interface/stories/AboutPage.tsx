@@ -11,6 +11,7 @@ import { isHiddenPage, pageStatus } from "./pageStatus";
 import { PageList } from "./sectionParts";
 import { PageHeader } from "./PageHeader";
 import { PageActions } from "./PageActions";
+import { SiteTour } from "../tour/SiteTour";
 
 export const ABOUT_PAGE_ID = "__sobre__";
 
@@ -64,6 +65,7 @@ export function AboutPage({ initialSection }: { initialSection?: string }) {
           documentação dele.
         </PageHeader>
         <ArticleCover page={ABOUT_PAGE_ID} />
+        <SiteTour autoStart={!initialSection} />
 
         <ArticleSection page={ABOUT_PAGE_ID} id="o-que-e" number={1} title="O que é o AuroraDS">
           <div className={styles.stack}>

@@ -1,0 +1,55 @@
+/* Cores próprias do desenho: dia e noite não são cores de interface, por isso não usam tokens. */
+.scene {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  min-height: 150px;
+}
+
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.action {
+  position: absolute;
+  right: var(--space-xs);
+  bottom: var(--space-xs);
+}
+
+.sky { fill: #bfe3fb; }
+.sun { fill: #f6b81c; }
+.moon { fill: #f4f1d6; opacity: 0; transform: translateY(120px); }
+.stars { fill: #ffffff; opacity: 0; }
+.clouds { fill: #ffffff; }
+.farHill { fill: #8fcf8a; }
+.nearHill { fill: #4e9f5c; }
+
+.night .sky { fill: #14213d; }
+.night .sun { fill: #e8663c; transform: translateY(120px); }
+.night .moon { opacity: 1; transform: translateY(0); }
+.night .stars { opacity: 1; }
+.night .clouds { opacity: 0.16; }
+.night .farHill { fill: #24503f; }
+.night .nearHill { fill: #16362a; }
+
+.sky,
+.farHill,
+.nearHill,
+.stars,
+.clouds {
+  transition: fill 1.2s ease, opacity 1.2s ease;
+}
+
+.sun,
+.moon {
+  transition: transform 1.4s ease-in-out, fill 1.4s ease, opacity 1.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky, .farHill, .nearHill, .stars, .clouds, .sun, .moon {
+    transition: none;
+  }
+}
