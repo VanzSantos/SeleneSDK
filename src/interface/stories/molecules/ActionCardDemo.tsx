@@ -97,7 +97,7 @@ export function ActionCardDemo() {
             iconTone="destructive"
             title="Excluir conta"
             description="Esta ação remove permanentemente todos os dados associados a esta conta."
-            primaryLabel="Excluir"
+            primaryLabel="Excluir conta"
             primaryVariant="destructive"
             onPrimaryAction={() => {}}
             secondaryLabel="Cancelar"

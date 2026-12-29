@@ -20,8 +20,8 @@ export function ProgressListDemo() {
         <ProgressList
           items={[
             { label: "Ambulatorial", value: 40, max: 250, count: "40 Qt", variant: "success" },
-            { label: "Internação Eletiva", value: 250, max: 250, count: "250 Qt", variant: "success" },
-            { label: "Pronto Socorro", value: 100, max: 250, count: "100 Qt", variant: "success" },
+            { label: "Internação eletiva", value: 250, max: 250, count: "250 Qt", variant: "success" },
+            { label: "Pronto-socorro", value: 100, max: 250, count: "100 Qt", variant: "success" },
           ]}
         />
       </DemoCard>

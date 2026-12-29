@@ -27,7 +27,7 @@ export interface NotificationCenterProps {
   minimal?: boolean;
 }
 
-/** Botão-gatilho (sino + contador de não lidas) + Drawer largo na direita com abas "Todas as mensagens" e "Somente não lidas",
+/** Botão-gatilho (sino + contador de não lidas) + Drawer largo na direita com abas "Todas as notificações" e "Somente não lidas",
     lista agrupada e rodapé fixo. Estado de UI é interno; dados e mutações vêm de fora.
     Ver contratos/notification-center.contract.json. */
 export function NotificationCenter({
@@ -61,7 +61,7 @@ export function NotificationCenter({
   }
 
   const tabItems = [
-    { value: `${uid}todas`, label: "Todas as mensagens" },
+    { value: `${uid}todas`, label: "Todas as notificações" },
     { value: `${uid}nao-lidas`, label: "Somente não lidas", ...(unreadCount > 0 && { count: unreadCount }) },
   ];
 
@@ -105,7 +105,7 @@ export function NotificationCenter({
       <EmptyState
         icon="bell"
         title={onlyUnread ? "Nenhuma notificação não lida" : "Nenhuma notificação"}
-        description={onlyUnread ? "Você está em dia — não há mensagens não lidas." : "Novas notificações vão aparecer aqui."}
+        description={onlyUnread ? "Você está em dia — não há notificações não lidas." : "Novas notificações vão aparecer aqui."}
       />
     ) : (
       groups.map((group, index) => (
@@ -148,7 +148,7 @@ export function NotificationCenter({
           />
           {unreadCount > 0 &&
             (minimal ? (
-              <Badge variant="error" dot label="Há mensagens não lidas" position="top-right" />
+              <Badge variant="error" dot label="Há notificações não lidas" position="top-right" />
             ) : (
               <Badge variant="error" count={unreadCount} position="top-right" />
             ))}
@@ -176,7 +176,7 @@ export function NotificationCenter({
                     <>
                       <Button
                         variant="destructive"
-                        label="Apagar"
+                        label="Excluir"
                         count={selected.size}
                         onPress={() => setConfirmDelete(true)}
                       />

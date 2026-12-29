@@ -18,7 +18,7 @@ export function TextareaDemo() {
           label="Descrição"
           withInfo
           infoText="Conte com suas palavras o que aconteceu."
-          placeholder="Digite uma descrição..."
+          placeholder="Digite uma descrição…"
           value={descricao}
           onChange={setDescricao}
           maxLength={280}

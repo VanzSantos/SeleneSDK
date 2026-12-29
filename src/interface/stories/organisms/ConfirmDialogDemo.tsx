@@ -29,7 +29,7 @@ export function ConfirmDialogDemo() {
   onConfirm={handleConfirm}
   title="Excluir conta?"
   description="Esta ação não pode ser desfeita. Todos os seus dados serão removidos permanentemente."
-  confirmLabel="Excluir"
+  confirmLabel="Excluir conta"
   confirmVariant="destructive"
   confirmState={confirming ? "loading" : "default"}
 />`}
@@ -38,13 +38,14 @@ export function ConfirmDialogDemo() {
       </DemoCard>
       <DemoCard
         title="Confirmação padrão"
-        description="Rótulos e variante padrão."
+        description="Variante padrão."
         code={`<ConfirmDialog
   open={open}
   onCancel={handleCancel}
   onConfirm={handleConfirm}
   title="Salvar alterações?"
   description="As alterações feitas neste formulário serão salvas."
+  confirmLabel="Salvar alterações"
 />`}
       >
         <Button variant="primary" label="Salvar alterações" onPress={() => setOpenPrimario(true)} />
@@ -71,7 +72,7 @@ export function ConfirmDialogDemo() {
         onConfirm={handleConfirmDestrutivo}
         title="Excluir conta?"
         description="Esta ação não pode ser desfeita. Todos os seus dados serão removidos permanentemente."
-        confirmLabel="Excluir"
+        confirmLabel="Excluir conta"
         confirmVariant="destructive"
         confirmState={confirming ? "loading" : "default"}
       />
@@ -82,6 +83,7 @@ export function ConfirmDialogDemo() {
         onConfirm={() => setOpenPrimario(false)}
         title="Salvar alterações?"
         description="As alterações feitas neste formulário serão salvas."
+        confirmLabel="Salvar alterações"
       />
 
       <ConfirmDialog

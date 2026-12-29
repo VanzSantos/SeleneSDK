@@ -294,7 +294,7 @@
     {
       "name": "emptyStateTitle",
       "type": "string",
-      "default": "Nenhum registro encontrado.",
+      "default": "Nenhum registro encontrado",
       "required": false
     },
     {
@@ -562,7 +562,8 @@
     "CORRIGIDO (relato do usuário) — na edição em linha, campo de texto e Select têm a mesma altura (44px), o mesmo fundo e o mesmo tamanho de texto.",
     "Aprovado pelo usuário — status Pronto.",
     "2026-12-22 — CONTRATO (auditoria 6): 9 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-29 — Revisão de textos pela página Textos de interface. O botão da confirmação repete o verbo do título, o estado vazio perde o ponto final e \"Limpar todos\" vira \"Limpar filtros\"."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primárias), Estrutural (radius-xs, focus-width, space-2xs/pp/p/m/g, icon-size-sm/medio), Tipografia Estilo (body-sm, caption-strong, body-lg-strong)"

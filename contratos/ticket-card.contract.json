@@ -7,7 +7,7 @@
   "whenToUse": "Representar um item de trabalho com SLA (chamado, ticket, protocolo, tarefa) numa lista ou board — quando prioridade/prazo/responsável são informações centrais de decisão de quem está triando a fila. Visto no módulo de Tickets do Credenciamento (analise-sistemas-legados.md, item 1.5).",
   "whenNotToUse": "Ação administrativa isolada sem noção de fila/SLA (isso é ActionCard); cartão de seleção de plano/produto (isso é SelectableCard); qualquer conteúdo sem prioridade/prazo — nesses casos, Card genérico já resolve.",
   "anatomy": [
-    "Cabeçalho: Badge de prioridade (ícone de bandeira + rótulo fixo por prioridade) à esquerda, botão de menu de overflow (···) opcional à direita — abre um Popover (role='menu') com até 5 itens fixos: Duplicar, Habilitar/Desabilitar (rótulo dinâmico conforme enabled), Editar, Ver detalhes, Apagar (destrutivo, text-error). Cada item só aparece se o callback correspondente for fornecido; menu não aparece se nenhum callback for passado.",
+    "Cabeçalho: Badge de prioridade (ícone de bandeira + rótulo fixo por prioridade) à esquerda, botão de menu de overflow (···) opcional à direita — abre um Popover (role='menu') com até 5 itens fixos: Duplicar, Habilitar/Desabilitar (rótulo dinâmico conforme enabled), Editar, Ver detalhes, Excluir (destrutivo, text-error). Cada item só aparece se o callback correspondente for fornecido; menu não aparece se nenhum callback for passado.",
     "Título",
     "Prazo opcional: ícone de ampulheta + texto livre (ex.: '2 dias', 'Vence hoje')",
     "Linhas de metadado opcionais (rótulo + valor, uma por linha)",
@@ -91,7 +91,7 @@
       "name": "onDelete",
       "type": "function",
       "required": false,
-      "description": "Assinatura () => void. Presença ativa o item 'Apagar' no menu, estilizado em text-error (única ação destrutiva do menu) — TicketCard não pede confirmação sozinho antes de chamar, mesmo racional de onHangUp do CallControlBar: a confirmação (se houver) é responsabilidade de quem consome."
+      "description": "Assinatura () => void. Presença ativa o item 'Excluir' no menu, estilizado em text-error (única ação destrutiva do menu) — TicketCard não pede confirmação sozinho antes de chamar, mesmo racional de onHangUp do CallControlBar: a confirmação (se houver) é responsabilidade de quem consome."
     },
     {
       "name": "onMoveUp",
@@ -236,7 +236,7 @@
     "reimplementar Card/Badge/Avatar/Icon/Popover inline",
     "cor fora da whitelist de tokensAllowed",
     "onDelete/qualquer callback do menu executando sem passar primeiro pelo fechamento do menu (setMenuOpen(false) sempre antes de chamar o callback)",
-    "itens do menu além dos 5 fixos (Duplicar/Habilitar-Desabilitar/Editar/Ver detalhes/Apagar) — se um novo caso real pedir mais um item, é decisão nova, não um children/slot livre no menu"
+    "itens do menu além dos 5 fixos (Duplicar/Habilitar-Desabilitar/Editar/Ver detalhes/Excluir) — se um novo caso real pedir mais um item, é decisão nova, não um children/slot livre no menu"
   ],
   "decisions": [
     "Nasceu da análise de sistemas legados (analise-sistemas-legados.md, item 1.5) — módulo de Tickets do Credenciamento, pensado desde já pra ser a peça reaproveitável dentro do Kanban Board (item 5.2 do roadmap), mas funcional isolado numa lista simples.",
@@ -255,7 +255,8 @@
     "AJUSTE (pedido do usuário): os botões de mover (cima, baixo, coluna anterior, próxima coluna) saíram do rodapé e foram para DENTRO do menu '...', depois das ações existentes e separados por um divisor. Cada item só existe se o callback for dado; nas pontas o item fica desabilitado (canMove*). O menu aparece mesmo só com ações de mover. Pointerdown e Enter/Espaço no menu não sobem até o arraste do Kanban (o menu é um portal e os eventos do React sobem pela árvore).",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — CONTRATO (auditoria 6): 7 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-29 — Revisão de textos pela página Textos de interface. O item de menu \"Apagar\" vira \"Excluir\"."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Textos, Ícones, Fundos), Estrutural (radius-xs/xp, focus-width, space-2xs/p), Tipografia Estilo (body-md-strong, body-sm, caption)"

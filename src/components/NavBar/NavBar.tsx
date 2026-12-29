@@ -203,7 +203,7 @@ export function NavBar({
   accessibleLabel = "Navegação principal",
   sticky = false,
   onSearch,
-  searchPlaceholder = "O que você procura?",
+  searchPlaceholder = "Buscar…",
 }: NavBarProps) {
   validateItems(items, 1);
   const [mobileOpen, setMobileOpen] = useState(false);

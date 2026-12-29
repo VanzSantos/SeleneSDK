@@ -265,7 +265,7 @@ export function Datatable<T extends Record<string, unknown>>({
   rowActionsDisplay = "auto",
   loading = false,
   skeletonRowCount = 5,
-  emptyStateTitle = "Nenhum registro encontrado.",
+  emptyStateTitle = "Nenhum registro encontrado",
   emptyStateDescription,
 }: DatatableProps<T>) {
   const idPrefix = useId();
@@ -643,7 +643,7 @@ export function Datatable<T extends Record<string, unknown>>({
               />
             );
           })}
-          <Button variant="link" label="Limpar todos" onPress={clearAllFilters} />
+          <Button variant="link" label="Limpar filtros" onPress={clearAllFilters} />
         </div>
       )}
 
@@ -882,12 +882,12 @@ export function Datatable<T extends Record<string, unknown>>({
               {confirmation.type === "save"
                 ? `As alterações da linha ${confirmation.rowKey} serão salvas.`
                 : confirmation.nextDisabled
-                  ? `O registro ${confirmation.rowKey} ficará desabilitado até ser reativado.`
+                  ? `O registro ${confirmation.rowKey} ficará desativado até ser ativado de novo.`
                   : `O registro ${confirmation.rowKey} voltará a ficar ativo.`}
             </p>
             <div className={styles.confirmActions}>
               <Button variant="secondary" label="Cancelar" onPress={() => setConfirmation(null)} />
-              <Button variant="primary" label="Confirmar" onPress={confirmAction} />
+              <Button variant="primary" label={confirmation.type === "save" ? "Salvar alterações" : confirmation.nextDisabled ? "Desativar registro" : "Ativar registro"} onPress={confirmAction} />
             </div>
           </div>
         </Modal>

@@ -106,7 +106,7 @@ export function KanbanBoardDemo() {
 
   return (
     <div className={styles.cards}>
-      <DemoCard title="Board com 4 colunas" description="Uma vazia), drag-and-drop + ações reais de duplicar/habilitar/editar/ver/apagar.">
+      <DemoCard title="Board com 4 colunas" description="Uma vazia), drag-and-drop + ações reais de duplicar/habilitar/editar/ver/excluir.">
         <div style={{ height: 520, width: "100%" }}>
           <KanbanBoard
             columns={columns}

@@ -283,13 +283,13 @@ function CompleteExample() {
               ? `${selectedRowKeys.length} pedido(s) serão excluídos.`
               : bulkConfirm === "enable"
                 ? `${selectedRowKeys.length} pedido(s) ficarão ativos.`
-                : `${selectedRowKeys.length} pedido(s) ficarão desabilitados.`}
+                : `${selectedRowKeys.length} pedido(s) ficarão desativados.`}
           </p>
           <div className={styles.row} style={{ justifyContent: "flex-end" }}>
             <Button variant="secondary" label="Cancelar" onPress={() => setBulkConfirm(null)} />
             <Button
               variant="primary"
-              label="Confirmar"
+              label={bulkConfirm === "delete" ? "Excluir pedidos" : bulkConfirm === "enable" ? "Ativar pedidos" : "Desativar pedidos"}
               onPress={() => {
                 if (bulkConfirm === "delete") {
                   setPedidos((current) => current.filter((pedido) => !selectedRowKeys.includes(pedido.id)));

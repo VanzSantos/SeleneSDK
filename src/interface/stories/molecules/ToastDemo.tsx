@@ -15,13 +15,13 @@ function ToastTriggers() {
 toast({ intent: "info", message: "Sua sessão expira em 5 minutos." });
 toast({ intent: "success", message: "Item salvo com sucesso." });
 toast({ intent: "warning", message: "Sua senha expira em 3 dias." });
-toast({ intent: "error", message: "Falha ao salvar." });`}
+toast({ intent: "error", message: "Não foi possível salvar. Tente novamente." });`}
       >
         <div className={styles.row}>
           <Button variant="secondary" label="info" onPress={() => toast({ intent: "info", message: "Sua sessão expira em 5 minutos." })} />
           <Button variant="secondary" label="success" onPress={() => toast({ intent: "success", message: "Item salvo com sucesso." })} />
           <Button variant="secondary" label="warning" onPress={() => toast({ intent: "warning", message: "Sua senha expira em 3 dias." })} />
-          <Button variant="secondary" label="error" onPress={() => toast({ intent: "error", message: "Falha ao salvar." })} />
+          <Button variant="secondary" label="error" onPress={() => toast({ intent: "error", message: "Não foi possível salvar. Tente novamente." })} />
         </div>
       </DemoCard>
 

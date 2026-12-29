@@ -1,7 +1,7 @@
 {
   "name": "NotificationCenter",
   "originalName": "CentralDeNotificacoes",
-  "oneLiner": "Sino com contador de não lidas que abre um Drawer largo na direita com as abas Todas as mensagens e Somente não lidas, lista agrupada por data, ação por item, seleção para exclusão em lote e rodapé fixo.",
+  "oneLiner": "Sino com contador de não lidas que abre um Drawer largo na direita com as abas Todas as notificações e Somente não lidas, lista agrupada por data, ação por item, seleção para exclusão em lote e rodapé fixo.",
   "category": "overlay",
   "status": "validation",
   "whenToUse": "Ponto central de notificações/mensagens do usuário, tipicamente no header/topbar de um backoffice — quando é preciso mais que um Popover simples porque a lista pode crescer, precisa de filtro (só não lidas) e ações em lote (selecionar + excluir várias de uma vez).",
@@ -9,9 +9,9 @@
   "anatomy": [
     "Gatilho — Button variant='link' iconOnly leftIcon='bell' dentro de um wrapper com área de clique fixa (40x40); o Badge (variant='error', count=quantidade de não lidas, position='top-right') fica ancorado num segundo wrapper do TAMANHO DO ÍCONE (não do wrapper de clique inteiro), pra sobrepor o sino de verdade em vez de flutuar solto num canto; Badge só aparece quando há pelo menos 1 não lida",
     "Drawer reaproveitado, à direita, title='Notificações', size='large'",
-    "Abas — 'Todas as mensagens' e 'Somente não lidas' (com a quantidade de não lidas)",
+    "Abas — 'Todas as notificações' e 'Somente não lidas' (com a quantidade de não lidas)",
     "Lista agrupada por group — cada item é um NotificationCard (ver notification-card.contract.json)",
-    "Rodapé fixo — 'Selecionar todas'/'Desmarcar todas'; sem seleção, 'Marcar todas como lidas'; com seleção, 'Apagar' com contador e 'Marcar como lidas'",
+    "Rodapé fixo — 'Selecionar todas'/'Desmarcar todas'; sem seleção, 'Marcar todas como lidas'; com seleção, 'Excluir' com contador e 'Marcar como lidas'",
     "Lista vazia (sem notificações, ou filtro 'apenas não lidas' sem nenhum resultado) — EmptyState (ícone 'bell', título/descrição variam conforme o motivo de estar vazia)",
     "ConfirmDialog (componente já existente, reaproveitado) — sempre aparece antes de excluir as selecionadas, confirmVariant='destructive', descrição sempre deixa claro que a ação não pode ser desfeita"
   ],
@@ -53,7 +53,7 @@
       "name": "onDeleteMany",
       "type": "function",
       "required": true,
-      "description": "Assinatura (ids: string[]) => void. Chamado depois da confirmação, pro botão 'Apagar N selecionada(s)' — cobre exclusão de 1 item (selecionar 1 só) ou de vários; 'excluir todas' também é alcançável por essa mesma via, usando 'Selecionar todos' antes."
+      "description": "Assinatura (ids: string[]) => void. Chamado depois da confirmação, pro botão 'Excluir N selecionada(s)' — cobre exclusão de 1 item (selecionar 1 só) ou de vários; 'excluir todas' também é alcançável por essa mesma via, usando 'Selecionar todos' antes."
     },
     {
       "name": "accessibleLabel",
@@ -208,7 +208,8 @@
     "2026-12-22 — STATUS — volta para Validação junto com o Tabs, de que depende (ajuste de tela estreita).",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de tela estreita aprovado pelo usuário.",
     "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-29 — Revisão de textos pela página Textos de interface. \"Apagar\" vira \"Excluir\" e \"mensagens\" vira \"notificações\"."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Textos), Estrutural (radius-xs, focus-width, space-2xs/pp/p/m), Tipografia Estilo (body-sm, caption)"

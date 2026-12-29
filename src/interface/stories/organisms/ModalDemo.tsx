@@ -36,7 +36,7 @@ export function ModalDemo() {
         >
           <div className={styles.column} style={{ maxWidth: "none" }}>
             <p style={{ margin: 0 }}>title definido + dismissible=false — sem X, sem backdrop, sem Esc.</p>
-            <Button variant="primary" label="Ok" onPress={() => setSoTitulo(false)} />
+            <Button variant="primary" label="Fechar" onPress={() => setSoTitulo(false)} />
           </div>
         </Modal>
         <Modal open={soX} onClose={() => setSoX(false)} accessibleLabel="Modal sem título visível">
@@ -116,7 +116,7 @@ export function ModalDemo() {
         <Modal
           open={alerta}
           onClose={() => setAlerta(false)}
-          title="Excluir permanentemente?"
+          title="Excluir este item?"
           role="alertdialog"
           size="small"
         >
@@ -124,7 +124,7 @@ export function ModalDemo() {
             <p style={{ margin: 0 }}>Esta ação não pode ser desfeita.</p>
             <div className={styles.row}>
               <Button variant="neutral" label="Cancelar" onPress={() => setAlerta(false)} />
-              <Button variant="destructive" label="Excluir" onPress={() => setAlerta(false)} />
+              <Button variant="destructive" label="Excluir item" onPress={() => setAlerta(false)} />
             </div>
           </div>
         </Modal>

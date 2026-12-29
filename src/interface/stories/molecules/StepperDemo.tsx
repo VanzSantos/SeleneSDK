@@ -39,7 +39,7 @@ export function StepperDemo() {
       <DemoCard title={"variant=\"bars\" + showTitle"} description="O título da etapa atual aparece abaixo das barras e muda a cada avanço.">
         <Stepper items={etapas} currentStep={passo} accessibleLabel="Etapas do cadastro (barras com título)" variant="bars" showTitle />
         <div className={styles.row} style={{ marginTop: 16 }}>
-          <Button variant="secondary" label="Anterior" onPress={() => setPasso((p) => Math.max(0, p - 1))} state={passo === 0 ? "disabled" : "default"} />
+          <Button variant="secondary" label="Voltar" onPress={() => setPasso((p) => Math.max(0, p - 1))} state={passo === 0 ? "disabled" : "default"} />
           <Button variant="primary" label="Próxima etapa" onPress={() => setPasso((p) => Math.min(etapas.length - 1, p + 1))} state={passo === etapas.length - 1 ? "disabled" : "default"} />
         </div>
       </DemoCard>
@@ -64,7 +64,7 @@ export function StepperDemo() {
         <div className={styles.row} style={{ marginTop: 16 }}>
           <Button
             variant="secondary"
-            label="Anterior"
+            label="Voltar"
             onPress={() => setPasso((p) => Math.max(0, p - 1))}
             state={passo === 0 ? "disabled" : "default"}
           />

@@ -37,11 +37,11 @@ const VERTICAL_CODE = `<Wizard
   steps={[
     {
       label: "Dados pessoais",
-      title: "Quem é você?",
+      title: "Dados pessoais",
       subtitle: "Use o nome que está no documento.", // opcional
       content: <TextField label="Nome completo" />,
     },
-    { label: "Contato", title: "Como falamos com você?", content: <TextField label="E-mail" /> },
+    { label: "Contato", title: "Contato", content: <TextField label="E-mail" /> },
     { label: "Revisão", title: "Confira os dados", content: <Resumo /> },
   ]}
   currentStep={passo}
@@ -56,11 +56,11 @@ const MINIMAL_CODE = `<Wizard
   steps={[
     {
       label: "Dados pessoais",
-      title: "Quem é você?",
+      title: "Dados pessoais",
       subtitle: "Use o nome que está no documento.", // opcional
       content: <TextField label="Nome completo" />,
     },
-    { label: "Contato", title: "Como falamos com você?", content: <TextField label="E-mail" /> },
+    { label: "Contato", title: "Contato", content: <TextField label="E-mail" /> },
     { label: "Revisão", title: "Confira os dados", content: <Resumo /> },
   ]}
   currentStep={passo}
@@ -91,13 +91,13 @@ function Example({ title, description, code, headings = false, maxWidth = 480, .
     {
       label: "Dados pessoais",
       description: "Nome",
-      ...(headings && { title: "Quem é você?", subtitle: "Use o nome que está no documento." }),
+      ...(headings && { title: "Dados pessoais", subtitle: "Use o nome que está no documento." }),
       content: <TextField label="Nome completo" value={nome} onChange={setNome} helperText="Obrigatório pra avançar." />,
     },
     {
       label: "Contato",
       description: "E-mail",
-      ...(headings && { title: "Como falamos com você?" }),
+      ...(headings && { title: "Contato" }),
       content: <TextField label="E-mail" value={email} onChange={setEmail} helperText="Precisa conter '@' pra avançar." />,
     },
     {

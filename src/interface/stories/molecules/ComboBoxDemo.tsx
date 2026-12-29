@@ -30,7 +30,7 @@ export function ComboBoxDemo() {
           label="País"
           withInfo
           infoText="Digite pra filtrar entre as opções."
-          placeholder="Buscar país..."
+          placeholder="Buscar país…"
           options={PAISES}
           value={pais}
           onChange={setPais}
@@ -47,7 +47,7 @@ export function ComboBoxDemo() {
         <ComboBox
           label="Países visitados"
           multiple
-          placeholder="Buscar país..."
+          placeholder="Buscar país…"
           options={PAISES}
           value={paises}
           onChange={setPaises}
@@ -60,7 +60,7 @@ export function ComboBoxDemo() {
           required
           state={comErro ? "default" : "error"}
           helperText={comErro ? undefined : "Selecione um país."}
-          placeholder="Buscar país..."
+          placeholder="Buscar país…"
           options={PAISES}
           value={comErro}
           onChange={setComErro}

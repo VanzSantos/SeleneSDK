@@ -25,7 +25,7 @@ export function FilterBarDemo() {
         <FilterBar
           searchValue={busca}
           onSearchChange={setBusca}
-          searchPlaceholder="Buscar produtos..."
+          searchPlaceholder="Buscar produtos…"
           activeFilters={activeFilters}
           onRemoveFilter={removeFilter}
           onClearAll={activeFilters.length > 0 ? () => { setStatus(""); setCategoria(""); } : undefined}
@@ -59,7 +59,7 @@ export function FilterBarDemo() {
       </DemoCard>
 
       <DemoCard title="Só busca, sem filtros nem resumo">
-        <FilterBar searchValue="" onSearchChange={() => {}} searchPlaceholder="Buscar..." />
+        <FilterBar searchValue="" onSearchChange={() => {}} searchPlaceholder="Buscar…" />
       </DemoCard>
     </div>
   );
