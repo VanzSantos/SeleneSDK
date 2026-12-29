@@ -5,6 +5,7 @@ import { normalizeForSearch } from "../../components/shared/normalizeForSearch";
 import { Icon } from "../../components/Icon/Icon";
 import { STORIES } from "../stories/registry";
 import { BREAK_MARK, buildItems, hrefForStory, NOTES_ID } from "./menu";
+import { AuroraMark } from "./AuroraMark";
 import { LOCAL } from "./local";
 import { ThemeToggle } from "../theme/ThemeToggle";
 import type { Theme, ThemePreference } from "../theme/useTheme";
@@ -109,7 +110,7 @@ interface SidebarProps {
 export function Brand({ icon, name }: { icon: "moon" | "pencil-ruler"; name: string }) {
   return (
     <div className={styles.brand}>
-      {icon === "moon" && LOCAL?.brandMark ? <span className={styles.mark} aria-hidden="true">{LOCAL.brandMark}</span>
+      {icon === "moon" ? <span className={styles.mark} aria-hidden="true"><AuroraMark /></span>
         : <Icon name={icon} size="medium" color="var(--text-primary)" weight="fill" decorative />}
       {name}
     </div>
@@ -187,8 +188,7 @@ export function Sidebar({ selectedId, theme, onThemePreferenceChange }: SidebarP
       accessibleLabel="Navegação de componentes"
       collapsed={collapsed}
       onCollapsedChange={setCollapsed}
-      headerCollapsed={LOCAL?.brandMark ? <span className={styles.mark} role="img" aria-label="AuroraDS">{LOCAL.brandMark}</span>
-        : <Icon name="moon" size="medium" color="var(--text-primary)" weight="fill" accessibleLabel="AuroraDS" />}
+      headerCollapsed={<span className={styles.mark} role="img" aria-label="AuroraDS"><AuroraMark /></span>}
       footerCollapsed={<ThemeToggle theme={theme} onChange={onThemePreferenceChange} />}
       mobileLogo={<Brand icon="moon" name="AuroraDS" />}
       header={

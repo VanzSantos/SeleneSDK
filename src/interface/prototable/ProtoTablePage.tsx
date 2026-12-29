@@ -1,3 +1,4 @@
+import { hrefForStory } from "../nav/href";
 import { useEffect, useState } from "react";
 import { Datatable, type DatatableColumn } from "../../components/Datatable/Datatable";
 import { Button } from "../../components/Button/Button";
@@ -221,7 +222,7 @@ export function ProtoTablePage({ theme, onThemePreferenceChange }: ProtoTablePag
     const anchor = (event.target as HTMLElement).closest("a");
     if (!anchor) return;
     const href = anchor.getAttribute("href");
-    if (!href) return;
+    if (!href || href === hrefForStory("__sobre__")) return; // o AuroraDS sai do ProtoTable
     event.preventDefault();
     const url = new URL(href, window.location.origin);
     navigate({
@@ -231,7 +232,10 @@ export function ProtoTablePage({ theme, onThemePreferenceChange }: ProtoTablePag
     });
   }
 
-  const breadcrumbItems: BreadcrumbItem[] = [{ label: "ProtoTable", href: hrefFor({ project: null, module: null, flow: null }) }];
+  const breadcrumbItems: BreadcrumbItem[] = [
+    { label: "AuroraDS", href: hrefForStory("__sobre__") },
+    { label: "ProtoTable", href: hrefFor({ project: null, module: null, flow: null }) },
+  ];
   if (currentProject) breadcrumbItems.push({ label: currentProject.title, href: hrefFor({ project: currentProject.key, module: null, flow: null }) });
   if (currentModule) breadcrumbItems.push({ label: currentModule.title, href: hrefFor({ module: currentModule.key, flow: null }) });
   if (currentFlow) breadcrumbItems.push({ label: currentFlow.title, href: hrefFor({ flow: currentFlow.key }) });
@@ -347,11 +351,9 @@ export function ProtoTablePage({ theme, onThemePreferenceChange }: ProtoTablePag
 
       <main className={styles.main}>
         <div className={storyStyles.wrapper}>
-          {breadcrumbItems.length >= 2 && (
-            <div className={styles.breadcrumbRow} onClick={handleLinkClick}>
-              <Breadcrumb items={breadcrumbItems} />
+                      <div className={styles.breadcrumbRow} onClick={handleLinkClick}>
+              <Breadcrumb items={breadcrumbItems} firstItemIcon="aurora" />
             </div>
-          )}
           <div className={storyStyles.header}>
             <h1 className={storyStyles.title}>{currentFlow?.title ?? currentModule?.title ?? currentProject?.title ?? "Protótipos"}</h1>
           </div>

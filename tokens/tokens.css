@@ -526,6 +526,10 @@
   --card-blue-start: var(--blue-900);
   --card-blue-end: var(--blue-950);
   --card-blue-badge: var(--blue-950);
+
+  /* Marca do AuroraDS (quadrado do logo); igual nos dois temas */
+  --brand-mark-background: var(--medsenior-green-700);
+  --brand-mark-icon: var(--white);
 }
 
 /*

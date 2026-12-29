@@ -3,8 +3,7 @@ import { Accordion } from "../../components/Accordion/Accordion";
 import { Badge } from "../../components/Badge/Badge";
 import { Button } from "../../components/Button/Button";
 import { Card } from "../../components/Card/Card";
-import { Icon } from "../../components/Icon/Icon";
-import { LOCAL } from "../nav/local";
+import { AuroraMark } from "../nav/AuroraMark";
 import styles from "./FigmaLibrary.module.css";
 
 /* Simulação da entrada da biblioteca do Figma: ainda sem link, enquanto ela não está pronta.
@@ -22,7 +21,7 @@ export function FigmaLibrary() {
   return (
     <Card padding="medium">
       <div className={styles.cover} aria-hidden="true">
-        {LOCAL?.brandMark ? <span className={styles.mark}>{LOCAL.brandMark}</span> : <Icon name="moon" size="large" color="currentColor" decorative />}
+        <span className={styles.mark}><AuroraMark /></span>
         <span>AuroraDS</span>
       </div>
       <div className={styles.titleRow}>

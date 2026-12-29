@@ -1,19 +1,15 @@
 import type { ReactNode } from "react";
 import { Breadcrumb, type BreadcrumbItem } from "../../components/Breadcrumb/Breadcrumb";
 import type { SideNavItem } from "../../components/SideNav/SideNav";
-import { BREAK_MARK, buildItems } from "../nav/menu";
+import { BREAK_MARK, buildItems, hrefForStory } from "../nav/menu";
 import { PageActions } from "./PageActions";
 import type { Status } from "./pageStatus";
 import { StatusBadge } from "./StatusBadge";
 import styles from "./Article.module.css";
 
-/* Título principal de todas as páginas, no formato de artigo. Página filha leva também a trilha
-   até a área dela. */
-/* Páginas principais: abrem sem a trilha, por não terem página acima delas. */
-const PARENT_PAGES = new Set([
-  "__sobre__", "__versoes__", "__como-usar__", "__recursos__", "__marca__", "__fundamentos__",
-  "__conteudo__", "__componentes__", "__padroes__", "__prototipos__",
-]);
+/* Título principal de todas as páginas, no formato de artigo. A trilha começa sempre no AuroraDS
+   e segue o caminho da página no menu. */
+const HOME: BreadcrumbItem = { label: "AuroraDS", href: hrefForStory("__sobre__") };
 
 /** Caminho da página no menu: os grupos levam à primeira página deles (a visão geral, se houver). */
 function trail(id: string): BreadcrumbItem[] {
@@ -33,12 +29,12 @@ function trail(id: string): BreadcrumbItem[] {
 export function PageHeader({ id, title, status, children, extra }: {
   id: string; title: string; status?: Status; children?: ReactNode; extra?: ReactNode;
 }) {
-  const parent = PARENT_PAGES.has(id);
-  const crumbs = parent ? [] : trail(id);
+  const inMenu = trail(id);
+  const crumbs = [HOME, ...(inMenu.length ? inMenu : [{ label: title }])];
   return (
     <>
-      <header id="inicio" className={parent ? styles.hero : `${styles.hero} ${styles.heroChild}`}>
-        {crumbs.length > 1 && <Breadcrumb items={crumbs} collapseThreshold={4} />}
+      <header id="inicio" className={`${styles.hero} ${styles.heroChild}`}>
+        <Breadcrumb items={crumbs} firstItemIcon="aurora" collapseThreshold={5} />
         <div className={styles.titleRow}>
           <h1 className={styles.title}>{title}</h1>
           {status && <StatusBadge status={status} />}
