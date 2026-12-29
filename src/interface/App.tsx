@@ -38,17 +38,17 @@ function readInitialMode(): AppMode {
 }
 
 /** Rota vem da hash da URL: "#/<id>" ou "#/<id>/<secao>" — é o que o SideNav (que só
-    navega por href) e o menu "Nesta página" alteram ao clicar; sem hash, abre o
-    primeiro story. A seção opcional é âncora dentro da tela do componente. */
+    navega por href) e o menu "Nesta página" alteram ao clicar; sem hash, abre a
+    página "Sobre o AuroraDS". A seção opcional é âncora dentro da tela do componente. */
 function readRoute(): { id: string; section?: string } {
-  if (typeof window === "undefined") return { id: STORIES[0].id };
+  if (typeof window === "undefined") return { id: ABOUT_ID };
   const hash = window.location.hash.replace(/^#\/?/, "");
-  if (!hash) return { id: STORIES[0].id };
+  if (!hash) return { id: ABOUT_ID };
   const [rawId, rawSection] = hash.split("/");
   try {
     return { id: decodeURIComponent(rawId), section: rawSection ? decodeURIComponent(rawSection) : undefined };
   } catch {
-    return { id: STORIES[0].id };
+    return { id: ABOUT_ID };
   }
 }
 
