@@ -1,5 +1,14 @@
 [
   {
+    "versao": "0.4.2",
+    "data": "2026-12-29",
+    "novidades": [],
+    "correcoes": [
+      "O menu volta a mostrar os componentes e as páginas de Fundamentos."
+    ],
+    "quebras": []
+  },
+  {
     "versao": "0.4.1",
     "data": "2026-12-29",
     "novidades": [],

@@ -27,5 +27,6 @@ const PAGE_STATUS: Record<string, Status> = {
 
 export const pageStatus = (id: string): Status => PAGE_STATUS[id] ?? "draft";
 
-/** Como nos componentes: Rascunho só aparece rodando local. */
-export const isHiddenPage = (id: string) => import.meta.env.PROD && pageStatus(id) === "draft";
+/** Como nos componentes: Rascunho só aparece rodando local. Vale só para as páginas ("__id__"):
+    componentes e tokens têm o status em `entries/`, e o registro já tira os rascunhos. */
+export const isHiddenPage = (id: string) => import.meta.env.PROD && id.startsWith("__") && pageStatus(id) === "draft";
