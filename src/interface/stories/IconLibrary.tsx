@@ -7,6 +7,7 @@ import { SegmentedControl } from "../../components/SegmentedControl/SegmentedCon
 import { TextField } from "../../components/TextField/TextField";
 import type { IconWeight } from "../../components/Icon/Icon";
 import type { IconDef } from "./phosphorDefs";
+import { MEDSENIOR_ICON } from "./medseniorIcon";
 import styles from "./IconLibrary.module.css";
 import { pageStatus } from "./pageStatus";
 import { PageHeader } from "./PageHeader";
@@ -48,7 +49,8 @@ export function IconLibrary({ initialSection }: { initialSection?: string }) {
   /* os nossos que estão no SDK vêm primeiro; os da cópia local completam, sem repetir nome */
   const custom = [
     ...CUSTOM_ICON_NAMES.map((name) => ({ name, drawing: undefined, inSdk: true, local: false })),
-    ...LOCAL.filter(([name]) => !registered.has(name)).map(([name, def]) => ({ name, drawing: def.get(weight), inSdk: false, local: true })),
+    { name: MEDSENIOR_ICON[0], drawing: MEDSENIOR_ICON[1].get(weight), inSdk: false, local: false },
+    ...LOCAL.filter(([name]) => !registered.has(name) && name !== MEDSENIOR_ICON[0]).map(([name, def]) => ({ name, drawing: def.get(weight), inSdk: false, local: true })),
   ];
   const phosphor = (icons ?? []).map(([id, def]) => {
     const name = SDK_ALIAS[id] ?? id;
