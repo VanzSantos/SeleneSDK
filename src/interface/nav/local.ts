@@ -9,8 +9,6 @@ export interface LocalArea {
   resourcePages: [string, string][];
   /** Seções extras de "Sobre o AuroraDS", logo após a primeira: itens do índice e o conteúdo, numerado a partir de 2. */
   about?: { quote: string; cards: { id: string; title: string; content: React.ReactNode }[] };
-  /** Marca do AuroraDS (desenho local) no lugar da lua do menu; sem ela, fica a lua. */
-  brandMark?: React.ReactNode;
   /** Páginas extras da área "Conteúdo": [id, rótulo]. */
   contentPages: [string, string][];
   /** Ajustes do menu que dependem de material local (ex.: ícone da marca). */

@@ -68,6 +68,7 @@ import {
   EnvelopeSimpleOpen,
   BookOpen,
 } from "@phosphor-icons/react";
+import { AuroraGlyph } from "./AuroraGlyph";
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 
 /**
@@ -143,6 +144,7 @@ const REGISTRY: Record<string, PhosphorIcon> = {
   checkerboard: Checkerboard,
   article: Article,
   layout: Layout,
+  aurora: AuroraGlyph,
 };
 
 export type IconName = keyof typeof REGISTRY;

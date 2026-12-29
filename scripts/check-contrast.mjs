@@ -93,6 +93,7 @@ const TEXT = [
   ["SelectableCard primary: descrição", "card-text-secondary", "card-primary-start"],
   ["SelectableCard dark: descrição", "card-text-secondary", "card-dark-start"],
   ["SelectableCard info: descrição", "card-text-secondary", "card-blue-start"],
+  ["Marca do AuroraDS: ícone", "brand-mark-icon", "brand-mark-background"],
   ["SelectableCard default selecionado: descrição", "text-secondary", "mix(action-primary,8,surface-default)"],
   ["SelectableCard default selecionado: título e preço", "action-link-text", "mix(action-primary,8,surface-default)"],
   ["Chip secundário, repouso", "action-link-text", "mix(action-primary,12,surface-default)"],

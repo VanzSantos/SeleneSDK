@@ -126,13 +126,20 @@
 }
 
 /* marca local: desenho mais largo que alto, um pouco maior que o ícone para ter o mesmo peso */
+/* Marca do AuroraDS: quadrado verde com o desenho em branco, igual nos temas claro e escuro. */
 .mark {
   display: inline-flex;
   flex-shrink: 0;
-  color: var(--text-primary);
+  align-items: center;
+  justify-content: center;
+  width: var(--button-height);
+  height: var(--button-height);
+  border-radius: var(--radius-xs);
+  background: var(--brand-mark-background);
+  color: var(--brand-mark-icon);
 }
 
 .mark svg {
-  width: var(--space-lg);
-  height: var(--space-lg);
+  width: var(--space-xl);
+  height: var(--space-xl);
 }
