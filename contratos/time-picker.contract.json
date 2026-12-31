@@ -5,7 +5,7 @@
   "category": "data-entry",
   "status": "validation",
   "whenToUse": "Formulário precisa capturar um horário (ou um intervalo de horários), digitado (com máscara automática) ou selecionado — ex.: horário de um compromisso, janela de atendimento.",
-  "whenNotToUse": "Selecionar data (isso é DatePicker); selecionar data E hora juntas (isso é DateTimePicker, que reaproveita DatePicker + TimePicker); granularidade de segundos (fora de escopo desta v1 — ver decisions).",
+  "whenNotToUse": "Selecionar data (isso é DatePicker); selecionar data E hora juntas (use DatePicker e TimePicker lado a lado); granularidade de segundos (fora de escopo desta v1 — ver decisions).",
   "anatomy": [
     "Campo único — FieldLabel opcional + trigger com Icon 'clock' à esquerda (opcional, ver showIcon) + <input type='text'> com máscara automática 'HH:MM' (só dígitos aceitos, separador ':' inserido sozinho) + Icon caret-down decorativo à direita (só quando showPicker) + HelperText opcional",
     "Popover (via @floating-ui, FloatingPortal, só quando showPicker=true) ancorado no campo — duas colunas roláveis lado a lado: Hora (00–23) e Minuto (00–59, incrementado por step), cada uma com um cabeçalho fixo (texto 'Hora'/'Min', caption-strong, fundo levemente diferenciado) e opções em botões circulares (radius-full); a opção selecionada vira um chip preenchido (semantic.action-primary); popover com borda + sombra (structural.shadow-sm) pra elevação visual consistente com os outros popovers do harness; selecionar aqui também preenche o campo de texto",
@@ -105,14 +105,14 @@
       "type": "boolean",
       "required": false,
       "default": true,
-      "description": "true (padrão) = campo abre o popover com as colunas Hora/Minuto ao focar/clicar, além de aceitar digitação. false = campo vira só-digitação: nunca abre popover, sem o ícone caret-down decorativo, sem aria-haspopup/aria-expanded. Mesma prop e racional do DatePicker/DateTimePicker."
+      "description": "true (padrão) = campo abre o popover com as colunas Hora/Minuto ao focar/clicar, além de aceitar digitação. false = campo vira só-digitação: nunca abre popover, sem o ícone caret-down decorativo, sem aria-haspopup/aria-expanded. Mesma prop e racional do DatePicker."
     },
     {
       "name": "showIcon",
       "type": "boolean",
       "required": false,
       "default": true,
-      "description": "true (padrão) = mostra o Icon 'clock' fixo à esquerda do campo. false = campo sem esse ícone. Mesma prop e racional do DatePicker/DateTimePicker."
+      "description": "true (padrão) = mostra o Icon 'clock' fixo à esquerda do campo. false = campo sem esse ícone. Mesma prop e racional do DatePicker."
     },
     {
       "name": "value",
@@ -239,8 +239,7 @@
     "canBeContainedBy": [
       "formulários",
       "páginas",
-      "cards",
-      "DateTimePicker (fora deste contrato, reaproveita TimePicker ao lado de DatePicker)"
+      "cards"
     ],
     "doNotCombine": [
       "TimePicker dentro de TimePicker",
@@ -279,7 +278,8 @@
     "2026-12-22 — TECLADO (auditoria 5): o painel fica num portal e o Tab não o alcançava; seta para baixo leva o foco para dentro (hook shared/usePickerKeyboard). Volta para validação até aprovação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de teclado aprovado pelo usuário.",
     "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-31 — DateTimePicker removido do AuroraDS: não será necessário. Citações retiradas deste contrato; para data e hora, usar DatePicker e TimePicker lado a lado. Sem mudança visual ou de comportamento."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (radius-xs, radius-sm, radius-full, focus-width, space-2xs/pp/p/m, shadow-sm), Tipografia Estilo (body-md, body-sm, caption-strong)"

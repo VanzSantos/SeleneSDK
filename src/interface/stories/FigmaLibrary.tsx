@@ -22,7 +22,6 @@ const CONTENTS: [string, string, boolean][] = [
   ["Cartões e fluxos", "ActionCard, StatCard, SelectableCard, TicketCard, NotificationCard, Timeline, CallControlBar, Wizard e Tour", true],
   ["Telas e dados", "FilterBar, FileUpload, CommentComposer, History, KanbanBoard, NavBar, NotificationCenter e Datatable", true],
   ["Gráficos", "BarChart, LineChart, PieChart e ChartCard", true],
-  ["DateTimePicker", "entra quando sair do rascunho", false],
 ];
 
 export function FigmaLibrary() {

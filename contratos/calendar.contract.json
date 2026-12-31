@@ -4,7 +4,7 @@
   "oneLiner": "Grade de mês com seleção de uma data — navegação simples (mês anterior/próximo) e complexa (pular direto pra outro mês/ano) na mesma interação.",
   "category": "data-entry",
   "status": "validation",
-  "whenToUse": "Selecionar uma única data de calendário, seja como campo isolado (ex.: data de um evento) ou como base visual reaproveitada por DatePicker/DateTimePicker (que o abrem dentro de um popover ancorado num campo de texto).",
+  "whenToUse": "Selecionar uma única data de calendário, seja como campo isolado (ex.: data de um evento) ou como base visual reaproveitada por DatePicker (que o abre dentro de um popover ancorado num campo de texto).",
   "whenNotToUse": "Selecionar um intervalo de datas diretamente (isso é DatePicker com range, que reaproveita este Calendar por dentro, mas decide a lógica de início/fim por fora); selecionar hora (isso é TimePicker); mostrar eventos/compromissos de uma agenda (fora de escopo deste harness — Calendar aqui é só um seletor de data, não uma agenda visual).",
   "anatomy": [
     "Cabeçalho — botão mês anterior (Icon caret-left), rótulo clicável 'Mês de Ano' (abre o seletor rápido de mês/ano), botão próximo mês (Icon caret-right)",
@@ -137,7 +137,7 @@
     "canBeContainedBy": [
       "páginas",
       "cards",
-      "popover ancorado a um campo (DatePicker/DateTimePicker, fora deste contrato)"
+      "popover ancorado a um campo (DatePicker, fora deste contrato)"
     ],
     "doNotCombine": [
       "Calendar dentro de Calendar",
@@ -170,7 +170,8 @@
     "2026-12-17 — a data de hoje ganha círculo verde claro (igual ao hover); quando hoje está indisponível, o círculo é cinza claro.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-31 — DateTimePicker removido do AuroraDS: não será necessário. Citações retiradas deste contrato; para data e hora, usar DatePicker e TimePicker lado a lado. Sem mudança visual ou de comportamento."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (radius-full/pp, focus-width, space-2xs/pp/p/m, icon-size-sm), Tipografia Estilo (body-sm, caption, label-button)"
