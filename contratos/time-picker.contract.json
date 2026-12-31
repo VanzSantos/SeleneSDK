@@ -278,7 +278,8 @@
     "2026-12-22 — TECLADO (auditoria 5): o painel fica num portal e o Tab não o alcançava; seta para baixo leva o foco para dentro (hook shared/usePickerKeyboard). Volta para validação até aprovação.",
     "2026-12-22 — STATUS — Pronto (stable): ajuste de teclado aprovado pelo usuário.",
     "2026-12-22 — CONTRATO (auditoria 6): 6 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-31 — DateTimePicker removido do AuroraDS: não será necessário. Citações retiradas deste contrato; para data e hora, usar DatePicker e TimePicker lado a lado. Sem mudança visual ou de comportamento."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (radius-xs, radius-sm, radius-full, focus-width, space-2xs/pp/p/m, shadow-sm), Tipografia Estilo (body-md, body-sm, caption-strong)"

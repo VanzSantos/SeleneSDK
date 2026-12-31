@@ -170,7 +170,8 @@
     "2026-12-17 — a data de hoje ganha círculo verde claro (igual ao hover); quando hoje está indisponível, o círculo é cinza claro.",
     "2026-12-18 — STATUS — Pronto (stable): decisão do usuário, ao rever o status de todos os grupos do catálogo (Átomos prontos; Moléculas e Organismos prontos, exceto Accordion, StatCard, SelectableCard, ActionCard, Alert, Wizard, NavBar, Datatable e NotificationCenter; Templates e Páginas em Rascunho).",
     "2026-12-22 — CONTRATO (auditoria 6): 4 tokens já usados no código listados em tokensAllowed.complementares. Sem mudança de código ou visual; status mantido com aprovação do usuário.",
-    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia."
+    "2026-12-22 — STATUS — volta para validação: Pronto passa a exigir aprovação de CX e Engenharia.",
+    "2026-12-31 — DateTimePicker removido do AuroraDS: não será necessário. Citações retiradas deste contrato; para data e hora, usar DatePicker e TimePicker lado a lado. Sem mudança visual ou de comportamento."
   ],
   "references": {
     "tokensFile": "tokens/tokens.json — Cores Semânticas (Fundos, Bordas, Textos, Ações/Primária, Ícones), Estrutural (radius-full/pp, focus-width, space-2xs/pp/p/m, icon-size-sm), Tipografia Estilo (body-sm, caption, label-button)"
